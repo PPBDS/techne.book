@@ -16,8 +16,7 @@ book:
 
 format:
   html:
-    code-fold: true
-    code-summary: "Show the code"
+    code-fold: false
     theme: cosmo
     code-link: true
     code-overflow: wrap

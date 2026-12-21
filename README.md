@@ -8,7 +8,8 @@ Source for the *Techne* book by David Kane. The accompanying `techne.tutorials` 
 ## Repository layout
 
 - `book/` — Quarto book source (`*.qmd` chapters, `_quarto.yml`, supporting images and data)
-- `.github/workflows/` — CI: render and deploy the book to GitHub Pages
+- `AGENTS.md` — Authoring rules and synchronization contract with `PPBDS/techne.tutorials`
+- `.github/workflows/` — CI: check tutorial sync, render, and deploy the book to GitHub Pages
 
 ## Installing the tutorials package
 
