@@ -13,6 +13,7 @@ book:
   repo-actions: [edit]
   chapters:
     - index.qmd
+    - orientation.qmd
 
 format:
   html:

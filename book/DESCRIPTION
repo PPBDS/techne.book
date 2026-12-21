@@ -15,5 +15,8 @@ Depends:
 Imports:
     downlit,
     knitr,
+    learnr2,
     xml2
+Remotes:
+    PPBDS/learnr2
 Encoding: UTF-8
