@@ -1,0 +1,23 @@
+# To build the Quarto book locally, run `quarto render book` from the Terminal.
+
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Techne"
+  author: "David Kane"
+  search: true
+  repo-url: https://github.com/PPBDS/techne.book/
+  repo-subdir: book
+  repo-actions: [edit]
+  chapters:
+    - index.qmd
+
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+    theme: cosmo
+    code-link: true
+    code-overflow: wrap

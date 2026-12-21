@@ -1,0 +1,9 @@
+book/docs
+
+.DS_Store
+
+/.quarto/
+*html
+*_cache
+*_files
+site_libs

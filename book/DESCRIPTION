@@ -1,0 +1,19 @@
+Package: techne.book
+Title: Techne (book dependencies)
+Version: 0.1
+Authors@R:
+    person(given = "David",
+           family = "Kane",
+           role = c("aut", "cre", "cph"),
+           email = "dave.kane@gmail.com",
+           comment = c(ORCID = "0000-0002-6660-3934"))
+Description: Not a real R package. This DESCRIPTION declares the R
+    dependencies required to render the Techne Quarto book, so that
+    pak and setup-r-dependencies on CI can install them.
+Depends:
+    R (>= 4.1.0)
+Imports:
+    downlit,
+    knitr,
+    xml2
+Encoding: UTF-8

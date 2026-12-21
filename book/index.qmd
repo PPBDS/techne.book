@@ -1,0 +1,3 @@
+# Welcome {.unnumbered}
+
+This book accompanies the *Techne* course on data science and AI. It is currently under construction.
