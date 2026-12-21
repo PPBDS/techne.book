@@ -1,0 +1,568 @@
+# Your Starter
+
+## Introduction
+
+Over the last three chapters — "Devcontainers," "Our Codespace Starter," and "The Devcontainer Dockerfile" — you explored cloud development environments from the outside in. First, you saw how a `.devcontainer/devcontainer.json` file instructs GitHub Codespaces which container image, extensions, and settings to assemble. Next, you toured the full `devcontainer.json` behind `PPBDS/codespace-starter`. Finally, you read the production `Dockerfile` that builds `ghcr.io/ppbds/devcontainer` and the GitHub Actions workflow that compiles and publishes that image automatically.
+
+Reading someone else's infrastructure demystifies how your workspace runs, right up until the day a course ends and you want to start an independent data science project of your own. In this chapter — the graduation exercise for the devcontainer arc — you build the entire chain yourself, in miniature: a repository named `your-starter` from which you can launch a working [GitHub Codespace](https://github.com/features/codespaces) anytime you want. Think of `your-starter` as your personal `codespace-starter`, stripped of the course tutorial machinery you no longer need once you strike out on your own.
+
+### What "in miniature" means
+
+"Miniature" does not mean fake or simplified into a toy. Every piece you create in this chapter is 100% real and follows the exact same three-part architecture as the PPBDS course environment:
+
+1. A **`Dockerfile`** defines your container image on top of a known base image and runs a smoke test to verify that your additions installed properly.
+2. A **GitHub Actions workflow** (`.github/workflows/build.yml`) builds that `Dockerfile` on a cloud runner and publishes the finished image to [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) (`ghcr.io`).
+3. A **`devcontainer.json`** file (`.devcontainer/devcontainer.json`) pins your published image at an exact version number (`1.0.0`), installs your chosen VS Code extension, applies your editor settings, and prints a ready message when VS Code attaches.
+
+Comparing the course setup side by side with what you are about to build highlights how cleanly the core pattern scales down:
+
+| Component | Course environment (`PPBDS`) | Your personal starter (`your-starter`) |
+|---|---|---|
+| **Repository layout** | Split across `PPBDS/devcontainers` (image) and `PPBDS/codespace-starter` (launcher) | All three files live together in one repo: `your-starter` |
+| **Base image** | `ghcr.io/rocker-org/devcontainer/r-ver:4.6` (pinned by `sha256` digest) | `ghcr.io/rocker-org/devcontainer/tidyverse:4.5` (pinned by `:4.5` tag) |
+| **Added R packages** | Hundreds of CRAN binaries + course tutorial packages | One unmistakable package of your own: [**praise**](https://cran.r-project.org/package=praise) |
+| **Build smoke test** | `smoke.sh`, `smoke.R`, `smoke.py`, and image-size guard | `stopifnot(requireNamespace("praise"))` |
+| **Image builder** | GitHub Actions pushing to `ghcr.io/ppbds/devcontainer` | GitHub Actions pushing to `ghcr.io/<your-username>/your-starter` |
+| **VS Code extensions** | Seven pre-baked extensions | One pinned extension: `reditorsupport.r@2.8.8` |
+| **Editor settings** | Full teaching configuration block | Three core settings: **httpgd** plots, autosave, and word wrap |
+| **Ready signal** | `setup.sh` + `bashrc.d` welcome banner | One-line `postAttachCommand`: `echo 'your-starter is ready'` |
+
+Notice two things before you type a single command:
+
+- **You never run `docker` yourself.** Your current Codespace does not need a local Docker engine, and your laptop does not need Docker Desktop installed. A cloud runner machine on GitHub Actions executes `docker build` and `docker push` on your behalf every time you push a commit or publish a release, exactly as you saw in "The Devcontainer Dockerfile."
+- **You keep this repository.** Almost every earlier tutorial repository (`workflow`, `quarto`, `devcontainers`, `our-codespace-starter`, `the-devcontainer-dockerfile`) was disposable practice scaffolding you can delete whenever you tidy up your GitHub account. Together with the `dotfiles` repository you built in "Dotfiles," **`your-starter` is a permanent tool you keep and use.** Your `your-starter` repository supplies the *machine* (R, packages, extensions, and editor defaults), while your `dotfiles` repository supplies *you* (your Git identity, shell aliases, and encrypted `GH_TOKEN` secret).
+
+### Setting up the your-starter repository
+
+All work in this chapter takes place inside a public repository named `your-starter`, cloned locally at `/workspaces/your-starter`. Keeping `your-starter` public is deliberate: public repositories receive generous free GitHub Actions build minutes, host public container images on `ghcr.io` at no cost, and work seamlessly as one-click GitHub templates.
+
+If you are not already working inside `/workspaces/your-starter`, create the repository and open it in VS Code now. Because you configured your `GH_TOKEN` secret in "Dotfiles," you can create, initialize, and clone `your-starter` directly in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo create your-starter --public --clone
+cd your-starter
+git commit --allow-empty -m "Initial commit"
+git push -u origin main
+```
+
+Then click `File -> Open Folder...` in VS Code and open `/workspaces/your-starter`. (Alternatively, running `connect-repo --no-agents your-starter` in the **bash Terminal** inside `codespace-starter` creates a public `your-starter` repository with an initial commit, skips dropping the course-specific `AGENTS.md` file into your permanent starter, and opens `/workspaces/your-starter` in VS Code.)
+
+Once VS Code reloads in `/workspaces/your-starter`, your repository lives on GitHub at a URL matching your account:
+
+```{.output}
+https://github.com/ppbds-student/your-starter
+```
+
+And your **bash Terminal** prompt confirms you are standing at the top level of `your-starter`:
+
+```{.output}
+your-starter $
+```
+
+Everything you build in this chapter — the `Dockerfile`, the workflow in `.github/workflows/build.yml`, and the `.devcontainer/devcontainer.json` file — lives inside this single repository. At the end of the chapter, you will turn `your-starter` into a **GitHub template repository** so any future data science project can start from your custom environment with one click.
+
+---
+
+## Your starter
+
+### Building in dependency order
+
+Why not write `.devcontainer/devcontainer.json` first, since that is the file GitHub Codespaces reads? Look at how the pieces depend on one another:
+
+```default
+1. Dockerfile                       (describes what goes inside the image)
+       │
+       ▼
+2. .github/workflows/build.yml      (builds Dockerfile and pushes to ghcr.io)
+       │
+       ▼
+3. Release v1.0.0 + Public package  (publishes tag :1.0.0 and allows pulls)
+       │
+       ▼
+4. .devcontainer/devcontainer.json  (points Codespaces at ghcr.io/.../your-starter:1.0.0)
+```
+
+If you committed `.devcontainer/devcontainer.json` pointing to `ghcr.io/<your-username>/your-starter:1.0.0` *before* version `1.0.0` had been built, tagged, and made public on `ghcr.io`, anyone opening a Codespace on `main` would trigger an immediate image-pull failure and drop into GitHub's bare-bones "Recovery Mode" container. Building from the bottom layer upward guarantees that by the time `devcontainer.json` names `1.0.0`, that exact image is already sitting on GitHub Container Registry ready to download.
+
+### Writing the Dockerfile
+
+Start at the bottom of the stack with `Dockerfile`. At the top level of `/workspaces/your-starter`, create a file named **`Dockerfile`** — capital `D`, lowercase `ockerfile`, and **no file extension** (never `Dockerfile.txt` or `Dockerfile.dockerfile`).
+
+You can create `Dockerfile` in the VS Code Editor (`File -> New File...`) or write it cleanly from the **bash Terminal** with this exact content:
+
+```{.dockerfile filename="Dockerfile"}
+FROM ghcr.io/rocker-org/devcontainer/tidyverse:4.5
+
+# One package of your own, so this is provably YOUR image.
+RUN R -q -e 'install.packages("praise")'
+
+# Smoke test: fail the build if the package did not install.
+RUN R -q -e 'stopifnot(requireNamespace("praise"))'
+```
+
+Verify the exact file contents in the **bash Terminal** with `cat Dockerfile`:
+
+```{.bash filename="bash Terminal"}
+cat Dockerfile
+```
+
+```{.output}
+your-starter $ cat Dockerfile
+FROM ghcr.io/rocker-org/devcontainer/tidyverse:4.5
+
+# One package of your own, so this is provably YOUR image.
+RUN R -q -e 'install.packages("praise")'
+
+# Smoke test: fail the build if the package did not install.
+RUN R -q -e 'stopifnot(requireNamespace("praise"))'
+```
+
+Only three active instructions sit in that file, yet every word reflects deliberate engineering choices:
+
+1. **Why `rocker-org/devcontainer/tidyverse:4.5`?**
+   The `FROM` instruction starts from the same [Rocker Project](https://rocker-project.org/) devcontainer family as the PPBDS image, with two thoughtful adjustments for a lightweight personal starter:
+   - **Choosing `tidyverse` over `r-ver`:** In "The Devcontainer Dockerfile," PPBDS started from the minimal `r-ver` base and manually installed system libraries and hundreds of packages from a dated snapshot. Rocker's `devcontainer/tidyverse` image already bundles R, the entire [**tidyverse**](https://www.tidyverse.org/) collection ([**ggplot2**](https://ggplot2.tidyverse.org/), [**dplyr**](https://dplyr.tidyverse.org/), [**tidyr**](https://tidyr.tidyverse.org/), [**readr**](https://readr.tidyverse.org/), and friends), Pandoc, Quarto prerequisites, the [**httpgd**](https://nx10.github.io/httpgd/) plotting server, and the `rstudio` user account in one ready-made base.
+   - **Choosing `:4.5` instead of `:4.6`:** R 4.6 changed how R initializes at startup in a way that breaks the VS Code R extension's interactive plot pane unless the container patches around it. The PPBDS `Dockerfile` carries such a patch (the `.First` startup shim near its `arf` section, paired with v3.x of the R extension). Starting one minor version back at `:4.5` sidesteps that startup change completely, so interactive plots work out of the box with zero workarounds.
+   - **Pinning by tag (`:4.5`) vs. digest (`@sha256:...`):** Pinning by version tag is completely reasonable for your first starter image. Once you are comfortable maintaining `your-starter`, locking `:4.5` to a specific `@sha256:...` digest — the technique you studied in "The Devcontainer Dockerfile" — is a one-line upgrade.
+
+2. **Why `RUN R -q -e 'install.packages("praise")'`?**
+   During a Docker build there is no interactive R console waiting for keystrokes, so we invoke R from bash in batch mode: `-q` (*quiet*) suppresses R's long copyright startup banner to keep build logs readable, and `-e` (*evaluate*) runs the quoted R expression and exits. Notice how outer single quotes (`'...'`) protect the inner double quotes (`"praise"`) from bash. We install **praise** because it is tiny, needs zero C or C++ compilation, and is **not** included in any Rocker image — making its presence inside a running Codespace unmistakable proof that the container booted *your* image rather than Rocker's stock base.
+
+3. **Why does `install.packages()` need a separate `stopifnot()` smoke test?**
+   Here is one of the sharpest traps in R infrastructure engineering: **when `install.packages()` fails to download or compile an R package, it normally prints a *warning* rather than throwing a fatal *error*, and R exits with status code `0` ("success")!** Because Docker only halts a build when a `RUN` command returns a non-zero exit status, a typo like `install.packages("priase")` or a transient CRAN mirror glitch would finish with a green checkmark and publish a broken image missing your package.
+
+   The second `RUN` line closes that trap completely. `requireNamespace("praise")` attempts to load **praise**'s namespace and returns `TRUE` or `FALSE`; `stopifnot(...)` turns `FALSE` into a genuine R error with non-zero exit status `1`. Together, those two `RUN` lines capture the PPBDS build discipline in miniature: install something, then **test** that it installed, so a broken build fails loudly on GitHub Actions instead of quietly shipping a broken image.
+
+### Writing the GitHub Actions workflow
+
+A `Dockerfile` sitting in a repository is inert text until a builder turns it into an image. Next, create the directories `.github/workflows` and the workflow file `.github/workflows/build.yml`.
+
+::: {.callout-warning}
+## Replace `YOUR_USERNAME` in all lowercase!
+Container registries such as `ghcr.io` enforce a strict rule: **image repository names must be completely lowercase.** Even if your GitHub profile displays capital letters (for example, `JaneDoe`), you **must** write `ghcr.io/janedoe/your-starter` in lowercase inside both `.github/workflows/build.yml` and `.devcontainer/devcontainer.json`. An uppercase letter in `images:` will cause the workflow to fail with `invalid reference format: repository name must be lowercase`. (If you ever want to verify your exact lowercase handle in the **bash Terminal**, run `gh api user --jq '.login | ascii_downcase'`.)
+:::
+
+Create the folder `.github/workflows` (`mkdir -p .github/workflows` in the **bash Terminal**) and save `.github/workflows/build.yml` with the following YAML, **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
+
+```{.yaml filename=".github/workflows/build.yml"}
+name: build-and-push
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/YOUR_USERNAME/your-starter
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+```
+
+In the **bash Terminal**, run `cat .github/workflows/build.yml` to double-check your indentation and confirm that `YOUR_USERNAME` has been replaced with your lowercase username:
+
+```{.bash filename="bash Terminal"}
+cat .github/workflows/build.yml
+```
+
+```{.output}
+your-starter $ cat .github/workflows/build.yml
+name: build-and-push
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/ppbds-student/your-starter
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+```
+
+Recognize that structure? It is a streamlined twin of the workflow you read in "The Devcontainer Dockerfile" — using the exact same five official actions at the exact same major versions, minus the BuildKit layer caching and candidate-tag promotion steps:
+
+- **Two triggers (`on: push:`):**
+  - Pushing commits to `branches: [main]` runs a build where `{{is_default_branch}}` evaluates to `true`, publishing `ghcr.io/<your-username>/your-starter:latest`.
+  - Pushing a Git tag matching `tags: ['v*']` (for example, `v1.0.0` when you create a GitHub release) runs a build where `type=semver,pattern={{version}}` strips the leading `v` and publishes `ghcr.io/<your-username>/your-starter:1.0.0` — the exact immutable version tag your `devcontainer.json` will pin.
+- **Zero human passwords (`permissions:` + `secrets.GITHUB_TOKEN`):** For every workflow run, GitHub mints a short-lived token (`secrets.GITHUB_TOKEN`) scoped strictly to that run and destroys it as soon as the job finishes. Declaring `packages: write` authorizes `docker/login-action@v4` to sign in to `ghcr.io` as `${{ github.actor }}` using that temporary token, so you never create or paste a personal access token into repository secrets.
+- **Metadata wired straight into build-and-push:** Step `meta` (`docker/metadata-action@v6`) computes the target image tags according to what triggered the workflow and exposes them as `${{ steps.meta.outputs.tags }}`. The final step (`docker/build-push-action@v7`) runs `docker build` in the repository root (`context: .`, where `Dockerfile` sits) and `docker push` (`push: true`) under those computed tags.
+
+### Triggering and monitoring your first cloud build
+
+Stage, commit, and push both `Dockerfile` and `.github/workflows/build.yml` in the **bash Terminal**, then immediately check the status of your GitHub Actions run with `gh run list --limit 1`:
+
+```{.bash filename="bash Terminal"}
+git add Dockerfile .github/workflows/build.yml
+git commit -m "Add Dockerfile and build workflow"
+git push
+gh run list --limit 1
+```
+
+```{.output}
+your-starter $ gh run list --limit 1
+*  Add Dockerfile and build workflow  build-and-push  main  push  31812345678  1m2s  1m
+```
+
+Read that one-line summary from left to right:
+
+- **`*` (leading status symbol):** The asterisk means the workflow run is currently **in progress** (queued or actively executing on an `ubuntu-latest` runner).
+- **`Add Dockerfile and build workflow`:** The commit message that triggered the run.
+- **`build-and-push`:** The `name:` declared at the top of `.github/workflows/build.yml`.
+- **`main` and `push`:** Which branch and event fired the trigger.
+- **`31812345678`:** The unique numeric run ID on GitHub Actions, followed by elapsed duration and how long ago it started.
+
+Be patient on this first build — **it typically takes around five minutes.** Installing **praise** itself takes barely two seconds; almost all of those five minutes are spent by the fresh GitHub Actions runner downloading and unpacking the ~4 GB `ghcr.io/rocker-org/devcontainer/tidyverse:4.5` base image before adding your layer and pushing the result back to `ghcr.io`.
+
+Re-run `gh run list --limit 1` in the **bash Terminal** every minute or so until the leading `*` turns into a checkmark (`✓`):
+
+```{.output}
+your-starter $ gh run list --limit 1
+✓  Add Dockerfile and build workflow  build-and-push  main  push  31812345678  4m48s  5m
+```
+
+*(Tip: if the leading symbol ever turns into `X` instead of `✓`, open your `your-starter` repository on `github.com` and click the **Actions** tab — or run `gh run view --log-failed` in the **bash Terminal**. The log highlights the exact step that failed, and on a first build the culprit is almost always a YAML indentation typo in `build.yml`, an uppercase letter in `ghcr.io/YOUR_USERNAME/your-starter`, or misnaming `Dockerfile`.)*
+
+### Publishing a versioned image (`1.0.0`) with a release
+
+Right now your `main`-branch build has published `ghcr.io/<your-username>/your-starter:latest`. Why not point `devcontainer.json` straight at `:latest` and call it a day? Because `:latest` is a **moving target**: every future push to `main` overwrites `:latest`, which means editing your `Dockerfile` six months from now could unexpectedly change or break existing projects behind your back.
+
+Instead, mint an immutable semantic version by creating a GitHub release. Once your first build shows `✓`, run `gh release create` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+gh release create v1.0.0 --title "v1.0.0" --notes "First image."
+```
+
+```{.output}
+your-starter $ gh release create v1.0.0 --title "v1.0.0" --notes "First image."
+https://github.com/ppbds-student/your-starter/releases/tag/v1.0.0
+```
+
+Look at what that single command set in motion:
+
+1. `gh release create v1.0.0` created a Git tag named `v1.0.0` pointing at the current commit on `main` and published a formal release page on GitHub.
+2. Pushing that `v1.0.0` tag matched `tags: ['v*']` in `.github/workflows/build.yml`, immediately starting a **second** workflow build.
+3. Inside that second build, `docker/metadata-action@v6`'s `type=semver,pattern={{version}}` rule stripped the leading `v` from `v1.0.0` and pushed `ghcr.io/<your-username>/your-starter:1.0.0`.
+
+This is the exact same release workflow PPBDS runs whenever it publishes a new version of `ghcr.io/ppbds/devcontainer`. Check both runs in the **bash Terminal** with `gh run list --limit 2`:
+
+```{.bash filename="bash Terminal"}
+gh run list --limit 2
+```
+
+```{.output}
+your-starter $ gh run list --limit 2
+*  v1.0.0                             build-and-push  v1.0.0  push  31812399999  0m42s  0m
+✓  Add Dockerfile and build workflow  build-and-push  main    push  31812345678  4m48s  6m
+```
+
+Wait and re-run `gh run list --limit 2` until that second `v1.0.0` build also finishes with a `✓` before continuing to the next step.
+
+### Making your published image public on GHCR
+
+Before writing `devcontainer.json`, there is one crucial permission setting on GitHub that catches almost every first-time image author off guard: **container images pushed to `ghcr.io` by a workflow start out Private by default.**
+
+Why is a private container image fatal here? When GitHub Codespaces spins up a cloud machine for a repository, its outer container host pulls the `"image"` named in `devcontainer.json` *before* you are signed in to anything inside the container. If `ghcr.io/<your-username>/your-starter:1.0.0` is private, an unauthenticated pull gets rejected, and any project created from your template will fail to boot!
+
+Switch your container package's visibility to **Public** on `github.com`:
+
+1. Open your GitHub profile page (`https://github.com/<your-username>`).
+2. Click the **Packages** tab near the top of your profile.
+3. Click **`your-starter`** to open the container package page.
+4. On the right side of the page, click **Package settings**.
+5. Scroll all the way down to the red **Danger Zone** section.
+6. Click **Change visibility**, choose **Public**, type `your-starter` to confirm, and submit.
+
+Once you return to the package overview page, its URL follows this pattern:
+
+```{.output}
+https://github.com/ppbds-student/your-starter/pkgs/container/your-starter
+```
+
+Glance at the **Tagged versions** list on that package page before leaving: you will see both **`latest`** (published by your `main` push build) and **`1.0.0`** (published by your `v1.0.0` release build), now publicly pullable from anywhere.
+
+### Writing devcontainer.json and committing the third layer
+
+Now that `ghcr.io/<your-username>/your-starter:1.0.0` exists and is public, create the file that ties everything together: `.devcontainer/devcontainer.json`. Make the directory `.devcontainer` (`mkdir -p .devcontainer` in the **bash Terminal**) and create `.devcontainer/devcontainer.json`, once again **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
+
+```{.json filename=".devcontainer/devcontainer.json"}
+{
+  "name": "your-starter",
+  "image": "ghcr.io/YOUR_USERNAME/your-starter:1.0.0",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "reditorsupport.r@2.8.8"
+      ],
+      "settings": {
+        "r.plot.useHttpgd": true,
+        "files.autoSave": "afterDelay",
+        "editor.wordWrap": "on"
+      }
+    }
+  },
+  "postAttachCommand": "echo 'your-starter is ready'"
+}
+```
+
+Inspect the file in the **bash Terminal** with `cat .devcontainer/devcontainer.json`:
+
+```{.bash filename="bash Terminal"}
+cat .devcontainer/devcontainer.json
+```
+
+```{.output}
+your-starter $ cat .devcontainer/devcontainer.json
+{
+  "name": "your-starter",
+  "image": "ghcr.io/ppbds-student/your-starter:1.0.0",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "reditorsupport.r@2.8.8"
+      ],
+      "settings": {
+        "r.plot.useHttpgd": true,
+        "files.autoSave": "afterDelay",
+        "editor.wordWrap": "on"
+      }
+    }
+  },
+  "postAttachCommand": "echo 'your-starter is ready'"
+}
+```
+
+Every field in those nineteen lines has a clear job you can read at a glance:
+
+- **`"name": "your-starter"`:** The display title shown in GitHub's Codespace picker and VS Code's window indicator.
+- **`"image": "ghcr.io/<your-username>/your-starter:1.0.0"`:** Pins **your** published image at exact version `1.0.0` — never `latest` — so your environment never shifts unless you deliberately edit this string.
+- **`"reditorsupport.r@2.8.8"`:** Installs the VS Code R extension pinned at exact version `2.8.8` for the same reproducibility reason. Version `2.8.8` pairs cleanly with R 4.5 without needing extra session helper packages.
+- **`"r.plot.useHttpgd": true`:** Routes R plots inside `reditorsupport.r@2.8.8` through **httpgd** so charts stream into a VS Code tab inside your browser rather than trying to open an invisible desktop window. It works out of the box because Rocker's `tidyverse:4.5` base image already includes **httpgd**.
+- **`"files.autoSave": "afterDelay"` and `"editor.wordWrap": "on"`:** Two essential quality-of-life settings carried over from "Our Codespace Starter" — saving your edits automatically so you never run stale code, and wrapping long lines visually instead of scrolling off the right edge.
+- **`"postAttachCommand": "echo 'your-starter is ready'"`:** The simplest possible ready signal: a one-line `echo` that runs in a visible terminal when VS Code attaches, standing in for `codespace-starter`'s multi-script welcome banner.
+
+Stage, commit, and push `.devcontainer/devcontainer.json` in the **bash Terminal**, then inspect your commit history with `git log --oneline -n 3`:
+
+```{.bash filename="bash Terminal"}
+git add .devcontainer/devcontainer.json
+git commit -m "Add devcontainer.json"
+git push
+git log --oneline -n 3
+```
+
+```{.output}
+your-starter $ git log --oneline -n 3
+a1b2c3d Add devcontainer.json
+e4f5a6b Add Dockerfile and build workflow
+0f1e2d3 Initial commit
+```
+
+*(Your seven-character commit hashes on the left will differ from `a1b2c3d`, `e4f5a6b`, and `0f1e2d3`, which is how Git commit hashes always work.)*
+
+Step back and admire those three commits: they record the repository foundation, what the image contains and how it is built, and how a Codespace consumes that image. Notice also that pushing this commit to `main` triggered one more `latest` build on GitHub Actions. That extra build is completely harmless — `devcontainer.json` is not copied into `Dockerfile`, nothing inside the image changed, and `devcontainer.json` pins `:1.0.0` rather than `:latest`. You do not even need to wait for that background `latest` run to finish before launching your Codespace!
+
+### Launching and proving your new Codespace works
+
+Now put your work to the real test: boot a live GitHub Codespace built from `your-starter`.
+
+Keep your current Codespace tab open so you can return to it in a moment. In a separate browser tab, open your `your-starter` repository on `github.com`, click the green **`<> Code`** button, select the **Codespaces** tab, and click **Create codespace on main**.
+
+::: {.callout-note}
+## Why this launch takes several minutes (and why we leave prebuilds off)
+Expect this Codespace to take three to five minutes to start. Why did `PPBDS/codespace-starter` open in ten seconds while `your-starter` takes several minutes? `codespace-starter` pays for a **Codespace prebuild** (`Settings -> Codespaces` on `github.com`), which pulls the container image and prepares a snapshot ahead of time so students attach almost instantly. Your `your-starter` repository has no prebuild configured, so GitHub pulls all ~4 GB of `ghcr.io/<your-username>/your-starter:1.0.0` from GHCR from scratch while you wait. Because prebuilds consume monthly Codespaces storage quota on your GitHub account, leave prebuilds **off** unless you start launching projects from `your-starter` every week.
+:::
+
+When VS Code finishes loading in your browser and **the Terminal** opens inside the **Panel** at the bottom of the window, look for the message printed automatically:
+
+```{.output}
+your-starter is ready
+```
+
+Seeing `your-starter is ready` proves that the entire chain held from end to end: GitHub read `.devcontainer/devcontainer.json` in your repository, pulled `ghcr.io/<your-username>/your-starter:1.0.0` from GHCR, booted a Linux container from it, installed `reditorsupport.r@2.8.8`, attached VS Code in your browser, and executed your `postAttachCommand`. Better still, if you completed "Dotfiles," GitHub also cloned your personal `dotfiles` repository into this container and applied your `~/.bashrc`, `~/.gitconfig`, and `GH_TOKEN` secret automatically!
+
+Let's run two quick checks inside this **new** Codespace to verify that the software inside the container matches every line of your `Dockerfile`:
+
+1. **Verify that the praise package is pre-installed.** Inside your new Codespace, open an **R Terminal** by pressing `Cmd/Ctrl + Shift + P` to open the Command Palette, typing `"R: Create R Terminal"`, and pressing `Enter` (or choosing **R Terminal** from the `+` dropdown menu on the right side of the **Panel**). In that **R Terminal**, load **praise** and call `praise()`:
+
+   ```{.r filename="R Terminal"}
+   library(praise)
+   praise()
+   ```
+
+   ```{.output}
+   > library(praise)
+   > praise()
+   [1] "You are wonderful!"
+   ```
+
+   *(Because `praise()` chooses a random compliment every time, yours may say `"You are awesome!"`, `"You are brilliant!"`, or another encouraging phrase — and notice that the prompt here is R's standard `>` rather than `arf`'s `R 4.6.1>`, because `your-starter` runs plain R out of the Rocker base image.)*
+
+   Remember: **praise** is not part of base R and is not installed in any Rocker image. The sole reason `library(praise)` succeeded without `install.packages()` is that your `Dockerfile` baked it into `ghcr.io/<your-username>/your-starter:1.0.0`.
+
+2. **Verify the R version.** Still inside your **new** Codespace, switch to its **bash Terminal** tab on the right side of the **Panel** and inspect the first line of `R --version`:
+
+   ```{.bash filename="bash Terminal"}
+   R --version | head -n 1
+   ```
+
+   ```{.output}
+   your-starter $ R --version | head -n 1
+   R version 4.5.3 (2026-03-11) -- "Reassured Reassurer"
+   ```
+
+   *(If you have not customized your shell prompt in `dotfiles`, your bash prompt inside this new Codespace may display Rocker's or GitHub's longer `@username ➜ /workspaces/your-starter (main) $` format — either prompt is completely fine.)*
+
+   Piping `R --version` through `head -n 1` prints just the top version line: R 4.5 (such as `4.5.3`), matching `FROM ghcr.io/rocker-org/devcontainer/tidyverse:4.5`. Whenever you are ready to move to R 4.6 in the future, you now know every step required: bump `:4.5` to `:4.6` in `Dockerfile`, add the startup shim (or extension version upgrade) from the PPBDS `Dockerfile`, push to `main` to test the build, run `gh release create v1.1.0`, and repin `devcontainer.json` to `:1.1.0`.
+
+### Turning your-starter into a template and retiring connect-repo
+
+Switch back to your **original** Codespace tab where you authored `your-starter` (we will clean up the test Codespace in just a moment).
+
+Right now `your-starter` is an ordinary repository. Turning it into a **GitHub template repository** lets you stamp out brand-new repositories pre-loaded with `.devcontainer/devcontainer.json` in a single click:
+
+1. On `github.com`, open your `your-starter` repository (`https://github.com/<your-username>/your-starter`).
+2. Click **Settings** in the repository's top navigation bar.
+3. Near the very top of the **General** settings page, check the box labeled **Template repository**.
+
+Confirm in the **bash Terminal** of your original Codespace that GitHub registered the change by querying the repository's `isTemplate` field:
+
+```{.bash filename="bash Terminal"}
+gh repo view your-starter --json isTemplate
+```
+
+```{.output}
+your-starter $ gh repo view your-starter --json isTemplate
+{"isTemplate":true}
+```
+
+Refresh your `your-starter` home page on `github.com` and you will spot a brand-new green **Use this template** button at the top right (and from the command line, you can now pass `--template <your-username>/your-starter` whenever you run `gh repo create`).
+
+Why is a **template repository** better than cloning or forking `your-starter` for new projects?
+
+- **Independent history and unlimited projects:** GitHub allows only one fork of a repository per account and ties forks to upstream pull requests. **Use this template -> Create a new repository** creates as many independent repositories as you want (`election-forecast`, `thesis-analysis`, `housing-dashboard`), each starting with a clean initial commit owned by you that inherits `.devcontainer/devcontainer.json`.
+- **This permanently retires `connect-repo`:** Pause and appreciate why `connect-repo` existed in the earlier chapters of this book. In a course, every student launches a Codespace from `PPBDS/codespace-starter` — a shared repository owned by the instructors that students cannot push their own work back to. `connect-repo` bridged that gap by creating a second, student-owned repository alongside `/workspaces/codespace-starter`. Once you start a project from **your own** `your-starter` template and launch a Codespace directly on that new repository, **you already own the repository you launched from!** `git commit`, `git push`, and your personal `dotfiles` all work immediately with zero helper scripts.
+
+### Inspecting your release history and evolving your starter
+
+In the **bash Terminal** of your original Codespace, run `gh release list` to inspect your published release record:
+
+```{.bash filename="bash Terminal"}
+gh release list
+```
+
+```{.output}
+your-starter $ gh release list
+TITLE   TYPE    TAG NAME  PUBLISHED
+v1.0.0  Latest  v1.0.0    about 20 minutes ago
+```
+
+That `v1.0.0` release is the durable, auditable record of what went into `ghcr.io/<your-username>/your-starter:1.0.0`. Every future change you ever make to your personal starter environment follows the exact same five-step release loop:
+
+1. Edit `Dockerfile` (and add a matching smoke test).
+2. Commit and push to `main`, then verify in `gh run list` that the build passes.
+3. Publish a new versioned tag — for example, `gh release create v1.0.1 --title "v1.0.1" --notes "Add gt and scales."`.
+4. Wait for the release workflow run in `gh run list` to finish with `✓`.
+5. Change `1.0.0` to `1.0.1` in `.devcontainer/devcontainer.json`, commit, and push again.
+
+#### Using AI to extend your starter later on
+
+Keep your `your-starter` repository on `v1.0.0` with just **praise** for right now so your working tree stays clean for this chapter. Later on, when you begin a real project that needs extra R packages (such as [**gt**](https://gt.rstudio.com/) for publication tables or [**scales**](https://scales.r-lib.org/) for axis formatting), Quarto CLI, or system libraries, an AI coding assistant like GitHub Copilot or `agy` can draft the upgrade for you in seconds — provided you know what to ask for and how to verify its edits.
+
+For example, here is a clear prompt you might give an AI assistant when preparing `v1.0.1` in the future:
+
+```default
+Update Dockerfile in this repo to also install the CRAN packages gt and scales alongside praise, and extend the stopifnot(requireNamespace(...)) smoke test so the Docker build fails if any of praise, gt, or scales fails to install. Do not change .devcontainer/devcontainer.json yet — I will bump the image tag from 1.0.0 to 1.0.1 after the v1.0.1 GitHub release finishes building.
+```
+
+That prompt would produce a clean, self-verifying `Dockerfile` like this:
+
+```dockerfile
+FROM ghcr.io/rocker-org/devcontainer/tidyverse:4.5
+
+# Packages baked into your personal image.
+RUN R -q -e 'install.packages(c("praise", "gt", "scales"))'
+
+# Smoke test: fail the build if any package did not install.
+RUN R -q -e 'for (pkg in c("praise", "gt", "scales")) stopifnot(requireNamespace(pkg, quietly = TRUE))'
+```
+
+Because you built the whole pipeline by hand first, you know the three rules to enforce whenever an AI assistant touches your starter files:
+
+1. **Every added package gets a smoke test** (`stopifnot(requireNamespace(...))`) so a silent `install.packages()` warning can never slip a broken image past GitHub Actions.
+2. **Never let AI change `"image"` in `devcontainer.json` to `:latest`** — always release a numbered `vX.Y.Z` tag first, wait for `✓` in `gh run list`, and only then bump the exact version pin.
+3. **Keep `ghcr.io/<your-username>/...` strictly lowercase** in both `build.yml` and `devcontainer.json`.
+
+#### Stopping or deleting your test Codespace
+
+Before wrapping up, remember that the **test Codespace** you launched on `your-starter` a few minutes ago is still running in the background and counting against your monthly GitHub Codespaces compute and storage allowance! Open <https://github.com/codespaces>, find the test Codespace you just opened on `your-starter` (being careful not to stop the original Codespace you are still working in if you are completing the interactive tutorial), click the three dots (`...`) on its row, and click **Stop codespace** or **Delete**. Going forward, you will rarely launch a Codespace on `your-starter` itself — instead, you will click **Use this template** to create a new project repository and launch a fresh Codespace there.
+
+---
+
+## Summary
+
+Across four chapters, you read every layer of a real cloud data science environment and then built the entire chain yourself:
+
+- **The `Dockerfile`** starts from a pinned Rocker base (`ghcr.io/rocker-org/devcontainer/tidyverse:4.5`), installs an R package of your own (**praise**), and verifies the installation at build time with `stopifnot(requireNamespace("praise"))`.
+- **The GitHub Actions workflow** (`.github/workflows/build.yml`) builds and pushes your image to `ghcr.io` automatically on every push to `main` and every `v*` release tag, authenticating with a temporary `GITHUB_TOKEN` that no human ever handles, while making the GHCR package **Public** allows Codespaces to pull it cleanly before login.
+- **The `devcontainer.json` file** (`.devcontainer/devcontainer.json`) pins your published image at exact version `1.0.0`, pins `reditorsupport.r@2.8.8`, configures **httpgd** plotting, autosave, and word wrap, and prints `your-starter is ready` via `postAttachCommand`.
+- **Turning `your-starter` into a GitHub template repository** makes it your own personal `codespace-starter` for every project after this course and retires `connect-repo` for good. Whenever you want to upgrade your environment, you run the exact same loop PPBDS runs for every version you have used in this course: edit `Dockerfile`, push, release `v1.0.1`, wait for the green build, and repin `devcontainer.json`.
+
+Finish by verifying in the **bash Terminal** of `/workspaces/your-starter` that every file is committed and pushed cleanly to `origin/main` using `git status`:
+
+```{.bash filename="bash Terminal"}
+git status
+```
+
+```{.output}
+your-starter $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+A clean, pushed working tree matters doubly for a template repository: GitHub's **Use this template** button copies what is committed on `origin/main` rather than uncommitted files sitting in a local workspace. Seeing `Your branch is up to date with 'origin/main'` and `nothing to commit, working tree clean` guarantees that every future project you start from `your-starter` inherits the exact working environment you built and proved today.

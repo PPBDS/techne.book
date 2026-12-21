@@ -1,0 +1,788 @@
+# Code
+
+## Introduction
+
+In the Orientation and Workflow chapters, you learned your way around Visual Studio Code (VS Code), ran quick commands in both terminals, connected a repository to GitHub, and asked an AI assistant to generate a first graphic. This chapter slows down and builds a rock-solid foundation for working with [**R**](https://www.r-project.org/about.html) scripts inside [**GitHub Codespaces**](https://github.com/features/codespaces): how R packages and memory environments actually behave, how to write and execute clean `.R` files line by line or all at once, how to guide AI to produce and save a specific publication-quality plot, and how to preserve every milestone on GitHub. Portions of the workflow and style advice in this chapter draw on [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+
+### Connecting to the code repository
+
+Professional data scientists never dump unrelated projects into a single catch-all folder. Instead, every project gets its own **repository** (or **repo**) — a dedicated directory that Git tracks locally and mirrors to a matching URL on GitHub. Keeping projects in separate repositories ensures that files, datasets, and commit histories never collide.
+
+All of the work in this chapter belongs in a repository named `code` at `/workspaces/code`. Before creating any files, check where VS Code is currently pointing:
+
+1. Glance at the **Explorer** header in the left Side Bar. If it already reads **CODE**, VS Code has `/workspaces/code` open. If it reads **CODESPACE-STARTER** (and its file list appears empty), you are still sitting in the course's shared starter directory.
+2. Confirm from the command line by opening a new **bash Terminal** and running `pwd`:
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+You will see one of two outputs. Either you are already inside your `code` repository:
+
+```{.output}
+code $ pwd
+/workspaces/code
+code $
+```
+
+or you are still inside the starter directory:
+
+```{.output}
+codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $
+```
+
+If `pwd` already ends in `/workspaces/code`, **do not run `connect-repo code`** — you are already where you need to be. If `pwd` ends in `codespace-starter`, run `connect-repo code` in the bash Terminal to create (or reconnect to) your `code` repository on GitHub:
+
+```{.bash filename="bash Terminal"}
+connect-repo code
+```
+
+If this is your first time authenticating GitHub in the current Codespace, follow the same sign-in prompts you saw in the Workflow chapter: press `Enter` at `Authenticate Git with your GitHub credentials?`, copy the one-time device code, press `Enter` again, and paste that code into the GitHub browser tab that opens. (If you already signed in during Workflow, GitHub remembers your credentials and skips this step.) When `connect-repo` finishes, it prints a confirmation line like:
+
+```{.output}
+✅  Connected: /workspaces/code  →  https://github.com/your-username/code
+```
+
+and updates the prompt to `code $`.
+
+Immediately afterward, VS Code transitions your workspace into `/workspaces/code` in one of two ways:
+
+- **Automatic folder switch (most common):** VS Code reloads the window directly into `/workspaces/code` and displays a security dialog asking *"Do you trust the authors of the files in this folder?"* Click **Trust Folder & Continue**. Because reloading opens a brand-new workspace window, your previous terminals vanish from the Panel (taking the `✅  Connected:` line with them) and a fresh bash Terminal appears already sitting at `code $`.
+- **Manual folder switch (fallback):** Occasionally VS Code stays in the old window and the Explorer header still says `CODESPACE-STARTER`. Whenever that happens, open the Application Menu (`☰`), choose `File -> Open Folder...`, type `/workspaces/code`, click **OK**, and click **Trust Folder & Continue**.
+
+::: {.callout-tip}
+## What happens to an open tutorial when VS Code switches folders?
+When you complete the companion Code tutorial alongside this chapter, switching folders in VS Code leaves the tutorial running uninterrupted in your web browser tab. If that browser tab ever stops responding after a reload, refresh the tab first. If refreshing does not reconnect it, relaunch the tutorial the same way you started it: click **R Tutorials** in the Activity Bar, locate **Code** under **techne.tutorials**, and click the play arrow. Because [**learnr2**](https://ppbds.github.io/learnr2/) saves your progress in your browser's local storage, all of your submitted answers will still be waiting for you.
+:::
+
+Once the window settles, verify your location one more time in the bash Terminal with `pwd`:
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+```{.output}
+code $ pwd
+/workspaces/code
+code $
+```
+
+Always stop and fix the open folder if `pwd` still reports `codespace-starter` — every script and graphic you create in this chapter belongs inside `/workspaces/code`.
+
+Take a second to picture your Codespace's filesystem layout on `/workspaces/`:
+
+- `/workspaces/codespace-starter` still sits right beside your folder on the cloud Linux machine; it belongs to the course and provides the base container configuration.
+- `/workspaces/code` belongs to you, and `connect-repo` linked it directly to `https://github.com/your-username/code` on `github.com`. Your repository now lives in two places: locally inside this Codespace and remotely in the cloud on GitHub.
+
+### Opening a dedicated R terminal
+
+When you run an interactive tutorial in VS Code, the R process serving that web page occupies its own terminal session — labeled **R Tutorial** in the tab list on the right side of the Panel. Because that R session is busy listening for browser interactions, it cannot accept interactive R commands from your keyboard (and if `connect-repo` reloaded your VS Code window, that **R Tutorial** tab is no longer even visible in the Panel while its background server continues running).
+
+To experiment with R interactively and source scripts, open a fresh **R Terminal**: click the small down arrow (`⌄`) next to the `+` button in the upper-right corner of the Panel, and choose **R Terminal** from the drop-down menu:
+
+![](code/images/new-r-terminal.png){width=90%}
+
+That new R session appears on the right side of the Panel under a tab labeled **R Interactive**. Whenever you have multiple sessions open — such as **bash**, **R Tutorial**, and **R Interactive** — simply click the corresponding tab on the right side of the Panel to switch between them.
+
+---
+
+## Packages
+
+### Installed vs. loaded packages
+
+Out of the box, R starts with a lean set of built-in functions for arithmetic, basic statistics, and file paths. Almost everything else in modern data science — reading CSVs cleanly, wrangling tables, building layered graphics, or running interactive tutorials — lives inside **packages**: curated bundles of R functions, datasets, and documentation shared by the R community.
+
+Beginners often trip over the distinction between an **installed** package and a **loaded** package:
+
+- **Installing** a package downloads its files onto the computer's hard drive (like buying a cookbook and putting it on a shelf in your kitchen). Dozens of essential packages — including **learnr2** and [**tidyverse**](https://www.tidyverse.org/) — are already pre-installed in your Codespace image, so you do not need to install them yourself.
+- **Loading** a package brings its functions into your *current* R session's active memory (like pulling that cookbook off the shelf and opening it on the counter).
+
+Why doesn't R simply load every installed package automatically each time you open an R Terminal? Two reasons: startup would grind to a crawl if R had to load hundreds of packages at launch, and different packages frequently invent functions with the exact same name (`filter()`, `select()`, `lag()`), which would constantly overwrite one another if everything were active at once.
+
+You can see this boundary firsthand in the **R Terminal**. Suppose you try calling `show_file()` — a function from the **learnr2** package — right after opening a fresh R Terminal:
+
+```{.r filename="R Terminal"}
+show_file()
+```
+
+```{.output}
+R 4.6.1> show_file()
+Error in show_file() : could not find function "show_file"
+```
+
+Even though **learnr2** is installed on disk, R reports `could not find function "show_file"` because **learnr2** has not been loaded into this R session yet. As you saw in the Orientation chapter, one way around this is to write the package name and double colons (`::`) directly in front of the function — `learnr2::show_file()` — telling R explicitly which package shelf to reach onto for a single call. When you plan to use a package repeatedly, however, typing `package::` in front of every function gets tedious. Instead, we load the package once with `library()`.
+
+### Attaching packages and inspecting the search path
+
+In the **R Terminal**, load **learnr2** using `library(learnr2)`, and then call `search()` to inspect all of the environments currently attached to your R session:
+
+```{.r filename="R Terminal"}
+library(learnr2)
+search()
+```
+
+```{.output}
+R 4.6.1> library(learnr2)
+R 4.6.1> search()
+ [1] ".GlobalEnv"        "package:learnr2"   "package:stats"    
+ [4] "package:graphics"  "package:grDevices" "package:utils"    
+ [7] "package:datasets"  "cold_call_env"     "package:methods"  
+[10] "Autoloads"         "package:base"     
+R 4.6.1> 
+```
+
+`search()` exposes the exact lookup list — called R's **search path** — that R walks down whenever you type the name of a function or object. Look closely at the order:
+
+1. **`".GlobalEnv"`** sits at position `[1]`. This is your personal workspace, holding any objects or custom functions you create during the session.
+2. **`"package:learnr2"`** now sits at position `[2]`, spliced directly behind `.GlobalEnv` by `library(learnr2)`.
+3. **`"package:stats"` through `"package:base"`** make up R's standard startup packages, ending at `"package:base"` (which holds fundamentals like `+` and `sqrt()`). *(Minor helper entries such as `"cold_call_env"` or `"Autoloads"` may vary slightly depending on your editor setup, which is completely normal.)*
+
+Because `"package:learnr2"` is now on the search path, calling `show_file()` without the `learnr2::` prefix works immediately. Let's test it by printing the first seven lines of R's built-in license file (`COPYING`, stored inside `R.home()`):
+
+```{.r filename="R Terminal"}
+show_file(file.path(R.home(), "COPYING"), end = 7)
+```
+
+```{.output}
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+```
+
+Had we not run `library(learnr2)` earlier in this session, that exact command would have failed with `could not find function "show_file"`.
+
+### Restarting R for a clean slate
+
+How long does `library(learnr2)` stay in effect? Only until that specific R process ends!
+
+To see this clearly, restart your R session: hover your mouse over the **R Interactive** tab on the right side of the Panel and click its trash-can icon (`🗑`) to kill the running R process, then open a brand-new **R Terminal** from the `⌄` menu next to `+`:
+
+![](code/images/delete-r-terminal.png){width=90%}
+
+Inside the newly opened R Terminal, press the **Up Arrow** (`↑`) key on your keyboard. Even across a restarted terminal, the console remembers your command history and brings back `show_file(file.path(R.home(), "COPYING"), end = 7)` so you do not have to retype it. Press `Enter` to run it:
+
+```{.r filename="R Terminal"}
+show_file(file.path(R.home(), "COPYING"), end = 7)
+```
+
+```{.output}
+R 4.6.1> show_file(file.path(R.home(), "COPYING"), end = 7)
+Error in show_file(file.path(R.home(), "COPYING"), end = 7) :
+  could not find function "show_file"
+```
+
+The command that worked sixty seconds ago fails again! Closing the R Terminal and opening a new one gives you a **clean slate**, resetting R's memory and search path back to factory defaults with only the base packages attached.
+
+Run `library(learnr2)` once more in the R Terminal:
+
+```{.r filename="R Terminal"}
+library(learnr2)
+```
+
+```{.output}
+R 4.6.1> library(learnr2)
+R 4.6.1>
+```
+
+Notice that `library(learnr2)` prints nothing at all — the `R 4.6.1>` prompt simply returns. Just like `sleep` or `ls` on an empty folder in bash, most R packages load silently when everything succeeds.
+
+### Meta-packages and namespace conflicts
+
+Some packages, however, print an informative startup banner when loaded. Try loading **tidyverse** in the R Terminal with `library(tidyverse)`:
+
+```{.r filename="R Terminal"}
+library(tidyverse)
+```
+
+```{.output}
+R 4.6.1> library(tidyverse)
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+R 4.6.1> 
+```
+
+Every line of that startup message tells you something useful about how R works:
+
+1. **Core tidyverse packages:** **tidyverse** is a *meta-package* — a single convenience wrapper that attaches nine everyday data-science packages in one step: [**dplyr**](https://dplyr.tidyverse.org/) (data wrangling), [**forcats**](https://forcats.tidyverse.org/) (categorical factors), [**ggplot2**](https://ggplot2.tidyverse.org/) (visualization), [**lubridate**](https://lubridate.tidyverse.org/) (dates and times), [**purrr**](https://purrr.tidyverse.org/) (functional iteration), [**readr**](https://readr.tidyverse.org/) (reading rectangular files), [**stringr**](https://stringr.tidyverse.org/) (text manipulation), [**tibble**](https://tibble.tidyverse.org/) (modern data frames), and [**tidyr**](https://tidyr.tidyverse.org/) (reshaping data).
+2. **Conflicts (masking):** Notice the two red `✖` lines under **Conflicts**:
+   - `dplyr::filter() masks stats::filter()`
+   - `dplyr::lag()    masks stats::lag()`
+
+   Those `✖` symbols are **not errors**! They are polite warnings about R's search path. Built-in **stats** already has an older time-series function named `filter()`, and **dplyr** defines its own famous row-filtering function also named `filter()`. Because `library(tidyverse)` was run *after* R started up, `package:dplyr` sits closer to the front of `search()` than `package:stats`. Whenever two loaded packages share a function name, **the last-loaded package wins** — so typing `filter()` now calls `dplyr::filter()`. (If you ever genuinely need the masked original, `stats::filter()` still reaches it cleanly, and teams who want zero ambiguity can use the [**conflicted**](https://conflicted.r-lib.org/) package to turn silent masking into explicit prompts.)
+
+---
+
+## Script 1
+
+### Creating and saving your first R script
+
+Typing expressions directly at the `R 4.6.1>` prompt works fine for one-line experiments, but interactive commands evaporate as soon as you restart R. Real projects live in [R scripts](https://r4ds.hadley.nz/workflow-scripts.html#scripts) — plain-text files ending in `.R` that hold a permanent, editable, step-by-step record of your analysis.
+
+Let's create our first script from scratch using VS Code's menus rather than asking AI:
+
+1. Open the Application Menu (`☰`) in the top-left corner of VS Code and select `File -> New File ...` (marked by the red arrow below):
+
+   ![](code/images/create.png){width=90%}
+
+2. Choose **R Document** from the file-type picker that appears at the top of the Editor.
+3. Type two simple arithmetic expressions on separate lines — `5 + 5` on line 1, `6 * 3` on line 2 — and press `Enter` after `6 * 3` so the cursor rests on an empty third line:
+
+   ```{.r filename="script-1.R"}
+   5 + 5
+   6 * 3
+   ```
+
+4. Save the file (`File -> Save` or `Cmd/Ctrl + S`) as `script-1.R` inside `/workspaces/code`:
+
+   ![](code/images/save-as.png){width=90%}
+
+Watch out for three classic file-saving gotchas whenever you create a new script:
+
+1. **Include the `.R` extension:** Always end R script names with `.R` (or lowercase `.r`, though uppercase `.R` is the community standard). Without that extension, VS Code treats the file as plain text and hides R-specific buttons and shortcuts.
+2. **Verify the directory path:** The folder VS Code pre-fills in the Save dialog is not always `/workspaces/code` (especially if you recently opened files elsewhere). Always check that the path box reads `/workspaces/code/script-1.R` before clicking **OK**.
+3. **End every text file with a blank line:** Let's inspect `script-1.R` from the **bash Terminal** using `cat` (short for *concatenate*, the standard Unix command for printing a file's contents straight to the terminal):
+
+   ```{.bash filename="bash Terminal"}
+   cat script-1.R
+   ```
+
+   ```{.output}
+   code $ cat script-1.R
+   5 + 5
+   6 * 3
+   code $
+   ```
+
+   Look at where the returning `code $` prompt landed. Because we pressed `Enter` at the end of `6 * 3`, the file ends with an invisible newline character (`\n`), moving the terminal cursor cleanly onto the next line before printing `code $`. If you forget that trailing newline, `cat` leaves your prompt glued right onto the back of your code:
+
+   ```{.output}
+   6 * 3code $
+   ```
+
+   By long-standing Unix convention, a "line" of text is defined as a sequence of characters *terminated* by a newline. Command-line tools, Git diffs, and compilers all behave cleaner when every text file ends with a final newline.
+
+### Sourcing an entire script
+
+With `script-1.R` saved and open in the Editor, look at the upper-right corner of the Editor toolbar and click the **Run Source** button (we will usually shorten *"press the Run Source button"* to *"source the script"*):
+
+![](code/images/source-button.png){width=90%}
+
+Watch what happens down in your **R Terminal**:
+
+```{.output}
+R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+
+> 5 + 5
+[1] 10
+
+> 6 * 3
+[1] 18
+R 4.6.1>
+```
+
+Sourcing sends every line of `script-1.R` from top to bottom into your active R Terminal. Notice the two extra arguments VS Code automatically included inside `source()`:
+
+- `encoding = "UTF-8"` ensures accented letters, symbols, and international text in your script are read identically on every operating system.
+- `echo = TRUE` tells R to print both each line of code (`> 5 + 5`) and its auto-printed result (`[1] 10`), just as if you had typed each line into the R Terminal by hand. Without `echo = TRUE`, `source("script-1.R")` runs completely silently — doing all the math behind the scenes without printing `10` or `18` unless you explicitly wrap expressions in `print()`!
+
+Reaching for a tiny toolbar button with your mouse gets slow once you start editing scripts constantly. Click anywhere inside `script-1.R` in the Editor and press the keyboard shortcut `Cmd/Ctrl + Shift + S`:
+
+```{.output}
+R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+
+> 5 + 5
+[1] 10
+
+> 6 * 3
+[1] 18
+R 4.6.1>
+```
+
+As the echoed command confirms, `Cmd/Ctrl + Shift + S` and the **Run Source** button trigger the exact same `source()` call — keyboard shortcuts simply get you there faster.
+
+### Running individual lines vs. sourcing
+
+While building or debugging a long script, you often want to test just one step rather than re-running fifty lines above it. Instead of sourcing the whole file, you can **run** (execute) a specific piece of it with `Cmd/Ctrl + Enter`.
+
+Try two quick actions inside `script-1.R`:
+
+1. Click anywhere on the second line (`6 * 3`) without highlighting anything, and press `Cmd/Ctrl + Enter`.
+2. Highlight *both* lines (`5 + 5` and `6 * 3`), and press `Cmd/Ctrl + Enter` again.
+
+Look at the resulting transcript in the **R Terminal**:
+
+```{.output}
+R 4.6.1> 6 * 3
+[1] 18
+R 4.6.1> 5 + 5
++  6 * 3
+[1] 10
+[1] 18
+R 4.6.1>
+```
+
+Keep this distinction sharp in your mind — **Run is not the same thing as Source**:
+
+- **Source (`Cmd/Ctrl + Shift + S`)** calls `source()` on the saved file from line 1 to the final line.
+- **Run (`Cmd/Ctrl + Enter`)** copies only part of your Editor buffer straight into the R Terminal. Moreover, `Cmd/Ctrl + Enter` is **smart** in two helpful ways:
+  1. If you highlight multiple lines of code, it sends the entire highlighted region at once.
+  2. Even when nothing is highlighted, if your cursor sits inside a single multi-line R expression — such as a ten-line `ggplot()` pipeline joined by `+` signs — VS Code's R extension recognizes that those lines belong to one statement and executes the entire block together!
+
+### Assignment, invisible return values, and the environment
+
+So far `script-1.R` calculated `10` and `18`, printed them to the screen, and immediately threw both numbers away. To keep a result in memory so later code can build on it, assign it to an **object** with `<-`.
+
+Edit line 1 of `script-1.R` so it reads `x <- 5 + 5`:
+
+```{.r filename="script-1.R"}
+x <- 5 + 5
+6 * 3
+```
+
+Save the file (`Cmd/Ctrl + S`) and source it (`Cmd/Ctrl + Shift + S` or **Run Source**):
+
+```{.output}
+R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+
+> x <- 5 + 5
+
+> 6 * 3
+[1] 18
+R 4.6.1> 
+```
+
+Look closely at what appeared beneath `> x <- 5 + 5`: **nothing**! Why did `6 * 3` print `[1] 18` while `x <- 5 + 5` stayed silent?
+
+In R, the assignment operator `<-` returns its value **invisibly**. That design choice is a lifesaver in real data work: when you load a dataset with 50,000 rows into an object (`df <- read_csv("data.csv")`), you want R to store those rows quietly in memory rather than dumping 50,000 lines across your terminal.
+
+We can verify that `x` is sitting in R's memory using two quick checks in the **R Terminal**. First, call `ls()` to list the names of all objects currently stored in your global environment:
+
+```{.r filename="R Terminal"}
+ls()
+```
+
+```{.output}
+R 4.6.1> ls()
+[1] "x"
+R 4.6.1> 
+```
+
+Sourcing `script-1.R` created `"x"` inside our open R session's environment. Second, type the object's name `x` and press `Enter` to print its stored value:
+
+```{.r filename="R Terminal"}
+x
+```
+
+```{.output}
+R 4.6.1> x
+[1] 10
+R 4.6.1>
+```
+
+### Saving snapshots to GitHub: commit and push
+
+Right now, `script-1.R` exists in only *one* place: the virtual hard drive of this cloud Codespace. If your Codespace were accidentally deleted or expired after weeks of inactivity, any uncommitted files inside `/workspaces/code` would disappear with it. Professionals protect their work with a two-step rhythm you first practiced in the Workflow chapter:
+
+1. A **commit** saves a permanent, timestamped snapshot of your tracked files into Git's history inside `.git`.
+2. A **push** uploads that snapshot over the network to GitHub (`https://github.com/your-username/code`).
+
+Let's commit and push `script-1.R` using VS Code's Source Control sidebar:
+
+1. Click the **Source Control** icon in the Activity Bar on the far left (the branching lines icon showing a numbered badge).
+2. Under **Changes**, verify that `script-1.R` is listed (alongside `AGENTS.md`, an AI instruction file that `connect-repo` placed in your folder when setting up the repository).
+3. Type a concise, descriptive commit message in the message box — such as `Add script-1` — and click **Commit**:
+
+   ![](code/images/git-1.png){width=90%}
+
+4. Immediately after committing, the blue button transforms into **Publish Branch**. Click **Publish Branch** to push your commit up to GitHub. *(Why does it say "Publish Branch" instead of "Push"? On a brand-new repository, GitHub does not yet have a `main` branch linked to your local `main` branch; only this very first push is labeled **Publish Branch** to establish that link. Every subsequent push in this repo will be labeled **Sync Changes** or **Push**.)*
+
+Now `script-1.R` lives safely in two places: your Codespace and GitHub's cloud servers. We can inspect the recorded commit history from the **bash Terminal** using `git log`:
+
+```{.bash filename="bash Terminal"}
+git log
+```
+
+```{.output}
+code $ git log
+commit 0f0eed547148739b625ec8e3c4db91ac076d96e5 (HEAD -> main, origin/main)
+Author: Your Name <your-username@users.noreply.github.com>
+Date:   Thu Aug 13 14:40:51 2026 +0000
+
+    Add script-1
+code $
+```
+
+Notice the parenthetical tag `(HEAD -> main, origin/main)` right after the 40-character commit ID: `HEAD -> main` means your local Codespace repository is at this snapshot, and `origin/main` confirms that GitHub's remote copy (`origin`) is pointing at the exact same snapshot!
+
+---
+
+## Script 2
+
+In `script-1.R`, we wrote two lines of toy arithmetic. Now let's build a real data-science script, `script-2.R`, designed to produce and save a publication-grade histogram of diamond weights (`carat`) across more than 50,000 diamonds from **ggplot2**'s built-in `diamonds` dataset:
+
+```{r}
+#| label: code-diamonds-target
+#| echo: false
+#| message: false
+#| warning: false
+library(tidyverse)
+
+ggplot(data = diamonds,
+       mapping = aes(x = carat)) +
+  geom_histogram(bins = 100,
+                 color = "white") +
+  scale_y_continuous(labels = scales::comma_format()) +
+  labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
+       subtitle = "Carats just at or above meaningful numbers are very common",
+       x = "Carat",
+       y = "Number",
+       caption = "diamonds dataset from ggplot2 package")
+```
+
+### Creating script-2.R and testing reproducibility
+
+Start by creating a new empty R script:
+
+1. Click `File -> New File ... -> R Document`. At the top of the Editor, VS Code assigns a temporary tab name such as *`Untitled-1`*.
+2. Press `Cmd/Ctrl + S` right away to give the file its real name: `script-2.R` inside `/workspaces/code`. Double-check that the `.R` suffix is present — VS Code does not always append `.R` automatically!
+
+Confirm in the **bash Terminal** with `ls` that both scripts now sit side by side next to `AGENTS.md`:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+code $ ls
+AGENTS.md  script-1.R  script-2.R
+code $
+```
+
+Before writing a single line inside `script-2.R`, adopt one of the most valuable habits in R programming: **restart R frequently** to verify that your current script contains everything it needs to run from scratch.
+
+Hover over the **R Interactive** tab on the right side of the Panel, click its trash icon (`🗑`), and open a fresh **R Terminal**. Now compare what bash sees on disk with what R sees in memory:
+
+First, in the **bash Terminal**, run `ls`:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+code $ ls
+AGENTS.md  script-1.R  script-2.R
+code $
+```
+
+All three files are untouched — saved files live on disk and survive restarting R (or even stopping and restarting your entire Codespace).
+
+Next, switch to the newly opened **R Terminal** and run `ls()`:
+
+```{.r filename="R Terminal"}
+ls()
+```
+
+```{.output}
+R 4.6.1> ls()
+character(0)
+R 4.6.1>
+```
+
+ R prints `character(0)` — R's way of representing a character vector of length zero (zero objects in memory). The object `x` we created earlier in `script-1.R` has vanished!
+
+Never confuse bash's `ls` with R's `ls()` — they share two letters, but inspect completely different worlds:
+
+| Command | Where you run it | What it inspects | Survives restarting R? |
+|---|---|---|---|
+| `ls` | **bash Terminal** | Files saved on disk in the current directory | **Yes** |
+| `ls()` | **R Terminal** | Objects stored in the current R session's memory (`.GlobalEnv`) | **No** |
+
+Why is wiping R's memory on every restart a *good* thing? Because scientific and business analyses must be **reproducible**: anyone (including future you six months from now) should be able to clone your repository, run your script in a brand-new R process, and obtain the exact same plot or numbers using nothing except your saved code and raw data. If your script secretly relied on a variable `x` or a `library()` call you typed by hand an hour ago without writing it into the file, your script would appear to work today and mysteriously crash tomorrow. Recall from the Orientation chapter how `x` created inside Copilot's temporary `Rscript` process never showed up in your interactive R Terminal — every R process owns its own isolated environment, and restarting your R Terminal simply starts a fresh R process.
+
+### Loading packages at the top and writing why-comments
+
+Because every R script must stand on its own from a clean slate, **always place `library()` calls at the very top of the file** so both R and human readers immediately see what packages the script requires.
+
+Click inside `script-2.R` and type:
+
+```{.r filename="script-2.R"}
+library(tidyverse)
+```
+
+If you watch the `script-2.R` tab at the top of the Editor right as you finish typing, you will briefly spot a dark circle (`●`) next to the filename. That dot indicates unsaved edits in the buffer — and then disappears on its own a moment later because our Codespace configures VS Code to auto-save files after a short delay.
+
+Source `script-2.R` with `Cmd/Ctrl + Shift + S`. The `"Attaching core tidyverse packages"` banner and conflict summary appear in the R Terminal, and running `search()` in the **R Terminal** confirms that `"package:tidyverse"` (along with `"package:ggplot2"`, `"package:dplyr"`, and the rest of the tidyverse) is now attached on the search path:
+
+```{.r filename="R Terminal"}
+search()
+```
+
+```{.output}
+R 4.6.1> search()
+ [1] ".GlobalEnv"        "package:lubridate" "package:forcats"  
+ [4] "package:stringr"   "package:dplyr"     "package:purrr"    
+ [7] "package:readr"     "package:tidyr"     "package:tibble"   
+[10] "package:ggplot2"   "package:tidyverse" "package:stats"    
+[13] "package:graphics"  "package:grDevices" "package:utils"    
+[16] "package:datasets"  "cold_call_env"     "package:methods"  
+[19] "Autoloads"         "package:base"     
+R 4.6.1>
+```
+
+Next, skip a blank line in `script-2.R` and add a **comment** — any note preceded by a hash symbol (`#`, also called a pound sign), followed by a final blank line at the end of the file:
+
+```{.r filename="script-2.R"}
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+```
+
+Checking the file in the **bash Terminal** with `cat script-2.R` shows our two-part foundation (making sure `code $` lands cleanly on its own line thanks to that trailing newline!):
+
+```{.bash filename="bash Terminal"}
+cat script-2.R
+```
+
+```{.output}
+code $ cat script-2.R
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+code $
+```
+
+When R executes a script, it completely ignores `#` and everything to the right of `#` on that line. How should you use comments in real code? Whenever someone reads a line of code, they want to understand three things:
+
+1. **What** is the code doing?
+2. **How** is it doing it?
+3. **Why** is it being done?
+
+Well-written R code already communicates the *what* and the *how* directly. Comments exist to capture the **why** — context, domain assumptions, or edge cases that cannot be deduced from syntax alone:
+
+```r
+# This is an example of a poor comment:
+x <- x + 1    # Increment x
+
+# This is an example of a good comment:
+x <- x + 1    # Account for borders
+```
+
+Anyone who knows R can already see that `x <- x + 1` adds `1` to `x`, so `# Increment x` adds zero information. Explaining *why* `1` had to be added (`# Account for borders`) saves the next reader — or yourself next month — from accidentally deleting a critical adjustment. Just remember to keep comments updated whenever you modify the code underneath them; an outdated comment that lies is worse than no comment at all!
+
+Let's save this clean starting point to GitHub before adding complex plotting code. Open **Source Control** in the Activity Bar, confirm `script-2.R` appears under **Changes**, enter `Add script-2` as the commit message, click **Commit**, and click **Sync Changes** (notice how VS Code now labels the push button **Sync Changes** rather than **Publish Branch**!).
+
+In the **bash Terminal**, pass the `-1` flag to `git log` so Git prints only the single most recent commit instead of every commit in your repository:
+
+```{.bash filename="bash Terminal"}
+git log -1
+```
+
+```{.output}
+code $ git log -1
+commit 8c41f7b2a9e05d3c6f1b8e2d4a7c9f0e1b3d5a68 (HEAD -> main, origin/main)
+Author: Your Name <your-username@users.noreply.github.com>
+Date:   Fri Aug 14 15:03:41 2026 +0000
+
+    Add script-2
+code $
+```
+
+Get in the habit of committing whenever a piece of work reaches a state worth keeping — a script that loads cleanly, a plot that renders, a bug you just fixed. Small, frequent commits keep your project history readable and give you safe checkpoints you can return to anytime.
+
+### Building the diamonds histogram with AI
+
+In the Workflow chapter, we let AI pick almost any reasonable chart. Real work requires more precision: you know the exact story the data tells and want AI to construct a graphic that matches your specification.
+
+In Copilot Chat, you can specify a target chart either by describing its visual structure in words or even by pasting/attaching an image of the desired plot directly into the chat box! Whichever approach you use, three timeless design rules produce clear, persuasive graphics — and make great instructions to include in your AI prompts:
+
+- **`title`** should identify the key variables and subjects of the graphic (what the viewer is looking at).
+- **`subtitle`** should state the **key takeaway** — the single most important sentence you want a busy reader to remember. Busy decision-makers rarely study axes for two minutes; the subtitle hands them the headline insight immediately.
+- **`caption`** should credit the data source so readers know where the numbers came from.
+
+Let's skip a line below our comment in `script-2.R` and send Copilot a detailed prompt:
+
+```default
+In script-2.R, below my existing comment, add ggplot2 code using the diamonds dataset to create a histogram of carat with 100 bins and white borders around the bars. Format the y-axis numbers with commas using the scales package. Set the title to "Histogram of Carat (Weight) among 50,000 Diamonds", the subtitle to "Carats just at or above meaningful numbers are very common", the x-axis label to "Carat", the y-axis label to "Count", and the caption to "diamonds dataset from ggplot2 package". Do not remove my comment or library(tidyverse).
+```
+
+After clicking **Keep** on Copilot's proposed edit, step through `script-2.R` interactively in the Editor using `Cmd/Ctrl + Enter` — first running `library(tidyverse)`, and then placing your cursor on `ggplot(...)` and pressing `Cmd/Ctrl + Enter` so R runs the multi-line plot expression and opens the graphic preview in VS Code. If R prints an error or the bins/labels do not look right on the first try, paste the error message (or describe what looks off) back into Copilot Chat; iterating two or three times with AI is completely normal.
+
+Here is the complete `script-2.R` along with the live plot it produces:
+
+```{r}
+#| label: code-diamonds-histogram
+#| message: false
+#| warning: false
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+
+ggplot(data = diamonds,
+       mapping = aes(x = carat)) +
+  geom_histogram(bins = 100,
+                 color = "white") +
+  scale_y_continuous(labels = scales::comma_format()) +
+  labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
+       subtitle = "Carats just at or above meaningful numbers are very common",
+       x = "Carat",
+       y = "Count",
+       caption = "diamonds dataset from ggplot2 package")
+```
+
+Inspecting the file from the **bash Terminal** with `cat script-2.R` confirms that the entire script is clean plain text:
+
+```{.bash filename="bash Terminal"}
+cat script-2.R
+```
+
+```{.output}
+code $ cat script-2.R
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+
+ggplot(data = diamonds,
+       mapping = aes(x = carat)) +
+  geom_histogram(bins = 100,
+                 color = "white") +
+  scale_y_continuous(labels = scales::comma_format()) +
+  labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
+       subtitle = "Carats just at or above meaningful numbers are very common",
+       x = "Carat",
+       y = "Count",
+       caption = "diamonds dataset from ggplot2 package")
+code $
+```
+
+Your AI's code may differ slightly in formatting or function choices (for instance, `scales::label_comma()` instead of `scales::comma_format()`, or `"Number"` vs. `"Count"` on the y-axis), and that is completely fine — what matters is understanding how the pieces fit together:
+
+1. **`ggplot(data = diamonds, mapping = aes(x = carat))`** initializes the plot canvas with **ggplot2**'s built-in `diamonds` dataset (53,940 round-cut diamonds) and maps `carat` (weight, where 1 carat = 0.2 grams) onto the horizontal `x` aesthetic. Notice how **ggplot2** connects layers with `+` at the end of each line.
+2. **`geom_histogram(bins = 100, color = "white")`** slices the range of `carat` into `100` narrow intervals and counts how many diamonds fall into each bin, drawing crisp `"white"` borders between bars. Why `bins = 100` instead of the default `30`? Narrow bins reveal a striking real-world market phenomenon: towering vertical spikes right at `0.30`, `0.50`, `0.70`, `1.00`, `1.50`, and `2.00` carats, paired with almost empty valleys just to the left of each spike! Because buyers pay a huge psychological premium for a `"1.00-carat"` diamond over an indistinguishable `"0.99-carat"` stone, gem cutters carefully grind rough stones to land *at or just above* round benchmark fractions.
+3. **`scale_y_continuous(labels = scales::comma_format())`** calls `comma_format()` from the [**scales**](https://scales.r-lib.org/) package (using `::` so we don't even need a separate `library(scales)` line!) to print readable y-axis tick labels like `10,000` instead of `10000`.
+4. **`labs(...)`** supplies the `title`, takeaway `subtitle`, `x` and `y` axis labels, and source `caption`.
+
+### Reading help pages and saving plots with ggsave()
+
+Right now, your histogram exists only transiently on screen while `script-2.R` runs. To share a chart in an email, slide deck, report, or web page without forcing readers to run R themselves, we export the plot to a standalone image file (such as PNG) using **ggplot2**'s `ggsave()` function.
+
+Before using a new R function, get comfortable checking its official manual page by typing `?` followed by the function name (with no parentheses) in the **R Terminal**:
+
+```{.r filename="R Terminal"}
+?ggsave
+```
+
+Running `?ggsave` opens the documentation page for `ggsave()` in a dedicated help tab inside VS Code. Right at the top, the **Description** section summarizes how it behaves:
+
+> `ggsave()` is a convenient function for saving a plot. It defaults to saving the last plot that you displayed, using the size of the current graphics device.
+
+::: {.callout-note}
+## Pasting screenshots of help pages in tutorials
+In the companion Code tutorial, one exercise asks you to open `?ggsave` and paste a screenshot of that **Description** paragraph into an image answer box. As a quick reminder of the clipboard screenshot shortcuts from Orientation: press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, drag around the **Description** section, click inside the tutorial's answer box, and press `Cmd/Ctrl + V`.
+:::
+
+Reading further down `?ggsave` shows why professional scripts rarely rely on `ggsave()`'s "last displayed plot" default. In a script that builds three or four plots, saving "whatever plot happened to display most recently" gets fragile fast. Instead, store the plot in a named R object (`hist_p <- ggplot(...)`) and pass `plot = hist_p` explicitly alongside the output filename (`"diamonds.png"`).
+
+Let's ask Copilot to update `script-2.R` accordingly:
+
+```default
+Update script-2.R to assign the ggplot histogram to an object named hist_p, and then save it to "diamonds.png" using ggsave() with plot = hist_p and file = "diamonds.png".
+```
+
+Here is the updated `script-2.R`:
+
+```{.r filename="script-2.R"}
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+
+hist_p <- ggplot(data = diamonds,
+                 mapping = aes(x = carat)) +
+  geom_histogram(bins = 100,
+                 color = "white") +
+  scale_y_continuous(labels = scales::comma_format()) +
+  labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
+       subtitle = "Carats just at or above meaningful numbers are very common",
+       x = "Carat",
+       y = "Count",
+       caption = "diamonds dataset from ggplot2 package")
+
+ggsave(file = "diamonds.png", plot = hist_p)
+```
+
+*(Small R detail worth knowing: the first formal parameter of `ggsave()` is named `filename`, so both `filename = "diamonds.png"` and `file = "diamonds.png"` work because R matches unambiguous argument prefixes automatically!)*
+
+Source `script-2.R` (`Cmd/Ctrl + Shift + S`), and then run `ls` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+code $ ls
+AGENTS.md  diamonds.png  script-1.R  script-2.R
+code $
+```
+
+`diamonds.png` now sits right alongside your two scripts! Always **inspect the saved image file yourself** rather than assuming it rendered cleanly: click `diamonds.png` in the **Explorer** to open it inside the VS Code Editor. Because `ggsave()` picks default dimensions when `width` and `height` are omitted, long titles or subtitles occasionally look cramped or get clipped at the right edge of the PNG. Whenever that happens, simply tell Copilot *"The title text in diamonds.png looks cramped — adjust the ggsave() sizing arguments"* and let it add parameters like `width = 8, height = 5` or `scale = 1.2`, then re-source and check the PNG again.
+
+---
+
+## Summary
+
+### Committing and pushing your finished work
+
+Since your `Add script-2` commit earlier, your workspace has gained both the finished plotting code inside `script-2.R` and the generated `diamonds.png` graphic. Let's commit and push everything to GitHub so your cloud repository is completely up to date:
+
+1. Open **Source Control** in the Activity Bar and confirm both `script-2.R` (marked `M` for *Modified*) and `diamonds.png` (marked `U` for *Untracked*) appear under **Changes**.
+2. Type the commit message `Finish code tutorial`, click **Commit**, and click **Sync Changes**.
+
+Verify in the **bash Terminal** with `git log -1` that both `HEAD -> main` and `origin/main` have advanced to your final commit:
+
+```{.bash filename="bash Terminal"}
+git log -1
+```
+
+```{.output}
+code $ git log -1
+commit 5d6e7f8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e (HEAD -> main, origin/main)
+Author: Your Name <your-username@users.noreply.github.com>
+Date:   Fri Aug 14 15:41:22 2026 +0000
+
+    Finish code tutorial
+code $
+```
+
+Remember what is happening behind the scenes whenever you click **Commit** and **Sync Changes**: VS Code is simply running standard Git terminal commands (`git add`, `git commit`, `git push`) on your behalf. Later on, when you ask an AI coding agent to commit and push your work directly, the agent does not click GUI buttons — it executes those exact Git commands in a bash shell.
+
+### Verifying your repository on GitHub
+
+As a final check, open <https://github.com> in your web browser, click your profile picture in the upper-right corner, select **Your repositories**, and click `code`. You will land on your permanent repository page:
+
+```{.output}
+https://github.com/your-username/code
+```
+
+Confirm that `AGENTS.md`, `script-1.R`, `script-2.R`, and `diamonds.png` all appear in the file listing (you can even click `diamonds.png` right on GitHub to view your rendered chart in the browser!). Near the top right of the file table, the **Commits** link displays the complete history of snapshots you recorded along the way (`Add script-1`, `Add script-2`, and `Finish code tutorial`). Most importantly, this GitHub URL outlives your Codespace: even if your cloud container is deleted tomorrow, every line of code, saved graphic, and commit message remains safe on GitHub.
+
+### Key takeaways
+
+- **Dedicated repositories and R sessions:** Keep each project in its own Git-tracked folder (`/workspaces/code`), and open a separate **R Terminal** (**R Interactive** tab) whenever a background **R Tutorial** session is busy.
+- **Packages and clean slates:** Installed packages live on disk, whereas `library()` attaches a package onto the current R session's `search()` path (where the last-loaded package wins any naming conflict, such as `dplyr::filter()` masking `stats::filter()`). Restarting R wipes both `search()` and `.GlobalEnv` (`ls()` returns `character(0)`), while files on disk (`ls` in bash) persist — testing from a fresh R restart guarantees reproducibility.
+- **Running vs. sourcing scripts:** `Cmd/Ctrl + Shift + S` (or **Run Source**) executes an entire `.R` file from top to bottom via `source(..., echo = TRUE)`, whereas `Cmd/Ctrl + Enter` smartly executes just the highlighted lines or multi-line code block under your cursor.
+- **Clear comments, expressive plots, and `ggsave()`:** Put `library()` calls at the top of every script, reserve `#` comments for *why* rather than *what*, craft plot subtitles around the single key takeaway for busy readers, inspect function documentation with `?ggsave`, and export graphics explicitly with `ggsave(file = "diamonds.png", plot = hist_p)`.
+
+In the next chapter, "Quarto," we will go one step beyond standalone `.R` scripts and `.png` files — weaving executable R code, live visualizations, and formatted prose together into a single reproducible document.

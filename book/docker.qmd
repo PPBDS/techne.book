@@ -1,0 +1,893 @@
+# The Devcontainer Dockerfile
+
+## Introduction
+
+In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.3.9`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
+
+Where does `ghcr.io/ppbds/devcontainer` actually come from? It is built from a real, production `Dockerfile` maintained by PPBDS in the [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers) repository. This chapter walks through that `Dockerfile` line by line — alongside the GitHub Actions workflow that builds and publishes it — so you can read any container recipe with confidence and understand *why* every block is engineered the way it is.
+
+### A reading tour, not a building exercise
+
+Unlike chapters where you spend your time running data analyses, **this chapter is primarily a reading tour, not a building exercise**. You will write one tiny two-line `Dockerfile` of your own to see the basic shape of a container recipe, and you will trace how an automated workflow turns recipes like it into published images, **but you will not run `docker build` on the PPBDS devcontainer image inside your Codespace**.
+
+Why not build it right inside the course Codespace? For two practical reasons:
+
+1. **Course Codespaces intentionally omit a nested Docker engine:** Running Docker *inside* another Docker container ("Docker-in-Docker") requires elevated container privileges and gigabytes of scratch disk space for intermediate build layers. Leaving the Docker daemon out keeps your everyday Codespace smaller, faster to start, and more secure.
+2. **Real teams let cloud runners build images:** Even engineers with Docker installed on their laptops rarely build and push multi-gigabyte production images by hand. Instead, pushing a commit to GitHub triggers a clean, disposable **GitHub Actions** machine that builds, tests, and publishes the image automatically.
+
+### Setting up your repository
+
+When working through the corresponding tutorial, you work inside a dedicated repository named `the-devcontainer-dockerfile` (`/workspaces/the-devcontainer-dockerfile`). With the automatic authentication you configured in "Dotfiles," creating and entering that workspace from a **bash Terminal** takes just a few commands:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo create the-devcontainer-dockerfile --public --clone
+cd the-devcontainer-dockerfile
+```
+
+*(If you open the folder in VS Code with `code /workspaces/the-devcontainer-dockerfile` or previously created it via `connect-repo the-devcontainer-dockerfile`, your **bash Terminal** prompt will read `the-devcontainer-dockerfile $`.)*
+
+### Dockerfiles, images, layers, and containers
+
+Before reading a 225-line `Dockerfile`, it helps to hold one clear mental model of how Docker stores and runs software. Three terms show up everywhere:
+
+| Term | What it is | Kitchen analogy |
+|---|---|---|
+| **`Dockerfile`** | A plain-text recipe listing sequential setup commands (`FROM`, `ARG`, `ENV`, `RUN`, `COPY`, `USER`, `LABEL`, `CMD`). | The printed recipe card |
+| **Container image** | A frozen, read-only snapshot of a complete Linux filesystem produced by running `docker build` on a `Dockerfile` and stored on a registry like `ghcr.io`. | A vacuum-sealed meal kit |
+| **Container** | A live, isolated set of processes booted from an image, with a thin, temporary writable space placed on top for your current work (`/workspaces` and `/home/rstudio`). | The meal plated and served |
+
+Under the hood, a container image is **not** one giant monolithic file. Instead, it is a **stack of immutable, read-only layers** glued together by a Linux *union filesystem* (such as `OverlayFS`):
+
+1. The `FROM` line pulls the bottom stack of layers (the base Linux distribution and R installation).
+2. Each `RUN` or `COPY` instruction starts a temporary container from the layer just above it, executes its command, records *only the files that were added or modified* into a brand-new read-only layer, and seals that layer permanently with a cryptographic hash.
+3. When your Codespace boots, Linux stacks all of those read-only layers one on top of another so they look like a single ordinary `/` directory tree, and places one thin writable layer at the very top where your own files live.
+
+Two fundamental laws of `Dockerfile` design fall straight out of this layered architecture — and between them, they explain almost every unusual line you are about to read:
+
+- **Law 1 — Cache invalidation flows downward (build speed):** Docker caches every layer it builds. On the next build, Docker walks down the `Dockerfile` from top to bottom, reusing cached layers instantaneously *until* it hits the first instruction (or `ARG` variable, or `COPY` source file) that changed. From that line downward, **every subsequent layer must be rebuilt from scratch**. Put slow, rarely changing steps at the top; put fast, frequently changing steps at the bottom.
+- **Law 2 — Layers are strictly additive (image size):** Once a `RUN` instruction finishes, its layer is sealed forever. If Step 5 downloads a 500 MB installer into `/tmp` and finishes, and Step 6 runs `rm /tmp/installer`, Step 6 only writes a tiny union-filesystem "whiteout" marker hiding `/tmp/installer` from view. **The 500 MB file is still physically inside Step 5's layer**, and every machine that pulls the image still has to download those 500 MB across the network! Temporary files and caches *must* be deleted inside the exact same `RUN` instruction that created them.
+
+---
+
+## The devcontainer image
+
+Here is the complete, real `Dockerfile` that builds `ghcr.io/ppbds/devcontainer`. A few longer lists and helper scripts live in companion files inside the same repository — notably in a folder named `image/` (`image/r-packages.txt` for the R package list, `image/bake-extensions.sh` for pre-installing VS Code extensions, `image/xdg-open` for forwarding browser links, and `image/smoke.sh`, `image/smoke.R`, and `image/smoke.py` for end-of-build tests) alongside `requirements.txt` and `requirements.lock` for Python.
+
+Skim the full file once from top to bottom to see its rhythm before we dissect each piece in detail:
+
+```{.dockerfile filename="Dockerfile"}
+# syntax=docker/dockerfile:1.7
+#
+# ghcr.io/ppbds/devcontainer: the image behind PPBDS/codespace-starter.
+#
+# Order: system libraries and command-line tools, R packages, Python, VS Code
+# extensions, and last the course packages, the one part that changes often.
+# Three rules keep the build fast and the image small:
+#  - Each version ARG sits just above the step that uses it. An ARG
+#    invalidates the cache of every RUN below it.
+#  - A RUN deletes its own caches and temporary files. A file deleted in a
+#    later RUN still ships in the earlier layer.
+#  - R packages come from one dated snapshot, so nothing compiles from source.
+# The lists and the tests live in image/.
+
+# Rocker's R-only devcontainer base, pinned by digest because the :4.6 tag
+# floats. To bump, copy the new index digest of :4.6 from GHCR.
+FROM ghcr.io/rocker-org/devcontainer/r-ver:4.6@sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f
+
+# OTEL: stop R printing an OpenTelemetry error on every render.
+# PKG_SYSREQS: pak must not try to apt-get system libraries; students cannot
+#   sudo. New system libraries go in the apt list below.
+# BROWSER: there is no desktop. VS Code replaces this inside its terminals.
+ENV OTEL_R_TRACES_EXPORTER=none \
+    PKG_SYSREQS=false \
+    BROWSER=/usr/bin/true
+
+# System libraries for the R packages: geospatial (sf), fonts and text
+# shaping (ragg), image and video (magick, av, and the ffmpeg command),
+# database clients, and what the tidyverse set links against.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        cmake \
+        default-libmysqlclient-dev \
+        ffmpeg \
+        gsfonts \
+        libavfilter-dev \
+        libcairo2-dev \
+        libcurl4-openssl-dev \
+        libfontconfig1-dev \
+        libfreetype6-dev \
+        libfribidi-dev \
+        libgdal-dev \
+        libgeos-dev \
+        libgit2-dev \
+        libharfbuzz-dev \
+        libjpeg-dev \
+        libmagick++-dev \
+        libpng-dev \
+        libpq-dev \
+        libproj-dev \
+        librsvg2-dev \
+        libsasl2-dev \
+        libsqlite3-dev \
+        libssh2-1-dev \
+        libtiff-dev \
+        libudunits2-dev \
+        libuv1-dev \
+        libwebp-dev \
+        libxml2-dev \
+        libxtst6 \
+        qpdf \
+        unixodbc-dev \
+        xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+# GitHub CLI, from its release .deb: the apt repository serves only the
+# newest version, so it cannot be pinned there.
+ARG GH_VERSION=2.103.2
+RUN set -eu; \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o /tmp/gh.deb \
+        "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_$(dpkg --print-architecture).deb"; \
+    dpkg -i /tmp/gh.deb; \
+    rm /tmp/gh.deb; \
+    gh --version | grep -F "gh version ${GH_VERSION}"
+
+# Node, for the npm-installed tools below.
+ARG NODE_MAJOR=24
+RUN curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 "https://deb.nodesource.com/setup_${NODE_MAJOR}.x" | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# pak believes the V8 R package needs Debian's libnode-dev. It does not (the
+# binary bundles its own), and the real libnode-dev conflicts with the Node
+# just installed. This empty package claims to provide it, so pak stops
+# warning students that a system package is missing.
+RUN mkdir -p /tmp/libnode-dev-virtual/DEBIAN \
+    && printf '%s\n' \
+        'Package: libnode-dev-virtual' \
+        'Version: 1.0' \
+        'Architecture: all' \
+        'Maintainer: PPBDS <noreply@ppbds.invalid>' \
+        'Provides: libnode-dev, libv8-dev' \
+        'Description: Empty package that provides libnode-dev and libv8-dev' \
+        > /tmp/libnode-dev-virtual/DEBIAN/control \
+    && dpkg-deb --build /tmp/libnode-dev-virtual /tmp/libnode-dev-virtual.deb \
+    && dpkg -i /tmp/libnode-dev-virtual.deb \
+    && rm -rf /tmp/libnode-dev-virtual /tmp/libnode-dev-virtual.deb \
+    && dpkg-query -W -f='${Provides}\n' libnode-dev-virtual | grep -q libnode-dev
+
+# uv, and a uv-managed Python 3.12 for aider and the data-science environment
+# below. Ubuntu's own Python is 3.14, which the pinned Python packages were
+# not built for.
+COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv
+ARG PYTHON_VERSION=3.12
+RUN UV_PYTHON_INSTALL_DIR=/opt/uv/python uv python install --no-cache "${PYTHON_VERSION}" \
+    && rm -rf /root/.cache/uv
+
+# AI coding tools: claude, codex and grok from npm, aider in its own Python
+# environment. None ships with credentials; students sign in on first use.
+# /root/.grok is a second copy of the grok binary that its installer leaves.
+ARG CLAUDE_CODE_VERSION=2.1.310
+ARG CODEX_VERSION=0.164.0
+ARG GROK_VERSION=1.0.70
+ARG AIDER_VERSION=0.86.2
+RUN npm install -g \
+        "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+        "@openai/codex@${CODEX_VERSION}" \
+        "@xai-official/grok@${GROK_VERSION}" \
+    && UV_PYTHON_INSTALL_DIR=/opt/uv/python UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin \
+       uv tool install --no-cache --python "${PYTHON_VERSION}" "aider-chat==${AIDER_VERSION}" \
+    && rm -rf /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok
+
+# codex: no update check at startup; students cannot update a baked tool.
+RUN install -d -o rstudio -g rstudio /home/rstudio/.codex \
+    && printf '%s\n' 'check_for_update_on_startup = false' > /home/rstudio/.codex/config.toml \
+    && chown rstudio:rstudio /home/rstudio/.codex/config.toml
+
+ARG QUARTO_VERSION=1.10.19
+RUN set -eu; \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o /tmp/quarto.deb \
+        "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-$(dpkg --print-architecture).deb"; \
+    dpkg -i /tmp/quarto.deb; \
+    rm /tmp/quarto.deb; \
+    quarto --version
+
+# arf (the R console) and agy (Google's Antigravity CLI) install into the
+# rstudio user's home; the symlinks give them a path that names no user.
+# agy has no package registry and its installer always fetches the newest
+# build, so the file is pinned by version, build id and checksum. All three
+# values come from the installer's manifest; scripts/check-pins.sh reads it.
+ARG ARF_VERSION=0.6.0
+ARG AGY_VERSION=1.6.0
+ARG AGY_BUILD=6289397793030144
+ARG AGY_SHA512=213ec4765c6d34a570a65755ab67ffb3f64888be7481e2359873aaaa828a99bda23e8b982375a560d05026b52fa12a4750e791b129b78659a35a4fc0669ca843
+USER rstudio
+RUN set -eu; \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 5 --retry-all-errors --retry-delay 10 \
+        "https://github.com/eitsupi/arf/releases/download/v${ARF_VERSION}/arf-console-installer.sh" | sh; \
+    mkdir -p "$HOME/.local/bin"; \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o /tmp/agy.tar.gz \
+        "https://storage.googleapis.com/antigravity-public/antigravity-cli/${AGY_VERSION}-${AGY_BUILD}/linux-x64/cli_linux_x64.tar.gz"; \
+    echo "${AGY_SHA512}  /tmp/agy.tar.gz" | sha512sum -c -; \
+    tar -xzf /tmp/agy.tar.gz -C /tmp antigravity; \
+    install -m 755 /tmp/antigravity "$HOME/.local/bin/agy"; \
+    rm -f /tmp/agy.tar.gz /tmp/antigravity; \
+    "$HOME/.local/bin/agy" install || true
+USER root
+RUN ln -sf /home/rstudio/.cargo/bin/arf /usr/local/bin/arf \
+    && ln -s /home/rstudio/.local/bin/agy /usr/local/bin/agy
+
+# Small fixes for a container with no desktop:
+#  - xdg-open forwards URLs to the VS Code client (Live Server needs it).
+#  - An empty first-run notice replaces GitHub's "Welcome to Codespaces" text.
+#  - `quarto create` gets --no-open, or it opens a second browser tab.
+#  - library(easystats) checks CRAN and nags to update on every attach. Its
+#    quiet option also stops it attaching its component packages, so a hook
+#    attaches them.
+COPY --chmod=755 image/xdg-open /usr/local/bin/xdg-open
+RUN : > /usr/local/etc/vscode-dev-containers/first-run-notice.txt
+RUN cat >> /etc/bash.bashrc <<'BASHRC'
+
+quarto() {
+    if [ "${1-}" = "create" ]; then
+        for a in "$@"; do
+            case "$a" in --open|--open=*|--no-open) command quarto "$@"; return ;; esac
+        done
+        command quarto "$@" --no-open
+    else
+        command quarto "$@"
+    fi
+}
+BASHRC
+RUN cat >> /usr/local/lib/R/etc/Rprofile.site <<'RPROFILE'
+
+options(easystats.quiet = TRUE)
+setHook(packageEvent("easystats", "attach"), function(pkgname, libpath) {
+  for (p in c("insight", "datawizard", "bayestestR", "correlation",
+              "effectsize", "modelbased", "parameters", "performance",
+              "report", "see")) {
+    suppressPackageStartupMessages(
+      library(p, character.only = TRUE, warn.conflicts = FALSE)
+    )
+  }
+})
+RPROFILE
+
+# One R repository for the whole build: a dated snapshot of Posit Package
+# Manager, which serves ready-built binaries. The entry must stay named
+# CRAN, or pak adds a live CRAN mirror and compiles newer versions from
+# source. The end of this file points R back at "latest" for students.
+ARG P3M_SNAPSHOT=2026-12-17
+RUN sed -i "s#https://p3m.dev/cran/__linux__/resolute/latest#https://packagemanager.posit.co/cran/__linux__/resolute/${P3M_SNAPSHOT}#" /usr/local/lib/R/etc/Rprofile.site \
+ && R -q -e 'r <- getOption("repos"); print(r); stopifnot(identical(names(r), "CRAN"), grepl("/resolute/[0-9]{4}-[0-9]{2}-[0-9]{2}$", r[["CRAN"]]))'
+
+# R packages: everything in image/r-packages.txt, in one step. The chmod
+# lets the rstudio user (in group staff) install and update packages later;
+# _cache holds lock files that root would leave unreadable to that user.
+COPY image/r-packages.txt /tmp/r-packages.txt
+RUN R -q -e 'p <- trimws(readLines("/tmp/r-packages.txt")); pak::pkg_install(p[nzchar(p) & !startsWith(p, "#")], upgrade = TRUE)' \
+ && rm -rf /usr/local/lib/R/site-library/_cache \
+ && chmod -R g+rwX /usr/local/lib/R/site-library \
+ && rm -rf /tmp/r-packages.txt /tmp/Rtmp* /root/.cache/R/pkgcache
+
+# Python data-science environment at /opt/venv, from the pinned
+# requirements.lock (regenerate with `uv pip compile requirements.txt`). The
+# loop fails the build if requirements.txt names a package the lock lacks.
+# --seed adds pip, and the venv is group-writable, so students can pip
+# install. The ffmpeg bundled with imageio duplicates the system one.
+COPY requirements.txt requirements.lock /tmp/
+RUN set -eu; \
+    grep -E '^[A-Za-z]' /tmp/requirements.txt | while IFS= read -r line; do \
+        pkg="${line%%[=<>!~ ]*}"; \
+        grep -qiE "^${pkg}==" /tmp/requirements.lock || { echo "requirements.lock is stale: ${pkg} is missing" >&2; exit 1; }; \
+    done; \
+    UV_PYTHON_INSTALL_DIR=/opt/uv/python uv venv --seed --python "${PYTHON_VERSION}" /opt/venv; \
+    uv pip install --python /opt/venv/bin/python --no-cache -r /tmp/requirements.lock; \
+    /opt/venv/bin/python -m ipykernel install --prefix /usr/local --name python3 --display-name "Python (data science)"; \
+    rm -f /opt/venv/lib/python3.*/site-packages/imageio_ffmpeg/binaries/ffmpeg-*; \
+    chgrp -R staff /opt/venv; \
+    chmod -R g+w /opt/venv; \
+    rm -rf /tmp/requirements.txt /tmp/requirements.lock /root/.cache/uv
+ENV PATH=/opt/venv/bin:$PATH \
+    RETICULATE_PYTHON=/opt/venv/bin/python \
+    IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg
+
+# Observable Framework, for standalone data apps. Quarto's own {ojs} cells
+# need nothing extra.
+RUN npm install -g @observablehq/framework@1.13.4 && observable --version \
+    && rm -rf /root/.npm
+
+# VS Code extensions, baked and pinned so nothing installs or updates when a
+# Codespace starts. Updating one means bumping its ARG here; vscode-R must
+# also match the launcher's pin. See image/bake-extensions.sh.
+ARG RT_EXT_VERSION=1.3.0
+ARG VSCODE_R_VERSION=3.2.2
+ARG R_SYNTAX_EXT_VERSION=0.1.5
+ARG QUARTO_EXT_VERSION=1.139.0
+ARG LIVESERVER_EXT_VERSION=5.7.10
+ARG PDF_EXT_VERSION=1.2.2
+ARG RAINBOW_CSV_EXT_VERSION=3.24.1
+COPY image/bake-extensions.sh /tmp/bake-extensions.sh
+USER rstudio
+RUN bash /tmp/bake-extensions.sh \
+        "PPBDS/vscode-r-tutorials/${RT_EXT_VERSION}" \
+        "REditorSupport/r/${VSCODE_R_VERSION}" \
+        "REditorSupport/r-syntax/${R_SYNTAX_EXT_VERSION}" \
+        "quarto/quarto/${QUARTO_EXT_VERSION}" \
+        "ritwickdey/LiveServer/${LIVESERVER_EXT_VERSION}" \
+        "tomoki1207/pdf/${PDF_EXT_VERSION}" \
+        "mechatroner/rainbow-csv/${RAINBOW_CSV_EXT_VERSION}"
+
+# The base image's label asks Codespaces to install an unpinned vscode-R at
+# attach. This replaces it: no extensions, and the user stays rstudio.
+# build.yml checks the label on the pushed image.
+LABEL devcontainer.metadata="[{\"id\":\"ghcr.io/devcontainers/features/common-utils:2\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/pandoc:1\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/r-rig:2\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/r-packages:2\"},{\"remoteUser\":\"rstudio\"}]"
+
+# Course packages, from GitHub, with the packages they suggest
+# (dependencies = TRUE): a tutorial package's Suggests are what its tutorials
+# load. learnr2 comes from the snapshot as an ordinary dependency. Docker
+# reuses this layer until its text changes, so change COURSE_PKG_REFRESH to
+# pick up new commits. Then pre-render every tutorial, so a student's first
+# launch of one is instant.
+ARG COURSE_PKG_REFRESH=2026-12-19
+RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
+ && R -q -e 'pak::pkg_install(c("PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), upgrade = TRUE, dependencies = TRUE)' \
+ && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
+ && rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache
+USER root
+
+# Students install from "latest", not the build's snapshot.
+RUN sed -i "s#https://packagemanager.posit.co/cran/__linux__/resolute/${P3M_SNAPSHOT}#https://p3m.dev/cran/__linux__/resolute/latest#" /usr/local/lib/R/etc/Rprofile.site
+
+# Tests of the finished image, run as the user a student is.
+COPY image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/
+USER rstudio
+RUN bash /tmp/smoke/smoke.sh
+USER root
+
+# Image-size guard: fail the build if a step left its caches behind.
+RUN set -eu; \
+    rm -rf /tmp/smoke /tmp/bake-extensions.sh; \
+    for d in /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do \
+        [ -e "$d" ] || continue; \
+        mb="$(du -sm "$d" | cut -f1)"; limit=10; [ "$d" = /tmp ] && limit=50; \
+        echo "image-size guard: $d is ${mb} MB (limit ${limit})"; \
+        if [ "$mb" -gt "$limit" ]; then echo "image-size guard: $d holds install debris; delete it in the RUN that created it" >&2; ls -A "$d" >&2; exit 1; fi; \
+    done
+```
+
+Notice line 1 right away: `# syntax=docker/dockerfile:1.7`. Even though it starts with `#`, Docker's BuildKit engine treats `# syntax=` on the very first line as a **parser directive** rather than an ignored comment. It pins the `Dockerfile` grammar itself to version `1.7`, ensuring features like `COPY --chmod=755` behave identically regardless of which Docker client version initiates the build.
+
+---
+
+### Pinning the base image by digest
+
+Every `Dockerfile` must begin its instructions with `FROM`, declaring the starting image upon which all subsequent layers are stacked. Near the top of the file sits this `FROM` line:
+
+```dockerfile
+FROM ghcr.io/rocker-org/devcontainer/r-ver:4.6@sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f
+```
+
+Let's break down every part of that address:
+
+- **`ghcr.io`** — GitHub Container Registry (GHCR), where container images hosted on GitHub live alongside repositories.
+- **`rocker-org/devcontainer/r-ver`** — An R-only devcontainer base image maintained by the [Rocker Project](https://rocker-project.org/), the standard community supplier of Docker images for R on Ubuntu Linux. `r-ver` contains R itself, a C/C++/Fortran compiler toolchain, the `rstudio` Linux user account, and basic devcontainer metadata — and very little else.
+- **`:4.6`** — A human-readable **tag** naming the R `4.6` series.
+- **`@sha256:e9ebf611...`** — A 64-character hexadecimal **digest** (a SHA-256 cryptographic hash of the image manifest).
+
+Why specify *both* `:4.6` and `@sha256:...` instead of stopping at `r-ver:4.6`? Because **tags float, while digests are immutable**:
+
+- A tag like `:4.6` (or worse, `:latest`) is just a movable label. Next Tuesday, Rocker can build a refreshed image — say, upgrading Ubuntu packages or bumping R from `4.6.1` to `4.6.2` — and push it under the exact same `:4.6` tag. If our `Dockerfile` only said `FROM ghcr.io/rocker-org/devcontainer/r-ver:4.6`, rebuilding our image tomorrow could silently pull in a different base operating system or R release without a single line of our repository changing!
+- A **digest** (`sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f`) is computed directly from the image's exact bytes. Change even one bit inside the base image and the SHA-256 hash changes completely. When both `:4.6` and `@sha256:...` are present, Docker ignores the tag at pull time and fetches *only* the exact build matching that hash; `:4.6` stays right next to it purely so human readers can see which R series the hash corresponds to.
+
+Upgrading the base image is therefore always a deliberate, auditable Git commit: a maintainer pulls `:4.6` fresh from GHCR, copies the new index digest into `FROM`, and opens a commit. Better still, because the digest determines the exact R version inside the base image, one of the smoke tests at the end of the build checks R's minor version and fails immediately if a digest update ever bumps R across a version boundary unnoticed.
+
+### Writing a minimal Dockerfile of your own
+
+Even though `ghcr.io/ppbds/devcontainer` is over two hundred lines long, a working `Dockerfile` only needs two lines: a base image (`FROM`) and something to do (`RUN` or `CMD`).
+
+At the top level of your `the-devcontainer-dockerfile` repository (`/workspaces/the-devcontainer-dockerfile`), create a plain-text file named `Dockerfile` — spelled with a capital `D` and **no file extension** (never `Dockerfile.txt`). In the **bash Terminal**, you can write it directly:
+
+```{.bash filename="bash Terminal"}
+cat << 'EOF' > Dockerfile
+FROM alpine:3.20
+CMD ["echo", "Hello from my first Docker image!"]
+EOF
+```
+
+Verify the file's exact name and contents in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+ls
+cat Dockerfile
+```
+
+```{.output}
+the-devcontainer-dockerfile $ ls
+Dockerfile
+the-devcontainer-dockerfile $ cat Dockerfile
+FROM alpine:3.20
+CMD ["echo", "Hello from my first Docker image!"]
+```
+
+Compare those two lines with the PPBDS devcontainer `Dockerfile`:
+
+- **`FROM alpine:3.20`** selects [Alpine Linux](https://www.alpinelinux.org/) `3.20` — a tiny (~5 MB) Linux distribution widely used as a lightweight starting layer when you do not need Ubuntu's full library ecosystem.
+- **`CMD ["echo", "Hello from my first Docker image!"]`** defines the default command executed *when a container starts* from the built image (`docker run`). Notice the contrast between `RUN` and `CMD`: `RUN` executes *once during `docker build`* to install software into a new image layer, whereas `CMD` does nothing during the build and runs *when the finished container boots*.
+
+Every `Dockerfile` in the world — whether two lines or two hundred — has this exact skeleton: pick a `FROM` starting point, then layer instructions on top.
+
+---
+
+### Automating builds and tags with GitHub Actions
+
+A `Dockerfile` sitting in a repository does nothing by itself until something builds it into an image and pushes that image to a container registry. For `ghcr.io/ppbds/devcontainer`, nobody at PPBDS ever sits at a laptop typing `docker build`. Instead, a **GitHub Actions workflow** inside the same repository (`.github/workflows/build.yml`) handles every build and release automatically.
+
+Here is the core of `.github/workflows/build.yml`:
+
+```{.yaml filename=".github/workflows/build.yml"}
+name: build-and-push
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE: ppbds/devcontainer
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha
+
+      - name: Candidate tag
+        id: candidate
+        run: echo "tag=${REGISTRY}/${IMAGE}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push the candidate
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.candidate.outputs.tag }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # (Two check steps are omitted here. They inspect the candidate:
+      # its labels, and its total size against a budget.)
+
+      - name: Promote the candidate to the release tags
+        env:
+          CANDIDATE: ${{ steps.candidate.outputs.tag }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r t; do
+            [ -n "$t" ] || continue
+            if [ "$t" = "$CANDIDATE" ]; then echo "candidate: $t"; continue; fi
+            docker buildx imagetools create -t "$t" "$CANDIDATE"
+            echo "promoted: $t"
+          done <<< "$TAGS"
+```
+
+Look first at the `on:` trigger block near the top: GitHub spins up a fresh `ubuntu-latest` virtual machine automatically on every push to `main`, on every version tag starting with `v` (such as `v1.3.9`), or whenever a maintainer clicks "Run workflow" manually (`workflow_dispatch`). Essentially every real container image in modern software engineering is built this way — by a cloud runner, from a `Dockerfile` in Git, on an automated trigger. If you ever wanted your two-line Alpine `Dockerfile` built and published to `ghcr.io/<your-username>/the-devcontainer-dockerfile`, you would simply ask an AI assistant to add a GitHub Actions workflow modeled on this file!
+
+#### Building and caching with `docker/build-push-action`
+
+Look closely at the `with:` configuration inside the step named `Build and push the candidate`:
+
+```yaml
+with:
+  context: .
+  push: true
+  tags: ${{ steps.candidate.outputs.tag }}
+  labels: ${{ steps.meta.outputs.labels }}
+  cache-from: type=gha
+  cache-to: type=gha,mode=max
+```
+
+Behind the scenes, that single workflow step runs the two core `docker` commands that create and publish images (alongside two smaller everyday companions):
+
+- **`docker build -t NAME .`** reads the `Dockerfile` in the current directory (`context: .`), executes every instruction in sequence, and saves the resulting layered snapshot locally under `NAME`.
+- **`docker push`** uploads those layers to a container registry (`push: true`) — here pushing *only* to a temporary **candidate** tag derived from the first seven characters of the commit hash (`${GITHUB_SHA::7}`), such as `ghcr.io/ppbds/devcontainer:sha-1a2b3c4`.
+- **`docker images`** lists all images stored on the current machine.
+- **`docker tag`** attaches a new name to an existing local image instantaneously without rebuilding anything.
+
+Pay special attention to the last two lines of that `with:` block:
+
+```yaml
+cache-from: type=gha
+cache-to: type=gha,mode=max
+```
+
+Remember that every GitHub Actions run boots on a brand-new, wiped-clean virtual machine. Without external caching, every commit would have zero cached layers locally and take nearly an hour to rebuild from the base image up. Setting `type=gha` tells BuildKit to pull previously built layers *from* GitHub Actions' cloud cache (`cache-from`) and save all intermediate layers *back to* that cache (`cache-to` with `mode=max`). When a commit only touches a line near the bottom of the `Dockerfile`, every unchanged earlier layer is restored from cache, shrinking an hour-long build down to a few minutes.
+
+#### Candidate tags, release promotion, and tokenless login
+
+Next, inspect the four `type=` rules inside the `tags: |` block of the `Extract metadata` step:
+
+```yaml
+type=raw,value=latest,enable={{is_default_branch}}
+type=semver,pattern={{version}}
+type=semver,pattern={{major}}.{{minor}}
+type=sha
+```
+
+Those four patterns tell `docker/metadata-action` which **tag names** this build *should* eventually receive on `ghcr.io`:
+
+1. **`type=raw,value=latest,enable={{is_default_branch}}`** — Every push to the default branch (`main`) refreshes `:latest`.
+2. **`type=semver,pattern={{version}}`** — Pushing a semantic-version Git tag like `v1.3.9` produces the exact version tag `:1.3.9`.
+3. **`type=semver,pattern={{major}}.{{minor}}`** — That same `v1.3.9` release also updates the minor-series tag `:1.3`.
+4. **`type=sha`** — Every build receives a `sha-` tag recording the exact Git commit it came from.
+
+Crucially, **the workflow does not hand out those public names right away!** Trace the three-stage safety gate at the bottom of `build.yml`:
+
+1. **Push as a candidate only:** `Build and push the candidate` uploads the image under the commit's `sha-` candidate tag alone.
+2. **Inspect the candidate:** Two check steps (summarized by the comment in `build.yml`) inspect the pushed candidate on GHCR, verifying that its `devcontainer.metadata` label matches expectations and that its total size stays under a strict gigabyte budget.
+3. **Promote on success:** Only if every check passes does `Promote the candidate to the release tags` run `docker buildx imagetools create -t "$t" "$CANDIDATE"` for each target tag. `imagetools create` is the **registry-side** version of `docker tag`: it tells GHCR *"point `:1.3.9`, `:1.3`, and `:latest` at this exact candidate digest"* with zero rebuilding and zero re-uploading. If any check fails, the workflow stops before promotion — a broken or bloated build **never** becomes `:latest` or `:1.3.9`.
+
+This also explains why `codespace-starter`'s `devcontainer.json` always pins `ghcr.io/ppbds/devcontainer` to an exact `X.Y.Z` tag (like `1.3.9`) and **never** `:latest`: `:latest` moves every single time `build.yml` runs on `main`. Pointing students at `:latest` would silently alter every student's Codespace mid-week without anyone choosing to upgrade.
+
+Finally, look at how `Login to GHCR` authenticates: `permissions: packages: write` paired with `${{ secrets.GITHUB_TOKEN }}` hands the workflow runner a temporary, single-run token that expires the moment the job finishes. No human password and no long-lived Personal Access Token (`PAT`) ever exist to leak or expire — one more reason publishing images is a job for a workflow rather than a person.
+
+---
+
+### Three rules for fast builds and small images
+
+Return now to the comment block at the very top of the `Dockerfile`. Its header states three engineering rules that govern the entire file:
+
+1. **Each version `ARG` sits just above the step that uses it**, because changing an `ARG` invalidates the cache of every `RUN` below it.
+2. **A `RUN` deletes its own caches and temporary files**, because a file deleted in a later `RUN` still ships inside the earlier layer.
+3. **R packages come from one dated snapshot, so nothing compiles from source:**
+
+```dockerfile
+#  - R packages come from one dated snapshot, so nothing compiles from source.
+```
+
+Why does that third rule matter so much on Linux? When you install an R package, it can arrive in one of two forms:
+
+- A **source package** (`.tar.gz`) contains raw R code alongside uncompiled C, C++, Fortran, or Rust source files. Installing from source runs compilers (`gcc`, `g++`, `gfortran`) right on the machine, which can take several minutes *per package* (and up to an hour for heavy C++ packages) while failing immediately if any header file is missing. Standard CRAN mirrors serve source packages to Linux machines by default.
+- A **binary package** has already been compiled for your exact Linux version (`Ubuntu resolute`) on a build server. Installing a binary just downloads and unpacks a pre-built archive in a fraction of a second.
+
+A **dated snapshot** is a frozen copy of the entire CRAN repository as it stood on one specific calendar day, complete with pre-built Linux binaries for every package. Pulling every R package from a single snapshot accomplishes two goals at once: installing 200+ packages finishes in minutes instead of hours, and rebuilding the image next month produces the *exact same* package versions as rebuilding it today.
+
+Right above those three rules, the header comment also summarizes the `Dockerfile`'s top-to-bottom **layer order**:
+
+```dockerfile
+# Order: system libraries and command-line tools, R packages, Python, VS Code
+# extensions, and last the course packages, the one part that changes often.
+```
+
+That sequence is Law 1 (Docker's downward cache invalidation) put directly into practice:
+
+| Position in `Dockerfile` | Layer contents | How often it changes |
+|---|---|---|
+| **Top (earliest layers)** | Base R image (`FROM`), `apt-get` system libraries, `gh`, `nodejs`, `uv`, AI CLIs, `quarto`, `arf`, `agy` | Rarely (weeks or months) |
+| **Middle layers** | CRAN R packages (`r-packages.txt`), Python `/opt/venv`, Observable Framework, VS Code extensions | Occasionally (new snapshot or tool bump) |
+| **Bottom (final install layer)** | PPBDS course packages (`techne.tutorials`, `openintro.modern`) and pre-rendered tutorials | Frequently (every tutorial edit or fix) |
+
+Because Docker reuses every cached layer from the top down until the first instruction that changed, putting the course packages *last* means a tutorial update only re-runs the final few lines of the `Dockerfile`. Flip that order — put course packages near the top — and fixing a single typo in a tutorial would throw away the entire build cache, forcing Ubuntu libraries, Node, Python, VS Code extensions, and hundreds of R packages to reinstall from scratch!
+
+---
+
+### Version pinning, ARGs, and cryptographic checksums
+
+To make builds reproducible, almost every external tool in the `Dockerfile` has its exact version stored in an `ARG` instruction (a build-time variable available to `RUN` commands during `docker build`). For instance, partway down the file, four `ARG` lines pin four AI command-line coding assistants right above the `RUN` step that installs them:
+
+```dockerfile
+ARG CLAUDE_CODE_VERSION=2.1.310
+ARG CODEX_VERSION=0.164.0
+ARG GROK_VERSION=1.0.70
+ARG AIDER_VERSION=0.86.2
+```
+
+Because those exact version numbers are passed to `npm install -g` (`@anthropic-ai/claude-code@2.1.310`, `@openai/codex@0.164.0`, `@xai-official/grok@1.0.70`) and `uv tool install` (`aider-chat==0.86.2`), every build installs the *exact same* releases until a maintainer deliberately edits a number. None of these tools ships with API keys or credentials baked into the image — each student signs in on first use — and a tiny follow-up `RUN` writes `check_for_update_on_startup = false` into `/home/rstudio/.codex/config.toml` so Codex does not nag students to update a root-owned binary they cannot overwrite anyway.
+
+Notice *where* `ARG` instructions live throughout the `Dockerfile`: `ARG GH_VERSION=2.103.2` sits immediately above the GitHub CLI install, `ARG NODE_MAJOR=24` sits right above Node.js, `ARG PYTHON_VERSION=3.12` sits right above `uv python install`, `ARG QUARTO_VERSION=1.10.19` sits right above Quarto, and the AI `ARG`s sit right above `npm install -g`. Beginners often tidy up a `Dockerfile` by moving all `ARG` lines to the very top of the file like constants in a script. **In Docker, grouping `ARG`s at the top is a performance trap!** Remember Rule 1 from the header comment: changing an `ARG`'s value invalidates the build cache for every `RUN` instruction below it that has that `ARG` in scope. Keeping each `ARG` tucked right above the single step that uses it ensures bumping `QUARTO_VERSION` never forces `apt-get`, `gh`, `nodejs`, or `uv` to rebuild.
+
+*(Notice also why `gh` and `quarto` are downloaded directly as `.deb` archives from GitHub Releases and installed via `dpkg -i` rather than `apt-get install`: GitHub CLI's official `apt` repository deletes older versions whenever a new release ships, making `apt-get` impossible to pin reproducibly!)*
+
+#### Pinning without a registry: `agy` and SHA-512 checksums
+
+A little further down, right next to `ARG ARF_VERSION=0.6.0` (which pins `arf`, the Rust-powered interactive R console used in your **R Terminal**), sits a fifth AI tool — Google's Antigravity CLI (`agy`), which you used in "Antigravity." Unlike Claude Code or Codex, `agy` is pinned with **three** `ARG` lines instead of one:
+
+```dockerfile
+ARG AGY_VERSION=1.6.0
+ARG AGY_BUILD=6289397793030144
+ARG AGY_SHA512=213ec4765c6d34a570a65755ab67ffb3f64888be7481e2359873aaaa828a99bda23e8b982375a560d05026b52fa12a4750e791b129b78659a35a4fc0669ca843
+```
+
+Why does `agy` need a version, a build ID, *and* a 128-character `AGY_SHA512` string?
+
+`agy` is not published on a package registry like npm or PyPI, and its official installer script always fetches whatever build happens to be newest at that second. To keep the image reproducible, the `Dockerfile` skips the installer script and downloads one exact archive URL (`${AGY_VERSION}-${AGY_BUILD}`) straight from Google Cloud Storage (using values extracted from the upstream manifest by `scripts/check-pins.sh`). Then the `RUN` block runs a cryptographic verification step:
+
+```bash
+echo "${AGY_SHA512}  /tmp/agy.tar.gz" | sha512sum -c -
+```
+
+`sha512sum -c -` hashes every byte of the downloaded `/tmp/agy.tar.gz` file and compares the result against `AGY_SHA512`. If even a single bit differs — because of a truncated download, an upstream file replacement, or tampering in transit — `sha512sum` fails and `set -eu` aborts the entire image build immediately. **A version number says which file you asked for; a checksum proves which file you actually got.**
+
+Notice also the `USER rstudio` / `USER root` pair around `arf` and `agy`: both tools expect to install into a normal user's home directory (`/home/rstudio/.cargo/bin/arf` and `/home/rstudio/.local/bin/agy`), so Docker switches temporarily to `USER rstudio` to install them cleanly, then switches back to `USER root` to create system-wide symbolic links in `/usr/local/bin/` (`ln -sf`) so any process can run `arf` or `agy` without hardcoding `/home/rstudio` in its `PATH`.
+
+---
+
+### System libraries, apt-get cleanup, and virtual Debian packages
+
+#### Why R needs Ubuntu C/C++ libraries — and why `apt` lists are deleted immediately
+
+Look back near the top of the `Dockerfile` at the very first `RUN` instruction, which runs `apt-get update && apt-get install -y --no-install-recommends` across thirty-two Ubuntu packages and ends with this line:
+
+```dockerfile
+    && rm -rf /var/lib/apt/lists/*
+```
+
+Why install thirty-two Ubuntu packages before touching R? Many of the most capable R packages are actually thin R interfaces wrapped around mature, high-performance C and C++ system libraries:
+
+- Geospatial data packages like [**sf**](https://r-spatial.github.io/sf/) link against `libgdal-dev`, `libgeos-dev`, `libproj-dev`, and `libudunits2-dev`.
+- Image and video packages like [**magick**](https://docs.ropensci.org/magick/) and [**av**](https://docs.ropensci.org/av/) rely on `libmagick++-dev`, `libavfilter-dev`, and the `ffmpeg` command-line tool.
+- High-quality graphics and font shaping via [**ragg**](https://ragg.r-lib.org/) depend on `libfreetype6-dev`, `libharfbuzz-dev`, `libfribidi-dev`, and `libfontconfig1-dev`.
+- Database connectors and [**tidyverse**](https://www.tidyverse.org/) web/XML packages link against `libpq-dev`, `default-libmysqlclient-dev`, `libsqlite3-dev`, `unixodbc-dev`, `libcurl4-openssl-dev`, `libxml2-dev`, and `libgit2-dev`.
+
+Even pre-compiled R binary packages dynamically link against these shared `.so` libraries at runtime when you call `library(sf)` or `library(magick)`, so Ubuntu must have them installed first. Passing `--no-install-recommends` stops `apt-get` from pulling in optional manuals or desktop utilities.
+
+And why chain `&& rm -rf /var/lib/apt/lists/*` onto the end of that exact `RUN`? To know which `.deb` URLs to fetch, `apt-get update` downloads tens of megabytes of index files listing every package Ubuntu offers and stores them in `/var/lib/apt/lists/`. The moment `apt-get install` finishes, that index is dead weight. Deleting `/var/lib/apt/lists/*` before the `RUN` exits ensures those megabytes are never written into the sealed layer (Law 2 in action) — a cleanup pattern you see repeated at the end of nearly every `RUN` in the file.
+
+#### Fooling **pak** cleanly: the `libnode-dev-virtual` package
+
+Right below the NodeSource Node.js 24 installation sits one of the cleverest blocks in the entire `Dockerfile`. It builds a tiny Debian package control file on the fly containing this `Provides:` line:
+
+```dockerfile
+        'Provides: libnode-dev, libv8-dev' \
+```
+
+Why go to the trouble of manufacturing an empty `.deb` package named `libnode-dev-virtual` during the image build? Look at the three-way collision it resolves:
+
+1. [**pak**](https://pak.r-lib.org/) (the fast R package installer used throughout this image) consults a system-requirements catalog that believes the [**V8**](https://jeroen.r-universe.dev/V8) R package requires Debian's `libnode-dev` library.
+2. In reality, the pre-built **V8** R binary is **statically linked** — it bundles its own JavaScript engine inside the R package binary and needs no external system library at all!
+3. Worse yet, installing Ubuntu/Debian's real `libnode-dev` package **conflicts directly** with the modern `nodejs` 24 package installed from NodeSource on the step right above (`dpkg` refuses to let both exist on the same machine).
+
+Without a workaround, every time a student installed an R package that depended on **V8** (such as the table-formatting package [**gt**](https://gt.rstudio.com/)), **pak** printed a confusing false warning: `"Missing 1 system package: libnode-dev"`.
+
+Debian's `Provides:` field is the official mechanism for one package to declare that it satisfies dependencies on another package name. By building an empty package (`dpkg-deb --build`) that ships **zero files** while declaring `Provides: libnode-dev, libv8-dev`, the `Dockerfile` leaves NodeSource's `nodejs` completely untouched while recording in `dpkg`'s database that `libnode-dev` is present. Look at the final line of that `RUN`:
+
+```bash
+&& dpkg-query -W -f='${Provides}\n' libnode-dev-virtual | grep -q libnode-dev
+```
+
+That inline check asks `dpkg-query` what `libnode-dev-virtual` provides and immediately aborts the build if `libnode-dev` failed to register — a miniature build-time smoke test right inside the `RUN`.
+
+*(Just below `arf`/`agy` and before the R installs, four small polish steps also smooth out life in a desktop-free container: `image/xdg-open` forwards URLs back to your laptop's browser for Live Server; truncating `first-run-notice.txt` hides GitHub's boilerplate welcome wall; a `quarto()` shell function in `/etc/bash.bashrc` injects `--no-open` into `quarto create` so VS Code doesn't pop open a duplicate browser tab; and a hook in `Rprofile.site` sets `options(easystats.quiet = TRUE)` so [**easystats**](https://easystats.github.io/easystats/) never pauses to check CRAN for updates while still attaching its ten component packages — [**insight**](https://easystats.github.io/insight/), [**datawizard**](https://easystats.github.io/datawizard/), [**bayestestR**](https://easystats.github.io/bayestestR/), [**correlation**](https://easystats.github.io/correlation/), [**effectsize**](https://easystats.github.io/effectsize/), [**modelbased**](https://easystats.github.io/modelbased/), [**parameters**](https://easystats.github.io/parameters/), [**performance**](https://easystats.github.io/performance/), [**report**](https://easystats.github.io/report/), and [**see**](https://easystats.github.io/see/).)*
+
+---
+
+### Permissions, environment variables, and R package installation
+
+A subtle tension runs through every container image built for students: **`docker build` runs as `root` (the all-powerful Linux superuser), whereas inside a running Codespace you are the ordinary, unprivileged user `rstudio`**, who cannot run `sudo`. Four blocks of the `Dockerfile` work together so `root` can bake everything in cleanly at build time while `rstudio` can still install R packages smoothly at runtime.
+
+#### 1. Making the R site-library writable by `rstudio`
+
+Look at the `RUN` instruction that reads `image/r-packages.txt` and installs hundreds of CRAN packages in one call with `pak::pkg_install()`. Right after `pak::pkg_install()` finishes, it runs `rm -rf /usr/local/lib/R/site-library/_cache` followed by this `chmod` command:
+
+```dockerfile
+ && chmod -R g+rwX /usr/local/lib/R/site-library \
+```
+
+Why is that `chmod` line essential? Because `RUN` executes as `root`, every package folder **pak** unpacks inside `/usr/local/lib/R/site-library` belongs to `root`. Without changing permissions, the first time a student ran `install.packages()` or `pak::pkg_install()` inside their Codespace, R would fail to write into `/usr/local/lib/R/site-library` because `rstudio` is not `root`!
+
+On Rocker images, `/usr/local/lib/R/site-library` belongs to the `staff` group, and `rstudio` is a member of `staff`. Running `chmod -R g+rwX` recursively (`-R`) grants the **group** (`g`) permission to **r**ead (`r`), **w**rite (`w`), and traverse directories (`X`), allowing `rstudio` to install and update packages directly in the shared library later. And deleting `_cache` on the line right above removes lock files created by `root` that `rstudio` would otherwise be unable to overwrite.
+
+#### 2. Stopping **pak** from attempting `sudo` with `ENV`
+
+Now look back near the very top of the `Dockerfile`, right beneath `FROM`, at the first `ENV` instruction:
+
+```dockerfile
+ENV OTEL_R_TRACES_EXPORTER=none \
+    PKG_SYSREQS=false \
+    BROWSER=/usr/bin/true
+```
+
+Unlike `ARG` (which exists only during `docker build`), `ENV` sets environment variables both for every remaining step of the build **and permanently inside every container started from the image**. Each of those three settings prevents an annoying failure in a headless student container:
+
+- **`PKG_SYSREQS=false`** — By default, whenever **pak** thinks an Ubuntu system library is missing during a package install, it tries to run `sudo apt-get install` automatically. Because `rstudio` cannot `sudo` (and because, just as with **V8**/`libnode-dev`, **pak** occasionally mis-detects an already-satisfied library as missing), leaving automatic system-requirement installs turned on would cause student package installs to error out! With `PKG_SYSREQS=false`, **pak** still prints any system notes it detects, but never tries to touch `apt-get` at the operating-system level.
+- **`OTEL_R_TRACES_EXPORTER=none`** — Silences harmless OpenTelemetry exporter errors that R packages would otherwise print during Quarto renders when no telemetry server exists.
+- **`BROWSER=/usr/bin/true`** — Tells Linux programs inside a container with no desktop screen not to crash hunting for Firefox or Chrome (`/usr/bin/true` simply exits with success; inside interactive VS Code terminals, VS Code dynamically overrides `BROWSER` with its own port-forwarding helper).
+
+#### 3. Course packages from GitHub, cache-busting, and pre-rendering
+
+Near the bottom of the `Dockerfile` sits the last software-installation step in the entire build — the block that installs the PPBDS course tutorial packages straight from GitHub:
+
+```dockerfile
+RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
+ && R -q -e 'pak::pkg_install(c("PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), upgrade = TRUE, dependencies = TRUE)' \
+ && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
+ && rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache
+```
+
+Notice first what is *not* listed inside `c(...)`: [**learnr2**](https://ppbds.github.io/learnr2/), the R package that actually serves and runs interactive tutorials! Why doesn't **learnr2** need to be named explicitly? Because both `PPBDS/techne.tutorials` and `learnr2-tutorials/openintro.modern` list **learnr2** in their `DESCRIPTION` imports, so **pak** pulls **learnr2** automatically as an ordinary binary dependency from the dated snapshot. Meanwhile, the two tutorial packages themselves are installed straight from their GitHub default branches (`owner/repo`) rather than CRAN because course tutorials evolve continuously throughout the semester.
+
+Every single line of that four-line `RUN` solves a real problem:
+
+1. **Cache-busting GitHub commits (`echo "course-package refresh: ${COURSE_PKG_REFRESH}"`):** Remember that Docker decides whether to reuse a cached layer strictly by checking whether the instruction *text* changed — Docker does not query GitHub to ask whether `PPBDS/techne.tutorials` has new commits! If the `RUN` block contained no variable, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. Changing `ARG COURSE_PKG_REFRESH=2026-12-19` on the line right above alters the string echoed on line 1, forcing Docker to rebuild *only* this final layer and the quick checks below it.
+2. **`upgrade = TRUE` and `dependencies = TRUE` inside `pak::pkg_install()`:** Beyond the vector of package names, those two arguments do critical work:
+   - **`upgrade = TRUE`** tells **pak** to upgrade every transitive dependency already sitting in the base Rocker image — packages like [**knitr**](https://yihui.org/knitr/), [**rmarkdown**](https://rmarkdown.rstudio.com/), and [**xfun**](https://yihui.org/xfun/) — up to the snapshot's versions. Skip `upgrade = TRUE`, and a package built against a newer **xfun** than Rocker originally shipped can crash at runtime with namespace errors like `object 'attr' is not exported by 'namespace:xfun'`.
+   - **`dependencies = TRUE`** tells **pak** to install not only `Depends` and `Imports`, but also every package listed under **`Suggests`** in each tutorial package's `DESCRIPTION`. In PPBDS tutorial packages, `Suggests` is an explicit contract: it lists every package that tutorials load with `library()` or name as [**tidymodels**](https://www.tidymodels.org/) engine strings when students run exercises. At the end of the build, `image/smoke.R` reads those installed `Suggests` lists back out and loads every single package to verify that nothing was missed.
+3. **Pre-rendering tutorials (`learnr2::prerender_tutorials()`):** Compiling interactive Quarto tutorials to HTML the first time a student clicks one would leave them staring at a spinner. Calling `learnr2::prerender_tutorials()` during the image build renders every tutorial ahead of time so opening a tutorial in a Codespace feels instant.
+4. **Cleaning up (`rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache`):** Deletes R's temporary directories and **pak**'s download cache inside the same `RUN` (which ran as `USER rstudio`) before sealing the layer.
+
+#### 4. The Posit Package Manager snapshot (`P3M_SNAPSHOT`) — and why its name must stay `CRAN`
+
+How did **pak** know which dated binary snapshot to pull all those R packages from? Look just above the `image/r-packages.txt` step at this `ARG`:
+
+```dockerfile
+ARG P3M_SNAPSHOT=2026-12-17
+```
+
+**P3M** stands for [Posit Package Manager](https://packagemanager.posit.co/) (`packagemanager.posit.co` / `p3m.dev`), a public repository service that archives a complete daily snapshot of CRAN and compiles ready-to-unpack Linux binary packages for each Ubuntu release (`resolute`).
+
+Right beneath `ARG P3M_SNAPSHOT=2026-12-17`, a `sed -i` command edits one line of R's system-wide startup file (`/usr/local/lib/R/etc/Rprofile.site`), replacing `/resolute/latest` with `/resolute/2026-12-17` so every `R` command during the build pulls binaries frozen on December 17, 2026. Advancing every CRAN package in the entire image to a newer set of binaries is a one-line edit to that date! Then, right after the course packages finish installing near the bottom of the `Dockerfile`, a matching `sed -i` flips `Rprofile.site` *back* to `https://p3m.dev/cran/__linux__/resolute/latest` so students installing brand-new packages months later get current binaries instead of being stuck in December.
+
+Look closely at the assertion chained onto the first `sed` command:
+
+```r
+r <- getOption("repos")
+stopifnot(identical(names(r), "CRAN"), grepl("/resolute/[0-9]{4}-[0-9]{2}-[0-9]{2}$", r[["CRAN"]]))
+```
+
+Why does the comment warn that **the repository entry in `options("repos")` must stay named `"CRAN"`**?
+
+Because if no repository entry is named `"CRAN"`, **pak** silently adds a live CRAN mirror of its own, discovers package versions newer than the dated snapshot, and **compiles them from source**!
+
+That failure is not theoretical — it actually happened in an earlier version of this image. When `Rprofile.site` once named the snapshot entry something other than `"CRAN"`, **pak** quietly appended a live CRAN mirror alongside the snapshot, noticed newer source releases published *after* the snapshot date (for which the snapshot obviously had no binaries), and compiled them from C++ source code. **One package alone took an entire hour to compile and came out over a gigabyte on disk.** Today, `stopifnot(identical(names(r), "CRAN"))` checks the name before a single package installs, and a test in `image/smoke.R` verifies the compiled size of that library at the end of the build so that mistake can never sneak back in.
+
+---
+
+### Python virtual environments, Observable Framework, and VS Code extensions
+
+#### A pinned Python 3.12 environment at `/opt/venv`
+
+Although our courses work primarily in R, data science workflows frequently mix R and Python (or call Python tools like `aider`). Ubuntu `resolute` ships Python `3.14` as its operating-system Python — too new for many pre-built scientific Python wheels (`numpy`, `scipy`, `pandas`, `scikit-learn`).
+
+Instead of fighting Ubuntu's system Python, the `Dockerfile` copies Astral's ultra-fast [`uv`](https://docs.astral.sh/uv/) binary directly out of its official container image (`COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv`), installs a standalone Python `3.12` under `/opt/uv/python`, creates a virtual environment at `/opt/venv` (`--seed` includes `pip`), installs exact pinned versions from `requirements.lock` (checking first with a `while` loop that every package listed in `requirements.txt` actually appears in `requirements.lock`), registers `/opt/venv` as a Jupyter kernel (`ipykernel install`), and makes `/opt/venv` writable by the `staff` group (`chgrp -R staff /opt/venv && chmod -R g+w /opt/venv`) so students can `pip install` additional packages just like they can in R.
+
+Right after building `/opt/venv`, an `ENV` instruction wires three environment variables into the container:
+
+```dockerfile
+ENV PATH=/opt/venv/bin:$PATH \
+    RETICULATE_PYTHON=/opt/venv/bin/python \
+    IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg
+```
+
+Each variable plays a distinct role:
+
+1. **`PATH=/opt/venv/bin:$PATH`** puts `/opt/venv/bin` at the front of `PATH`, so running `python` or `pip` in a **bash Terminal** uses the data-science virtual environment automatically.
+2. **`RETICULATE_PYTHON=/opt/venv/bin/python`** is set purely as a thoughtful convenience for students. When Quarto renders `{python}` chunks in a `.qmd` file, it talks directly to the Jupyter engine (`ipykernel`) and needs no R bridge at all — so nothing baked into the image requires [**reticulate**](https://rstudio.github.io/reticulate/). However, *if* a student later installs R's **reticulate** package to call Python functions from inside R, `RETICULATE_PYTHON` points it straight at `/opt/venv/bin/python` instead of letting it hunt around or create a duplicate environment.
+3. **`IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg`** points Python's `imageio` video package at the system `/usr/bin/ffmpeg` installed earlier via `apt-get`, allowing the `RUN` step above to delete the duplicate `ffmpeg` binary bundled inside `imageio_ffmpeg`.
+
+#### Observable Framework vs. Quarto's built-in `{ojs}` cells
+
+Immediately after the Python setup sits a compact one-line `RUN` that installs [Observable Framework](https://observablehq.com/framework/):
+
+```dockerfile
+RUN npm install -g @observablehq/framework@1.13.4 && observable --version \
+    && rm -rf /root/.npm
+```
+
+Notice how cleanly that single instruction combines three habits you have seen throughout the file:
+
+1. **Exact version pin (`@1.13.4`)** for reproducibility.
+2. **Inline smoke test (`&& observable --version`)** — if `npm` failed to place a working `observable` executable on `PATH`, the version check returns a non-zero exit code and halts the build right on this layer.
+3. **Same-layer cache cleanup (`&& rm -rf /root/.npm`)** — deletes npm's downloaded tarball cache before the layer closes.
+
+When would you actually run the `observable` command-line tool versus just writing Quarto?
+
+- **Inside an existing Quarto document or website:** You need **nothing extra at all** — Quarto already bundles native support for interactive Observable JavaScript (`{ojs}`) code cells right out of the box!
+- **Standalone data apps and dashboards:** You only need the `observable` CLI (`observable create`, `observable preview`, `observable build`) when creating a standalone **Observable Framework** project, which is its own dedicated project format separate from a Quarto site.
+
+*(Right below Observable Framework, `image/bake-extensions.sh` pre-installs seven pinned VS Code extensions as `USER rstudio` — including `PPBDS/vscode-r-tutorials`, `REditorSupport/r`, `quarto/quarto`, and `ritwickdey/LiveServer` — so zero extensions have to download while you wait for a Codespace to start, and `LABEL devcontainer.metadata=...` overrides Rocker's inherited image label so Codespaces does not overwrite `vscode-R` with an unpinned version at attach time.)*
+
+---
+
+### Smoke tests and the image-size guard
+
+Before an image built from this `Dockerfile` is allowed to finish, two final `RUN` instructions put the finished filesystem on trial.
+
+First, `COPY image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/` copies in the test suite, switches to **`USER rstudio`**, and runs `bash /tmp/smoke/smoke.sh`. Running the tests as `rstudio` rather than `root` is crucial: a file accidentally left readable only by `root` would pass every test run by `root` and then fail the moment a real student opened a Codespace! As `rstudio`, the smoke tests check the R minor version, verify repository settings, load R packages (including every tutorial package's `Suggests`), import Python libraries, test CLI tools, and verify compiled library sizes.
+
+Second, switching back to `USER root`, the very last `RUN` instruction in the `Dockerfile` acts as an **image-size guard**. Look at the `for d in` loop that inspects seven directories where package managers like to leave hidden baggage behind:
+
+```dockerfile
+    for d in /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do \
+```
+
+Walk through what those seven paths represent:
+
+- `/root/.cache/R/pkgcache` and `/home/rstudio/.cache/R/pkgcache` — download caches created by **pak** when run as `root` or `rstudio`.
+- `/root/.npm` — npm's global package cache.
+- `/root/.cache/pip` and `/root/.cache/uv` — Python wheel and package caches.
+- `/root/.grok` — a duplicate copy of the `grok` binary left behind by its installer.
+- `/tmp` — temporary `.deb` archives, scratch folders, and R session directories.
+
+After removing `/tmp/smoke` and `/tmp/bake-extensions.sh`, the loop measures each remaining directory in megabytes (`du -sm "$d" | cut -f1`) and enforces a strict ceiling: **10 MB** for any cache directory (`50 MB` for `/tmp`). If any directory exceeds its limit, the script prints:
+
+```{.output}
+image-size guard: <dir> holds install debris; delete it in the RUN that created it
+```
+
+lists the offending files, and exits with status `1` — failing the entire build!
+
+#### Why one big `rm -rf` at the end of the Dockerfile cannot shrink an image
+
+Pause on the exact wording of that error message: *"delete it in the RUN that created it."* Suppose a future contributor forgets `&& rm -rf /root/.npm` when adding a new `npm install -g` step halfway up the file. Why doesn't the image-size guard just quietly run `rm -rf /root/.npm` at the bottom of the `Dockerfile` to clean up after them?
+
+Because **every `RUN` instruction is sealed as its own immutable layer, and layers only add — they never subtract!**
+
+If Layer 12 writes 600 MB into `/root/.npm` and finishes, those 600 MB are permanently baked into Layer 12's compressed archive on `ghcr.io`. Deleting `/root/.npm` in Layer 28 at the bottom of the `Dockerfile` makes `/root/.npm` *disappear* when you run `ls` inside a live container, **but Layer 12 still ships inside the image in full, and every Codespace host pulling the image still has to download those 600 MB!** If the guard silently deleted `/root/.npm` at the end, the file would vanish from `du` while the bloated gigabytes remained trapped inside the earlier layer forever. Failing the build forces the author to put `rm -rf` back into the exact `RUN` that created the debris, before that layer is sealed.
+
+This lesson was learned the hard way: **version `1.3.7` of `ghcr.io/ppbds/devcontainer` ballooned to 8.2 GB to download**, and most of that bulk was installer cache debris sitting invisibly inside earlier layers that later steps could not shrink. Cleaning up inside every `RUN` and adding the image-size guard brought the image **under 3 GB** — catching bloat during the cloud build rather than making every student wait at Codespace startup.
+
+---
+
+### Committing and pushing your own Dockerfile
+
+Before wrapping up, commit and push the minimal `Dockerfile` you created in `/workspaces/the-devcontainer-dockerfile` so your repository is clean on GitHub. In the **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+git status
+git add Dockerfile
+git commit -m "Add minimal Alpine Dockerfile"
+git push
+```
+
+```{.output}
+the-devcontainer-dockerfile $ git add Dockerfile
+the-devcontainer-dockerfile $ git commit -m "Add minimal Alpine Dockerfile"
+[main (root-commit) 4a8c1e2] Add minimal Alpine Dockerfile
+ 1 file changed, 2 insertions(+)
+ create mode 100644 Dockerfile
+the-devcontainer-dockerfile $ git push
+To https://github.com/your-username/the-devcontainer-dockerfile.git
+ * [new branch]      main -> main
+```
+
+In the next chapter, "Your Starter," you will put these container building blocks together to customize a starter environment of your own.
+
+---
+
+## Summary
+
+Reading the real `Dockerfile` and GitHub Actions workflow behind `ghcr.io/ppbds/devcontainer` reveals how every piece of your Codespace is assembled, tested, and kept fast:
+
+- **Digest pinning vs. floating tags:** The `FROM` line locks Rocker's `r-ver` base image to an immutable `@sha256:...` digest rather than relying on the floating `:4.6` tag alone, ensuring base-image updates only happen through deliberate commits.
+- **Layer ordering and `ARG` placement:** Because Docker caches each instruction as a layer and rebuilds everything below the first line that changes, stable Ubuntu libraries and CLI tools sit near the top, each version `ARG` sits immediately above the step that uses it, and frequently updated PPBDS course packages (`COURSE_PKG_REFRESH`) sit at the very end.
+- **Reproducible pins and checksums:** CLI tools, AI coding agents, and VS Code extensions are pinned to exact versions via `ARG`s; tools without a package registry like `agy` go one step further with a SHA-512 checksum (`sha512sum -c`) that proves the exact bytes downloaded.
+- **Dated binary snapshots (`P3M_SNAPSHOT`):** Pointing R's `"CRAN"` repository option at a single Posit Package Manager snapshot date installs pre-compiled Linux binaries in minutes without compiling C/C++ code from source — and keeping the entry named `"CRAN"` prevents **pak** from injecting a live mirror behind the scenes.
+- **Build-as-`root`, run-as-`rstudio` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from attempting `sudo` at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `rstudio` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
+- **Same-layer cleanup, smoke tests, and the image-size guard:** Because files deleted in a later layer remain trapped inside earlier layers, every `RUN` deletes its own caches immediately; `smoke.sh` tests the finished image as `USER rstudio`, and the image-size guard fails the build if any installer left cache debris behind.
+- **Automated candidate-and-promote publishing:** On GitHub Actions (`.github/workflows/build.yml`), `docker/build-push-action` builds with cloud layer caching (`type=gha`) and pushes a `sha-` candidate tag using short-lived `GITHUB_TOKEN` credentials, promoting the image to release tags (`1.3.9`, `1.3`, `latest`) via `docker buildx imagetools create` only after automated checks pass.

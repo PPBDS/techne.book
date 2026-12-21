@@ -16,6 +16,8 @@ Imports:
     downlit,
     knitr,
     learnr2,
+    scales,
+    tidyverse,
     xml2
 Remotes:
     PPBDS/learnr2

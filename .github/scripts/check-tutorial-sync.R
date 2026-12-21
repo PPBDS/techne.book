@@ -92,6 +92,7 @@ extract_ordering <- function(lines) {
 
 extract_images <- function(lines, prefix = "images/") {
   txt <- paste(lines, collapse = "\n")
+  txt <- gsub("(?s)<!--.*?-->", "", txt, perl = TRUE)
   pat <- sprintf("(%s[A-Za-z0-9._/-]+\\.(?:png|jpg|jpeg|gif|svg|webp))",
                  gsub("([.|()\\^{}+$*?]|\\[|\\])", "\\\\\\1", prefix))
   m <- gregexpr(pat, txt, perl = TRUE)

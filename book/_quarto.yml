@@ -14,6 +14,24 @@ book:
   chapters:
     - index.qmd
     - orientation.qmd
+    - workflow.qmd
+    - code.qmd
+    - quarto.qmd
+    - antigravity.qmd
+    - terminal-1.qmd
+    - terminal-2.qmd
+    - terminal-3.qmd
+    - github-1.qmd
+    - github-2.qmd
+    - dotfiles.qmd
+    - websites-1.qmd
+    - websites-2.qmd
+    - devcontainers.qmd
+    - our-codespace-starter.qmd
+    - docker.qmd
+    - your-starter.qmd
+    - openrouter.qmd
+    - models.qmd
 
 format:
   html:

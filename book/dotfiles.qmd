@@ -1,0 +1,724 @@
+# Dotfiles
+
+## Introduction
+
+Every GitHub Codespace you have opened so far has started out identical to every other student's Codespace. A fresh cloud machine built from `PPBDS/codespace-starter` knows how to run R, Quarto, Git, and bash, yet it knows nothing at all about *you* as an individual — not your name, not your GitHub credentials, not your shell shortcuts, and not your API keys. That blank-slate design is why "GitHub Advanced" ended with five sign-in commands you had to run "once per fresh Codespace," and why `connect-repo` existed in the earlier chapters to paper over that setup for beginners.
+
+This chapter retires those once-per-machine setup rituals permanently. When you finish, every brand-new Codespace you launch for the rest of this course — and in your future work on GitHub — will boot up already signed in to GitHub as you, configured with your Git identity and command shortcuts, and equipped with your personal API keys before you type a single character.
+
+### What is a dotfile, and why the strange names?
+
+As you first saw with `ls -a` in "Orientation," a **dotfile** is simply a plain-text configuration file whose name begins with a period (`.`), hiding it from an ordinary `ls` command so everyday project listings stay clean:
+
+- `~/.bashrc` configures the **bash** shell whenever an interactive terminal opens.
+- `~/.gitconfig` configures **Git** across all repositories on the machine.
+- `~/.Rprofile` and `~/.Renviron` configure **R** startup options and environment variables.
+
+Why do classic Unix configuration files end in letters like `rc` (`.bashrc`, `.vimrc`, `.zshrc`)? In 1965, an early time-sharing operating system at MIT called CTSS introduced a facility named `runcom` — short for **"run commands"** — that executed a short script of setup instructions automatically whenever a user logged in. Unix inherited that two-letter abbreviation (`rc`), combined it with the leading dot that hides housekeeping files from `ls`, and established a convention that has lasted more than half a century: programs look in your home directory (`~`, which expands to `/home/rstudio` inside our Codespace) for a dotted text file describing how *you* like your tools configured.
+
+Because dotfiles are just small plain-text files, developers realized decades ago that they belong in a Git repository on GitHub. Better still, **GitHub Codespaces has built-in support for dotfiles**: once you point GitHub at your personal `dotfiles` repository, GitHub automatically clones that repository into every new Codespace it builds for you and applies your customizations before handing you the prompt.
+
+### A permanent repository and a four-part plan
+
+Every earlier repository you created in this course (`workflow`, `quarto`, `github-introduction`, `github-advanced`) was disposable practice work. **The `dotfiles` repository you build in this chapter is permanent.** Keep it on your GitHub account after the course ends; as you pick up new aliases, editor preferences, and Git shortcuts over the years, this single repository will carry them onto every cloud machine you open.
+
+Our plan unfolds in four clear stages:
+
+1. **Inspect what a fresh Codespace lacks:** Check two custom shell settings — an environment variable (`COOLEST_TEACHER`) and a command shortcut (`agyd`) — that do not exist yet.
+2. **Build your private `dotfiles` repository:** Inspect the three machine-local authentication pieces `connect-repo` created on your current Codespace, switch your `dotfiles` repository to private, remove `AGENTS.md`, write two configuration fragments (`bashrc` and `gitconfig`) plus an executable `install.sh` script that appends them cleanly, and push to GitHub.
+3. **Store secrets where secrets belong:** Generate a classic GitHub personal access token and a free US Census API key, and store them as encrypted **Codespaces secrets** (`GH_TOKEN` and `CENSUS_API_KEY`) rather than committing passwords into Git history.
+4. **Turn dotfiles on and test a brand-new Codespace:** Flip the automatic dotfiles switch in your GitHub account settings, launch a fresh Codespace from `PPBDS/codespace-starter`, verify that every setting and secret arrived untouched, and delete the test machine.
+
+### Checking two settings that do not exist yet
+
+To follow along step by step, start inside a repository named `dotfiles` (if you have not created it yet, run `connect-repo dotfiles` in a **bash Terminal** inside `codespace-starter` — this is the very last time you will ever need `connect-repo` to log you in!).
+
+Once your prompt reads `dotfiles $`, check the value of an environment variable named `COOLEST_TEACHER` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+echo $COOLEST_TEACHER
+```
+
+```{.output}
+dotfiles $ echo $COOLEST_TEACHER
+
+dotfiles $
+```
+
+Look closely at what happened: `echo` printed a completely blank line and returned immediately to `dotfiles $`. **The command did not fail or print an error.** Unlike R — where typing an undefined object name stops execution with `Error: object 'COOLEST_TEACHER' not found` — bash silently treats any variable nobody has defined yet as the empty string (`""`). Passing an empty string to `echo` simply prints a newline. By the end of this chapter, running that exact `echo $COOLEST_TEACHER` command on a brand-new machine that does not even exist yet will print `Preceptor`.
+
+Next, recall from the "Antigravity" chapter that the `agy` terminal agent normally pauses to ask your permission before editing files or running shell commands, whereas starting it with `agy --dangerously-skip-permissions` launches it in an autonomous mode that does not stop to ask. Typing `--dangerously-skip-permissions` by hand is tedious and error-prone, so we will give that long command a short four-letter nickname: `agyd`.
+
+First, verify in the **bash Terminal** that no shortcut named `agyd` exists yet:
+
+```{.bash filename="bash Terminal"}
+alias agyd
+```
+
+```{.output}
+dotfiles $ alias agyd
+bash: alias: agyd: not found
+```
+
+In bash, an **alias** is a custom shorthand name that expands into a longer command whenever you type it at the prompt. Right now `agyd` does not exist (`not found`). Where do permanent aliases live so they are waiting for you in every terminal session? Inside `~/.bashrc` — the startup file bash executes automatically every time you open an interactive **bash Terminal**.
+
+---
+
+## Your dotfiles repo
+
+Before we write a single configuration file, let's examine *why* `connect-repo` was necessary in the first place. When you ran `connect-repo dotfiles` to set up this workspace, the script quietly left **three local artifacts** inside this Codespace's filesystem that a brand-new Codespace will *not* have. Inspecting all three makes clear what our `dotfiles` repository and Codespaces secrets need to replace.
+
+### The three local crutches left behind by `connect-repo`
+
+#### 1. Your `gh` login file (`hosts.yml`)
+
+In the **bash Terminal**, check how GitHub's command-line client (`gh`) is currently signed in:
+
+```{.bash filename="bash Terminal"}
+gh auth status
+```
+
+```{.output}
+dotfiles $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+```
+
+Look at the path in parentheses on the second line: `(/home/rstudio/.config/gh/hosts.yml)`. That file was written by `gh auth login`, which `connect-repo` ran for you when you entered your eight-character device code in the browser. Before `gh auth login` ran, those parentheses said `(GITHUB_TOKEN)` — the restricted, built-in container token (`ghu_...`) that every Codespace starts with, which acts *as the Codespace* rather than *as you* and cannot create repositories or push to anything outside `codespace-starter`. Crucially, `/home/rstudio/.config/gh/hosts.yml` sits on **this machine's disk only**; spin up a new Codespace tomorrow and `hosts.yml` is gone.
+
+#### 2. The shell snippet that drops `GITHUB_TOKEN`
+
+Even when `hosts.yml` exists on disk, `gh` will ignore `hosts.yml` if the environment variable `GITHUB_TOKEN` is still set in your shell! Let's inspect the startup snippet `connect-repo` wrote to clear that built-in variable. In the **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+cat ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+```
+
+```{.output}
+dotfiles $ cat ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+unset GITHUB_TOKEN
+```
+
+*(Depending on your version of `codespace-starter`, `cat` may also display two explanatory `#` comment lines right above `unset GITHUB_TOKEN`.)*
+
+How does a tiny one-line file tucked inside `~/.config/codespace-starter/bashrc.d/` run automatically in every terminal? Near the bottom of `~/.bashrc` inside `codespace-starter` sits a short loop:
+
+```bash
+for __f in "$HOME"/.config/codespace-starter/bashrc.d/*.sh; do
+  [[ -r $__f ]] && . "$__f"
+done
+unset __f
+```
+
+Every time you open a **bash Terminal**, `~/.bashrc` loops over all readable `*.sh` files inside `~/.config/codespace-starter/bashrc.d/` in alphabetical order (`10-prompt.sh` sets the short `dotfiles $` prompt, `20-banner.sh` prints the initial `READY` welcome banner once, and `30-github-token.sh` executes `unset GITHUB_TOKEN`). Because `30-github-token.sh` clears the built-in `GITHUB_TOKEN` before your prompt even appears, `gh` falls back to `hosts.yml`. In "GitHub Introduction," you wrote `30-github-token.sh` by hand; here `connect-repo` wrote it for you — again, on *this* machine only.
+
+#### 3. Git's plain-text credential store (`~/.git-credentials`)
+
+Signing in to `gh` does not automatically teach `git push` how to authenticate over HTTPS unless Git is explicitly wired to ask `gh` (or given a stored password file). Check the third artifact `connect-repo` created by running `ls -l ~/.git-credentials` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+ls -l ~/.git-credentials
+```
+
+```{.output}
+dotfiles $ ls -l ~/.git-credentials
+-rw------- 1 rstudio rstudio 75 Oct 23 14:30 /home/rstudio/.git-credentials
+```
+
+Because `git push` (as well as the **Sync Changes** button in VS Code's Source Control view) needed a password, `connect-repo` configured Git's `store` helper and wrote your OAuth token into `/home/rstudio/.git-credentials` with strict `-rw-------` permissions (readable and writable by `rstudio` alone).
+
+Step back and tally all three pieces sitting on this single Codespace:
+
+| Piece on this machine | Created by `connect-repo` | Why a fresh Codespace lacks it | How we will replace it permanently |
+|---|---|---|---|
+| `~/.config/gh/hosts.yml` | `gh auth login` | Lives only on this container's disk | Encrypted `GH_TOKEN` Codespaces secret |
+| `30-github-token.sh` | `unset GITHUB_TOKEN` snippet | Lives only on this container's disk | Unneeded because `gh` prefers `GH_TOKEN` over `GITHUB_TOKEN` automatically |
+| `~/.git-credentials` | `credential.helper store` | Lives only on this container's disk | `credential.helper = !gh auth git-credential` in our `gitconfig` fragment |
+
+Instead of recreating three fragile files on every machine, a single secret (`GH_TOKEN`) plus two lines in `gitconfig` will replace all three cleanly.
+
+### Making `dotfiles` private and removing `AGENTS.md`
+
+By default, `connect-repo` creates **public** repositories so instructors can view course exercises and GitHub Pages can host websites for free. Your `dotfiles` repository, however, stores your personal workstation preferences rather than public coursework. Even though we will never put passwords inside `dotfiles`, there is no reason to broadcast your personal setup to strangers on the internet — and because GitHub Codespaces clones your `dotfiles` repository using *your own account permissions*, a **private** `dotfiles` repository works identically to a public one.
+
+Notice also the name of this repository: `dotfiles`. Almost every developer's configuration repository on GitHub is named `dotfiles`, and GitHub's settings menu looks for it right away.
+
+In the **bash Terminal**, switch `dotfiles` from public to private and verify the change with these two commands, run one at a time:
+
+```{.bash filename="bash Terminal"}
+gh repo edit dotfiles --visibility private --accept-visibility-change-consequences
+gh repo view dotfiles --json visibility --jq .visibility
+```
+
+```{.output}
+dotfiles $ gh repo edit dotfiles --visibility private --accept-visibility-change-consequences
+✓ Edited repository your-username/dotfiles
+dotfiles $ gh repo view dotfiles --json visibility --jq .visibility
+PRIVATE
+```
+
+Two details in those flags are worth understanding:
+
+- **`--accept-visibility-change-consequences`:** When a public GitHub repository is switched to private, GitHub permanently detaches any public stars or forks on that repository. Rather than pausing for an interactive confirmation prompt (or failing in non-interactive mode), `gh repo edit` requires this explicit flag so you confirm you understand that rule.
+- **`--json visibility --jq .visibility`:** Instead of dumping a long human-oriented summary page, `--json visibility` asks GitHub's API for a structured JSON object (`{"visibility":"PRIVATE"}`), and `--jq .visibility` extracts just the raw value `PRIVATE`.
+
+Next, clean out the one file `connect-repo` dropped into `/workspaces/dotfiles` that does not belong here: `AGENTS.md`. Remember that `AGENTS.md` gives AI coding assistants standing instructions for R data science exercises in this course. Your `dotfiles` repository holds permanent shell and Git configuration, not R coursework. Delete `AGENTS.md` and check `ls -a` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+rm AGENTS.md
+ls -a
+```
+
+```{.output}
+dotfiles $ rm AGENTS.md
+dotfiles $ ls -a
+.  ..  .git
+```
+
+*(Tip for the future: passing `--no-agents` — as in `connect-repo --no-agents dotfiles` — tells `connect-repo` to skip copying `AGENTS.md` in the first place.)*
+
+With `AGENTS.md` removed, `/workspaces/dotfiles` contains nothing at all apart from `.git` (plus `.` for the current directory and `..` for `/workspaces`). That clean slate is exactly how a permanent `dotfiles` repository should begin: every single file inside it from this moment forward is something you deliberately chose to carry onto every future machine.
+
+### How GitHub installs dotfiles: symlinks vs. `install.sh`
+
+When GitHub Codespaces builds a new container for you and sees that automatic dotfiles are enabled on your account, it clones your `dotfiles` repository into a hidden staging directory inside the container (`/workspaces/.codespaces/.persistedshare/dotfiles`) and follows **one of two mutually exclusive rules**:
+
+| Mode | Trigger condition in your `dotfiles` repo | Exact action GitHub takes | Risk in a configured starter container |
+|---|---|---|---|
+| **1. Install script mode** | An executable install script (such as `install.sh`) exists in the repo root | GitHub executes `./install.sh` once **and stops** (it does *not* symlink any files) | Safe and surgical — your script can **append** lines to existing files without wiping out starter defaults |
+| **2. Symlink fallback mode** | No recognized executable install script is found in the repo root | GitHub creates a symbolic link in `~` (`/home/rstudio/`) for every dotted file in the repo root (e.g., `.bashrc` $\rightarrow$ `~/.bashrc`) | **Destructive** — symlinking `.bashrc` *replaces* the container's existing `~/.bashrc`, wiping out `codespace-starter`'s prompt and `bashrc.d` hooks! |
+
+That table explains our entire design strategy in one glance:
+
+1. We will write an executable **`install.sh`** script that **appends** small configuration **fragments** onto the end of `~/.bashrc` and `~/.gitconfig`.
+2. We will name those two fragments **`bashrc`** and **`gitconfig` — deliberately with NO leading dot!** Why omit the dot? First, naming them without a dot reminds you (and anyone reading your repo) that these are *fragments to append*, not standalone replacement files. Second, it acts as a fail-safe: if you ever accidentally deleted `install.sh` or forgot to make it executable, GitHub would fall back to symlink mode — and because neither `bashrc` nor `gitconfig` starts with a dot, GitHub would harmlessly skip them instead of clobbering the real `~/.bashrc` and `~/.gitconfig`!
+
+### Writing and testing the `bashrc` fragment
+
+Create the first fragment in `/workspaces/dotfiles`: a file named `bashrc` (no leading dot) containing **exactly** these two lines. You can create it in the VS Code Editor (`File -> New Text File`, or ask Copilot) and save it as `/workspaces/dotfiles/bashrc`:
+
+```{.bash filename="bashrc"}
+export COOLEST_TEACHER=Preceptor
+alias agyd='agy --dangerously-skip-permissions'
+```
+
+Verify its exact contents in the **bash Terminal** with `cat bashrc`:
+
+```{.bash filename="bash Terminal"}
+cat bashrc
+```
+
+```{.output}
+dotfiles $ cat bashrc
+export COOLEST_TEACHER=Preceptor
+alias agyd='agy --dangerously-skip-permissions'
+```
+
+Let's examine both lines so nothing is mysterious:
+
+- **`export COOLEST_TEACHER=Preceptor`:** Notice there are **no spaces around the `=` sign** (in bash, `COOLEST_TEACHER = Preceptor` with spaces would try to run a command named `COOLEST_TEACHER`!). Why include `export` in front? Without `export`, `COOLEST_TEACHER=Preceptor` creates a local *shell variable* visible only to bash itself; adding `export` promotes it to an **environment variable** that bash passes down to any child program launched from that terminal (such as R, Python, or Quarto).
+- **`alias agyd='agy --dangerously-skip-permissions'`:** Wraps the multi-word command in single quotes so bash binds all three words (`agy`, `--dangerously-skip-permissions`) to the short command `agyd`.
+
+Never ship a shell configuration file without testing it first! In the **bash Terminal**, load `bashrc` into your current shell with `source` and check `COOLEST_TEACHER`:
+
+```{.bash filename="bash Terminal"}
+source bashrc
+echo $COOLEST_TEACHER
+```
+
+```{.output}
+dotfiles $ source bashrc
+dotfiles $ echo $COOLEST_TEACHER
+Preceptor
+```
+
+Why did we write `source bashrc` instead of `bash bashrc`? Recall from "Orientation" how separate R sessions stay isolated from one another — bash processes work the exact same way! Running `bash bashrc` would spawn a temporary child shell, define `COOLEST_TEACHER` and `agyd` inside that child shell, and immediately exit, leaving your current terminal unchanged. The built-in command `source` (also written as a single period `.`, as in `. ~/.bashrc`) instructs *your currently running shell* to read and execute every line of `bashrc` directly inside its own memory. That is in fact how bash runs `~/.bashrc` itself whenever a terminal opens.
+
+Notice too that `source bashrc` only affected **this single open terminal**. Because we have not modified `~/.bashrc` on this machine, opening a second terminal tab right now would still show `COOLEST_TEACHER` as empty.
+
+### Writing and validating the `gitconfig` fragment
+
+Next, create the second fragment in `/workspaces/dotfiles`, named `gitconfig` (again, **no leading dot**). Replace `Your Name` after `name =` with your real full name, and replace `YOUR-USERNAME` in the email address with your actual GitHub username:
+
+```{.ini filename="gitconfig"}
+[user]
+	name = Your Name
+	email = YOUR-USERNAME@users.noreply.github.com
+[init]
+	defaultBranch = main
+[alias]
+	s = status --short --branch
+	l = log --oneline --graph --decorate -20
+[credential]
+	helper =
+	helper = !gh auth git-credential
+```
+
+Verify the saved file in the **bash Terminal** with `cat gitconfig` (shown here with David Kane's name and `your-username` as an example):
+
+```{.bash filename="bash Terminal"}
+cat gitconfig
+```
+
+```{.output}
+dotfiles $ cat gitconfig
+[user]
+	name = David Kane
+	email = your-username@users.noreply.github.com
+[init]
+	defaultBranch = main
+[alias]
+	s = status --short --branch
+	l = log --oneline --graph --decorate -20
+[credential]
+	helper =
+	helper = !gh auth git-credential
+```
+
+Every section in this 11-line INI file solves a concrete annoyance you would otherwise face on fresh machines:
+
+1. **`[user]` (`name` and `email`):** Git stamps an author name and email into every commit snapshot it creates, and on any standard computer outside a pre-configured Codespace, `git commit` refuses to run until both are set. Why use `YOUR-USERNAME@users.noreply.github.com` instead of your personal or university email address? Because **Git commit metadata is permanent and public**. Every time you push to a public repository, anyone on the internet can read the email address embedded in `git log`. GitHub provides `<username>@users.noreply.github.com` specifically so your commits link cleanly to your GitHub account and profile picture while keeping your private inbox hidden from scrapers and spam lists.
+2. **`[init]` (`defaultBranch = main`):** Tells `git init` on any machine to name the initial branch `main` rather than Git's older historical default `master`, matching GitHub's default everywhere.
+3. **`[alias]` (`s` and `l`):** Git supports its own subcommand shortcuts independent of bash aliases! Once installed, typing `git s` runs `git status --short --branch` (a crisp, one-line-per-file status summary with upstream tracking info), and `git l` runs `git log --oneline --graph --decorate -20` (a compact ASCII branch diagram of the 20 most recent commits).
+4. **`[credential]` (the two `helper =` lines):** Look closely at those final three lines — why does `helper =` appear *twice*, first blank and then set to `!gh auth git-credential`?
+   - In Git's configuration format, `credential.helper` is a *multi-valued* setting: if `/etc/gitconfig` or an earlier line in `~/.gitconfig` already defined a helper (for instance, a container's built-in Codespaces helper), adding one `helper = ...` line merely appends a *second* helper to the list instead of replacing the first!
+   - Writing an empty **`helper =`** first tells Git: *"discard every credential helper configured before this line."*
+   - Writing **`helper = !gh auth git-credential`** immediately afterward tells Git: *"whenever `git push`, `git pull`, or VS Code's Source Control **Sync** button needs a username and password for GitHub, run the shell command `gh auth git-credential` to get it."* That single hook completely eliminates the `~/.git-credentials` file from earlier!
+
+Just as we tested `bashrc` with `source`, we can ask Git itself to parse `gitconfig` and confirm there are zero syntax typos before shipping it. In the **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+git config --file gitconfig --list
+```
+
+```{.output}
+dotfiles $ git config --file gitconfig --list
+user.name=David Kane
+user.email=your-username@users.noreply.github.com
+init.defaultbranch=main
+alias.s=status --short --branch
+alias.l=log --oneline --graph --decorate -20
+credential.helper=
+credential.helper=!gh auth git-credential
+```
+
+Git parsed all seven settings cleanly without complaint, proving your INI syntax is valid.
+
+### Writing `install.sh` and understanding appending (`>>`)
+
+Now create the third and final file in `/workspaces/dotfiles`, named `install.sh`:
+
+```{.bash filename="install.sh"}
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+printf '\n%s\n' "$(cat bashrc)" >> ~/.bashrc
+printf '\n%s\n' "$(cat gitconfig)" >> ~/.gitconfig
+```
+
+Inspect `install.sh` in the **bash Terminal** to confirm every character matches:
+
+```{.bash filename="bash Terminal"}
+cat install.sh
+```
+
+```{.output}
+dotfiles $ cat install.sh
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+printf '\n%s\n' "$(cat bashrc)" >> ~/.bashrc
+printf '\n%s\n' "$(cat gitconfig)" >> ~/.gitconfig
+```
+
+`install.sh` is only six lines long, yet every single piece of those six lines reflects defensive shell engineering worth understanding thoroughly:
+
+- **`#!/bin/bash` (the shebang):** When Linux runs an executable text file directly, the operating system reads the first two bytes (`#!`, pronounced *shebang*) to learn which interpreter program should run the file — here `/bin/bash`.
+- **`set -e` (exit on first error):** Normally, if line 4 of a shell script fails (say because a filename was misspelled), bash prints an error and cheerfully runs line 5 anyway. `set -e` tells bash to stop the script immediately at the very first failing command so problems never snowball silently.
+- **`cd "$(dirname "$0")"` (move to the script's own folder):** When GitHub Codespaces invokes your install script during container creation, you cannot assume what directory its shell is currently standing in. Inside a script, `$0` holds the path used to invoke `install.sh` (for example, `/workspaces/.codespaces/.persistedshare/dotfiles/install.sh`), and `dirname "$0"` strips off `/install.sh` to return that folder path. Changing into `"$(dirname "$0")"` guarantees that `cat bashrc` and `cat gitconfig` always find your fragments sitting right next to `install.sh`.
+- **`>>` vs. `>` (append, never overwrite!):** A single `>` overwrites the target file from scratch; a double **`>>`** appends new lines safely at the very end. Most dotfiles repositories you find on blogs ship a complete replacement `.bashrc` — which in our Codespace would wipe out the `~/.config/codespace-starter/bashrc.d/*.sh` loop inside `~/.bashrc`, destroying your clean `dotfiles $` prompt (`10-prompt.sh`) and PATH setup! Remember the golden rule of shared containers: **when you do not own a system file, add to it rather than replace it.**
+- **`printf '\n%s\n' "$(cat bashrc)"` (defensive newline padding):** Why not simply write `cat bashrc >> ~/.bashrc`? Suppose the existing `~/.bashrc` (or a file previously edited by an AI tool — AI editors frequently omit the final newline character at the end of a file!) ends right after the word `fi` with no newline. Raw `cat bashrc >> ~/.bashrc` would glue your first line directly onto `fi`, producing `fiexport COOLEST_TEACHER=Preceptor` — a broken command! Reading the fragment via `$(cat bashrc)` and printing it through `printf '\n%s\n'` guarantees a blank newline *before* your fragment and a clean trailing newline *after* it, every single time.
+
+### Making `install.sh` executable (`chmod +x`)
+
+Check the Unix permissions on `install.sh` right now in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+ls -l install.sh
+```
+
+```{.output}
+dotfiles $ ls -l install.sh
+-rw-rw-rw- 1 rstudio rstudio 137 Oct 23 14:22 install.sh
+```
+
+*(Note: if you asked an AI agent to create `install.sh` for you, its permissions may already begin with `-rwxrwxrwx` — if so, the AI thoughtfully ran `chmod +x` on your behalf, though running `chmod +x` again below is completely harmless.)*
+
+Let's read the ten-character permission string `-rw-rw-rw-` at the far left of `ls -l`:
+
+1. **Character 1 (`-`):** File type (`-` means an ordinary file; `d` means a directory; `l` means a symbolic link).
+2. **Characters 2–4 (`rw-`):** Permissions for the file's **owner** (`rstudio`).
+3. **Characters 5–7 (`rw-`):** Permissions for the owner's **group** (`rstudio`).
+4. **Characters 8–10 (`rw-`):** Permissions for **everyone else** on the system.
+
+Within each three-character slot, `r` grants **read** permission, `w` grants **write** permission, and `x` grants **execute** (run-as-a-program) permission; a hyphen `-` means that permission is turned off. Right now `-rw-rw-rw-` says anyone may read or edit `install.sh`, **and nobody may execute it as a program**.
+
+::: {.callout-important}
+#### The #1 reason a `dotfiles` repo silently does nothing
+GitHub Codespaces runs `install.sh` **only if its execute permission bit (`x`) is set**. If `install.sh` lacks `+x`, GitHub ignores `install.sh`, falls back to symlink mode, sees zero dotted files in your repo (`bashrc` and `gitconfig` have no leading dots), and finishes without changing a single line on your new Codespace — with no error popup at all!
+:::
+
+Turn on the execute bit with `chmod +x install.sh` and inspect `ls -l install.sh` again in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+chmod +x install.sh
+ls -l install.sh
+```
+
+```{.output}
+dotfiles $ chmod +x install.sh
+dotfiles $ ls -l install.sh
+-rwxrwxrwx 1 rstudio rstudio 137 Oct 23 14:22 install.sh
+```
+
+All three `x` slots are now active (`-rwxrwxrwx`). Better yet, **Git records the executable bit inside every commit** (`mode 100755` instead of `100644`), so once you commit and push `install.sh`, that `+x` permission travels automatically to GitHub and onto every Codespace GitHub ever builds for you.
+
+### Committing and pushing your `dotfiles` repo
+
+Stage all three files (`bashrc`, `gitconfig`, and `install.sh`), commit them with the message `"Add install script and fragments"`, push to GitHub, and check `git log --oneline` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+git add bashrc gitconfig install.sh
+git commit -m "Add install script and fragments"
+git push -u origin main
+git log --oneline
+```
+
+```{.output}
+dotfiles $ git log --oneline
+4c1e2a9 (HEAD -> main, origin/main) Add install script and fragments
+```
+
+*(Your seven-character commit hash at the left will differ from `4c1e2a9`, which is unique to your commit timestamp and author metadata.)*
+
+Always check for **`origin/main`** right beside `HEAD -> main` in `git log --oneline`! When GitHub provisions a brand-new Codespace, it reads your `dotfiles` repository from **GitHub's servers (`origin/main`)**, never from your current Codespace's local folder. A commit that was never pushed to `origin/main` might as well not exist. With `origin/main` confirmed, your `dotfiles` repository is complete.
+
+---
+
+## What does not belong in a repo
+
+Pause and review everything sitting inside your `dotfiles` repository right now: your name, your GitHub `noreply` email, `defaultBranch = main`, a couple of Git and bash aliases, `COOLEST_TEACHER=Preceptor`, and `!gh auth git-credential`. Every one of those items is a **setting**: it stays true for years, and even if the entire internet read it tomorrow, nobody could impersonate you or spend a penny in your name.
+
+Your GitHub token and API keys are fundamentally different: they are **secrets** (passwords). Why must a secret *never* go inside `dotfiles` — even now that `dotfiles` is a private repository?
+
+1. **Git history is permanent:** Even if you delete a leaked token in a later commit, the secret remains in `.git` commit history forever unless you rewrite history and revoke the key.
+2. **Copies multiply everywhere:** Every laptop, cloud VM, or Codespace that clones `dotfiles` writes a plain-text copy onto disk, where any script, package, or AI coding agent inspecting files can read it.
+3. **One visibility change exposes everything:** A single mistaken `--visibility public` command later would expose every commit ever made in that repository to automated internet scanners within seconds.
+
+GitHub provides a dedicated, encrypted vault specifically for credentials like these: **Codespaces secrets**. Let's create the two credentials you need for data science in R and store both safely there.
+
+### Creating a classic GitHub personal access token
+
+First, open <https://github.com/settings/tokens> in your browser. This settings page lists all **Personal access tokens (classic)** on your GitHub account.
+
+If you have never created one before, the token list will be completely empty. What is a **personal access token** (PAT), and why not use your regular GitHub account password?
+
+- Your account password (plus two-factor authentication) is designed for **a human signing in through a web browser**. GitHub disabled password authentication for command-line `git` and `gh` years ago because an account password unlocks *everything* — changing your email, deleting repositories, altering billing — and cannot be restricted.
+- A **token** is a machine-friendly password generated specifically for programs (`gh`, `git`, R scripts). You attach three guardrails to every token at birth:
+  1. **Scopes (a narrow job description):** The exact permissions the token is allowed to exercise — and nothing else.
+  2. **An expiration date:** A built-in self-destruct timer so an old forgotten token automatically stops working after the date you choose.
+  3. **Instant revocation:** If a token is ever exposed, you click **Delete** next to that single token on <https://github.com/settings/tokens> without changing your GitHub password or disrupting anything else on your account.
+
+Now open this pre-filled link in your browser to create your token:
+
+<https://github.com/settings/tokens/new?scopes=repo,read:org,workflow&description=Codespaces>
+
+Notice what the query parameters at the end of that URL already filled in for you:
+
+- **Note (`Codespaces`):** Names the token so you remember six months from now what uses it.
+- **Selected scopes (`repo`, `read:org`, `workflow`):** The exact three operational scopes `gh auth login` requested in "GitHub Advanced." Together, they allow `gh` and `git` to create, read, and push to your repositories, check organization membership (such as `PPBDS`), and push GitHub Actions workflow files — while deliberately **leaving `delete_repo` unchecked** so neither a typo nor a rogue AI command can ever delete one of your GitHub repositories from the terminal!
+
+Complete the token creation carefully:
+
+1. Under **Expiration**, choose a date safely *after* the end of your course (for example, **90 days** or a custom date right after finals).
+2. Scroll to the bottom and click **Generate token**.
+3. **Copy the `ghp_...` string immediately!** GitHub displays a newly generated token **once, on this confirmation screen only**, and never stores a readable copy for you to view again. Keep it in your clipboard (or a temporary local scratch note you will erase in two minutes) for the Codespaces secret step right ahead.
+
+::: {.callout-warning}
+#### Never paste a raw token into any saved file, chat box, or submission
+A string beginning with `ghp_` is a live key to your GitHub repositories. Never paste it into a file inside a Git workspace, an AI chat prompt, or a tutorial text box. If you ever accidentally expose a token, go straight to <https://github.com/settings/tokens>, delete it immediately, and generate a replacement.
+:::
+
+If you revisit <https://github.com/settings/tokens> after copying your token, the list now displays one entry named **`Codespaces`** alongside its scopes (`repo, read:org, workflow`) and expiration date — with zero `ghp_` characters visible anywhere on screen.
+
+### Requesting your US Census API key
+
+Your second secret is a free API key from the US Census Bureau, used by the [**tidycensus**](https://walker-data.com/tidycensus/) R package whenever you download decennial Census or American Community Survey (ACS) data directly into R.
+
+1. Open <https://api.census.gov/data/key_signup.html> in your browser.
+2. Enter your university or organization name and your email address, agree to the terms of service, and submit the form.
+3. Open the email that arrives from the Census Bureau within a minute or two and **click the activation link** inside that email (the key will reject requests until activated!). Your **40-character hexadecimal API key** (a string of digits `0–9` and letters `a–f`, beginning with characters like `3f9a2c7e1b...`) appears right inside that same email.
+
+How do most single-laptop R tutorials tell students to save a Census API key? Typically they tell you to run `tidycensus::census_api_key("...", install = TRUE)` in R, which writes `CENSUS_API_KEY=...` into a dotfile named `~/.Renviron` inside your home directory. (In R's startup sequence, R reads environment variable pairs from `~/.Renviron` and executes R startup expressions from `~/.Rprofile` every time a session launches.)
+
+Think about what happens to `~/.Renviron` in a cloud Codespace workflow, though: `~/.Renviron` lives on **one disposable container's disk** — the moment you delete that Codespace, `~/.Renviron` vanishes with it! Worse, putting `.Renviron` inside your `dotfiles` repository would violate our core rule against committing API keys into Git. Storing `CENSUS_API_KEY` as a Codespaces secret solves both problems at once: GitHub injects it straight into every new Codespace's environment at boot time, so R sees it automatically with **no `~/.Renviron` file needed at all**.
+
+### Storing `GH_TOKEN` and `CENSUS_API_KEY` in Codespaces secrets
+
+Open <https://github.com/settings/codespaces> in your browser and locate the **Codespaces secrets** section near the top of the page.
+
+#### 1. Add `GH_TOKEN`
+
+1. Click **New secret**.
+2. Under **Name**, enter `GH_TOKEN` (all uppercase, with an underscore).
+3. Under **Value**, paste your entire `ghp_...` GitHub personal access token.
+4. Under **Repository access**, click the dropdown, search for and select `PPBDS/codespace-starter`, and confirm the selection.
+5. Click **Add secret**.
+
+Why must the secret be named **`GH_TOKEN`** rather than `GITHUB_TOKEN` or `MY_TOKEN`? Two reasons make `GH_TOKEN` work seamlessly out of the box:
+
+1. GitHub actually prohibits users from naming custom secrets `GITHUB_*` because `GITHUB_TOKEN` is reserved for the automatic container token GitHub injects itself.
+2. GitHub's `gh` CLI checks environment variables in a built-in priority order: **`GH_TOKEN` takes precedence over `GITHUB_TOKEN`!** Even though every new Codespace still boots with the restricted `GITHUB_TOKEN` in the background, `gh` spots `GH_TOKEN` first and immediately authenticates *as you* with your `ghp_...` token — meaning you don't even need `unset GITHUB_TOKEN` (`30-github-token.sh`) anymore! And because your `gitconfig` fragment sets `credential.helper = !gh auth git-credential`, `git` asks `gh`, which hands over `GH_TOKEN`.
+
+Why did we select `PPBDS/codespace-starter` under **Repository access**? As a security safeguard against malicious third-party repositories, GitHub never injects your personal Codespaces secrets into arbitrary repositories you happen to open; it injects a secret *only* into Codespaces launched from repositories you explicitly authorize. Right now all your Codespaces launch from `PPBDS/codespace-starter`. *(Later in the book — such as in "Our Codespace Starter" and "Your Starter" — whenever you launch Codespaces from a new template repository of your own, remember to visit <https://github.com/settings/codespaces> and check that repository under **Repository access** for `GH_TOKEN` and `CENSUS_API_KEY` too!)*
+
+#### 2. Add `CENSUS_API_KEY`
+
+Still at <https://github.com/settings/codespaces>, click **New secret** a second time:
+
+1. Under **Name**, enter `CENSUS_API_KEY`.
+2. Under **Value**, paste your full 40-character activated Census API key.
+3. Under **Repository access**, select `PPBDS/codespace-starter`.
+4. Click **Add secret**.
+
+Look at your **Codespaces secrets** list on <https://github.com/settings/codespaces> now: it shows two rows — `CENSUS_API_KEY` and `GH_TOKEN` — along with `PPBDS/codespace-starter` under repository access, and **never** displays the secret values themselves (GitHub encrypts secret values in your browser before transmitting them and only decrypts them inside authorized Codespaces at creation time).
+
+Why that exact spelling `CENSUS_API_KEY`? Because **tidycensus** functions such as `get_acs()` and `get_decennial()` call `Sys.getenv("CENSUS_API_KEY")` automatically whenever you omit the `key =` argument. Because Codespaces injects every authorized secret as a standard Linux environment variable, every program on the machine — bash, R, Python, and Quarto renders alike — can read `CENSUS_API_KEY` immediately!
+
+Look at how cleanly the two halves of <https://github.com/settings/codespaces> divide your workstation identity:
+
+| Mechanism | What belongs here | Examples from this chapter | Storage & visibility |
+|---|---|---|---|
+| **Dotfiles repo** (`your-username/dotfiles`) | Non-secret settings, aliases, prompt tweaks, Git preferences, R options (`.Rprofile`) | `COOLEST_TEACHER=Preceptor`, `alias agyd=...`, `user.name`, `user.email`, `!gh auth git-credential` | Version-controlled text files in your private Git repo; appended by `install.sh` |
+| **Codespaces secrets** | Passwords, personal access tokens, API keys — anything you might ever need to revoke | `GH_TOKEN` (`ghp_...`), `CENSUS_API_KEY` | Encrypted by GitHub; injected into the OS environment of authorized Codespaces |
+
+---
+
+## Turning it on
+
+Your private `dotfiles` repository is pushed to GitHub, and both encrypted secrets are stored. One switch remains: GitHub does not clone or run a `dotfiles` repository until you explicitly opt in on your Codespaces settings page.
+
+### Enabling automatic dotfiles on GitHub
+
+Stay on (or return to) <https://github.com/settings/codespaces> and find the **Dotfiles** section right above or below **Codespaces secrets**:
+
+1. Tick the checkbox labeled **Automatically install dotfiles**.
+2. In the repository dropdown that appears right underneath, select `your-username/dotfiles`. GitHub saves this selection automatically as soon as you pick the repository.
+
+Notice an important architectural fact: **both Dotfiles and Codespaces secrets are account-level settings on GitHub**, not settings tucked inside one repository's folder. From this moment forward, your `dotfiles` repository will be cloned and executed automatically on *every* new Codespace you ever create under your GitHub account, from any repository in the world.
+
+### Why your current Codespace has not changed
+
+Let's test a natural beginner expectation right away. Back inside your **current** `dotfiles` Codespace, click the `+` button on the right side of the **Panel** to open a brand-new **bash Terminal** tab, and run:
+
+```{.bash filename="bash Terminal"}
+echo $COOLEST_TEACHER
+```
+
+```{.output}
+dotfiles $ echo $COOLEST_TEACHER
+
+```
+
+Still completely blank! Even though you turned on **Automatically install dotfiles**, pushed `dotfiles`, and opened a fresh terminal tab, `COOLEST_TEACHER` is empty here — and it will stay empty in this Codespace forever.
+
+Why? Because **GitHub delivers dotfiles and Codespaces secrets at the moment a Codespace is created** (or fully rebuilt). Your current Codespace was created *before* you configured either setting, and GitHub never reaches back into an already-running machine to re-run `install.sh` or inject newly added secrets. Memorize this rule — it will save you hours of confusion whenever you later add a new alias to `dotfiles` or a new API key to Codespaces secrets:
+
+> **Settings that apply at creation do not reach a machine that already exists.**
+
+To see your dotfiles and secrets in action, we need a brand-new Codespace!
+
+### Launching and inspecting a brand-new Codespace
+
+Open a **second browser tab** (if you are actively working through the companion interactive tutorial in your current Codespace, **leave your original Codespace tab open** so your tutorial session and saved browser answers stay right where they are!) and go to <https://github.com/codespaces>:
+
+1. Click **New codespace**.
+2. Choose repository `PPBDS/codespace-starter` and branch `main`, then click **Create codespace**.
+3. Wait half a minute while GitHub builds the container and opens VS Code in your browser.
+
+Behind that loading screen, watch the exact sequence GitHub just executed on your behalf without a single click from you:
+
+1. **Container boot & secret injection:** GitHub started a fresh Linux container from `PPBDS/codespace-starter` and injected your two authorized secrets (`GH_TOKEN` and `CENSUS_API_KEY`) directly into the container's environment.
+2. **Dotfiles clone:** Using your account permissions, GitHub cloned your private `your-username/dotfiles` repository into `/workspaces/.codespaces/.persistedshare/dotfiles`.
+3. **`install.sh` execution:** GitHub spotted `install.sh` in the root of `dotfiles`, verified that its executable bit (`+x`) was set, and ran `./install.sh`.
+4. **Fragment appending:** `install.sh` appended your two `bashrc` lines onto the end of `~/.bashrc` and your eleven `gitconfig` lines onto the end of `~/.gitconfig`.
+
+Let's verify all six pieces on this brand-new untouched machine, one command at a time!
+
+#### 1. Your custom environment variable (`COOLEST_TEACHER`)
+
+In the **new** Codespace's **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+echo $COOLEST_TEACHER
+```
+
+```{.output}
+codespace-starter $ echo $COOLEST_TEACHER
+Preceptor
+```
+
+`Preceptor` appears immediately on a brand-new machine where you have never run `connect-repo`, `source`, or edited a single file!
+
+#### 2. Automatic GitHub CLI sign-in (`gh auth status`)
+
+Still in the **new** Codespace's **bash Terminal**, check `gh auth status`:
+
+```{.bash filename="bash Terminal"}
+gh auth status
+```
+
+```{.output}
+codespace-starter $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: ghp_************************************
+  - Token scopes: 'read:org', 'repo', 'workflow'
+```
+
+Look at the second line: `✓ Logged in to github.com account your-username (GH_TOKEN)`, using your `ghp_****` token with scopes `'read:org', 'repo', 'workflow'`. Compare the three `gh auth status` states you have now mastered across "GitHub Introduction," "GitHub Advanced," and "Dotfiles":
+
+| Parentheses in `gh auth status` | Token prefix | Where it came from | Can create & push your repos? | Survives onto new Codespaces? |
+|---|---|---|---|---|
+| `(GITHUB_TOKEN)` | `ghu_...` | Built-in Codespace container token | **No** (restricted to `codespace-starter`) | Always present, but powerless |
+| `(.../gh/hosts.yml)` | `gho_...` | Manual `gh auth login` (or `connect-repo`) | Yes | **No** — stuck on one machine |
+| **`(GH_TOKEN)`** | **`ghp_...`** | **Encrypted Codespaces secret** | **Yes** | **Yes — automatic on every new Codespace!** |
+
+No device code, no browser login tab, no `30-github-token.sh`, and no `~/.git-credentials` — the once-per-machine login ceremony just happened automatically at boot.
+
+#### 3. Your Git author identity (`git config --get user.name`)
+
+Still in the **new** Codespace's **bash Terminal**, verify that Git already knows your name:
+
+```{.bash filename="bash Terminal"}
+git config --get user.name
+```
+
+```{.output}
+codespace-starter $ git config --get user.name
+David Kane
+```
+
+*(Your own name from `gitconfig` prints here.)* Because `install.sh` appended `gitconfig` onto `~/.gitconfig`, Git knows your name, your `noreply` email, your `git s` and `git l` aliases, and `!gh auth git-credential` from second zero.
+
+#### 4. Your Antigravity alias (`alias agyd`)
+
+Still in the **new** Codespace's **bash Terminal**, check `alias agyd`:
+
+```{.bash filename="bash Terminal"}
+alias agyd
+```
+
+```{.output}
+codespace-starter $ alias agyd
+alias agyd='agy --dangerously-skip-permissions'
+```
+
+The `agyd` shortcut is active in every terminal tab on this machine.
+
+::: {.callout-warning}
+#### Only use `agyd` inside disposable cloud containers
+Running an AI agent with `--dangerously-skip-permissions` (`agyd`) skips confirmation prompts before shell commands and file deletions execute. That tradeoff is wonderfully fast inside a disposable cloud Codespace whose real work is pushed safely to GitHub — if an agent ever makes a mess, you simply delete the Codespace and open a fresh one! **Never** alias or run `--dangerously-skip-permissions` on your personal laptop or any computer holding unbacked-up personal files.
+:::
+
+#### 5. Appending in action (`tail -2 ~/.bashrc`)
+
+Still in the **new** Codespace's **bash Terminal**, inspect the final two lines of `~/.bashrc` using `tail -2 ~/.bashrc`:
+
+```{.bash filename="bash Terminal"}
+tail -2 ~/.bashrc
+```
+
+```{.output}
+codespace-starter $ tail -2 ~/.bashrc
+export COOLEST_TEACHER=Preceptor
+alias agyd='agy --dangerously-skip-permissions'
+```
+
+Look simultaneously at the output *and* at the prompt (`codespace-starter $`) right beside it:
+
+- Everything `codespace-starter` placed earlier inside `~/.bashrc` — including the `~/.config/codespace-starter/bashrc.d/*.sh` loop that sets the clean `codespace-starter $` prompt — is still intact above your lines.
+- Your two lines sit neatly at the very bottom, appended safely by `>>`.
+
+As you customize your workflow over time — adding more shell aliases, configuring a global `.gitignore_global` file for OS clutter like `.DS_Store`, or placing preferred R options inside `~/.Rprofile` — you follow this exact pattern: add a small fragment to your `dotfiles` repo, append it in `install.sh`, commit, and push.
+
+#### 6. Your Census API key inside R (`CENSUS_API_KEY` with no `~/.Renviron`)
+
+Finally, still inside the **new** Codespace, open an **R Terminal** (clicking the `⌄` dropdown next to `+` in the Panel toolbar and choosing **R Terminal**) and run these two expressions:
+
+```{.r filename="R Terminal"}
+nzchar(Sys.getenv("CENSUS_API_KEY"))
+file.exists("~/.Renviron")
+```
+
+```{.output}
+R 4.6.1> nzchar(Sys.getenv("CENSUS_API_KEY"))
+[1] TRUE
+R 4.6.1> file.exists("~/.Renviron")
+[1] FALSE
+R 4.6.1>
+```
+
+Look how cleanly those two functions verify the secret without printing sensitive credentials onto your screen:
+
+- `Sys.getenv("CENSUS_API_KEY")` asks R to read the `CENSUS_API_KEY` environment variable from the Linux container (returning `""` if missing), and `nzchar()` (*non-zero characters*) returns `TRUE` when the string contains at least one character — proving your key reached R intact while keeping the actual 40-character key off the terminal transcript!
+- `file.exists("~/.Renviron")` returns `FALSE`, proving there is no `.Renviron` file anywhere on disk. The key traveled straight from GitHub's encrypted Codespaces secrets vault into the operating system environment, so every **tidycensus** call like `get_acs()` on this machine works out of the box.
+
+### Deleting the test Codespace
+
+Now that the test Codespace has proved every piece of your setup works, throw it away — just as you practiced in "GitHub Advanced":
+
+1. Go to <https://github.com/codespaces>.
+2. Locate the test Codespace you just created (be careful to pick the newer `codespace-starter` machine from a few minutes ago, **not** the older Codespace if you are still running an interactive tutorial inside it!).
+3. Click its `...` menu on the right, select **Delete**, and confirm.
+
+Once deleted, <https://github.com/codespaces> shows only your original working Codespace remaining. Deleting that test machine cost you **zero setup effort**: everything that made it yours lives permanently on GitHub inside your private `dotfiles` repository and your two Codespaces secrets.
+
+::: {.callout-important}
+#### Download tutorial answers before deleting a Codespace running a tutorial
+Remember from "Orientation" that [**learnr2**](https://ppbds.github.io/learnr2/) auto-saves your submitted tutorial answers in your browser's local storage **keyed to the specific web address (URL) of the Codespace running that tutorial**. Whenever you finish an interactive tutorial, always click its **Download answers** button to save your file *before* deleting the Codespace in which you completed it!
+:::
+
+---
+
+## Summary
+
+You began this chapter with `echo $COOLEST_TEACHER` printing an empty line and `alias agyd` reporting `not found`. You finished with a brand-new cloud machine — built from scratch while you watched — arriving with `COOLEST_TEACHER` set to `Preceptor`, `agyd` ready to run, Git configured with your real name, `noreply` email, aliases, and credential helper, `gh` already authenticated as you via `(GH_TOKEN)`, and R holding your `CENSUS_API_KEY` in memory with no `.Renviron` file on disk.
+
+Here is the permanent architecture you now own on GitHub:
+
+1. **A private, permanent `dotfiles` repository (`your-username/dotfiles`):** Contains two non-dotted fragments (`bashrc` and `gitconfig`) and an executable `install.sh` (`chmod +x install.sh`) that **appends** (`>>`) your fragments safely onto `~/.bashrc` and `~/.gitconfig` without overwriting starter configuration.
+2. **Two encrypted Codespaces secrets (`GH_TOKEN` and `CENSUS_API_KEY`):** Stored at <https://github.com/settings/codespaces> with repository access granted to `PPBDS/codespace-starter`, keeping revocable credentials completely out of Git history while injecting them automatically into the environment of every new Codespace.
+3. **Automatic dotfiles installation enabled:** Ticked under **Dotfiles** at <https://github.com/settings/codespaces> so GitHub clones and executes `your-username/dotfiles` on every Codespace you create.
+
+### Your streamlined workflow from here on
+
+Starting with the very next chapter ("Websites 1"), whenever instructions say *"create a repository called `whatever` and connect to it,"* **you no longer need any login step at all**. On any fresh or existing Codespace, creating a project repository by hand takes three short commands in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo create whatever --public --clone
+cd whatever
+```
+
+Followed by **`File -> Open Folder...`** on `/workspaces/whatever` (and copying `/workspaces/codespace-starter/.devcontainer/AGENTS.md` if you want course AI guidance in that folder). Even `connect-repo` benefits if you still choose to run it: `connect-repo` checks whether you are already signed in, immediately sees `(GH_TOKEN)`, skips the entire browser login ceremony, creates the repository, and drops in `AGENTS.md` on the way.
+
+Carry one rule forward whenever you update `dotfiles` or add a new API secret in later chapters: **settings that apply at creation do not reach a machine that already exists.** Push to `dotfiles` (or save your new secret), open a fresh Codespace, and your new configuration will be waiting for you at the prompt.

@@ -1,0 +1,800 @@
+# Models And Money
+
+## Introduction
+
+In the OpenRouter chapter, [`aider`](https://aider.chat/) talked to AI models on your behalf: you typed natural-language requests at a prompt, and `aider` quietly handled network requests, conversation history, file diffs, and model routing behind the scenes. In this final chapter of the book, you take `aider` away and talk to the models yourself — first directly from the **bash Terminal** with `curl`, and then programmatically from the **R Terminal** with the [**ellmer**](https://ellmer.tidyverse.org/) package.
+
+Peeling away the coding assistant changes how you think about AI in two lasting ways:
+
+1. **It stops being magic.** Underneath every AI product you have met in this course — the browser chat window, GitHub Copilot in the VS Code Side Bar, Antigravity (`agy`), Claude Code, and `aider` — sits one ordinary HTTP web request: a JSON list of messages sent to a URL with an API key attached. Once you have sent that request with your own hands and read the raw JSON reply, no AI tool will ever feel like a black box again.
+2. **Most useful AI work in data science is not writing code.** Writing R scripts interactively is only half the story. Often, the hardest data science bottleneck is reading ten thousand — or four hundred thousand — rows of messy, unstructured human text (customer reviews, open-ended survey responses, medical notes, legislative amendments, police reports) and turning them into clean, structured columns you can summarize and plot. You cannot paste four hundred thousand rows into a chat sidebar by hand. For that work, you need to call a model from an R script, over and over, reliably and cheaply.
+
+By the end of this chapter, you will know exactly what an AI model call costs down to thousandths of a cent, why some capable models cost nearly a hundred times less than famous frontier models, and how much of that hundred-fold price gap reflects genuine quality rather than corporate ownership.
+
+### Why this chapter uses a real credit card
+
+In the OpenRouter chapter, we promised you would not need a credit card, and that promise held: everything ran on a free [OpenRouter](https://openrouter.ai/) account using `:free` community endpoints. **This chapter is the single exception in the entire course.** Partway through, you will use a real payment card to purchase **$10 of credits** on OpenRouter.
+
+Why can't we stay on a free account here? Because a free OpenRouter account cannot call a paid frontier model at all — not slowly, not with a tiny daily trial quota. As you will verify firsthand in a few minutes, any request to a paid model from a zero-balance account is refused immediately at the gate. Without credits on the account, there would be no way for you to test the central empirical question of this chapter: *is the expensive frontier model actually better than a cheap or free model on my task, and by how much?* You would be stuck taking our word for it instead of running the experiment yourself.
+
+Before you pull out a card, understand how **pay-as-you-go API billing** differs from consumer AI subscriptions:
+
+| Billing model | Examples | How you pay | What happens if you stop using it |
+|---|---|---|---|
+| **Monthly seat subscription** | ChatGPT Plus, Claude Pro, Copilot Pro ($20/month) | Fixed recurring monthly charge whether you send 0 messages or 2,000 | Keeps billing your card every month until you remember to cancel |
+| **Prepaid API credits (pay-as-you-go)** | OpenRouter credits ($10 one-time deposit) | Buy a lump sum once; draw it down fractions of a cent per call | **Nothing renews and nothing needs cancelling** — your balance simply sits there |
+
+The $10 purchase on OpenRouter is a **one-off deposit of credits**, not a subscription. Every experiment in this entire chapter together costs roughly **six tenths of a cent** (under `$0.01`). Well over ninety-nine percent of what you deposit will still be sitting in your account when you finish, and funding your account once unlocks two permanent upgrades that outlast today:
+
+- **Twenty times higher free-model rate limits:** Your daily allowance on `:free` endpoints jumps from **50 requests per day to 1,000 requests per day**.
+- **Full prompt privacy:** You can return to your OpenRouter privacy settings and turn **off** the two data-training switches you had to enable in the OpenRouter chapter to access free endpoints.
+
+::: {.callout-important}
+## Decide before starting
+If you would rather not spend $10, decide that right now rather than halfway through the chapter. Speak with your instructor about running these exercises with a shared course key or following along as a demonstration. Do not work halfway through and stop at the credit-card step — the richest lessons in this chapter happen in the half *after* the purchase, when you compare paid frontier models, cheap open-weights models, and R data pipelines head to head.
+:::
+
+### Setting up the `models-and-money` repository and checking your key
+
+All work in this chapter lives in a dedicated GitHub repository named `models-and-money`, cloned locally at `/workspaces/models-and-money`. If you have not created it yet, create and open it from the **bash Terminal** using `gh repo create` (or `connect-repo models-and-money` from `codespace-starter`):
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo create models-and-money --public --clone
+cd models-and-money
+git commit --allow-empty -m "Initial commit"
+git push -u origin main
+```
+
+Once you open `/workspaces/models-and-money` in VS Code (`File -> Open Folder...`), your repository lives on GitHub at a URL matching your username:
+
+```{.output}
+https://github.com/ppbds-student/models-and-money
+```
+
+And your **bash Terminal** prompt confirms you are inside `models-and-money`:
+
+```{.output}
+models-and-money $
+```
+
+Everything in this chapter reuses the `OPENROUTER_API_KEY` secret you created and stored in GitHub Codespaces secrets during the OpenRouter chapter. Before making your first API call, verify in the **bash Terminal** that the environment variable is present — using Bash substring slicing (`${VAR:start:length}`) to print only the first eight characters so your full secret key never appears on screen or in terminal logs:
+
+```{.bash filename="bash Terminal"}
+echo ${OPENROUTER_API_KEY:0:8}
+```
+
+```{.output}
+models-and-money $ echo ${OPENROUTER_API_KEY:0:8}
+sk-or-v1
+```
+
+Seeing `sk-or-v1` confirms that your OpenRouter secret key was injected into this container environment and is ready for `curl` and R to read.
+
+What if `echo ${OPENROUTER_API_KEY:0:8}` prints a blank line? That means the secret has not reached this shell session, for one of two reasons:
+
+1. **You are still inside the exact same Codespace from last chapter:** GitHub Codespaces injects user secrets only when a container is *created* or rebuilt, never retroactively into an already-running machine.
+2. **Repository access scope:** At <https://github.com/settings/codespaces>, your `OPENROUTER_API_KEY` secret may not have been granted access to the repository from which you launched this Codespace (such as `PPBDS/codespace-starter` or your own `your-starter` repo).
+
+If it came back blank, either grant repository access at <https://github.com/settings/codespaces> and open a fresh Codespace, or run `export OPENROUTER_API_KEY="sk-or-v1-..."` in your active **bash Terminal** for the current session just as you did when first testing the key in "OpenRouter." Notice how you have now encountered the exact same cloud-container lifecycle rule three separate times: `COOLEST_TEACHER` stayed empty in "Dotfiles" until you launched a new Codespace, `GH_TOKEN` and `OPENROUTER_API_KEY` arrived only on newly created machines, and any secret you add today takes effect on the Codespace you build tomorrow.
+
+---
+
+## The request underneath
+
+### What actually travels over the wire: HTTP, tokens, and statelessness
+
+Every AI interface you have ever used — a web chat box, an editor sidebar, `aider`, `agy`, or Claude Code — does the exact same thing under the hood. When you press `Enter`, the client program packages your conversation into a JSON document and sends an ordinary **HTTP `POST` request** across the internet to a web address (an **API endpoint**), attaching your API key in an HTTP header so the server knows who is asking and whom to bill.
+
+Two architectural facts about that HTTP request explain almost everything mysterious about how AI models behave and how they are priced:
+
+1. **Models are completely stateless between requests.** Unlike a human colleague or an R session that remembers variables in memory, an LLM server remembers *nothing* about you once a single HTTP response finishes. How, then, does a chat interface seem to "remember" what you asked five minutes ago? **The client software resends the entire conversation history from message one on every single turn.** Turn 1 sends message 1; Turn 2 sends messages 1, 2, and 3; Turn 20 sends all 39 prior messages plus your new question, every system instruction, and every file you added to context. That is why long coding sessions consume far more input data than a newcomer expects.
+2. **Models read and write tokens, not words.** Before text enters a neural network, a **tokenizer** chops characters into common subword pieces called **tokens**. In ordinary English prose, one token averages roughly four characters, or three-quarters of a word (`1,000,000 tokens ≈ 750,000 words`, roughly the length of ten full-length novels). R code, JSON punctuation, and indentation use slightly more tokens per line because brackets, quotes, and variable names split into smaller chunks.
+
+Every API bill separates those tokens into distinct categories because each category places a different workload on the server's GPUs:
+
+- **Input (`prompt`) tokens:** Everything sent *into* the model on a request — system instructions, conversation history, attached files, and your new question.
+- **Cached input tokens:** When you resend the exact same long prefix (such as a large codebase or system prompt) on consecutive turns within a few minutes, many providers reuse precomputed internal state from GPU memory ("prompt caching") and discount those repeated input tokens by 50% to 90%.
+- **Output (`completion`) tokens:** Everything generated *by* the model in reply. Output tokens nearly always cost **three to five times more** per token than input tokens.
+- **Reasoning ("thinking") tokens:** Modern reasoning models spend time working through a problem step by step internally before writing their visible reply. Even when an interface hides or collapses that internal monologue, the GPU still generated every single thinking token one by one — so **reasoning tokens are billed as output tokens**, and they often outnumber the visible answer itself!
+- **Context window:** The maximum combined number of input + output tokens a model can hold in a single request (for example, 128,000 tokens or 1,000,000 tokens). Exceeding the context window causes the request to fail or forces the client tool to truncate older messages.
+
+### Querying the public model catalogue
+
+Before sending a prompt, ask OpenRouter how many models are currently available in its catalogue. In the **bash Terminal**, fetch <https://openrouter.ai/api/v1/models> silently with `curl -s` and pipe the JSON response into a one-line Python snippet that counts the entries in the `"data"` list:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print(len(json.load(sys.stdin)['data']))"
+```
+
+```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print(len(json.load(sys.stdin)['data']))"
+341
+```
+
+Your exact count will differ slightly from `341` — new model checkpoints launch every week and older snapshots retire just as regularly.
+
+Notice two details about what just happened:
+
+- **No API key was needed.** Look closely at the `curl` command: we did not reference `$OPENROUTER_API_KEY` anywhere. OpenRouter's catalogue endpoint (`/api/v1/models`) is public JSON open to anyone on the web.
+- **Hundreds of models behind one uniform interface.** Those three hundred-plus models come from dozens of rival organizations — OpenAI, Anthropic, Google, Meta, DeepSeek, Alibaba's Qwen team, Mistral, NVIDIA, and more. Without a router sitting in front of them, comparing four labs would mean creating four separate developer accounts, managing four separate billing dashboards and secret keys, and rewriting your scripts for four subtly incompatible API formats.
+
+### Sending a raw chat completion request with `curl`
+
+Now send a real prompt straight to OpenRouter's chat endpoint (`https://openrouter.ai/api/v1/chat/completions`), with no assistant software in between. If `openai/gpt-oss-20b:free` happens to have rotated off the free list when you run this, substitute any active `:free` model ID from the catalogue you inspected in the OpenRouter chapter.
+
+In the **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "openai/gpt-oss-20b:free", "messages": [{"role": "user", "content": "In one sentence, what is a tibble?"}]}' \
+  | python -m json.tool
+```
+
+Before looking at the reply, read every flag of that five-line command so nothing is mysterious:
+
+- `curl -s https://openrouter.ai/api/v1/chat/completions` — connects to the chat completions URL silently (`-s` suppresses `curl`'s download progress meter so only pure JSON goes down the pipe).
+- `-H "Authorization: Bearer $OPENROUTER_API_KEY"` — attaches an HTTP header proving who you are; Bash expands `$OPENROUTER_API_KEY` inside double quotes before `curl` sends the request.
+- `-H "Content-Type: application/json"` — tells the server that the request body is formatted as JSON.
+- `-d '{...}'` — sends an HTTP `POST` body containing just two fields: `"model"` (which model to run) and `"messages"` (a list of conversation turns, here a single `"user"` message).
+- `| python -m json.tool` — pipes the compact single-line JSON reply through Python's built-in JSON pretty-printer so it indents cleanly on screen.
+
+Here is the JSON response (with the middle of the model's `"reasoning"` string trimmed for readability):
+
+```{.output}
+{
+    "id": "gen-1785184071-Ek9msxDQCT6FtDLjnFt7",
+    "object": "chat.completion",
+    "created": 1785184071,
+    "model": "openai/gpt-oss-20b:free",
+    "provider": "Darkbloom",
+    "choices": [
+        {
+            "index": 0,
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "message": {
+                "role": "assistant",
+                "content": "A tibble is a modern, tidyverse-centric re-implementation of R's data frame that retains tabular structure but offers cleaner printing, no automatic coercion to factors, and a consistent, column-wise subsetting interface.",
+                "reasoning": "We need to answer: \"In one sentence, what is a tibble?\" Probably a brief definition ...",
+                "refusal": null
+            }
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 177,
+        "total_tokens": 254,
+        "cost": 0,
+        "cost_details": {
+            "upstream_inference_cost": 1.35065e-05
+        },
+        "completion_tokens_details": {
+            "reasoning_tokens": 120
+        }
+    }
+}
+```
+
+Pause and read that JSON carefully. **That single document is the whole foundation of modern AI.** Every chat window, IDE extension, and autonomous coding agent is user-interface code wrapped around sending a `"messages"` array and unpacking `choices[0].message.content`.
+
+Four fields in that response reveal details that chat interfaces normally hide from you:
+
+1. **`"provider": "Darkbloom"`** — You asked for `openai/gpt-oss-20b:free`, an open-weights model, and OpenRouter routed your request to an inference company called Darkbloom that actually ran the GPUs. Several independent providers host the same popular models simultaneously; OpenRouter checks latency, uptime, and price in real time and picks one. When you run the exact same command, `"provider"` may name a completely different company.
+2. **`"reasoning"` and `"reasoning_tokens": 120`** — Look at the `"usage"` block at the bottom: `"completion_tokens"` is `177`, and `120` of those `177` output tokens were `"reasoning_tokens"` — the model thinking out loud to itself before writing its 57-token one-sentence definition! On paid models, **you pay the full output-token price for reasoning tokens too**, and internal thinking is routinely larger than the visible answer.
+3. **`"cost": 0` versus `"upstream_inference_cost": 1.35065e-05`** — Your balance was charged `$0`, just as `:free` promised. Yet running those 254 tokens across GPU hardware was not free in physics: `"upstream_inference_cost"` reveals the real wholesale compute bill was about **`$0.0000135`** (1.35 thousandths of a cent), and *somebody paid it*. On `:free` tiers, a provider subsidizes your electricity bill because they want real-world prompt traffic to evaluate hardware or train future models.
+4. **`"finish_reason": "stop"`** — `"stop"` means the model reached the natural end of its sentence and chose to stop generating. When `"finish_reason"` instead reads `"length"`, the model hit a token ceiling mid-thought and was chopped off cleanly by the server — the true mechanical cause behind almost every *"why did the AI stop in the middle of my code?"* complaint.
+
+### Reading model prices as structured data
+
+How much do paid models actually cost, and where do tools like `aider` look up those numbers? Prices are published right inside the same `/api/v1/models` JSON catalogue you counted a moment ago.
+
+Instead of memorizing Python dictionary keys, ask an AI assistant (Copilot Chat or `aider`) to write a one-line bash command that pulls the exact input and output prices per million tokens for three representative models spanning the market: `qwen/qwen3-coder-30b-a3b-instruct`, `deepseek/deepseek-v3.2`, and `anthropic/claude-opus-4.8`. Here is a clear prompt you can give the assistant:
+
+```default
+Write a single bash command using curl and python -c that fetches https://openrouter.ai/api/v1/models and prints the input price and output price per million tokens (formatted to 2 decimal places) followed by the model ID for these three models, sorted from cheapest to most expensive:
+qwen/qwen3-coder-30b-a3b-instruct
+deepseek/deepseek-v3.2
+anthropic/claude-opus-4.8
+```
+
+Inside OpenRouter's `/api/v1/models` payload, each model object contains a `"pricing"` dictionary whose `"prompt"` and `"completion"` strings express the dollar price of **one single token** (for example, `"0.000005"` for $5.00 per million tokens). Multiplying each string converted to a `float` by `1_000_000` (`1e6`) yields the standard human-readable rate per million tokens:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/models | python -c "
+import sys, json
+targets = {'qwen/qwen3-coder-30b-a3b-instruct', 'deepseek/deepseek-v3.2', 'anthropic/claude-opus-4.8'}
+rows = []
+for m in json.load(sys.stdin)['data']:
+    if m['id'] in targets:
+        p_in = float(m['pricing']['prompt']) * 1e6
+        p_out = float(m['pricing']['completion']) * 1e6
+        rows.append((p_out, p_in, m['id']))
+for p_out, p_in, mid in sorted(rows):
+    print(f'{p_in:8.2f} {p_out:8.2f}  {mid}')
+"
+```
+
+```{.output}
+    0.07     0.27  qwen/qwen3-coder-30b-a3b-instruct
+    0.27     0.40  deepseek/deepseek-v3.2
+    5.00    25.00  anthropic/claude-opus-4.8
+```
+
+Two lessons jump straight out of those three lines:
+
+- **Prices are machine-readable data, not marketing text buried on a pricing webpage.** Because prices arrive inside the exact same JSON catalogue your code already queries, a script can filter, sort, or reject models automatically whenever prices shift.
+- **Look at the magnitude of the spread.** Generating a million output tokens on `qwen/qwen3-coder-30b-a3b-instruct` costs **`$0.27`**. Generating a million output tokens on `anthropic/claude-opus-4.8` costs **`$25.00`**. That is not ninety-three *percent* more expensive — it is **ninety-three *times*** more expensive!
+
+---
+
+## Open weights
+
+### Why prices differ by 93x: open weights versus closed monopolies
+
+Why on earth do two software systems that both read English and write R code differ in price by nearly two orders of magnitude? Newcomers naturally assume that a model costing ninety-three times more must be ninety-three times smarter, or require ninety-three times more electricity to run. Neither is true. **The price gap is mostly about who is legally allowed to sell the model.**
+
+Modern language models fall into two economic categories:
+
+- **Open-weights models** (`gpt-oss`, DeepSeek, Qwen, Meta's Llama, Google's Gemma, Mistral, NVIDIA's Nemotron): After training the neural network, the creator publishes the trained numerical parameters — the **weights** — as downloadable files on the internet (typically on Hugging Face). Because anyone with server-grade GPUs can download and host those exact weights, a dozen rival cloud providers compete side by side on OpenRouter to serve every request. Basic microeconomics takes over: fierce competition between identical commodity sellers drives the price per token down toward the bare cost of datacenter electricity and GPU hardware depreciation.
+- **Closed (proprietary) frontier models** (Anthropic's Claude Opus and Sonnet, OpenAI's flagship GPT models, Google's Gemini Pro): The weights never leave the creator's own servers (or tightly controlled cloud partnerships that enforce identical list prices). Because only Anthropic is allowed to sell Claude Opus tokens, there is zero provider competition on that model. The price is whatever Anthropic decides the market will bear to recoup billion-dollar research runs and earn a hefty margin.
+
+That distinction — competitive commodity hosting versus single-seller exclusivity — explains why paying ninety-three times more rarely buys something ninety-three times better. What *does* it buy? Instead of guessing, let's test a free open-weights model and a closed frontier model on the exact same R data science question.
+
+### When a cheap or free model hallucinates output
+
+Start by asking our free open-weights model (`openai/gpt-oss-20b:free`) to write R code that counts the rows per `cut` category in [**ggplot2**](https://ggplot2.tidyverse.org/)'s built-in `diamonds` dataset. This time, pipe the JSON into a short Python snippet that prints `choices[0]['message']['content']` directly so we can read the formatted Markdown answer:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "openai/gpt-oss-20b:free", "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+  | python -c "import sys, json; print(json.load(sys.stdin)['choices'][0]['message']['content'])"
+```
+
+In our run, the model rambled for 546 output tokens and offered three separate solutions. Here is the abridged transcript:
+
+```{.output}
+Below is a compact **R** script that will give you the number of observations
+for each level of the `cut` variable in the built-in `diamonds gegeben` data
+set from the **ggplot2** package.
+
+## 2a. Plain R base solution (very concise)
+cut_counts_base <- table(diamonds$cut)
+
+## 2b. dplyr / tidyverse solution
+cut_counts_tidy <- diamonds %>%
+  count(cut)
+
+### What you'll see
+
+   Fair Good Ideal Premium       Very Good
+    475    10105    12558    68146          46978
+```
+
+Look closely at both halves of that answer:
+
+1. **The R code itself is fine.** Both `table(diamonds$cut)` and `diamonds %>% count(cut)` are valid R expressions that will count rows per `cut`. (Notice, though, the stray German word `gegeben` randomly spliced into `diamonds gegeben` in the very first sentence — a telltale sign of hasty, noisy generation on a free endpoint!)
+2. **Every single number under `### What you'll see` is completely fabricated.** As you will verify in R shortly, the real `diamonds` dataset has `53,940` rows in total (`Fair 1610`, `Good 4906`, `Very Good 12082`, `Premium 13791`, `Ideal 21551`). The free model confidently claims there are `68,146` `Premium` diamonds alone, and its five invented counts add up to `138,262` — well over twice the size of the entire dataset!
+
+Why did the model invent fake numbers? Remember what `/api/v1/chat/completions` actually is: a bare text-prediction engine with **no R session attached**. It cannot run code. Once the model decided to write a helpful-looking heading called `### What you'll see`, the only thing a next-token predictor can put underneath that heading is text that *looks visually like* an R frequency table.
+
+::: {.callout-warning}
+## Run the code; never trust predicted output
+**You can check a model's code by running it. You cannot check a model's claim about what the code prints.**
+
+Always execute R code yourself in a real R session. A cheap or free model is a perfectly good assistant for drafting `diamonds |> count(cut)`. It is completely useless as a source of truth for how many `Ideal` diamonds exist.
+:::
+
+### Hitting `HTTP 402 Payment Required` on a frontier model
+
+Now send the exact same question to `anthropic/claude-opus-4.8` *before* adding any money to your OpenRouter account, piping through `python -m json.tool` so you can see the full raw server response:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "anthropic/claude-opus-4.8", "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+  | python -m json.tool
+```
+
+Because `anthropic/claude-opus-4.8` is a paid model and your account currently has zero credits, the request fails immediately with this JSON error:
+
+```{.output}
+{
+    "error": {
+        "message": "This request requires more credits, or fewer max_tokens. You requested up to 65536 tokens, but can only afford 1600. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+        "code": 402,
+        "metadata": {
+            "provider_name": null,
+            "previous_errors": [ ... ]
+        }
+    }
+}
+```
+
+Every line of that error teaches something important about how commercial AI APIs operate:
+
+- **Status code `402` (*Payment Required*):** When the inventors of HTTP designed web status codes in the 1990s (alongside `200 OK` and `404 Not Found`), they reserved `402 Payment Required` *"for future use"* in digital micropayment systems. For nearly thirty years `402` went practically unused on the everyday web; today, metered AI APIs return `402` millions of times a day whenever a key runs dry or hits its spending cap.
+- **Worst-case `max_tokens` reservation:** Notice the subtle phrasing: `"You requested up to 65536 tokens, but can only afford 1600."` Why did OpenRouter think you asked for 65,536 output tokens? Because you did not pass a `"max_tokens"` cap in your JSON body, so OpenRouter defaulted to Claude Opus's maximum possible output length (`65,536` tokens — which at `$25.00` per million tokens would cost `$1.64`!). Just like a self-serve gas pump pre-authorizes $75 on your card before letting fuel flow, pay-per-token APIs **reserve the worst-case cost upfront** before starting GPU generation, then refund whatever tokens the model did not actually write.
+- **`previous_errors`:** Inside `metadata.previous_errors` sit four copies of the rejection. OpenRouter checked four upstream routes capable of serving Claude Opus (such as Anthropic direct, Amazon Bedrock, and Google Vertex AI), and all four refused an unfunded request. Routing worked; your wallet said no.
+
+### Buying $10 of credits and unlocking your account
+
+Now it is time to fund your account so you can run paid models directly.
+
+1. Open <https://openrouter.ai/settings/credits> in your browser.
+2. Purchase **$10** of credits — ten dollars is OpenRouter's minimum one-time purchase, and it is more than a thousand times what this chapter will spend. **Do not buy more than $10**, and leave auto-top-up turned **off** so nothing can ever recharge your card automatically.
+3. Once the payment completes, verify your upgraded account status directly from the **bash Terminal** by querying OpenRouter's key-inspection endpoint (`https://openrouter.ai/api/v1/key`):
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/key \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  | python -c "import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])"
+```
+
+```{.output}
+spent so far: 0
+free tier: False
+```
+
+Look at those two values:
+
+- **`free tier: False` (`is_free_tier`)** — That boolean flag has flipped from `True` to `False`. Every paid endpoint checks `is_free_tier` before agreeing to run, and your daily limit on `:free` models just jumped from **50 requests per day to 1,000**.
+- **`spent so far: 0` (`usage`)** — Buying credits is **not** spending money; it simply loads a prepaid balance that you draw down fractions of a cent at a time as tokens flow. OpenRouter deducts a roughly **5.5% platform processing fee** at purchase time, meaning your $10 payment places roughly **$9.45** of usable model credit into your account — the small convenience fee for maintaining one unified billing balance and one API key across dozens of model providers.
+
+::: {.callout-tip}
+## Reclaim your prompt privacy now
+While you have your browser open, visit <https://openrouter.ai/settings/privacy> and turn **off** the two prompt-logging / data-training switches you turned on in the OpenRouter chapter. Paid model providers charge money per token rather than harvesting your prompts as payment, so you no longer need to share your inputs to get work done. For many working analysts and researchers handling confidential code or data, turning those switches off is worth the $10 deposit all by itself.
+:::
+
+### Re-running Claude Opus with `max_tokens`
+
+With credits in place, re-run the exact `diamonds` request that failed a moment ago against `anthropic/claude-opus-4.8` — adding `"max_tokens": 400` to cap the worst-case reservation, and printing both the model's answer and `d['usage']['cost']`:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "anthropic/claude-opus-4.8", "max_tokens": 400, "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+  | python -c "import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])"
+```
+
+```{.output}
+library(ggplot2)
+library(dplyr)
+
+diamonds |>
+  count(cut)
+
+# Base R alternative:
+# table(diamonds$cut)
+
+--- cost: 0.0057375
+```
+
+Compare that output against what happened earlier:
+
+1. **It cost roughly half a cent (`$0.0057375`).** Not half a cent per minute — half a cent total for that question and answer. Even at flagship Opus pricing, your ~$9.45 credit balance buys around **1,650** single-shot questions of that size.
+2. **Look at what Opus *did not* write: it did not invent a fake output table.** Go back and compare the free model's reply on this identical prompt. Where `openai/gpt-oss-20b:free` fabricated `68,146` Premium diamonds under a `### What you'll see` banner and slipped a stray German word into English prose, Opus wrote five clean lines of modern R (`diamonds |> count(cut)`), noted the base R alternative in a comment, and stopped. Opus cannot execute R over this API either — and **it did not pretend otherwise**.
+3. **Why `"max_tokens": 400` belongs in every scripted call.** Adding `"max_tokens": 400` shrunk the upfront credit reservation from 65,536 tokens down to 400 tokens, and guaranteed that a confused model could never spiral into a 3,000-word essay inside an automated loop. Setting a sensible `max_tokens` ceiling on batch jobs is the cheapest insurance in AI engineering.
+
+That contrast captures a genuine quality difference between frontier and free tiers, and it is rarely the difference beginners expect. On an easy R question, the expensive model is not better at *knowing* how many `Ideal` diamonds exist. It is dramatically better at **restraint — not making things up confidently when it cannot know**. On high-stakes work where a plausible-looking falsehood wastes hours or corrupts an analysis, calibration and discipline are a large share of what frontier pricing buys.
+
+### What a busy hour of agentic coding actually costs
+
+Half a cent for one isolated `curl` call sounds practically free. Why, then, do software engineers sometimes rack up $30 or $50 in a single afternoon with an AI coding agent?
+
+Remember **statelessness**: in an interactive coding session with `aider`, Claude Code, or Copilot Agent, the tool attaches relevant project files, system prompts, and the entire running conversation history to *every single message*. Across twenty or thirty back-and-forth edits in a busy hour of coding, resending that growing context accumulates roughly **500,000 input tokens** (`0.5` million) and **50,000 output tokens** (`0.05` million).
+
+You can ask an AI assistant to compute the exact cost of that busy hour on both `qwen/qwen3-coder-30b-a3b-instruct` (`$0.07` input / `$0.27` output per million tokens) and `anthropic/claude-opus-4.8` (`$5.00` input / `$25.00` output per million tokens):
+
+```default
+A busy hour with a coding assistant uses 500,000 input tokens and 50,000 output tokens. Using these per-million-token prices:
+- qwen/qwen3-coder-30b-a3b-instruct: $0.07 input, $0.27 output
+- anthropic/claude-opus-4.8: $5.00 input, $25.00 output
+Show the formula and dollar cost of one busy hour on each model.
+```
+
+The arithmetic is straightforward — multiply millions of input tokens (`0.5`) by the input price, and add millions of output tokens (`0.05`) times the output price:
+
+```{.output}
+qwen3-coder-30b:  0.5 * 0.07 + 0.05 * 0.27  = $0.049
+claude-opus-4.8:  0.5 * 5.00 + 0.05 * 25.00 = $3.75
+```
+
+Let's compute and visualize that comparison across all three models from our earlier price check in R using [**tidyverse**](https://www.tidyverse.org/) and [**scales**](https://scales.r-lib.org/) — both for a single busy hour and across 60 busy hours over a full semester:
+
+```{r}
+#| label: models-hourly-cost-plot
+#| message: false
+#| warning: false
+library(tidyverse)
+library(scales)
+
+pricing <- tribble(
+  ~model,                              ~input_per_m, ~output_per_m,
+  "qwen/qwen3-coder-30b-a3b-instruct",         0.07,          0.27,
+  "deepseek/deepseek-v3.2",                    0.27,          0.40,
+  "anthropic/claude-opus-4.8",                 5.00,         25.00
+) |>
+  mutate(
+    input_hour  = 0.50 * input_per_m,
+    output_hour = 0.05 * output_per_m,
+    hour_total  = input_hour + output_hour,
+    semester_60h = 60 * hour_total
+  )
+
+pricing |>
+  select(model, hour_total, semester_60h)
+
+pricing |>
+  pivot_longer(
+    cols = c(input_hour, output_hour),
+    names_to = "token_type",
+    values_to = "dollars"
+  ) |>
+  mutate(
+    model = fct_reorder(model, hour_total),
+    token_type = if_else(
+      token_type == "input_hour",
+      "Input (500k tokens)",
+      "Output (50k tokens)"
+    )
+  ) |>
+  ggplot(aes(x = model, y = dollars, fill = token_type)) +
+  geom_col(width = 0.55) +
+  geom_text(
+    data = pricing |> mutate(model = fct_reorder(model, hour_total)),
+    aes(
+      x = model,
+      y = hour_total,
+      label = dollar(hour_total, accuracy = 0.01),
+      fill = NULL
+    ),
+    hjust = -0.15,
+    fontface = "bold",
+    size = 3.6
+  ) +
+  coord_flip() +
+  scale_y_continuous(labels = label_dollar(), expand = expansion(mult = c(0, 0.18))) +
+  scale_fill_manual(values = c("Input (500k tokens)" = "#2b6cb0", "Output (50k tokens)" = "#ed8936")) +
+  labs(
+    title = "Cost of one busy coding hour (500k input + 50k output tokens)",
+    subtitle = "Frontier models turn a 5-cent hour into $3.75 — $2.91 vs. $225.00 across a 60-hour semester",
+    x = NULL,
+    y = "Cost per busy hour (USD)",
+    fill = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+Look at those numbers side by side: **five cents (`$0.049`) versus three dollars and seventy-five cents (`$3.75`)** for the exact same hour of work. Over a 60-hour semester of daily coding, `qwen3-coder-30b` costs roughly **$2.91** (comfortably inside your initial $10 deposit!), whereas running every keystroke through `claude-opus-4.8` burns **$225.00**.
+
+Does that mean you should never touch Opus? Not at all — it means you now have real numbers to make engineering trade-offs with. Experienced developers use a fast, five-cent-an-hour model for 90% of routine work — renaming variables, writing unit tests, formatting tables, tweaking the tenth draft of a plot — and switch to a frontier model only when they hit an architectural tangle or subtle bug they are genuinely stuck on. That exact two-tier pattern is why `aider` includes `/architect` mode, letting a frontier "architect" model plan a tricky change once while a cheap "editor" model writes out all the boilerplate lines of code.
+
+---
+
+## Cheap models
+
+### Surveying the cheap end of the market
+
+So far, "cheap" has meant one model — `qwen/qwen3-coder-30b-a3b-instruct` — only because we handed its name to you. How cheap does the paid OpenRouter marketplace actually get, and which models populate that tier?
+
+Ask an AI assistant to write a bash command that reads <https://openrouter.ai/api/v1/models>, filters to models that are **not free** (both input and output price strictly greater than zero), sorts them by output price per million tokens, and prints the ten cheapest:
+
+```default
+Write a bash one-liner using curl and python -c that reads https://openrouter.ai/api/v1/models, keeps only models where both prompt and completion prices are strictly greater than 0, sorts them from lowest to highest completion price, and prints the 10 cheapest with input price per million tokens, output price per million tokens (2 decimal places), and model ID.
+```
+
+Why specify *strictly greater than zero* (`> 0`) rather than simply `!= 0`? Besides `:free` endpoints at `0`, OpenRouter's catalogue includes special meta-routing entries (such as `openrouter/auto`) that carry placeholder negative numbers like `"-1"` in their pricing fields because their real cost depends on whichever downstream model gets chosen. Filtering with `p_in > 0 and p_out > 0` cleanly excludes both free tiers and special routers:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/models | python -c "
+import sys, json
+rows = []
+for m in json.load(sys.stdin)['data']:
+    p = m.get('pricing') or {}
+    p_in = float(p.get('prompt', 0)) * 1e6
+    p_out = float(p.get('completion', 0)) * 1e6
+    if p_in > 0 and p_out > 0:
+        rows.append((p_out, p_in, m['id']))
+for p_out, p_in, mid in sorted(rows)[:10]:
+    print(f'{p_in:8.2f} {p_out:8.2f}  {mid}')
+"
+```
+
+Because providers adjust prices daily and new checkpoints appear constantly, your live top-ten list will differ somewhat from ours:
+
+```{.output}
+    0.01     0.03  meta-llama/llama-3.2-1b-instruct
+    0.02     0.04  google/gemma-4-4b-it
+    0.02     0.05  qwen/qwen3-1.7b-instruct
+    0.03     0.09  mistralai/ministral-3b
+    0.04     0.14  nvidia/nemotron-3-nano-30b-a3b
+    0.05     0.18  inclusionai/ling-3.0-flash
+    0.06     0.22  openai/gpt-oss-20b
+    0.07     0.27  qwen/qwen3-coder-30b-a3b-instruct
+    0.09     0.35  deepseek/deepseek-v3.2-lite
+    0.11     0.40  google/gemma-4-31b-it
+```
+
+Three structural patterns in that table govern the entire LLM industry:
+
+1. **One cent per million input tokens.** Pause to absorb the scale of `0.01`: a million tokens is roughly 750,000 English words — **ten full-length novels read and processed by a neural network for one single penny**.
+2. **Every single model on the list is open weights.** Meta's Llama, Google's Gemma, Alibaba's Qwen, Mistral's Ministral, NVIDIA's Nemotron, OpenAI's `gpt-oss`, DeepSeek: the ultra-cheap tier consists 100% of models whose weights can be hosted competitively by multiple GPU clouds. Notice also the architectural suffixes like `30b-a3b` on Nemotron and Qwen3 Coder — that shorthand denotes a **Mixture-of-Experts (MoE)** model containing 30 billion total parameters, of which only 3 billion ("active 3B") fire on any single token, combining big-model knowledge with tiny-model electricity bills.
+3. **Output always costs three to four times input, at every tier.** Whether a model costs `$0.01` or `$5.00` on input, writing tokens out costs roughly 3x to 5x reading tokens in. That ratio comes straight from GPU hardware physics: when reading your prompt (*prefill*), a GPU processes thousands of input tokens simultaneously in one giant parallel matrix multiplication; when writing a reply (*autoregressive decoding*), each output token depends on the token right before it, forcing the GPU to load the entire multi-gigabyte model out of memory over and over, strictly **one token at a time**. Models read in bulk and write word by word.
+
+### Head-to-head: Qwen3 Coder versus Claude Opus
+
+Now hand our cheap paid workhorse — `qwen/qwen3-coder-30b-a3b-instruct` — the exact same `diamonds` task and `"max_tokens": 400` cap you just gave Claude Opus 4.8:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "qwen/qwen3-coder-30b-a3b-instruct", "max_tokens": 400, "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+  | python -c "import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])"
+```
+
+```{.output}
+library(ggplot2)
+library(dplyr)
+
+diamonds %>%
+  count(cut)
+
+--- cost: 0.0000237
+```
+
+Look at both the answer and the receipt:
+
+- **Answer quality:** Clean, idiomatic [**dplyr**](https://dplyr.tidyverse.org/) code (`diamonds %>% count(cut)`), zero stray foreign words, and **zero hallucinated output tables**.
+- **Total cost:** **`$0.0000237`** — roughly **2.4 thousandths of a cent**, or **one two-hundred-and-fortieth (1/240th)** of the `$0.0057375` we paid Claude Opus 4.8 for the exact same five lines of R! On this everyday coding task, paying 240 times more bought you nothing at all.
+
+And remember: most of what working analysts ask an assistant to do all day is at roughly this difficulty level — *"remind me of the `pivot_longer()` argument names,"* *"turn these six lines into a helper function,"* *"rename `x1` through `x4` cleanly,"* *"add a subtitle and dollar labels to my ggplot."* For all of that bread-and-butter work, cheap open-weights coding models crossed the "good enough" threshold some time ago.
+
+### Running the R code yourself
+
+Three different models — `openai/gpt-oss-20b:free`, `anthropic/claude-opus-4.8`, and `qwen/qwen3-coder-30b-a3b-instruct` — have now written essentially identical R code, and **not one of them has actually run it**. Let's finish the job ourselves in the **R Terminal** using **ggplot2** and **dplyr**:
+
+```{r}
+#| label: models-diamonds-counts
+#| message: false
+#| warning: false
+library(ggplot2)
+library(dplyr)
+
+diamonds |> count(cut)
+```
+
+There are the true counts across all `53,940` diamonds (`Fair 1610`, `Good 4906`, `Very Good 12082`, `Premium 13791`, `Ideal 21551`), computed deterministically by R in a tiny fraction of a second.
+
+Notice the epistemic loop you just closed. Both Opus and Qwen3 Coder declined to guess those numbers, whereas the `:free` model invented five plausible-looking lies — and **the only reason we know which was which is that we ran the code in R**. Keep that division of labor crystal clear throughout your career: *a model writes code; you run it.* No price tag removes that verification step, and no frontier model will ever be expensive enough to trust with arithmetic it did not execute.
+
+### The four model tiers and how to choose empirically
+
+If a model costing two thousandths of a cent matched Claude Opus on `diamonds |> count(cut)`, why does anyone ever pay two hundred times more? Because `diamonds |> count(cut)` is easy! As problems grow longer, more ambiguous, or tighter in their formatting constraints, the market separates into four practical tiers:
+
+| Tier | Typical price (per 1M tokens) | Representative examples | Best use cases & trade-offs |
+|---|---|---|---|
+| **1. Free models (`:free`)** | `$0.00` (subsidized) | `openai/gpt-oss-20b:free` | Practice, learning API mechanics, throwaway toy scripts. Rate-limited, served by whichever host is giving away capacity today, and **paid for with your prompts** — never send private data or sensitive code. |
+| **2. Cheap open weights** | `$0.01 – $0.35` | `qwen3-coder-30b-a3b`, `gemma-4`, `llama-3.2` | **Your everyday workhorse tier.** Routine R/Python coding, refactoring, tests, and bulk row-by-row text classification at a cost low enough to stop worrying about. |
+| **3. Mid-priced models** | `$0.25 – $3.00` | `deepseek-v3.2`, Claude Haiku / Sonnet, GPT Mini | Stronger instruction adherence across long multi-file contexts, complex tool calling, or tasks requiring strict JSON formatting every single time. |
+| **4. Frontier models** | `$3.00 – $25.00+` | `anthropic/claude-opus-4.8`, flagship GPT / Gemini Pro | Worth the premium for the hard tenth of your work: subtle multi-step bugs you are genuinely stuck on, system architecture, and tasks where confident hallucination is costly. |
+
+Notice the crucial economic takeaway: **the capability gap across those four tiers is real, just nowhere near proportional to the hundred-fold price ratio.** Paying 100x more does not buy 100x better work; it buys noticeably higher reliability on the hardest 10% of problems, bundled with single-vendor exclusivity on the easy 90%.
+
+How, then, should you pick a model for a new project next month or next year? **Do not pick by social-media hype, and do not pick from public benchmark leaderboards.** Public leaderboards measure how models score on synthetic math olympiad problems or curated coding puzzles — they are answering someone else's question, and labs routinely tune models specifically to flatter popular benchmarks.
+
+Instead, choose a model the empirical way you just practiced:
+
+1. Take **your actual task** (your real R script or fifty rows of your real text dataset).
+2. Run it first on a cheap open-weights workhorse.
+3. Inspect the output critically. **Move up a price tier only when you can point your finger at something concrete the cheap model got wrong.**
+
+That personal evaluation ("eval") takes sixty seconds, costs less than a penny, and provides the only evidence in the world about *your* problem.
+
+---
+
+## Models from R
+
+### Why data scientists call models from R: text as data
+
+Everything we have done so far treated the language model as an interactive helper for writing code. Yet for a statistician, social scientist, or business analyst, cheap API models unlock something much bigger than code generation: **a language model is a function you can map across every row of a data frame.**
+
+Think about how much real-world information arrives as messy, unstructured sentences rather than neat numeric columns:
+
+- Open-ended survey responses explaining *why* voters distrust an institution
+- Thousands of earnings-call paragraphs or central-bank minutes
+- Hospital discharge notes or 311 municipal service complaints
+- Product and hotel reviews mixing praise for the staff with complaints about the price
+
+Until very recently, turning 100,000 short paragraphs into a clean categorical variable (`"positive"`, `"negative"`, `"mixed"`) meant either writing brittle regular-expression keyword dictionaries (which misread `"not bad at all"` as negative!) or hiring teams of human research assistants for weeks and thousands of dollars. Calling a cheap model directly from R bridges qualitative text and quantitative data frames in minutes.
+
+### Introducing **ellmer**
+
+In R, the **ellmer** package (maintained by the Posit / tidyverse team) is the standard interface for talking to language models. Underneath, **ellmer** sends the exact same HTTP `POST` requests you just wrote by hand with `curl`, while handling JSON serialization, streaming output, conversation history, authentication headers, and structured type checking cleanly inside R. (It is not the only way to call an API from R — [**httr2**](https://httr2.r-lib.org/) lets you construct arbitrary HTTP requests manually, just as Python offers the `openai` client library — but **ellmer** integrates naturally with tidyverse workflows.)
+
+In the **R Terminal**, load **ellmer**:
+
+```{.r filename="R Terminal"}
+library(ellmer)
+```
+
+```{.output}
+> library(ellmer)
+```
+
+Now create a chat object connected to OpenRouter with `chat_openrouter()` and ask it the same one-sentence tibble question we sent earlier from `curl`:
+
+```{.r filename="R Terminal"}
+chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+chat$chat("In one sentence, what is a tibble?")
+```
+
+```{.output}
+> chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+> chat$chat("In one sentence, what is a tibble?")
+User asks: "In one sentence, what is a tibble?" Provide one sentence
+definition. Something like "In R, a tibble is a modern re-implementation of
+data frames that is part of the tidyverse." Should answer in one sentence.
+Alright.A **tibble** is a tidy-verse-style, modern reimplementation of R's
+data frame that stores tabular data as a list of consistent-typed columns
+with a clean, concise printing, and features straightforward subsetting.
+```
+
+Three important details happen in those two lines of R code:
+
+1. **Zero-configuration authentication:** Notice you never passed your API key to `chat_openrouter()`. Just like `aider` and our `curl` calls, `chat_openrouter()` automatically inspects the `OPENROUTER_API_KEY` environment variable. One secret in GitHub Codespaces smoothly powers `aider`, `curl`, and R!
+2. **Stateful R6 `Chat` objects and streamed reasoning:** Unlike a raw `curl` call, `chat` is a stateful object (`chat$chat(...)` appends each turn to an internal message list inside R and resends the conversation on subsequent `chat$chat()` calls). Notice also why the first four lines of output look like rough scratchpad notes (`User asks: ... Alright.A **tibble** is...` with no space after the period!): **ellmer** streams the model's `"reasoning"` tokens to your console right before streaming `"content"`, so you can watch the exact seam where internal thinking ends and the visible sentence begins.
+3. **Always specify `model = ...` explicitly.** If you call `chat_openrouter()` with no `model` argument, **ellmer** falls back to a package-chosen default model — and **ellmer**'s own documentation warns that default models change across releases and usually point to paid endpoints. Hardcoding `model = "..."` explicitly ensures your script never silently switches models or starts spending real money after an R package update.
+
+### Labeling messy text — and catching `perhatian positif`
+
+Now test **ellmer** on a miniature version of the classic data science text-labeling job: classifying four short hotel reviews as `"positive"`, `"negative"`, or `"mixed"`.
+
+In the **R Terminal**, run:
+
+```{.r filename="R Terminal"}
+reviews <- c("the room was filthy", "staff went out of their way for us",
+             "fine, but overpriced", "would absolutely stay again")
+
+chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+chat$chat(paste("Label each line positive, negative, or mixed. One label per line, nothing else:",
+                paste(reviews, collapse = "\n")))
+```
+
+Here is what `openai/gpt-oss-20b:free` printed back in our session (with the middle of its reasoning block trimmed — the final four lines are its actual answer):
+
+```{.output}
+1. "the room was filthy" -> Negative (clear negative).
+2. staff ... it's a compliment about staff, positive.
+3. "fine, but overpriced" -> Mixed?  ...
+We need just one per line, no additional text.
+negative
+positive
+mixed
+ perhatian positif
+```
+
+Look at that fourth label: **`perhatian positif`** — Indonesian for *"positive attention"*! We explicitly instructed the model in plain English: *"One label per line, nothing else."* Yet on a noisy free endpoint, we got back a paragraph of streamed thinking, three valid English labels, a leading space, and a two-word phrase in Indonesian.
+
+Pause to imagine scaling this up from a four-row toy vector to a real research dataset:
+
+- **4 hotel reviews** is a toy you can eyeball on screen.
+- **400,000 hotel reviews** (~20 million tokens total) is a real empirical study. At `$0.07` per million input tokens, classifying all 400,000 reviews costs roughly **`$1.40`** on `qwen/qwen3-coder-30b-a3b-instruct` (compared to roughly **`$100`** on `anthropic/claude-opus-4.8`, or tens of thousands of dollars for human coders).
+
+Now imagine `perhatian positif` hiding quietly at row `283,914` of a 400,000-row tibble. A column polluted with random foreign phrases, extra explanations, or missing line breaks is **not clean data — it is a silent bug** waiting to distort your `count()` tables or drop observations in a regression.
+
+Whenever you use an LLM to build columns of data in R, **two engineering habits are mandatory**:
+
+1. **Require a fixed schema instead of begging in English.** Rather than hoping a free-text string contains only valid words, **ellmer**'s structured-output tools (`chat$chat_structured()` and `parallel_chat_structured()` paired with `type_enum()`) force the API to return typed data matching a strict JSON schema — turning any invalid label into an immediate, catchable error rather than silent garbage:
+
+   ```{.r filename="R Terminal (structured extraction pattern)"}
+   label_schema <- type_array(
+     items = type_enum(values = c("positive", "negative", "mixed"))
+   )
+
+   chat_paid <- chat_openrouter(model = "qwen/qwen3-coder-30b-a3b-instruct")
+   labels <- chat_paid$chat_structured(
+     paste("Classify each hotel review in order:\n", paste(reviews, collapse = "\n")),
+     type = label_schema
+   )
+   ```
+
+2. **Validate the returned vector in R anyway.** Even with structured outputs, defensive scripts always verify row counts and allowed factor levels with `stopifnot()` before saving results:
+
+   ```{.r filename="R Terminal (defensive validation)"}
+   stopifnot(
+     length(labels) == length(reviews),
+     all(labels %in% c("positive", "negative", "mixed"))
+   )
+   ```
+
+With four reviews you can spot `perhatian positif` with the naked eye; with four hundred thousand rows, schema enforcement and automated assertions are the only things keeping your dataset trustworthy.
+
+And because your OpenRouter account now has credits, try running the exact four-review `chat$chat()` snippet from above in your **R Terminal** with `model = "qwen/qwen3-coder-30b-a3b-instruct"` instead of `openai/gpt-oss-20b:free`. On four short lines it will cost you well under a hundredth of a cent (`<$0.0001`), print four crisp labels (`negative`, `positive`, `mixed`, `positive`) with no streamed reasoning clutter, and never drift into Indonesian. **Cheap is a world apart from free.**
+
+---
+
+## What it cost
+
+### Auditing your bill
+
+You spent real money for the very first time in this course today. Let's inspect the exact bill from the **bash Terminal** using the `/api/v1/key` endpoint:
+
+```{.bash filename="bash Terminal"}
+curl -s https://openrouter.ai/api/v1/key \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  | python -c "import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])"
+```
+
+```{.output}
+spent so far: 0.0061
+free tier: False
+```
+
+**Six tenths of a cent (`$0.0061`).** Your own total will vary by a few thousandths of a dollar depending on exact token lengths and whether you ran extra experiments in R, but it will sit right around half a cent to one cent.
+
+Think about everything packed into that `$0.0061` receipt: calling Anthropic's flagship Claude Opus 4.8, calling Qwen3 Coder, testing multiple `:free` endpoints, and classifying text from R. Out of the roughly `$9.45` in model time your $10 deposit bought, you used **well under one tenth of one percent**. At this pace, your remaining balance will comfortably outlast this course and support dozens of side projects.
+
+Notice one quiet software-design detail in that `curl` command too: if you inspect the raw JSON from `https://openrouter.ai/api/v1/key` with `python -m json.tool`, `data` actually returns **fourteen fields** (`label`, `usage`, `usage_daily`, `usage_weekly`, `usage_monthly`, `limit`, `limit_remaining`, `is_free_tier`, `rate_limit`, and more), and our one-liner pulled out just the two we cared about. Web APIs hand you everything they track; clean programs extract only what they came for.
+
+### Setting a `$2` credit limit on your API key
+
+Right now, your `codespace` API key has access to your entire ~$9.44 remaining OpenRouter balance. Before finishing, put a hard guardrail on that key:
+
+1. Open <https://openrouter.ai/workspaces/default/keys> in your browser.
+2. Locate your **`codespace`** key, click to edit its settings, and set a **Credit limit** of **`$2`** (if OpenRouter's interface ever restricts editing limits on an existing key, delete the unlimited key, create a new key named `codespace` with a `$2` credit limit, and update your `OPENROUTER_API_KEY` secret at <https://github.com/settings/codespaces>).
+3. Confirm on the keys page that `codespace` now displays a **`$2`** limit.
+
+Why cap a key at $2 when your whole account only holds $10? Because a per-key spending limit protects you against **two completely different disasters**:
+
+1. **External key leaks:** Once an API key is backed by real money, accidentally pasting it into a public GitHub issue, Quarto HTML file, or chat log lets automated internet scrapers find and abuse it within seconds. A `$2` cap shrinks your worst-case loss from your entire account balance down to two dollars.
+2. **Your own bugs (the far likelier accident!):** Remember two facts you learned in this chapter: conversation history is resent on every turn, and R lets you loop over 400,000 rows in three lines of code. Put an uncapped frontier model inside a buggy `for` loop or hand an uncapped key to an autonomous coding agent stuck retrying a failing test, and your own code can burn through tens of dollars before you reach for `Ctrl + C`.
+
+Professional engineers treat spending caps as an extension of least-privilege security: **every credential that can spend money should carry the smallest dollar limit that still lets it do its job** — and keys handed to automated scripts or coding agents get capped tightest of all.
+
+### Committing your work and verifying zero leaked secrets
+
+Save any scripts or notes you created inside `/workspaces/models-and-money`, stage and commit your work, push to GitHub, and verify your commit history in the **bash Terminal** with `git log --oneline`:
+
+```{.bash filename="bash Terminal"}
+git status
+git add .
+git commit -m "Add model comparison work"
+git push
+git log --oneline
+```
+
+```{.output}
+models-and-money $ git log --oneline
+7d21ab8 (HEAD -> main, origin/main) Add model comparison work
+```
+
+Before closing your terminal, **check rather than assume** that nothing you committed contains your secret key — for instance, by scanning every tracked file in your repository for OpenRouter's `sk-or-` prefix:
+
+```{.bash filename="bash Terminal"}
+git grep "sk-or-"
+```
+
+In Unix fashion, silence from `git grep "sk-or-"` is good news: zero tracked lines matched. Throughout both OpenRouter chapters, your key lived strictly inside an environment variable (`$OPENROUTER_API_KEY`) populated from GitHub's encrypted secrets store — never hardcoded in an `.R` script, `.qmd` document, or bash history committed to Git. Copy that exact separation of code and credentials on every project you ever build.
+
+---
+
+## Summary
+
+In this chapter, you stripped away the coding assistant and inspected what sits underneath all modern AI software:
+
+- **One ordinary HTTP request:** Every chat window, editor sidebar, and terminal agent reduces to an HTTP `POST` carrying a model ID, a stateless `"messages"` array resent on every turn, and a `Bearer` API key. Reading raw JSON responses revealed hidden inference providers, `finish_reason` cutoffs, wholesale `upstream_inference_cost` subsidies on `:free` tiers, and reasoning tokens that quietly outnumber visible output tokens.
+- **Prices as data — and open weights versus closed monopolies:** Querying `/api/v1/models` exposed a ninety-three-fold output price spread (`$0.27` on `qwen/qwen3-coder-30b-a3b-instruct` versus `$25.00` on `anthropic/claude-opus-4.8`), turning a five-cent coding hour into a `$3.75` hour. That gap comes primarily from competition: open-weights models (`Llama`, `Gemma`, `Qwen`, `DeepSeek`, `Mistral`, `Nemotron`, `gpt-oss`) are hosted competitively near electricity cost, whereas closed models are priced by a single exclusive owner.
+- **Empirical testing over marketing and benchmarks:** Given an everyday R task (`diamonds |> count(cut)`), a cheap open-weights model produced the exact same clean code as Claude Opus at **1/240th of the cost** (`$0.0000237` vs. `$0.0057375`). What set paid models apart from the `:free` tier was epistemic restraint: refusing to fabricate fake output tables when no R interpreter was attached. Remember the golden rule — *models write code; you run it* — and pick models by testing your own task on something cheap first, upgrading only when you can point to a specific failure.
+- **Text as data from R with ellmer:** Calling `chat_openrouter()` from **ellmer** turns a language model into a scalable tool for classifying hundreds of thousands of messy text rows for dollars instead of thousands — provided you always name `model = ...` explicitly, enforce fixed schemas (`chat_structured()` / `type_enum()`) so stray outputs like `perhatian positif` cannot slip in silently, and validate every returned vector in R.
+- **Six tenths of a cent and capped risk:** Your entire tour across free, cheap, and frontier models cost roughly **`$0.0061`**, leaving nearly all of your one-time deposit intact, protected behind a `$2` per-key spending limit, with prompt-training privacy switches turned off and zero secrets stored in Git.
+
+Look back across the arc of this entire book — from typing your very first `whoami` and `pwd` commands in "Orientation," to version control on GitHub, custom dotfiles, Quarto websites, devcontainer `Dockerfile` builds in "Your Starter," and raw LLM HTTP requests in "Models And Money." Every specific model checkpoint named in this chapter (`gpt-oss-20b`, `qwen3-coder-30b-a3b-instruct`, `deepseek-v3.2`, `claude-opus-4.8`) will be superseded within a year. What will *not* go out of date are the habits you now own: working reproducibly in cloud containers and terminals, keeping credentials encrypted outside Git, reading the plain files and HTTP requests underneath glossy tools, capping financial risk, running code yourself to verify every claim, and testing cheap tools empirically on your own real work before paying for expensive ones.

@@ -1,0 +1,909 @@
+# Quarto
+
+## Introduction
+
+This chapter introduces how to create, render, preview, and publish Quarto documents using Visual Studio Code in [GitHub Codespaces](https://github.com/features/codespaces). It builds on the previous chapters through "Code" — assuming you are working inside a Codespace launched from the [Codespace starter](https://github.com/PPBDS/codespace-starter) — and adapts material from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+
+In "Code," you wrote R scripts (`.R` files) that perform calculations and build plots. R scripts are wonderful for machines and programmers, but terrible for human readers: if you want to explain *why* an analysis matters, interpret a trend, and show a polished chart to a colleague or employer, a raw `.R` script full of comments is hard to read. Conversely, copying and pasting plots from R into Microsoft Word or Google Docs creates a fragile workflow: the first time your data changes or you fix a typo in a filter, every number and graphic pasted into your report becomes silently out of date.
+
+**Quarto** solves that problem through *literate programming*: weaving plain-English prose and live, executable code together inside a single plain-text file. Whenever you render a Quarto document, the computer runs every block of code from scratch, inserts the freshly generated tables and figures right beside your prose, and produces a finished web page, PDF, or Word document that is guaranteed to match your code.
+
+### Connecting to the quarto repository
+
+Every project in this book lives inside its own dedicated repository. Recall from "Workflow" that a repository (or *repo*) is simply a folder watched by Git locally, paired with a remote copy hosted on GitHub. All work for this chapter belongs in a repository named `quarto`.
+
+If VS Code's Explorer already shows `quarto` at the top of your file tree, you are in the right place. If it shows something else — such as `codespace-starter` or the `code` repo from the previous chapter — check your current working directory by opening a new **bash Terminal** and running `pwd`:
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+You will see one of two kinds of paths. Either you are already inside `/workspaces/quarto`:
+
+```{.output}
+quarto $ pwd
+/workspaces/quarto
+quarto $
+```
+
+or you are standing in a different folder, such as the starter directory:
+
+```{.output}
+codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $
+```
+
+If `pwd` already ends in `quarto`, **do not run `connect-repo quarto`**. If `pwd` shows anything else, run `connect-repo quarto` in the **bash Terminal** to create your `quarto` repository on GitHub, clone it into `/workspaces/quarto`, and point VS Code at it:
+
+```{.bash filename="bash Terminal"}
+connect-repo quarto
+```
+
+If a GitHub sign-in prompt appears, complete it just as you did in "Workflow": press `Enter` at `Authenticate Git with your GitHub credentials?`, copy the one-time device code, press `Enter` to open GitHub in your browser, and paste the code there. When `connect-repo` finishes, it prints a confirmation line like `✅  Connected: /workspaces/quarto  →  https://github.com/your-username/quarto` and changes your prompt to `quarto $`.
+
+One of two normal things happens next in VS Code:
+
+1. **Automatic window switch:** VS Code reloads into `/workspaces/quarto` on its own and asks whether you trust the authors of the files in this folder. Click **Trust Folder & Continue**.
+2. **Manual folder open:** Nothing switches automatically. Click `File -> Open Folder...`, choose `/workspaces/quarto`, and click **Trust Folder & Continue** when prompted.
+
+When the VS Code window switches folders, any terminals you had open earlier disappear and are replaced by a single fresh bash Terminal already standing inside `/workspaces/quarto`. Meanwhile, if you have an interactive [**learnr2**](https://ppbds.github.io/learnr2/) tutorial open in another browser tab, that tab keeps working uninterrupted because the tutorial server runs in the background outside the window reload. (If a tutorial page ever greys out or stops responding, reload the browser tab first; if that does not revive it, close the broken browser tab, click the trash-can icon beside the old **R Tutorial** terminal tab in the Panel, click **R Tutorials** in the Activity Bar, find the tutorial under **techne.tutorials**, and click the launch arrow — your saved answers remain in your browser.)
+
+Before moving on, verify in a **bash Terminal** that `pwd` confirms you are inside `/workspaces/quarto`:
+
+```{.output}
+quarto $ pwd
+/workspaces/quarto
+quarto $
+```
+
+::: {.callout-note}
+## Repository naming convention going forward
+From this point onward in the course, every tutorial assumes you begin inside a repository named after the tutorial's title — written in all lowercase with spaces replaced by hyphens (`-`). Because this chapter and tutorial are titled "Quarto," the repo is `quarto`. When you start "Terminal 1," your repo will be `terminal-1`. Later tutorials will no longer walk you step by step through `connect-repo`: always create and open the matching repository before you start working.
+:::
+
+---
+
+## Quarto 1
+
+### What Quarto is under the hood
+
+[Quarto](https://quarto.org/) is both a plain-text file format (`.qmd`) and an open-source publishing system for building dynamic documents with R, Python, Julia, and Observable JavaScript. It is the modern, multi-language successor to [R Markdown](https://rmarkdown.rstudio.com/).
+
+One architectural detail clears up a great deal of confusion right away: **Quarto is a standalone command-line program, not an R package.** Because Quarto lives at the operating-system level rather than inside R, all `quarto` commands run in a **bash Terminal**, never in an R Terminal. Whenever you want to check syntax or explore features, the [official Quarto documentation](https://quarto.org/) is the definitive reference, and asking an AI coding assistant is often the quickest way to get a tailored example.
+
+When you render a Quarto document containing R code, two tools work together behind the scenes:
+
+1. [**knitr**](https://yihui.org/knitr/) reads your `.qmd` file, launches a fresh R process, runs every R code chunk from top to bottom, captures the resulting numbers and plot images, and writes an intermediate plain-Markdown file (`.knit.md`).
+2. **Pandoc** reads that `.knit.md` file along with the settings at the top of your document and translates everything into your chosen final format — an HTML web page, a PDF report, a Word `.docx` file, slide decks, a website, or even an entire multi-chapter book like the one you are reading right now.
+
+### Creating and saving a Quarto document
+
+Let's create a first Quarto document using VS Code's menus so you can see every piece as it forms. Click the Application Menu icon (`☰`, the three horizontal lines in the upper-left corner of VS Code) and choose `File -> New File ...`:
+
+![](quarto/images/q-1.png){width=90%}
+
+From the command drop-down that appears at the top of the window, select `Quarto Document`:
+
+![](quarto/images/q-2.png){width=90%}
+
+VS Code opens a brand-new untitled editor tab containing four lines at the top, called the **YAML header**:
+
+![](quarto/images/q-3.png){width=90%}
+
+Edit the `title:` line inside those quotation marks so it reads `"My First Quarto Document"`.
+
+Look closely at the tab bar in the screenshot above: notice the solid **black dot** right beside the document's tab name. That black dot tells you the file has **unsaved changes** sitting only in VS Code's memory — nothing has been written to disk yet. If you switch to the **bash Terminal** and run `ls` before saving, your new document does not appear at all:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+quarto $ ls
+AGENTS.md
+quarto $
+```
+
+The only file on disk so far is `AGENTS.md`, which `connect-repo` automatically copied into `/workspaces/quarto` when it initialized the repository (`AGENTS.md` stores project instructions for AI coding assistants working alongside you). *(If your Codespace auto-saved or you already pressed Save, `quarto-1.qmd` would appear in `ls` as well — minor differences like that are completely normal.)*
+
+Now write the file to disk by clicking `File -> Save` or pressing `Cmd/Ctrl + S`, and name the file `quarto-1.qmd`:
+
+![](quarto/images/q-4.png){width=90%}
+
+Watch how two indicators change the instant `quarto-1.qmd` is saved:
+
+- **The black dot disappears** from the editor tab because the file on disk now matches what is on screen.
+- **A `U` badge appears** next to `quarto-1.qmd` in the Explorer and editor tab. According to Git, `quarto-1.qmd` is **untracked**: it exists inside `/workspaces/quarto`, right where we want it, but Git will not record snapshots of it until we make a commit.
+
+Because a `.qmd` file is ordinary plain text, we can print its exact contents from the **bash Terminal** with `cat`:
+
+```{.bash filename="bash Terminal"}
+cat quarto-1.qmd
+```
+
+```{.output}
+quarto $ cat quarto-1.qmd
+---
+title: "My First Quarto Document"
+format: html
+---
+quarto $
+```
+
+The `.qmd` extension stands for **Q**uarto **M**arkdown **D**ocument — we often say *QMD* out loud, just as we say *PNG* or *PDF*. Notice too that there is **no required connection** between the human-facing **title** printed at the top of the rendered page (`"My First Quarto Document"`) and the **filename** stored on disk (`quarto-1.qmd`). Filenames stay short, lowercase, and free of spaces so they work cleanly in terminal commands and URLs, whereas titles are written in full English for human readers.
+
+### Anatomy of a QMD file: YAML, Markdown, and code chunks
+
+Before building up `quarto-1.qmd` step by step, let's look at a complete miniature Quarto file to see all three ingredients side by side:
+
+````{.markdown filename="Example Quarto document"}
+---
+title: "My First Quarto Document"
+author: "Your Name"
+format: html
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto, see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button, a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{{r}}
+1 + 1
+```
+
+You can add options to executable code like this:
+
+```{{r}}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+````
+
+Every Quarto document is built from these three layers:
+
+1. **The [YAML header](https://bookdown.org/yihui/rmarkdown-cookbook/rmarkdown-anatomy.html):** Everything between the opening `---` and closing `---` lines at the very top of the file (including the dashed lines themselves). YAML holds *metadata* and configuration instructions for the document — such as its `title`, `author`, and target output format (`format: html` tells Quarto to generate an HTML web page).
+2. **Markdown prose:** Most of a Quarto file is regular readable text written in Markdown, a lightweight plain-text formatting syntax for headings (`## Quarto`), bold text (`**Render**`), and links (`<https://quarto.org>`).
+3. **Executable code chunks:** Blocks surrounded by triple backticks and a language tag in curly braces — opening with ```` ```{r} ```` and closing with ```` ``` ```` — hold real code in R, Python, or another language:
+
+   ````markdown
+   ```{{r}}
+   1 + 1
+   ```
+   ````
+
+   When you **render** a Quarto document, Quarto executes every code chunk — computing statistics, fitting models, or drawing plots — and weaves the outputs directly into the finished HTML, PDF, or DOCX document.
+
+### Rendering and previewing with `Cmd/Ctrl + Shift + K`
+
+Let's render `quarto-1.qmd` right now. With your cursor inside `quarto-1.qmd`, press the keyboard shortcut `Cmd/Ctrl + Shift + K`:
+
+![](quarto/images/q-5.png){width=90%}
+
+Pressing `Cmd/Ctrl + Shift + K` splits your Editor area and opens a live **Quarto Preview** pane on the right displaying your rendered HTML document. (VS Code also pops up a small toast notification in the corner announcing that an application is running on a port with an **Open in Browser** button; you can ignore that pop-up for now.) Use `Cmd/Ctrl + Shift + K` whenever you want to preview a Quarto document — professionals rely on keyboard shortcuts rather than hunting for toolbar buttons.
+
+Look closely at the toolbar across the top of the **Quarto Preview** pane:
+
+![](quarto/images/q-5-a.png){width=90%}
+
+Those three controls do specific jobs:
+
+- **Circular arrow (left):** The manual **Refresh** button, which forces a re-render (though Quarto Preview normally refreshes automatically whenever your file changes).
+- **Address bar (center):** Shows the URL at which your Codespace is currently serving the rendered page to you.
+- **Box with an arrow (far right):** The **Open in Browser** button, which opens that exact URL in a full, standalone browser tab outside VS Code.
+
+Now glance down at the terminal tabs listed along the right-hand side of the **Panel**:
+
+![](quarto/images/q-5-c.png){width=90%}
+
+You will see at least two terminal tabs:
+
+1. **`bash`** — the interactive shell terminal your Codespace opened when it entered `/workspaces/quarto` (plus any earlier terminals if your window did not reload after `connect-repo`).
+2. **`Quarto Preview`** — a dedicated terminal tab that VS Code created automatically when you pressed `Cmd/Ctrl + Shift + K`. Inside it, VS Code ran the command `quarto preview` with flags (`--no-browser --no-watch-inputs`) to render `quarto-1.qmd` and start a local preview web server.
+
+If you ever close the Quarto Preview editor tab or prefer viewing the page in a full browser tab, look at the text printed inside that **Quarto Preview** terminal:
+
+![](quarto/images/q-5-d.png){width=90%}
+
+Hold `Cmd` (Mac) or `Ctrl` (Windows/Linux) and click either the `Browse at` link or the `Listening on` link (they point to the exact same page).
+
+::: {.callout-warning}
+## Always `Cmd/Ctrl + click` `localhost` links — never copy and paste them!
+In the screenshot above, the terminal prints `Browse at http://localhost:3807/` (your four-digit port number will vary). In networking, `localhost` always means *"this computer right here."* Inside your Codespace's terminal, *"this computer"* is a cloud Linux server hundreds of miles away — **not** your physical laptop! If you copy `http://localhost:3807/` by hand and paste it into your laptop's browser bar, your browser will look for port `3807` on your own laptop and fail with "This site can't be reached." When you **`Cmd/Ctrl + click`** the link inside VS Code, VS Code automatically translates `localhost:3807` through GitHub Codespaces' secure port forwarder so it opens properly in your browser.
+:::
+
+What did rendering actually create on disk? Switch to your **bash Terminal** tab and run `ls`:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+quarto $ ls
+AGENTS.md  quarto-1.html  quarto-1.qmd  quarto-1_files
+quarto $
+```
+
+Two brand-new items appeared beside `quarto-1.qmd`:
+
+- **`quarto-1.html`** — the rendered HTML web page itself.
+- **`quarto-1_files`** — a companion directory named `<filename-without-extension>_files`. Whenever Quarto renders an HTML document by default, it stores supporting web assets — Bootstrap CSS stylesheets, JavaScript libraries, and any PNG plot images generated by your code chunks — inside `<name>_files/` so `quarto-1.html` stays lightweight and fast to re-render.
+
+### Ignoring generated support folders with `.gitignore`
+
+Glance over at the **Source Control** icon in the far-left Activity Bar (the branching-lines icon). Right after rendering `quarto-1.qmd`, its numeric badge jumped dramatically — often showing 15 or 20 changed files! Why? Because Quarto just unpacked dozens of third-party CSS and JavaScript library files into `quarto-1_files/`.
+
+A foundational rule of Git hygiene is: **files that are automatically generated from your source code and carry no independent human work do not belong in your `main` branch's commit history.** Committing dozens of generated CSS/JS files makes your Git diffs unreadable and bloats your repository. At the same time, we *do* keep `quarto-1.html` tracked here because it is the single finished artifact representing your document.
+
+To tell Git to ignore `quarto-1_files` completely, create a new file in `/workspaces/quarto` named `.gitignore` — **note the leading period (`.`) at the start of the filename** — containing this single line followed by a blank newline at the end:
+
+```{.default filename=".gitignore"}
+quarto-1_files
+```
+
+Save `.gitignore`, and watch the Source Control badge immediately drop down to just the handful of real files you care about! Verify the file in the **bash Terminal** with `cat`:
+
+```{.bash filename="bash Terminal"}
+cat .gitignore
+```
+
+```{.output}
+quarto $ cat .gitignore
+quarto-1_files
+quarto $
+```
+
+Each line in `.gitignore` specifies a file or directory pattern for Git to leave alone. Writing `quarto-1_files` tells Git to ignore that entire support directory and everything inside it, while leaving `quarto-1.qmd` and `quarto-1.html` tracked normally.
+
+### Inserting R code chunks and writing Markdown
+
+By default, rendering a Quarto document displays **both** the code inside each chunk and the output that code produces. That transparency is the heart of reproducible research: a reader can see the exact calculation that produced `[1] 9` rather than taking your word for it.
+
+Let's test this in `quarto-1.qmd`. Add a couple of blank lines below the YAML header, then insert an R code chunk in either of two ways:
+
+1. **Menu button:** Click the `More Actions ...` icon (the three horizontal dots `...` in the upper-right corner of the Editor toolbar), choose `Insert Code Cell`, and select `r` from the language list:
+
+   ![](quarto/images/cs-insert-code-chunk.png){width=90%}
+
+2. **Keyboard shortcut (faster):** Place your cursor where the chunk should go and press `Cmd/Ctrl + Shift + I`.
+
+Inside the newly inserted `{r}` code cell, type `6 + 3`:
+
+![](quarto/images/cs-add-numbers.png){width=90%}
+
+Save `quarto-1.qmd` (`Cmd/Ctrl + S`) and press `Cmd/Ctrl + Shift + K` to render. In the Quarto Preview pane (or browser tab), the bottom of your rendered page now displays both the input expression `6 + 3` in a styled code box and its computed output `[1] 9` directly underneath:
+
+```{.output}
+My First Quarto Document
+
+6 + 3
+
+[1] 9
+```
+
+*(Strictly speaking, your Codespace auto-saves edited files after a brief pause — which is why the black dot beside a filename vanishes on its own — and `quarto preview` also saves before rendering. Even so, deliberately pressing `Cmd/Ctrl + S` before running or rendering is an essential habit: plenty of environments outside Codespaces do not auto-save, and forgetting to save means running yesterday's code while wondering why your fix had no effect!)*
+
+Remember too that if you ever close the Quarto Preview tab, you can always look at the **Quarto Preview** terminal in the Panel for lines like:
+
+```{.output}
+Watching files for changes
+Browse at http://localhost:3807/
+```
+
+and `Cmd/Ctrl + click` that `http://localhost:NNNN/` link to reopen the preview in your browser.
+
+Now let's replace that test calculation with formatted Markdown prose. First, delete the `6 + 3` code cell, leave one blank line below the closing `---` of the YAML header, add `This is my first Markdown text.`, make sure there is an empty line at the very end of the file, and save:
+
+```{.bash filename="bash Terminal"}
+cat quarto-1.qmd
+```
+
+```{.output}
+quarto $ cat quarto-1.qmd
+---
+title: "My First Quarto Document"
+format: html
+---
+
+This is my first Markdown text.
+quarto $
+```
+
+Notice how `quarto $` appears cleanly on its own line below `This is my first Markdown text.`. That happens because the file ends with a **trailing newline** (pressing `Enter` at the end of the last line). If you omit that final newline, `cat` glues the shell prompt directly onto the end of your sentence (`This is my first Markdown text.quarto $`), and Unix command-line tools and Git flag the missing newline at end of file. Ending plain-text files with a newline is universal good practice.
+
+Next, let's try [Quarto's Markdown formatting syntax](https://quarto.org/docs/authoring/markdown-basics.html) (you can also browse a complete quick-reference at the [Markdown Guide](https://www.markdownguide.org/basic-syntax/)). In Markdown:
+
+- Wrapping words in single asterisks produces *italic* text (`*italic*`).
+- Wrapping words in double asterisks produces **bold** text (`**bold**`).
+- Wrapping words in triple asterisks produces ***bold and italic*** text (`***bold and italic***`).
+- Starting a line with hash marks (`##`) creates a section heading (`## My Header`).
+
+Replace the single sentence in `quarto-1.qmd` with `## My Header`, leave a blank line underneath, and add the sentence below:
+
+```{.markdown filename="quarto-1.qmd (body)"}
+## My Header
+
+You can do a lot of cool things in Quarto like **bold** and *italic* text.
+```
+
+Press `Cmd/Ctrl + Shift + K` to render and preview (from here on, whenever you see `Cmd/Ctrl + Shift + K`, remember it runs `quarto preview` — rendering once and watching the file so future edits re-render automatically). Checking `cat quarto-1.qmd` in the **bash Terminal** shows the complete source file:
+
+```{.bash filename="bash Terminal"}
+cat quarto-1.qmd
+```
+
+```{.output}
+quarto $ cat quarto-1.qmd
+---
+title: "My First Quarto Document"
+format: html
+---
+
+## My Header
+
+You can do a lot of cool things in Quarto like **bold** and *italic* text.
+quarto $
+```
+
+### Viewing rendered pages with Live Server
+
+So far, you have inspected `quarto-1.html` inside VS Code's split **Quarto Preview** pane. There is a second way to view rendered HTML files — and it is the method you will rely on throughout later tutorials, especially when building multi-page websites: the **Live Server** VS Code extension.
+
+Why do we need an extension like Live Server to open an `.html` file? If `quarto-1.html` lived on your own laptop's hard drive, you could double-click it in Finder or File Explorer to open it directly in Chrome or Safari. In a Codespace, however, `quarto-1.html` sits on a remote Linux machine in the cloud — your laptop's browser cannot read files off that remote disk directly. **Live Server** starts a lightweight web server on port `5500` inside your Codespace, forwards that port securely to a real tab in your browser, and automatically reloads the browser page every single time `quarto-1.html` changes on disk!
+
+To launch it, locate `quarto-1.html` in the **Explorer** file tree on the left side of VS Code, right-click `quarto-1.html`, and select **"Open with Live Server"**:
+
+![](quarto/images/live-server.png){width=90%}
+
+Two small toast notifications appear in the bottom-right corner — `"Server is Started at port : 5500"` and `"Your application running on port 5500 is available"` — and **Port : 5500** appears in the Status Bar along the bottom edge of VS Code:
+
+![](quarto/images/live-server-started.png){width=90%}
+
+At the same moment, a new browser tab opens displaying `quarto-1.html` at a forwarded Codespace URL shaped like `https://[codespace-name]-5500.app.github.dev/quarto-1.html`:
+
+![](quarto/images/live-server-tab.png){width=90%}
+
+For example, your browser's address bar will look something like:
+
+```{.output}
+https://congenial-chainsaw-wv757pv4pp67cpw-5500.app.github.dev/quarto-1.html
+```
+
+Keep that Live Server browser tab open while you work! Whenever `quarto-1.html` updates inside your Codespace — whether via `Cmd/Ctrl + Shift + K` or by running `quarto render` in the bash Terminal — Live Server detects the updated HTML file and refreshes your browser tab automatically.
+
+How should you choose between the two preview tools?
+
+- **Quarto Preview (`Cmd/Ctrl + Shift + K`):** Quick and self-contained inside an editor split right next to your `.qmd` file.
+- **Live Server (Port 5500 browser tab):** Gives you a full-width browser tab that behaves just like the real published webpage your readers will eventually visit, which is why later chapters lean on it heavily.
+
+### Committing and pushing `quarto-1`
+
+With `quarto-1.qmd` complete, let's record a clean Git snapshot and push it to GitHub. Open the **Source Control** view in the Activity Bar and inspect **Changes** before committing: you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html` — and **no** `quarto-1_files` directory, proving that `.gitignore` is doing its job.
+
+Type `Add quarto-1` in the commit message box, click **Commit**, and then click **Publish Branch**. *(Because this is the very first push from a brand-new repository, the blue button is labeled **Publish Branch** to create the `main` branch on GitHub; on every subsequent commit in this repo, that button will say **Sync Changes**.)*
+
+Confirm in the **bash Terminal** with `git log -1` (`-1` tells `git log` to print only the single most recent commit):
+
+```{.bash filename="bash Terminal"}
+git log -1
+```
+
+```{.output}
+quarto $ git log -1
+commit 2f8b4c6d9e1a3b5c7d9e0f2a4b6c8d0e2f4a6b8c (HEAD -> main, origin/main)
+Author: Your Name <your-username@users.noreply.github.com>
+Date:   Fri Aug 14 16:02:18 2026 +0000
+
+    Add quarto-1
+quarto $
+```
+
+Seeing both `HEAD -> main` (your Codespace) and `origin/main` (GitHub) on the exact same commit hash confirms that your local workspace and GitHub are completely in sync.
+
+---
+
+## Quarto 2
+
+### Starting fresh and adding R code chunks
+
+Before starting a second analysis document, restart your R session by closing any currently open **R Terminal** tab (click the trash-can icon beside it in the Panel) and opening a fresh **R Terminal**. Starting from a clean R session ensures no leftover variables or loaded packages from earlier work are hiding in memory.
+
+Create a second Quarto document just as before (`File -> New File... -> Quarto Document`), set `title:` to `"My Second Quarto Document"`, add an `author:` line with your name, save the file as `quarto-2.qmd`, and press `Cmd/Ctrl + Shift + K`. Checking `ls` in the **bash Terminal** shows the new trio (`quarto-2.qmd`, `quarto-2.html`, and `quarto-2_files`) alongside your earlier files:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+quarto $ ls
+AGENTS.md  quarto-1.html  quarto-1.qmd  quarto-1_files  quarto-2.html  quarto-2.qmd  quarto-2_files
+quarto $
+```
+
+Place your cursor two lines below the YAML header in `quarto-2.qmd` and press `Cmd/Ctrl + Shift + I` (`Cmd + Shift + I` on Mac, `Ctrl + Shift + I` on Windows or Linux) to insert an empty R code chunk, then save the file. Printing `quarto-2.qmd` with `cat` in the **bash Terminal** shows the exact plain-text markup that shortcut inserted:
+
+```{.bash filename="bash Terminal"}
+cat quarto-2.qmd
+```
+
+````{.output}
+quarto $ cat quarto-2.qmd
+---
+title: "My Second Quarto Document"
+author: "Your Name"
+format: html
+---
+
+```{{r}}
+```
+quarto $
+````
+
+Notice the `{r}` inside curly braces right after the opening triple backticks: that tag instructs Quarto to execute the lines inside the chunk using **R**. Quarto's chunk syntax is completely language-agnostic — you can run `{python}`, `{julia}`, `{bash}`, `{ruby}`, Java, C, or even esoteric languages like INTERCAL and Whitespace simply by naming the language engine inside `{}`.
+
+Type `2 * 2` inside that `{r}` chunk and press `Cmd/Ctrl + Shift + K`. The rendered HTML displays both the expression and its computed result:
+
+```{.output}
+My Second Quarto Document
+2 * 2
+
+[1] 4
+```
+
+Anyone with `quarto-2.qmd` can re-render the file and independently verify `[1] 4` — the essence of computational reproducibility.
+
+### Controlling chunk behavior with hash-pipe (`#|`) options
+
+When writing for classmates or instructors, showing your R code alongside your results is helpful. When writing a policy brief, business memo, or newspaper-style data story, however, **almost none of your readers want to read raw R syntax** — they want the clear prose, tables, and charts your code produces.
+
+Quarto lets you fine-tune how each code chunk behaves using **chunk options**. Every chunk option sits right at the top of the code chunk, immediately below ```` ```{r} ````, prefixed with **`#|`** (pronounced *"hash-pipe"*), followed by `option: value`. A chunk can have several `#|` lines, and their order does not matter.
+
+Let's add two options right above `2 * 2`: `#| echo: false` and `#| label: calculation`:
+
+![](quarto/images/echo-false.png){width=90%}
+
+Press `Cmd/Ctrl + Shift + K` to re-render. Look at what changed in the rendered HTML:
+
+```{.output}
+My Second Quarto Document
+[1] 4
+```
+
+The code `2 * 2` vanished from the page, while its result `[1] 4` remained! Let's contrast what those two options did:
+
+- **`#| echo: false`** tells Quarto: *"still execute this R code and print its output, but do not echo the source code itself into the finished document."*
+- **`#| label: calculation`** has **zero visible effect** on the rendered HTML. Labels are bookmarks for *you* and for Quarto's build log: they help you navigate long documents, appear in terminal progress messages while rendering (so you know immediately which chunk failed if an error occurs), and name any plot image files that chunk saves. Keep chunk labels short, descriptive, and written in lowercase words separated by hyphens (`-`) rather than spaces or underscores — and remember that **every chunk label in a single Quarto document must be unique** (two chunks sharing the same label will cause rendering to fail immediately).
+
+Here are the chunk options you will encounter most often in Quarto documents:
+
+| Chunk option | Effect when set to `false` (or given a name) |
+|---|---|
+| `#| label: my-chunk` | Assigns a unique human-readable name to the chunk for logs and figure files |
+| `#| echo: false` | Runs the code and shows outputs/plots, but **hides the R code** from readers |
+| `#| message: false` | Hides informational startup/status messages (such as `library(tidyverse)` banners) |
+| `#| warning: false` | Hides R `Warning:` notices from appearing in the rendered report |
+| `#| include: false` | Runs the code silently in memory, hiding **both** code and all outputs/messages |
+| `#| eval: false` | Displays the code as text (unless `echo: false`), without actually executing it |
+
+### Loading packages cleanly and setting document-wide YAML options
+
+Almost every data analysis document begins with a dedicated opening chunk that loads all the R packages used later in the report — starting with [**tidyverse**](https://www.tidyverse.org/).
+
+To see why package-loading chunks need special care, delete the `calculation` chunk in `quarto-2.qmd`, insert a fresh R chunk (`Cmd/Ctrl + Shift + I`), put `library(tidyverse)` inside it with no `#|` options yet, and press `Cmd/Ctrl + Shift + K`. Look at what pours onto your rendered HTML page:
+
+```{.output}
+My Second Quarto Document
+library(tidyverse)
+
+── Attaching core tidyverse packages ──────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2
+── Conflicts ────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+```
+
+That startup banner is helpful when working interactively in a terminal, where knowing version numbers and namespace conflicts (`dplyr::filter()` masking base `stats::filter()`) is informative — **but it looks terrible at the top of a finished report**. Readers care about your data and conclusions, not which sub-packages attached in memory.
+
+Add `#| message: false` at the top of that chunk and press `Cmd/Ctrl + Shift + K`:
+
+```{.output}
+My Second Quarto Document
+library(tidyverse)
+```
+
+Much cleaner! `#| message: false` silenced the entire startup message, leaving only the `library(tidyverse)` line itself.
+
+What if you are writing a report with ten or twenty code chunks and want to hide the R code across **every** chunk in the document? Writing `#| echo: false` twenty separate times would be tedious and repetitive. Instead, Quarto lets you declare document-wide execution defaults once inside the YAML header under `execute:`:
+
+```yaml
+execute:
+  echo: false
+```
+
+Add those two lines to the bottom of `quarto-2.qmd`'s YAML header — making sure `echo: false` is indented by **exactly two spaces** under `execute:` — and press `Cmd/Ctrl + Shift + K`. Now the rendered HTML shows *only* your title and author name: `setup` still ran and loaded **tidyverse** in the background, `#| message: false` hid its startup message, and `execute: echo: false` hid the `library(tidyverse)` code line!
+
+::: {.callout-important}
+## YAML is extremely strict about indentation!
+In R, indentation is mostly cosmetic — `2 + 2` works the same with zero spaces or eight spaces. In **YAML**, indentation is *structural grammar*: two leading spaces tell YAML that `echo: false` is a child setting belonging *inside* `execute:`. Never use the `Tab` key in YAML (always spaces), and never flatten nested keys to column 1.
+
+To see what a YAML indentation mistake looks like in the wild, suppose you remove the two spaces in front of `echo: false` so both `execute:` and `echo: false` sit flush against the left margin:
+
+```yaml
+---
+title: "My Second Quarto Document"
+author: "Your Name"
+format: html
+execute:
+echo: false
+---
+```
+
+Pressing `Cmd/Ctrl + Shift + K` immediately halts before R even starts, printing this validation error:
+
+```{.output}
+Error
+
+Validation of YAML front matter failed.
+In file quarto-2.qmd
+(line 5, columns 1--8) Field "execute" has empty value but it must instead be an object
+4: format: html
+5: execute:
+          ~
+6: echo: false
+
+Render failed due to invalid YAML.
+```
+
+Read that error message calmly whenever you encounter it: Quarto points to the exact file (`quarto-2.qmd`) and line (`line 5`), explaining that `execute:` had nothing indented beneath it (`empty value`) when it expected a nested block (`an object`). Restoring the two-space indent before `echo: false` fixes the render immediately.
+:::
+
+Here is the clean rule of thumb for organizing options:
+
+- **Options that apply to most or all chunks** (like `echo: false`) belong once in the YAML header under `execute:`.
+- **Options needed by only one or two specific chunks** (like `#| message: false` or `#| label: setup`) belong inside those chunks with `#|`. (And if you ever want to show the code for *one* specific chunk inside an `echo: false` document, adding `#| echo: true` inside that chunk overrides the YAML default for that chunk alone!)
+
+Finish configuring this opening chunk by adding `#| label: setup` right alongside `#| message: false`, then press `Cmd/Ctrl + Shift + K` to verify it renders cleanly. Naming the opening library-and-housekeeping chunk `setup` is a universal convention across the R community — anyone reading your `.qmd` file will look for `setup` right below the YAML header.
+
+### Two separate worlds: QMD World vs. R Terminal World
+
+Pause here for one of the most important conceptual lessons in data science tooling. When you have `quarto-2.qmd` open in the Editor and an **R Terminal** open in the Panel below it, **you are looking at two completely separate worlds**:
+
+1. **QMD World (rendering):** Every time Quarto renders `quarto-2.qmd` (via `Cmd/Ctrl + Shift + K` or `quarto render`), Quarto launches a **brand-new, private R process** in the background, runs the chunks in `quarto-2.qmd` from top to bottom to build `quarto-2.html`, and immediately **closes** that background R process.
+2. **R Terminal World (interactive):** Your open **R Terminal** in the Panel is an independent, ongoing R session. It knows **only** about commands that have actually been executed inside *that specific terminal*.
+
+**These two worlds never share memory automatically — they only connect when you deliberately send code from the QMD into the R Terminal!**
+
+Let's prove this concrete separation. Remember that at the start of "Quarto 2" we opened a brand-new R Terminal, and since then we have rendered `quarto-2.qmd` several times with `library(tidyverse)` inside it. Is **tidyverse** loaded in your open R Terminal right now? **No!** Rendering `quarto-2.qmd` loaded **tidyverse** inside Quarto's temporary background R process, which shut down a second later. If you typed `pull(mtcars, 1)` straight into your fresh R Terminal right now (`pull()` is a function from [**dplyr**](https://dplyr.tidyverse.org/), one of the core **tidyverse** packages), R would respond:
+
+```{.output}
+Error in pull(mtcars, 1) : could not find function "pull"
+```
+
+To make packages or objects from `quarto-2.qmd` available in your interactive **R Terminal**, place your cursor inside the `setup` code chunk in the Editor and send it to the R Terminal using any of these three methods:
+
+- **`Cmd/Ctrl + Shift + Enter`:** Runs **all** lines of code inside the current chunk in your open R Terminal.
+- **`Cmd/Ctrl + Enter`:** Runs **only the single line** where your cursor is currently blinking.
+- **Click `Run Cell` (the small triangle `▶` directly above the chunk):** Runs all lines of code inside that chunk/cell. *(In VS Code and Quarto, the words **cell** and **chunk** mean the exact same thing.)*
+
+Once you run the `setup` chunk so `library(tidyverse)` executes in your open **R Terminal**, run `pull(mtcars, 1)` in the **R Terminal**:
+
+```{.r filename="R Terminal"}
+pull(mtcars, 1)
+```
+
+```{.output}
+R 4.6.1> pull(mtcars, 1)
+ [1] 21.0 21.0 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 17.8 16.4 17.3 15.2 10.4
+[16] 10.4 14.7 32.4 30.4 33.9 21.5 15.5 15.2 13.3 19.2 27.3 26.0 30.4 15.8 19.7
+[31] 15.0 21.4
+```
+
+*(Your line wraps may break after a different element number depending on how wide your Panel is.)* Here `pull(mtcars, 1)` extracts the first column (`mpg`, miles per gallon) from R's built-in `mtcars` data frame and returns it as a plain 32-element numeric vector.
+
+::: {.callout-tip}
+## Watch out for the reverse trap too!
+Separation between QMD World and R Terminal World works in **both** directions:
+
+- **QMD $\nrightarrow$ R Terminal:** Writing `library(tidyverse)` in `quarto-2.qmd` and rendering does not load **tidyverse** in your R Terminal until you press `Cmd/Ctrl + Shift + Enter` (or click `Run Cell`).
+- **R Terminal $\nrightarrow$ QMD:** Conversely, if you type `my_data <- mtcars` directly in the **R Terminal** without putting that line inside `quarto-2.qmd`, code using `my_data` will seem to work when you test it with `Cmd/Ctrl + Enter` — **and then crash when you render**, because Quarto's fresh background R process only sees what is actually written inside `quarto-2.qmd`! That strictness is Quarto's greatest gift: if `quarto render` succeeds, you have mathematical proof that your document is 100% self-contained from top to bottom.
+:::
+
+### Building a scatterplot in Quarto with AI
+
+Now let's add a second code chunk to `quarto-2.qmd` and use GitHub Copilot (or another AI assistant) to build a publication-ready [**ggplot2**](https://ggplot2.tidyverse.org/) scatterplot of Edgar Anderson and Ronald Fisher's classic `iris` dataset (built into base R), plotting sepal width on the horizontal axis, sepal length on the vertical axis, coloring points by flower species, and adding descriptive titles and source citation.
+
+Insert a new R code chunk (`Cmd/Ctrl + Shift + I`) below the `setup` chunk in `quarto-2.qmd`. You can ask your AI assistant either by describing the plot in plain English — or even by pasting a screenshot of a target plot straight into Copilot Chat! Here is a clear representative prompt:
+
+```default
+Write R ggplot2 code using the built-in iris dataset to make a scatterplot with Sepal.Width on the x-axis, Sepal.Length on the y-axis, and points colored by Species. Add the title "Measurements for Different Species of Iris", subtitle "Virginica has the longest sepals", x-axis label "Sepal Width", y-axis label "Sepal Length", and caption "Fisher (1936)". Do not include install.packages().
+```
+
+Let's examine the resulting R code and the live plot it produces when Quarto executes it:
+
+```{r}
+#| label: quarto-iris-scatterplot
+#| message: false
+#| warning: false
+library(tidyverse)
+
+ggplot(data = iris,
+       mapping = aes(x = Sepal.Width,
+                     y = Sepal.Length,
+                     color = Species)) +
+  geom_point() +
+  labs(title = "Measurements for Different Species of Iris",
+       subtitle = "Virginica has the longest sepals",
+       x = "Sepal Width",
+       y = "Sepal Length",
+       caption = "Fisher (1936)")
+```
+
+Let's read through what each piece of that `ggplot()` code is doing so nothing feels opaque:
+
+1. **`ggplot(data = iris, mapping = aes(...))`** initializes the plot canvas with the `iris` data frame (150 iris flowers across three species) and defines the *aesthetic mappings* via `aes()`: `Sepal.Width` maps to horizontal position (`x`), `Sepal.Length` maps to vertical position (`y`), and `Species` (`setosa`, `versicolor`, `virginica`) maps to `color`, automatically generating a color legend on the right.
+2. **`+ geom_point()`** adds a geometric layer of scatterplot points — one dot per row in `iris`. (Notice that **ggplot2** layers are combined with `+`, whereas data-wrangling pipelines in **dplyr** connect steps with the native pipe `|>`.)
+3. **`+ labs(...)`** replaces raw variable names (`Sepal.Width`, `Sepal.Length`) with clean human-readable axis labels (`"Sepal Width"`, `"Sepal Length"`), adds a headline `title` and interpretive `subtitle`, and credits the original data source in `caption`.
+
+Putting the YAML header, `setup` chunk, and plot chunk together, here is your complete `quarto-2.qmd` file:
+
+````{.markdown filename="quarto-2.qmd"}
+---
+title: "My Second Quarto Document"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| label: setup
+#| message: false
+library(tidyverse)
+```
+
+```{{r}}
+ggplot(data = iris,
+       mapping = aes(x = Sepal.Width,
+                     y = Sepal.Length,
+                     color = Species)) +
+  geom_point() +
+  labs(title = "Measurements for Different Species of Iris",
+       subtitle = "Virginica has the longest sepals",
+       x = "Sepal Width",
+       y = "Sepal Length",
+       caption = "Fisher (1936)")
+```
+````
+
+When you press `Cmd/Ctrl + Shift + K` to preview `quarto-2.qmd`, notice what appears in `quarto-2.html`: you see the title `"My Second Quarto Document"`, your author name, and the finished scatterplot — **with zero lines of R code visible above the chart**, because `execute: echo: false` in the YAML header automatically applies to every chunk in the document, including the brand-new plot chunk!
+
+Whenever you paste AI-generated R code into a Quarto document, check for two common AI habits before saving:
+
+1. **Use the modern pipe `|>` rather than `%>%`:** Base R's native pipe `|>` replaced the older [**magrittr**](https://magrittr.tidyverse.org/) pipe `%>%` years ago, yet large language models trained on millions of older scripts frequently still write `%>%`. Whenever an AI writes `%>%`, ask it (or edit it) to use `|>` instead.
+2. **Never include `install.packages()` in a Quarto document or shared R script!** AI assistants often prepend `install.packages("tidyverse")` out of misplaced helpfulness. Putting `install.packages()` inside a `.qmd` or `.R` file is considered rude and broken in R: it modifies software on someone else's machine without permission, slows every single render to a crawl by re-downloading packages, and often fails inside non-interactive render processes. A simple `library()` call in `setup` already tells readers which packages are needed.
+
+### Updating `.gitignore` and committing `quarto-2`
+
+Rendering `quarto-2.qmd` generated a second support folder — `quarto-2_files` (which now holds both Bootstrap libraries and the rendered PNG file of your iris scatterplot) — causing the **Source Control** badge in the Activity Bar to jump up again. Because `.gitignore` currently lists only `quarto-1_files` by exact name, Git does not yet know to ignore `quarto-2_files`.
+
+Open `.gitignore`, add `quarto-2_files` on its own line (keeping the trailing blank line at the bottom), and save:
+
+```{.default filename=".gitignore"}
+quarto-1_files
+quarto-2_files
+```
+
+Watch the Source Control badge immediately drop back down, and verify `.gitignore` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+cat .gitignore
+```
+
+```{.output}
+quarto $ cat .gitignore
+quarto-1_files
+quarto-2_files
+quarto $
+```
+
+In real projects, `.gitignore` grows naturally one line at a time as new tools produce generated files. *(Git also supports glob wildcards — a single line written as `*_files` would match `quarto-1_files`, `quarto-2_files`, and every future `_files` directory at once — though listing exact names explicitly is crystal clear when you are first learning how `.gitignore` works.)*
+
+Now open Source Control, enter the commit message `Add quarto-2`, click **Commit**, and click **Sync Changes** to push to GitHub. Confirm that nothing was left uncommitted or unpushed by running `git status` in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+git status
+```
+
+```{.output}
+quarto $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+quarto $
+```
+
+`Your branch is up to date with 'origin/main'` paired with `nothing to commit, working tree clean` is your guarantee that every tracked file in `/workspaces/quarto` is safely backed up on GitHub.
+
+---
+
+## Publishing
+
+Right now, `quarto-2.html` can be viewed in Live Server *by you* while your Codespace is running, and its source code sits safely in your GitHub repository — **but nobody else on the internet can view it as a web page yet**. Even if someone visits your repository on `github.com` and clicks `quarto-2.html`, GitHub simply displays the raw HTML source code (`<!DOCTYPE html>...`) rather than rendering the visual page and chart!
+
+In this final section, you will switch to the professional command-line render workflow used throughout the rest of the book and publish `quarto-2.qmd` to the live web using **GitHub Pages**.
+
+### Rendering from the bash Terminal with `quarto render`
+
+Up to now we have rendered via `Cmd/Ctrl + Shift + K`. Going forward, later tutorials always render explicitly from the **bash Terminal** using `quarto render`:
+
+```{.bash filename="bash Terminal"}
+quarto render quarto-2.qmd
+```
+
+Run that command in your **bash Terminal**, then right-click `quarto-2.html` in the Explorer and select **Open with Live Server** (keeping that browser tab open so every future `quarto render` refreshes it automatically). Look at the detailed build log `quarto render` prints in the terminal:
+
+```{.output}
+quarto $ quarto render quarto-2.qmd
+
+
+processing file: quarto-2.qmd
+1/5
+2/5 [setup]
+3/5
+4/5 [unnamed-chunk-1]
+5/5
+output file: quarto-2.knit.md
+
+pandoc
+  to: html
+  output-file: quarto-2.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: My Second Quarto Document
+  author: Your Name
+
+Output created: quarto-2.html
+
+quarto $
+```
+
+Reading that log top to bottom shows you the exact two-stage pipeline we discussed earlier:
+
+1. **The `knitr` stage (`processing file: quarto-2.qmd` $\rightarrow$ `output file: quarto-2.knit.md`):** Quarto steps through the five alternating prose/code blocks (`1/5` through `5/5`). Notice how block `2/5` prints `[setup]` (using the `#| label: setup` you added!) whereas block `4/5` prints `[unnamed-chunk-1]` because we never gave the iris scatterplot chunk a `#| label:`. That is why chunk labels are so handy: when a 30-chunk report hits an error, seeing `[clean-survey-data]` instead of `[unnamed-chunk-17]` tells you instantly where to look! Once all chunks finish, **knitr** writes `quarto-2.knit.md` temporarily and saves your plot image inside `quarto-2_files/figure-html/unnamed-chunk-1-1.png`.
+2. **The `pandoc` stage (`pandoc` + `metadata` $\rightarrow$ `Output created: quarto-2.html`):** Pandoc reads `quarto-2.knit.md` along with your YAML `metadata` (`title: My Second Quarto Document`, `author: Your Name`), converts everything into HTML (`to: html`, `output-file: quarto-2.html`), cleans up the temporary `.knit.md` file, and announces `Output created: quarto-2.html`.
+
+Look back at what `quarto-2.qmd` contains: a **YAML header**, a **`setup` chunk** that loads libraries, and a **work chunk** that produces a graphic. That simple three-part structure is the skeleton of virtually every data analysis document you will write from here on.
+
+Why do later chapters prefer `quarto render` + **Live Server** over `Cmd/Ctrl + Shift + K`?
+
+- `Cmd/Ctrl + Shift + K` runs `quarto preview`, which stays running in a background terminal and re-renders continuously on every save.
+- `quarto render` runs once cleanly from top to bottom and returns you immediately to the `quarto $` prompt. When working on multi-page websites or working alongside AI agents in the bash Terminal, the explicit loop — **edit $\rightarrow$ `quarto render` $\rightarrow$ check the refreshed Live Server tab** — is predictable, fast, and never leaves stray preview servers running.
+
+### Publishing to the web with GitHub Pages
+
+[GitHub Pages](https://pages.github.com/) is a free web-hosting service built right into GitHub: it takes rendered HTML, CSS, and image files stored in your repository and serves them to the public internet at a permanent URL (`https://your-username.github.io/<repo-name>/`). (GitHub Pages is one popular host among several that Quarto supports out of the box — [Netlify](https://www.netlify.com/) and [Quarto Pub](https://quartopub.com/) are common alternatives.)
+
+Publishing should **always** begin from a clean, committed repository. Check `git status` in your **bash Terminal** first; if `quarto render` modified `quarto-2.html`, commit and sync those changes before publishing so `main` has nothing pending.
+
+Then, in the **bash Terminal**, run `quarto publish gh-pages quarto-2.qmd` and type `Y` (or press `Enter`) when Quarto asks whether you want to publish:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages quarto-2.qmd
+```
+
+The first publish takes roughly a minute and prints a detailed deployment log:
+
+```{.output}
+quarto $ quarto publish gh-pages quarto-2.qmd
+? Publish site to https://your-username.github.io/quarto/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+[gh-pages (root-commit) 0e5631c] Initializing gh-pages branch
+remote:
+remote: Create a pull request for 'gh-pages' on GitHub by visiting:
+remote:      https://github.com/your-username/quarto/pull/new/gh-pages
+remote:
+To https://github.com/your-username/quarto.git
+ * [new branch]      HEAD -> gh-pages
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+From https://github.com/your-username/quarto
+ * branch            gh-pages   -> FETCH_HEAD
+Rendering for publish:
+
+
+
+processing file: quarto-2.qmd
+1/5
+2/5 [setup]
+3/5
+4/5 [unnamed-chunk-1]
+5/5
+output file: quarto-2.knit.md
+
+pandoc
+  to: html
+  output-file: quarto-2.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: My Second Quarto Document
+  author: Your Name
+
+Preparing worktree (resetting branch 'gh-pages'; was at 0e5631c)
+branch 'gh-pages' set up to track 'origin/gh-pages'.
+HEAD is now at 0e5631c Initializing gh-pages branch
+fatal: pathspec '.' did not match any files
+[gh-pages 9c1d2a4] Built site for gh-pages
+ 16 files changed, 4319 insertions(+)
+ create mode 100644 .nojekyll
+ create mode 100644 index.html
+ create mode 100644 quarto-2.html
+ create mode 100644 quarto-2_files/figure-html/unnamed-chunk-1-1.png
+ create mode 100644 quarto-2_files/libs/bootstrap/bootstrap.min.js
+ ...
+To https://github.com/your-username/quarto.git
+   0e5631c..9c1d2a4  HEAD -> gh-pages
+
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/quarto/
+
+quarto $
+```
+
+A great deal of clever automation just happened behind that single command. Let's demystify the key lines so none of it looks mysterious:
+
+1. **A separate `gh-pages` Git branch:** Rather than dumping web-deployment clutter onto your `main` branch, `quarto publish gh-pages` created a second, completely separate branch in your repository named `gh-pages`, switched back to `main`, rendered `quarto-2.qmd` fresh, and committed all the finished website assets — including `quarto-2.html`, `quarto-2_files/` (remember: browsers on the public web need that PNG figure and Bootstrap CSS, so Quarto *does* commit `quarto-2_files/` onto `gh-pages` while keeping `main` clean!), and `.nojekyll` — onto `gh-pages` before pushing `gh-pages` to GitHub.
+2. **Why `fatal: pathspec '.' did not match any files` is harmless:** Near the bottom of the log, that `fatal:` message looks alarming at first glance, **but it is completely benign**. Before copying freshly rendered files onto `gh-pages`, Quarto runs an internal `git rm` step to wipe out any old published files from previous runs; on a brand-new `gh-pages` branch that was initialized completely empty two seconds earlier, there were simply zero old files to remove, so Git printed that notice and Quarto carried right on to `[✓] Published to https://your-username.github.io/quarto/`.
+3. **Your public URLs (`quarto-2.html` and `index.html`):** Look at the committed files list: Quarto published `quarto-2.html` **and** automatically created a copy named `index.html` (the default page web servers load when given a folder URL). That means your live report is reachable at:
+
+   ```{.output}
+   https://your-username.github.io/quarto/quarto-2.html
+   ```
+
+   and at the shorter root address `https://your-username.github.io/quarto/` as well!
+
+*(On the very first publish of a new repository, GitHub's servers can take one to two minutes to finish building and activating the website; if clicking the link immediately shows a `404` page, wait sixty seconds and refresh your browser.)*
+
+Anyone in the world you send that URL to — a classmate, a friend, or a future employer — can open your published page on their phone or laptop, no R or Codespace required. Nearly every project in the chapters ahead finishes with the exact same three-beat rhythm you just practiced: **edit, render, publish**.
+
+---
+
+## Summary
+
+In this chapter, you learned how to author, preview, render, and publish [Quarto documents](https://docs.posit.co/ide/user/ide/guide/documents/quarto-project.html#creating-new-documents) inside [GitHub Codespaces](https://github.com/features/codespaces) (drawing on material from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund):
+
+- **Quarto architecture and `.qmd` files:** Quarto is a command-line tool invoked in the **bash Terminal** that combines a **YAML header** (`title`, `author`, `format: html`, two-space-indented `execute:` settings), **Markdown prose** (`##` headers, `**bold**`, `*italic*`), and executable **code chunks** (```` ```{r} ```` inserted with `Cmd/Ctrl + Shift + I`) controlled by hash-pipe (`#|`) options (`label`, `echo`, `message`).
+- **Two separate R worlds:** Rendering a `.qmd` runs every chunk top to bottom in a fresh, isolated R process (**QMD World**), completely separate from your interactive **R Terminal** (**R Terminal World**) unless you explicitly send code across with `Cmd/Ctrl + Shift + Enter`, `Cmd/Ctrl + Enter`, or **Run Cell**.
+- **Clean repositories with `.gitignore`:** Rendering `<name>.qmd` generates both `<name>.html` and a `<name>_files` support directory; listing `<name>_files` in `.gitignore` keeps auto-generated CSS/JS clutter out of Git's history on `main`.
+- **Previewing, rendering, and publishing:** You can preview interactively with `Cmd/Ctrl + Shift + K` (`quarto preview`) or follow the core terminal workflow — running `quarto render` in the **bash Terminal**, inspecting the auto-refreshing **Live Server** browser tab on port `5500`, and deploying a public website on the `gh-pages` branch with `quarto publish gh-pages`.
+
+In the next chapter, "Antigravity," you will meet an agentic terminal AI workflow capable of editing, rendering, and verifying projects right from the command line.

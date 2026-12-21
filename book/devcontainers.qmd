@@ -1,0 +1,695 @@
+# Devcontainers
+
+## Introduction
+
+Every time you have opened a GitHub Codespace in this course, a complete data science workstation has been waiting for you: Ubuntu Linux, R, Python, Quarto, Git, `gh`, VS Code extensions for R and Quarto, custom plot rendering, auto-save, and terminal shortcuts — all pre-installed and tested together before your first prompt appeared. None of that happened by accident, and none of it is GitHub's default setup. Behind the scenes sits a single plain-text configuration file named `devcontainer.json` that tells GitHub Codespaces *how to construct the computer itself*.
+
+This chapter opens the hood on **devcontainers** — portable configuration files that define how a cloud Codespace (or a local container on your own laptop) is built and customized. First, we will trace where the configuration of your current Codespace actually lives on disk. Next, we will spin up a second Codespace from GitHub's official **Jupyter Notebook** template to dissect a Python data science `devcontainer.json` side by side with our R setup — inspecting its starting container image, VS Code extensions, package installation hooks, Git settings, and repository publishing workflow. Finally, we will open a completely **Blank** Codespace with zero configuration, build a minimal R `devcontainer.json` from scratch (comparing an AI-generated draft against a clean 12-line version), rebuild the container live, and watch a bare Linux machine transform into a ready-to-use R environment.
+
+### Why "it works on my machine" breaks — and how containers fix it
+
+Anyone who has ever collaborated on a data science project eventually hits the classic failure mode known across software engineering as *"it works on my machine."* Your script runs cleanly on your laptop, yet when a classmate or colleague clones your GitHub repository, it crashes immediately: they have R 4.2 instead of R 4.6, macOS instead of Linux, a missing C++ system library needed by an R package, or a different version of Quarto. Even when a `README.md` lists twenty manual installation steps, operating systems drift over time and human instructions go stale.
+
+Modern cloud computing solves this problem by capturing **infrastructure as code** across two layers:
+
+1. **Virtual machines (VMs):** When you launch a GitHub Codespace, GitHub provisions a dedicated Linux virtual machine in the cloud — a slice of server hardware with its own CPU cores, memory (RAM), and persistent solid-state storage.
+2. **Linux containers and images:** Rather than installing R or Python onto that virtual machine by hand, Docker starts a **container** inside the VM from a pre-built **container image**. Think of an *image* as a frozen, read-only snapshot of an entire filesystem (operating system files, programming languages, system libraries, and command-line utilities stacked in reusable layers), and a *container* as a live, running instance booted from that snapshot.
+
+How does GitHub know *which* container image to pull, *which* VS Code extensions to install inside it, and *which* startup commands to run? It reads `.devcontainer/devcontainer.json` — an open industry standard called the [Development Containers specification](https://containers.dev/). Because `devcontainer.json` is an ordinary JSON text file tracked by Git, your computing environment travels inside the repository right alongside your analysis scripts. Anyone who opens a Codespace from that repository tomorrow — or two years from now — gets an identical workstation.
+
+### Setting up your `devcontainers` repository and inspecting its URLs
+
+To follow along with the exercises in the companion tutorial, start inside your usual `PPBDS/codespace-starter` Codespace and create a new GitHub repository named `devcontainers`. Because you configured automatic authentication in the "Dotfiles" chapter, you can create, clone, and open it from the **bash Terminal** with `gh`:
+
+```{.bash filename="bash Terminal"}
+gh repo create devcontainers --public --clone
+code devcontainers
+```
+
+*(If you have not yet completed "Dotfiles," running `connect-repo devcontainers` in the **bash Terminal** performs the exact same setup.)* Once the workspace reloads in `/workspaces/devcontainers`, your repository lives on GitHub at a URL matching your username:
+
+```{.output}
+https://github.com/ppbds-student/devcontainers
+```
+
+Now glance at the address bar of your web browser, where your Codespace itself is open. You will see a completely different URL ending in `.github.dev`:
+
+```{.output}
+https://congenial-chainsaw-wv757pv4pp67cpw.github.dev/
+```
+
+Understanding the difference between those two URLs clarifies how GitHub separates **your code** from **your cloud computer**:
+
+- **`https://github.com/<you>/devcontainers`** is the permanent home of your **Git repository** — the files and commit history stored on GitHub.
+- **`https://<random-name>.github.dev/`** is the unique network address of **your specific Codespace** — the remote Linux virtual machine GitHub provisioned for you in the cloud (named with a playful random adjective-noun pair like `congenial-chainsaw` plus a unique identifier).
+
+Recall how [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter) includes a `.devcontainer/devcontainer.json` file instructing GitHub exactly what software, extensions, and editor settings to install in any new Codespace. If two students both launch a Codespace from `PPBDS/codespace-starter`, they will receive **two different `.github.dev` URLs** (because each student gets their own isolated cloud machine), yet both machines will contain the **exact same software environment** defined by `devcontainer.json`.
+
+### Where is the devcontainer that built *this* machine?
+
+Let's check whether your new `devcontainers` repository contains a `.devcontainer` folder of its own. In the **bash Terminal**, print your current working directory with `pwd` and list all files — including hidden dot-entries — with `ls -a`:
+
+```{.bash filename="bash Terminal"}
+pwd
+ls -a
+```
+
+```{.output}
+devcontainers $ pwd
+/workspaces/devcontainers
+devcontainers $ ls -a
+.  ..  .git
+devcontainers $
+```
+
+*(Note: if you created the repository with `connect-repo` rather than `gh repo create`, you will also see `AGENTS.md` alongside `.git`.)*
+
+Look closely at that listing. Inside `/workspaces/devcontainers`, the `.git` directory proves that Git is tracking this folder, **but there is nothing else here — and in particular, there is no `.devcontainer` directory!** That raises an immediate puzzle: if `/workspaces/devcontainers` has no `.devcontainer` directory, how does this Codespace know to run R, Quarto, [**learnr2**](https://ppbds.github.io/learnr2/), and our custom short prompt?
+
+Remember how you launched this Codespace in the first place: you created the Codespace on `PPBDS/codespace-starter`, and only *afterward* cloned your `devcontainers` repository onto the same machine and switched VS Code's open folder to `/workspaces/devcontainers`. Both repositories still sit side by side inside `/workspaces`!
+
+Let's step out of `devcontainers` and into its neighbor `codespace-starter` to verify. Recall that `..` always refers to the **parent directory** one level up (`/workspaces`). In the **bash Terminal**, run `cd ../codespace-starter` followed by `pwd`:
+
+```{.bash filename="bash Terminal"}
+cd ../codespace-starter
+pwd
+```
+
+```{.output}
+devcontainers $ cd ../codespace-starter
+codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $
+```
+
+Notice two things at once:
+
+1. `cd ../codespace-starter` climbed up from `/workspaces/devcontainers` to `/workspaces`, then stepped down into `/workspaces/codespace-starter`. Both folders share the exact same Linux filesystem and container.
+2. The bash prompt automatically updated from `devcontainers $` to `codespace-starter $`, because our custom prompt always displays the name of whichever directory you are currently standing in.
+
+Here inside `/workspaces/codespace-starter` — *not* in your personal work repository — lives the `.devcontainer/devcontainer.json` file that GitHub read when it constructed this machine. Print its contents in the **bash Terminal** with `cat`:
+
+```{.bash filename="bash Terminal"}
+cat .devcontainer/devcontainer.json
+```
+
+```{.output}
+{
+  "name": "Preceptor's Primer",
+  ...
+  "image": "ghcr.io/ppbds/devcontainer:1.3.12",
+  "portsAttributes": {
+    "7446": {
+      "label": "R tutorials",
+      "onAutoForward": "silent"
+    },
+    "5500-5510": {
+      "label": "Live Server",
+      "onAutoForward": "silent"
+    }
+  },
+  "onCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "reditorsupport.r@3.2.2",
+        "quarto.quarto",
+        "ritwickdey.LiveServer",
+        "tomoki1207.pdf",
+        "mechatroner.rainbow-csv"
+      ],
+      "settings": {
+        ...
+      }
+    }
+  }
+}
+```
+
+Scrolling through the full output in your **bash Terminal** reveals a richly commented configuration file (written in **JSON with Comments**, or JSONC, a superset of JSON supported by `devcontainer.json` that allows `//` explanatory comments). Every piece of your workspace — the pre-built `ghcr.io/ppbds/devcontainer` image, forwarded tutorial ports, `setup.sh` startup script, five VS Code extensions, and two dozen beginner-friendly VS Code settings — comes directly from this file. The very next chapter, "Our Codespace Starter," walks through every block of this file line by line.
+
+**Keep this Codespace open in its browser tab.** In the next section, you will open a *second* Codespace right beside it so you can compare two completely different container setups side by side.
+
+---
+
+## Jupyter Notebook devcontainer
+
+A `devcontainer.json` file captures an entire computing setup — base container image, language packages, editor extensions, and startup commands — so that every Codespace launched from a repository boots into an identical, ready-to-run state. Before writing our own configuration from scratch, let's inspect a widely used real-world example maintained by GitHub itself: the **Jupyter Notebook** Codespace template, which configures a cloud workstation for Python data science and machine learning.
+
+### Launching a second Codespace from a GitHub template
+
+Open a new browser tab and visit GitHub's official Codespace templates gallery at <https://github.com/codespaces/templates>. Locate the **Jupyter Notebook** card and click **"Use this template"**:
+
+![](devcontainers/images/jupyter-template.png){width=90%}
+
+Clicking **"Use this template"** spins up a brand-new cloud virtual machine configured specifically for Python and Jupyter notebooks — doing for the Python ecosystem what `codespace-starter` does for R, Quarto, and interactive tutorials. When the editor finishes loading in your browser, look at its address bar: it has its own unique `.github.dev` address, completely separate from your first Codespace:
+
+```{.output}
+https://silver-space-adventure-97xrvw59xhx.github.dev/
+```
+
+### Managing active Codespaces and monthly compute quotas
+
+You now have **two independent Linux computers** running simultaneously in the cloud — one in each browser tab. To see all of your Codespaces in one central dashboard, open <https://github.com/codespaces>:
+
+![](devcontainers/images/open-codespaces.png){width=90%}
+
+You will see two **Active** rows corresponding to your two open workstations — one for your course Codespace and one created from `github/codespaces-jupyter` (which, once published to your account later in this section, will appear under `ppbds-student/codespaces-jupyter`):
+
+```{.output}
+devcontainers         ppbds-student/devcontainers          main    Active
+codespaces-jupyter    ppbds-student/codespaces-jupyter     main    Active
+```
+
+Bookmark <https://github.com/codespaces> mentally: it is mission control for your cloud machines, and it directly affects your GitHub account's monthly usage limits. Every free GitHub account receives a generous — but finite — monthly quota of **compute hours** and **storage** (currently 120 core-hours of compute and 15 GB of storage per month on free personal accounts, and more with GitHub Education):
+
+- **Compute hours** are consumed *only* while a Codespace is **Active** — and bigger machines burn hours faster! Look closely at the hardware specs on the right side of the screenshot above: the top Codespace uses a **2-core • 8GB RAM** machine (burning 2 core-hours per wall-clock hour), whereas the Jupyter template requested a **4-core • 16GB RAM** machine (burning **4 core-hours** per wall-clock hour — twice as fast!). Codespaces automatically pause after 30 minutes of inactivity by default, but stopping unused machines right away saves hours.
+- **Storage** is consumed by *both* **Active** and **Stopped** Codespaces until you permanently **Delete** them.
+
+### Inside the Jupyter template's `devcontainer.json`
+
+Switch to the browser tab running your new Jupyter Notebook Codespace. In VS Code's **Explorer** on the left, expand the `.devcontainer` folder and click `devcontainer.json` to open it in the Editor. Here is the entire configuration file you are looking at:
+
+```{.json filename=".devcontainer/devcontainer.json"}
+{
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "waitFor": "onCreateCommand",
+  "updateContentCommand": "python3 -m pip install -r requirements.txt",
+  "postCreateCommand": "",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "codespaces-jupyter/notebooks/populations.ipynb"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-toolsai.jupyter",
+        "ms-python.python"
+      ]
+    }
+  }
+}
+```
+
+Notice right away why this machine booted on 4 cores (`"hostRequirements": { "cpus": 4 }`) and why a sample notebook opened automatically in the Editor (`"openFiles"`). Let's examine the three most important building blocks of this file one by one.
+
+#### 1. The starting container image (`"image"`)
+
+Look first at the `"image"` line near the top of `devcontainer.json`:
+
+```json
+"image": "mcr.microsoft.com/devcontainers/universal:2",
+```
+
+The `"image"` field tells GitHub which pre-built Linux snapshot to boot as the foundation of your container — like ordering a computer whose hard drive already comes pre-loaded with an operating system and core languages. Every container image address follows a standard three-part structure (`registry/repository:tag`):
+
+| Part | Value here | Meaning |
+|---|---|---|
+| **Registry** | `mcr.microsoft.com` | **Microsoft Container Registry** — the web server from which Docker downloads the image (just as `ghcr.io` is **GitHub Container Registry** and `docker.io` is **Docker Hub**). |
+| **Repository** | `devcontainers/universal` | Microsoft's general-purpose "kitchen sink" development image, which pre-installs Ubuntu Linux alongside Python, Conda, Node.js, Java, Go, Ruby, PHP, and Git so common templates can start quickly. |
+| **Tag** | `:2` | Pins major version `2` of that image so breaking changes in a future major release (`:3`) do not unexpectedly break existing projects. |
+
+#### 2. Pre-installed VS Code extensions (`"vscode"`)
+
+Next, look inside `"customizations"` at the chunk beginning with `"vscode": {`:
+
+```json
+"vscode": {
+      "extensions": [
+        "ms-toolsai.jupyter",
+        "ms-python.python"
+      ]
+    }
+```
+
+When you use VS Code inside a Codespace, VS Code actually splits itself in half: your web browser renders only the lightweight visual user interface, while a remote **VS Code Server** runs inside the Linux container right next to your code and files. Language extensions must therefore be installed *inside the container*, and this `"extensions"` array lists the exact extension IDs VS Code installs automatically when building the Codespace:
+
+- **`ms-toolsai.jupyter`** enables interactive Jupyter notebook editing and cell execution right inside VS Code.
+- **`ms-python.python`** provides Python syntax coloring, IntelliSense code completion, debugger support, and live error highlighting.
+
+#### 3. Lifecycle hooks and Python dependencies (`"updateContentCommand"` and `requirements.txt`)
+
+Now find the line beginning with `"updateContentCommand"`:
+
+```json
+"updateContentCommand": "python3 -m pip install -r requirements.txt",
+```
+
+While `"image"` supplies the operating system and Python itself, individual projects almost always need specific data science libraries on top of the base image. The Development Containers specification provides a sequence of **lifecycle command hooks** that execute shell commands automatically at specific moments in a container's life:
+
+1. **`onCreateCommand`** — runs **once**, the very first time the container is created from the image (for machine-wide setup that does not depend on frequent code edits).
+2. **`updateContentCommand`** — runs right after `onCreateCommand` when the Codespace is created, **and runs again automatically whenever new commits are pulled into the repository** (including during GitHub Codespaces background prebuilds). That makes it the ideal place to install project dependencies that might change as collaborators update a dependency list!
+3. **`postCreateCommand`** — runs once after content updates finish, as the final one-time setup step before handing control to the user.
+4. **`postStartCommand` / `postAttachCommand`** — run every time a stopped container restarts or every time VS Code attaches to it.
+
+Here, `"updateContentCommand"` runs `python3 -m pip install -r requirements.txt`: it invokes `pip` (Python's standard package installer) and passes `-r requirements.txt`, instructing `pip` to read and install every package listed in `requirements.txt`.
+
+Click `requirements.txt` in the **Explorer** to see the exact list of Python packages `pip` installed while your Codespace was starting:
+
+```{.default filename="requirements.txt"}
+ipywidgets==8.1.8
+matplotlib==3.8.4
+pandas==2.2.2
+torch==2.8.0
+torchvision==0.23.0
+tqdm==4.66.4
+pillow>=12.1.1
+fonttools>=4.60.0
+filelock>=3.20.3
+Pygments==2.20.0
+```
+
+Each line names one Python package along with a version constraint:
+
+- **`==` pins an exact version** (`pandas==2.2.2`, `matplotlib==3.8.4`, `torch==2.8.0`), guaranteeing that every person who opens this Codespace runs the exact same library release rather than whichever version happened to come out yesterday.
+- **`>=` sets a minimum version** (`pillow>=12.1.1`), typically added so supporting libraries include recent security fixes.
+- If you come from R, `pandas` and `matplotlib` are the direct Python counterparts to the [**tidyverse**](https://www.tidyverse.org/) tools you have been using all term: `pandas` handles tabular data frames (like **readr**, **dplyr**, and **tidyr**), `matplotlib` draws static visualizations (like **ggplot2**), `torch` and `torchvision` power PyTorch deep learning models, `ipywidgets` adds interactive sliders to notebooks, and `tqdm` prints progress bars during long loops.
+
+### Experimenting with AI edits — and reverting uncommitted changes
+
+Configuration files like `devcontainer.json` are structured text, which means AI assistants can draft and edit them from plain-English instructions just as readily as they write R scripts. Suppose we asked GitHub Copilot (or another AI assistant) in this Jupyter Codespace to convert `devcontainer.json` from Python to R:
+
+```default
+Edit .devcontainer/devcontainer.json so it installs and configures the environment for using R instead of Python.
+```
+
+A typical AI edit rewrites `.devcontainer/devcontainer.json` into something like this:
+
+```{.json filename=".devcontainer/devcontainer.json (AI-edited)"}
+{
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "waitFor": "onCreateCommand",
+  "updateContentCommand": "Rscript -e \"if (!requireNamespace('remotes', quietly=TRUE)) install.packages('remotes', repos='https://cloud.r-project.org')\"",
+  "postCreateCommand": "",
+  "customizations": {
+    "codespaces": {
+      "openFiles": []
+    },
+    "vscode": {
+        "extensions": [
+        "ms-toolsai.jupyter",
+        "Ikuyadeu.r"
+      ]
+    }
+  }
+}
+```
+
+Reading AI-generated configuration files with a critical eye is a superpower, so pause and inspect what the AI changed — and what it got subtly wrong:
+
+1. **What makes sense:** It cleared the Python notebook from `"openFiles"`, replaced `pip install` in `"updateContentCommand"` with an `Rscript -e "..."` one-liner that checks `requireNamespace()` and calls `install.packages()` to install the [**remotes**](https://remotes.r-lib.org/) package from CRAN (`https://cloud.r-project.org`), and swapped `ms-python.python` for an R extension.
+2. **Why you must verify AI setup code:** Notice that the AI kept `"image": "mcr.microsoft.com/devcontainers/universal:2"` — a base image that **does not even include R**! If you actually rebuilt the container with this file, `Rscript` would fail with `command not found`. Even in `"extensions"`, `"Ikuyadeu.r"` is the *legacy* publisher name of the VS Code R extension before it moved to `"REditorSupport.r"`. (In the next section, "New devcontainer," we will fix both problems properly using an official Rocker R image and `"REditorSupport.r"`.)
+
+Note also a useful big-picture workflow idea: once you craft a `devcontainer.json` you love in one of your own GitHub repositories, you can enable **Template repository** in that repo's GitHub Settings and reuse it as a one-click starter for all your future projects.
+
+For now, we want to keep this Jupyter Codespace as a clean Python workspace, so let's undo our experimental edit to `devcontainer.json`. Open the **Source Control** Side Bar on the left (the branching icon showing a blue `1` badge), hover over `devcontainer.json` under **Changes**, and click the **Discard Changes** (curved left-arrow revert) icon on the right:
+
+![](devcontainers/images/revert-devcontainer.png){width=90%}
+
+Confirm when prompted, then open a **bash Terminal** in the Panel and run `git status` to verify that the repository is back to its original state:
+
+```{.bash filename="bash Terminal"}
+git status
+```
+
+```{.output}
+@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $ git status
+On branch main
+nothing to commit, working tree clean
+@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $
+```
+
+Notice two important details in that output:
+
+1. **GitHub's stock bash prompt:** Instead of our short `codespaces-jupyter $` prompt, this terminal prints `@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $` — GitHub's built-in Codespaces prompt showing your GitHub handle, full path, and active Git branch `(main)`. That visual contrast is direct proof that our short `<dir> $` prompt is a custom feature added by `PPBDS/codespace-starter`'s devcontainer setup!
+2. **Why discarding worked cleanly:** Until you run `git commit`, edits live only in your local working files on disk, so Git can restore `devcontainer.json` from the most recent commit (`HEAD`) in a single click, leaving `working tree clean`. Once a change *is* committed to Git history, undoing it requires recording a new commit rather than simply discarding local edits.
+
+### Committing a change and discovering `git.enableSmartCommit`
+
+Let's make a small edit we *do* want to keep and commit it. In the **Explorer**, open `README.md` and replace its opening paragraph with a personalized line (substituting your own name):
+
+```default
+This is YOUR NAME's new Python Codespace!
+```
+
+Save `README.md` (`Cmd/Ctrl + S` — remember that outside `codespace-starter`, VS Code's auto-save is turned *off* by default, so watch for the white unsaved-changes dot on the editor tab!). Next, go to the **Source Control** Side Bar, type a commit message such as `Updated README`, and click the green **Commit** button.
+
+Immediately, a warning dialog pops up that you have *never* seen inside `codespace-starter`:
+
+![](devcontainers/images/commit-pop-up.png){width=90%}
+
+Why did VS Code pause and warn *"There are no staged changes to commit. Would you like to stage all your changes and commit them directly?"*?
+
+Recall from "GitHub Introduction" that Git commits happen in two steps: first you **stage** modified files into the staging area (`git add`), and then you **commit** the staged snapshot (`git commit`). By default, clicking **Commit** in VS Code when nothing has been staged triggers this confirmation prompt. In `PPBDS/codespace-starter`, we silenced that friction for you by including `"git.enableSmartCommit": true` inside `.devcontainer/devcontainer.json` — instructing VS Code to stage all modified files automatically whenever you press **Commit**. Because the Jupyter template's `devcontainer.json` omits `"git.enableSmartCommit": true`, VS Code falls back to its stock behavior and asks first!
+
+Click **Yes** (or **Always**) to complete the commit, then check the commit history in the **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+git log --oneline
+```
+
+```{.output}
+@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
+bf71a79 (HEAD -> main) Updated README
+7c6c35a Initial commit
+@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $
+```
+
+Your commit (`bf71a79`, though your exact seven-character commit hash will differ) sits right on top of `Initial commit`. Look closely at the label in parentheses: `(HEAD -> main)` — **there is no `origin/main` yet!** We will see why in just a moment when we publish this repository.
+
+### Touring `.gitignore`, `data/atlantis.csv`, and `populations.ipynb`
+
+Before publishing the project to GitHub, let's inspect three key files in the **Explorer** to see how a Python notebook project organizes its ignored files, data, and code.
+
+First, click `.gitignore` at the root of the workspace:
+
+```{.default filename=".gitignore"}
+notebooks/data
+notebooks/cifar_net.pth
+.ipynb_checkpoints/
+```
+
+Just as `.Rproj.user/` or `.quarto/` stays out of Git in R projects, each line here tells Git to ignore files that do not belong in version control:
+
+- **`notebooks/data`** and **`notebooks/cifar_net.pth`** exclude large downloaded image datasets and trained PyTorch neural-network weight files (`.pth`), which can easily reach hundreds of megabytes and hit GitHub's file-size limits.
+- **`.ipynb_checkpoints/`** excludes hidden scratch folders that Jupyter creates automatically to store temporary backup snapshots while you edit notebooks.
+
+Small, clean tabular datasets, on the other hand, *do* belong in Git. Expand the `data` folder in the **Explorer** and open `atlantis.csv`. Its first five lines look like this:
+
+```{.default filename="data/atlantis.csv (lines 1–5)"}
+year,population
+2000,12400
+2001,12800
+2002,13800
+2003,13600
+```
+
+**CSV** (*comma-separated values*) is the universal plain-text lingua franca for rectangular data across R, Python, SQL, and spreadsheets: line 1 names the columns (`year,population`), and each subsequent line records one annual observation separated by a comma — here, simulated year-by-year population counts for the fictional city of Atlantis.
+
+Now expand the `notebooks` directory in the **Explorer** and click `populations.ipynb`. Like a Quarto `.qmd` document, a `.ipynb` **Jupyter notebook** interleaves formatted Markdown prose, runnable code cells, and rendered plots in a single interactive document (`populations.ipynb` reads `data/atlantis.csv` with `pandas` and plots population growth with **matplotlib**). If you double-click the top heading of `populations.ipynb` in the Editor, the rendered header switches into raw Markdown editing mode, revealing the source text underneath:
+
+```markdown
+# Population Data from CSV
+
+This notebooks reads sample population data from `data/atlantis.csv` and plots it using Matplotlib. Edit `data/atlantis.csv` and re-run this cell to see how the plots change!
+```
+
+::: {.callout-note}
+## Jupyter `.ipynb` files vs. Quarto `.qmd` files under the hood
+Although Jupyter notebooks and Quarto documents look quite similar on screen, they store files very differently on disk. A Quarto `.qmd` file is pure, human-readable Markdown text containing *only* your prose and code chunks. A `.ipynb` file, by contrast, is stored on disk as a complex JSON file containing your prose, code, cell execution counters, *and* the base64-encoded image bytes of every plot output! That makes `.ipynb` convenient for sharing saved plot outputs without re-running code, but makes `git diff` much noisier than in plain-text `.qmd` files — one big reason Quarto works seamlessly with both R and Python in reproducible workflows.
+:::
+
+### Publishing a template Codespace to a new GitHub repository
+
+Look back at the **Source Control** Side Bar. Instead of **Commit** or **Sync Changes**, the green button now says **Publish Branch**. Why?
+
+When you work in a Codespace launched from `codespace-starter` (after running `connect-repo` or `gh repo create`), your workspace is already connected to an existing remote repository on GitHub, so pushing simply uploads commits to `origin`. Here, however, we clicked **"Use this template"** directly on <https://github.com/codespaces/templates>. GitHub gave us a local `.git` repository inside the container's `/workspaces/codespaces-jupyter` folder so we could start coding immediately, **without cluttering our GitHub account with a repository until we ask for one**.
+
+Let's publish it now:
+
+1. In the **Source Control** Side Bar, click **Publish Branch**.
+2. If VS Code asks permission to sign in with GitHub, click **Allow**, choose your GitHub account in the browser prompt, and — if the publish menu does not open right away — click **Publish Branch** a second time.
+3. A command input box opens at the top center of VS Code pre-filled with `codespaces-jupyter`, offering two visibility choices (**private** or **public**). Keep the name `codespaces-jupyter` and click **"Publish to GitHub public repository"**:
+
+![](devcontainers/images/publish-cs.png){width=90%}
+
+Within a few seconds, VS Code creates `https://github.com/<your-username>/codespaces-jupyter` on GitHub, registers it as your `origin` remote, and pushes your `main` branch. Run `git log --oneline` in the **bash Terminal** to confirm:
+
+```{.bash filename="bash Terminal"}
+git log --oneline
+```
+
+```{.output}
+@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
+bf71a79 (HEAD -> main, origin/main) Updated README
+7c6c35a Initial commit
+@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $
+```
+
+Compare that top line against our earlier `git log --oneline`: `(HEAD -> main)` now reads `(HEAD -> main, origin/main)`. Having `HEAD -> main` and `origin/main` attached to the exact same commit (`bf71a79`) confirms that your local branch in the Codespace and the remote branch on GitHub are completely synchronized.
+
+Look at the **Graph** section at the bottom of the **Source Control** Side Bar as well — it displays the exact same history visually:
+
+![](devcontainers/images/sc-graph.png){width=90%}
+
+In the Source Control Graph, the blue `main` pill marks your current local branch, and the **purple cloud icon** beside it indicates that this commit has been pushed to your remote repository on GitHub.
+
+To see the live repository on the web, open <https://github.com>, click your profile picture in the upper-right corner, select **Your repositories**, and click `codespaces-jupyter`. Its URL will match your GitHub username:
+
+```{.output}
+https://github.com/ppbds-student/codespaces-jupyter
+```
+
+### Stopping the Jupyter Notebook Codespace
+
+Now that your work is safely pushed to `codespaces-jupyter` on GitHub, there is no reason to leave a 4-core Python machine burning your monthly compute quota in the background. Inside the Jupyter Notebook Codespace, open VS Code's **Command Palette** by pressing `Cmd/Ctrl + Shift + P`. Notice that VS Code automatically places a `>` character at the start of the Command Palette input box to indicate command mode — type `stop` (so the box reads `>stop`) and select **"Codespaces: Stop Current Codespace"**.
+
+Once the Codespace shuts down, check <https://github.com/codespaces>. The row for `codespaces-jupyter` now shows `Stopped` instead of `Active`:
+
+```{.output}
+codespaces-jupyter    ppbds-student/codespaces-jupyter    main    Stopped
+```
+
+Understanding the three lifecycle states on <https://github.com/codespaces> lets you manage your cloud budget with zero surprises:
+
+| Codespace state | Uses compute hours? | Uses storage quota? | Can be reopened? |
+|---|---|---|---|
+| **Active** | **Yes** (billed per core-hour while running) | **Yes** | Already open |
+| **Stopped** | **No** (0 compute hours) | **Yes** (container disk is preserved) | **Yes** — restarts with all files (even uncommitted ones) intact |
+| **Deleted** | **No** | **No** (frees all storage immediately) | **No** — permanent; only commits pushed to GitHub survive |
+
+---
+
+## New devcontainer
+
+In the previous section you toured a `devcontainer.json` written by GitHub's engineers. Now you will build one **completely from scratch**. You will open an unconfigured **Blank** Codespace, create the `.devcontainer/devcontainer.json` directory structure by hand, inspect what an AI chatbot suggests for an R project, pare that suggestion down to a clean 12-line configuration, and trigger a **Full Rebuild** to watch the container transform into an R data science workstation.
+
+### Starting from a blank slate
+
+Return to <https://github.com/codespaces/templates> and click **"Use this template"** on the **Blank** card (the top-left card in the templates gallery). A brand-new Codespace opens in your browser with its own `.github.dev` URL, leaving you with two open Codespaces once again: your course tutorial Codespace and this new Blank Codespace.
+
+Look around the Blank Codespace's **Explorer**: there are almost no files, and **there is no `.devcontainer` directory at all**. Whenever you open a Codespace on a repository that has no `.devcontainer` configuration, GitHub does not error out — instead, it falls back to its generic default Linux container with stock VS Code settings and zero project-specific extensions. Every custom devcontainer you ever author from scratch begins right here.
+
+### Creating `.devcontainer/devcontainer.json`
+
+In the Blank Codespace, open the **Explorer** Side Bar on the left:
+
+1. Right-click in the empty space of the file tree, select **"New Folder..."**, and name it **`.devcontainer`** (with the leading period!).
+2. Right-click the new `.devcontainer` folder, select **"New File..."**, and name it **`devcontainer.json`**.
+
+Verify the exact folder and file names in the Blank Codespace's **bash Terminal**:
+
+```{.bash filename="bash Terminal"}
+ls .devcontainer/
+```
+
+```{.output}
+devcontainer.json
+```
+
+Pay close attention to both the **exact spelling** and the **leading dot**:
+
+- GitHub Codespaces looks specifically for a file named `devcontainer.json` inside a directory named `.devcontainer` at the root of your repository (`.devcontainer/devcontainer.json`). A tiny typo — forgetting the leading period (`devcontainer/devcontainer.json`), capitalizing a letter (`Devcontainer.json`), or writing `.jsonc` — causes Codespaces to ignore the file silently and boot the generic default environment instead!
+- As you learned in "Orientation," the leading dot makes `.devcontainer` a **hidden directory** in Unix: plain `ls` at the root of the repo will not list `.devcontainer` without `-a`, whereas `ls .devcontainer/` lists the visible files *inside* it (`devcontainer.json`).
+- Notice, however, that `.devcontainer` **is** visible right there in VS Code's **Explorer**! VS Code shows dot-folders in the Explorer by default. Why didn't you see `.devcontainer` in the Explorer back in "Orientation" when looking at `codespace-starter`? Because `codespace-starter` is a deliberate exception: its `.vscode/settings.json` explicitly hides housekeeping folders from the Explorer so day-one beginners see a clean workspace, which is why "Orientation" had you uncover `.devcontainer` in the **bash Terminal** with `ls -a`.
+
+### Drafting with AI — and knowing what to trim
+
+Before writing our configuration, let's see what happens when you ask a general-purpose AI chatbot (ChatGPT, Gemini, Claude, or Copilot Chat) to write one for you:
+
+```default
+Write a devcontainer.json for an R data science project.
+```
+
+Most AI models respond with a thoroughly padded configuration — typically 25 to 45 lines long — looking something like this:
+
+```{.json filename="Typical verbose AI draft"}
+{
+  "name": "R Data Science Environment",
+  "image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
+  "features": {
+    "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "r.bracketedPaste": true,
+        "r.plot.useHttpgd": true
+      },
+      "extensions": [
+        "REditorSupport.r",
+        "RDebugger.r-debugger",
+        "quarto.quarto"
+      ]
+    }
+  },
+  "postCreateCommand": "R -q -e 'install.packages(c(\"here\", \"janitor\"), repos = \"https://cloud.r-project.org\")'",
+  "remoteUser": "rstudio"
+}
+```
+
+Why do AI chatbots almost always produce longer `devcontainer.json` files than you actually need? Because the prompt *"for an R data science project"* doesn't specify what is already baked into the base image or how fast you want the container to boot, the model hedges its bets by adding optional fields like `"features"` (modular add-on installers that run during container build) and `"postCreateCommand"` scripts that download and compile R packages on startup.
+
+In infrastructure configuration, **every extra line has a real cost**: extra `"features"` and `"postCreateCommand"` scripts can add several minutes to container creation and introduce network failure points if a package mirror is slow or an option name is deprecated. Using AI to see the menu of possibilities — and then stripping the output down to the smallest configuration that solves your problem — is normal, idiomatic engineering practice.
+
+### Writing a clean, minimal R `devcontainer.json`
+
+Open `.devcontainer/devcontainer.json` in the Editor, replace everything inside it with the following 12 lines of JSON, and **save the file** (`Cmd/Ctrl + S`):
+
+```{.json filename=".devcontainer/devcontainer.json"}
+{
+  "name": "R Dev Container",
+  "image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r"
+      ]
+    }
+  }
+}
+```
+
+Confirm in the **bash Terminal** that the saved file on disk matches cleanly (checking with `cat` also verifies that you remembered to press `Cmd/Ctrl + S`!):
+
+```{.bash filename="bash Terminal"}
+cat .devcontainer/devcontainer.json
+```
+
+```{.output}
+{
+  "name": "R Dev Container",
+  "image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r"
+      ]
+    }
+  }
+}
+```
+
+::: {.callout-warning}
+## Watch your commas and quotes in JSON
+Unlike R (where trailing commas in some functions or single quotes `'...'` are allowed), standard JSON has strict punctuation rules: every property name and string value **must use double quotes (`"..."`)**, every `{` and `[` must have a matching `}` and `]`, and **no trailing comma** should follow the final item inside `{}` or `[]` (notice there is a comma after `"name"` and `"image"`, because another field follows each, and *no* comma after `"REditorSupport.r"` or after the closing `}` of `"customizations"`). VS Code underlines JSON syntax errors with red squiggles immediately — always fix any red squiggle before rebuilding a container!
+:::
+
+### Rebuilding the container to bring R to life
+
+Saving `.devcontainer/devcontainer.json` writes the blueprint onto disk, **but you are still sitting inside the old Blank container!** If you ran `R --version` right now, bash would say `R: command not found`, because GitHub only reads `devcontainer.json` when building a container.
+
+To instruct Codespaces to tear down the old container and construct a brand-new one from your `.devcontainer/devcontainer.json` blueprint:
+
+1. Click the blue remote connection indicator in the **bottom-left corner** of the VS Code window (it displays text such as **`Codespaces: ...`**).
+2. In the menu that opens at the top center of VS Code, click **"Rebuild Container"**.
+3. Select **"Full Rebuild"** when asked to choose between a cached rebuild and a full rebuild.
+
+Wait a minute or two while GitHub pulls the Rocker image layers, creates the new container, installs the R extension, and automatically reloads your browser window. Don't worry about your `.devcontainer/devcontainer.json` file disappearing during the rebuild: GitHub stores `/workspaces` on a persistent disk mount outside the container's system directories, so your repository files survive rebuilds untouched while the operating system around them is replaced from scratch!
+
+Why choose **Full Rebuild** rather than regular **Rebuild**? A regular rebuild reuses cached image layers when possible for speed, whereas **Full Rebuild** discards any cached container layers and builds everything cleanly from your updated `devcontainer.json`, guaranteeing that what you test matches what a brand-new user will get.
+
+Once the browser window finishes reloading, open a **bash Terminal** and check whether R is installed:
+
+```{.bash filename="bash Terminal"}
+R --version
+```
+
+```{.output}
+R version 4.6.1 (2026-06-13) -- "Reassured Reassurer"
+```
+
+*(Your exact version number and whimsical release nickname may be newer, since R publishes point releases several times a year.)* Because R comes pre-compiled inside the Rocker container image, R is ready to run the instant the rebuild finishes — with zero package compilation scripts needed at startup!
+
+### Anatomy of the three fields in your R devcontainer
+
+Now that you have watched those 12 lines turn an empty Linux box into a working R environment, let's zoom in on each piece of `.devcontainer/devcontainer.json` so every line is completely transparent.
+
+#### 1. The Rocker base image (`"image"`)
+
+```json
+"image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
+```
+
+Instead of Microsoft's Python-centric `universal:2` image, our configuration pulls `ghcr.io/rocker-org/devcontainer/tidyverse:4` from GitHub Container Registry (`ghcr.io`). This image is built and maintained by the [Rocker Project](https://rocker-project.org/), the community organization that produces the standard Docker images for the R ecosystem. Choosing `devcontainer/tidyverse:4` gives you R 4.x, the entire **tidyverse**, Quarto-ready system libraries, and common data science dependencies pre-installed as fast binary packages — eliminating any need for slow `install.packages()` startup commands.
+
+#### 2. Tool-specific configuration (`"customizations"`)
+
+```json
+"customizations": {
+  "vscode": {
+    "extensions": [
+      "REditorSupport.r"
+    ]
+  }
+}
+```
+
+Why is `"vscode"` tucked inside `"customizations"` rather than placed directly at the top level of `devcontainer.json`? Because the Development Containers specification is **editor-neutral**: the exact same `.devcontainer/devcontainer.json` file can be opened in VS Code, GitHub Codespaces, Positron, RStudio, or JetBrains IDEs. Putting editor-specific settings under `"customizations"` gives each tool its own namespace (`"vscode"`, `"codespaces"`, `"jetbrains"`). VS Code reads `"vscode"` and ignores every other key, keeping a single `devcontainer.json` compatible across different tools on a team.
+
+#### 3. Marketplace extension IDs (`"REditorSupport.r"`)
+
+```json
+"REditorSupport.r"
+```
+
+Every extension in VS Code's `"extensions"` array is identified by its two-part Marketplace ID: **`publisher.extension-name`**. Here, `REditorSupport` is the publisher organization and `r` is the extension name (`REditorSupport.r`) — the exact extension that provides R syntax coloring, autocompletion, help pages, `Cmd/Ctrl + Enter` line execution, and inline plot viewing throughout this course. *(Tip: whenever you want to add another extension to a `devcontainer.json`, search for it in VS Code's Extensions Side Bar, right-click it, and select **Copy Extension ID** to get its exact `publisher.extension-name` string.)*
+
+### Publishing `r-devcontainer` to GitHub and stopping the Codespace
+
+Right now, your new R devcontainer exists only inside this single cloud machine. Let's commit `.devcontainer/devcontainer.json` and publish it to a public GitHub repository named `r-devcontainer` so the configuration becomes permanent and shareable:
+
+1. In your rebuilt Codespace, open the **Source Control** Side Bar, type a commit message such as `add R devcontainer`, and click **Commit** (clicking **Yes** if asked to stage your changes).
+2. Click **Publish Branch**, enter the repository name **`r-devcontainer`** in the box at the top of VS Code, and select **"Publish to GitHub public repository"** (just as you did earlier for `codespaces-jupyter`, substituting `r-devcontainer` as the repository name):
+
+![](devcontainers/images/publish-cs.png){width=90%}
+
+Verify in the **bash Terminal** that your local commit and the newly created GitHub remote are in sync:
+
+```{.bash filename="bash Terminal"}
+git log --oneline
+```
+
+```{.output}
+main $ git log --oneline
+abc1234 (HEAD -> main, origin/main) add R devcontainer
+def5678 Initial commit
+main $
+```
+
+Once again, `(HEAD -> main, origin/main)` on the top commit confirms that your local `main` branch and GitHub's `origin/main` branch point to the exact same snapshot. *(Notice too how the bash prompt changed after rebuilding onto the Rocker image — different base images configure their own default shell prompts unless overridden by your personal `dotfiles`!)*
+
+Open <https://github.com>, click your profile picture in the upper-right corner, select **Your repositories**, and click `r-devcontainer` to inspect your published repository:
+
+```{.output}
+https://github.com/ppbds-student/r-devcontainer
+```
+
+Just like the Jupyter template earlier, this Codespace started from GitHub's **Blank** template with no backing GitHub repository; clicking **Publish Branch** created `r-devcontainer` on GitHub and pushed your `.devcontainer/devcontainer.json` into it. Now anyone — including future you — can click the green **`<> Code`** button on `r-devcontainer`, open a Codespace, and land straight inside a ready-to-run R + **tidyverse** workstation.
+
+Finally, stop this Codespace so it does not consume compute hours: press `Cmd/Ctrl + Shift + P` to open the **Command Palette**, type `>stop`, and select **"Codespaces: Stop Current Codespace"**. Refreshing <https://github.com/codespaces> confirms that the machine's status is now **Stopped** — using zero compute hours while keeping its storage intact until you either restart or delete it.
+
+---
+
+## Summary
+
+This chapter introduced **devcontainers** — plain-text `.devcontainer/devcontainer.json` configurations that define reproducible cloud workstations from top to bottom:
+
+- **How `codespace-starter` configures your workspace:** Your personal tutorial repositories (`/workspaces/devcontainers`) do not need their own `.devcontainer` folder when opened inside `PPBDS/codespace-starter`, because the container was already built from `/workspaces/codespace-starter/.devcontainer/devcontainer.json`.
+- **Dissecting a real-world Python devcontainer:** Launching GitHub's **Jupyter Notebook** template revealed how `"image"` (`mcr.microsoft.com/devcontainers/universal:2`), `"customizations.vscode.extensions"` (`ms-toolsai.jupyter` and `ms-python.python`), and `"updateContentCommand"` (`python3 -m pip install -r requirements.txt`) work together to deliver a ready-to-run Python environment, and highlighted how `codespace-starter` customizes details like `"git.enableSmartCommit": true` and our short terminal prompt.
+- **Authoring and rebuilding a minimal R devcontainer from scratch:** Starting from an unconfigured **Blank** Codespace, we created `.devcontainer/devcontainer.json`, trimmed a verbose AI-generated draft down to 12 clean lines built on the Rocker Project's `ghcr.io/rocker-org/devcontainer/tidyverse:4` image and `REditorSupport.r`, and ran **Rebuild Container → Full Rebuild** to bring R 4.x online immediately.
+- **Publishing templates and conserving compute quota:** Both template-launched Codespaces started without remote repositories and were published via **Publish Branch** to permanent GitHub repositories:
+  - `https://github.com/ppbds-student/codespaces-jupyter`
+  - `https://github.com/ppbds-student/r-devcontainer`
+
+Before wrapping up, visit <https://github.com/codespaces> one final time and stop any Codespaces you are no longer actively using — either from inside VS Code via the Command Palette (`Cmd/Ctrl + Shift + P` → **"Codespaces: Stop Current Codespace"**) or directly on <https://github.com/codespaces> by clicking the three-dot menu (`...`) on the right side of a row and selecting **"Stop codespace"**. Stopping unused machines protects your free monthly compute hours while keeping your environments recoverable; deleting a Codespace reclaims storage too, though deletion cannot be undone.
+
+Most importantly, step back and appreciate the symmetry between `requirements.txt` and `.devcontainer/devcontainer.json`. Committing `requirements.txt` records which *packages* a project needs; committing `.devcontainer/devcontainer.json` into `r-devcontainer` records the *entire computer* the project runs on. Because that file travels with the repository in Git, reproducibility becomes automatic. In the next two chapters — "Our Codespace Starter" and "The Devcontainer Dockerfile" — you will examine the exact `devcontainer.json` and `Dockerfile` that power `PPBDS/codespace-starter` itself, and then build a personalized starter repository of your own.

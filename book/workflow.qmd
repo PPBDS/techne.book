@@ -1,0 +1,779 @@
+# Workflow
+
+## Introduction
+
+This chapter builds directly on "Orientation" and puts its pieces together into the complete start-to-finish routine you will use in every project for the rest of the course. You will see several familiar commands and screens from "Orientation" again here, on purpose: in computing, fluency comes not from reading a command once in your notes, but from typing it enough times that your fingers know where to go without thinking.
+
+By the end of this chapter, you will know how to:
+
+- Move confidently around all five regions of the VS Code window and work in **the Terminal**.
+- Authenticate with GitHub and create a personal repository named `workflow` using `connect-repo`.
+- Create and execute R scripts both by hand (`warmup.R`) and with AI coding assistants (`script-1.R` and `script-2.R`).
+- Build and save two publication-style visualizations of the `diamonds` dataset from [**ggplot2**](https://ggplot2.tidyverse.org/).
+- Record snapshots of your files as Git **commits** and **push** them permanently to GitHub.
+
+### Starting from `codespace-starter`
+
+Every tutorial in this course begins in the exact same place: a fresh cloud [GitHub Codespace](https://github.com/features/codespaces) running on the `main` branch of [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter). When working through the interactive tutorial, you launch it by clicking the **R Tutorials** icon in the **Activity Bar** on the far left of VS Code and clicking the play arrow next to **Workflow**:
+
+![](workflow/images/wf-1.png){width=90%}
+
+Behind the scenes, an interactive tutorial is a live web application served by an R process inside your Codespace. In the **Panel** at the bottom of VS Code, you will see a terminal tab named something like **R Tutorial** running that web server. Always leave the **R Tutorial** terminal tab alone while you work — closing or interrupting it stops the tutorial server.
+
+### Anatomy of the VS Code window
+
+Before running any commands, let's review the five regions that make up the VS Code interface:
+
+- **Activity Bar (far left):** The narrow vertical strip of icons for switching views. Its two most important icons for daily work are the **Explorer** (two overlapping pages, for browsing project files) and **Source Control** (a branching graph icon, for committing and pushing with Git).
+- **Side Bar (left column next to the Activity Bar):** Displays whichever view you selected in the Activity Bar. In `codespace-starter`, the Explorer Side Bar initially looks almost empty — showing only files you created yourself, such as `presidents.txt` from "Orientation" — because `codespace-starter` deliberately hides its internal configuration folders (`.devcontainer`, `.github`, `.vscode`) to keep your workspace uncluttered.
+- **Editor (center):** The large main workspace where files open for reading and editing, organized by tabs along the top.
+- **Panel (bottom):** Holds text-based diagnostic and interactive views — **Problems**, **Output**, **Ports**, and most importantly **the Terminal**, where you type shell and R commands.
+- **Status Bar (very bottom strip):** A thin horizontal bar showing live context about your workspace, such as the active Git branch (`main`), line/column cursor position, and file type.
+
+Here is the full VS Code window with the **Explorer** open in the Side Bar on the left, the **Editor** in the center, and the **Panel** (with **the Terminal** active) across the bottom:
+
+![](workflow/images/vscode-overview.png){width=90%}
+
+Nothing about VS Code's layout is frozen in place. You can make any region wider, narrower, taller, or shorter by hovering over its border until your cursor turns into a resize arrow and dragging. And if you ever close the Side Bar, Chat pane, or Panel by accident, nothing is lost — clicking its icon in the Activity Bar (or selecting it from the **View** menu) brings it right back.
+
+As you compare your screen with the transcripts in this chapter, remember that small details like GitHub usernames, dates, commit hashes, and package version numbers will naturally differ on your machine. Notice also how every bash Terminal in this Codespace prints a short, clean **prompt** consisting of the current folder name, a space, and a dollar sign:
+
+```{.output}
+codespace-starter $
+```
+
+`codespace-starter` configures that prompt automatically so you always know which folder your shell is standing in before you press `Enter`.
+
+---
+
+## The terminal
+
+### Opening and managing bash terminals
+
+**The Terminal** is the text-based view inside the bottom **Panel** where you type commands and read the operating system's responses. You already met commands like `pwd`, `ls`, and `ls -a` in "Orientation"; practicing them again here locks them into muscle memory.
+
+First, check that the Terminal view is visible at the bottom of your VS Code window. If the Panel is closed, open it from the Application Menu (`☰`) at the top left by choosing **View -> Terminal**:
+
+![](workflow/images/open-terminal-menu.png){width=90%}
+
+Even faster, memorize the keyboard shortcut shown right beside that menu item: `` Ctrl + ` `` (hold `Ctrl` and press the backtick/tilde key located just above `Tab` on the upper-left of your keyboard — note that Mac users also press `` Ctrl + ` `` here rather than `Cmd`). Pressing `` Ctrl + ` `` toggles the Terminal view open and closed instantly.
+
+Inside the Terminal view, make sure you are typing in a **bash Terminal**. When your Codespace booted up, it automatically opened one displaying the `READY` banner. Look at the right side of the Panel in the screenshot below: **TERMINAL** is selected along the top of the Panel, the **bash** tab is highlighted in the terminal list on the right, and right above that list sit the `+` button and down-arrow (`⌄`) menu for launching additional terminals whenever you need one:
+
+![](workflow/images/terminal-on-open.png){width=90%}
+
+When you have a tutorial running alongside your work, that right-hand tab list shows two terminals: **bash** (where you run all your commands) and **R Tutorial** (which is busy serving the tutorial web page — leave it untouched).
+
+### Checking your location and reading `--help`
+
+Let's verify where our bash shell is standing right now. In the bash Terminal, type `pwd` and press `Enter`:
+
+![](workflow/images/pwd-example.png){width=90%}
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+```{.output}
+codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $
+```
+
+`pwd` stands for **p**rint **w**orking **d**irectory. Every running shell has one current folder — its working directory — where it looks for files by default. Right now, your bash Terminal is inside `/workspaces/codespace-starter`.
+
+In "Orientation," you saw how adding `-a` to `ls` (`ls -a`) changed its behavior to reveal hidden dot-files. Modifiers like `-a` are called **options** (or **flags**). Unix commands typically support two styles of options:
+
+- **Short options** start with a single dash followed by one letter, such as `-a` (short for *all*).
+- **Long options** start with two dashes followed by a whole word, making them easy to read in scripts.
+
+The single most useful long option in Linux is `--help`. Nearly every command-line program understands `--help`: instead of performing its normal action, the program prints a built-in manual summary explaining what it does and what options it accepts, **without changing or touching any files on disk**. Try running `ls --help` in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+ls --help
+```
+
+```{.output}
+codespace-starter $ ls --help
+Usage: ls [OPTION]... [FILE]...
+List information about the FILEs (the current directory by default).
+Sort entries alphabetically if none of -cftuvSUX nor --sort is specified.
+```
+
+The full `--help` output scrolls for dozens of lines listing every flag `ls` has accumulated since the 1970s, so we show just the opening lines above. Even those three lines teach you how to read Unix documentation: square brackets like `[OPTION]... [FILE]...` mean *"zero or more optional flags, followed by zero or more optional file or folder names (defaulting to the current directory if omitted)."* Whenever you meet an unfamiliar command — including course tools like `connect-repo --help` or `git --help` — `--help` is always safe to run.
+
+### Creating and running an R script by hand
+
+Before delegating code writing to an AI assistant, you should know how to create, save, and run an R script completely by hand so there is zero mystery about what AI tools are doing on your behalf.
+
+Click the **Application Menu** icon (the three horizontal bars `☰` in the top-left corner of VS Code) and select **File -> New File...**:
+
+![](workflow/images/create-new-file.png){width=90%}
+
+VS Code pops open a quick-pick menu near the top of the window asking what type of file you want to create. Notice that **Text File** (or **Text Document**) is highlighted first by default — look down the list (or start typing `R`) and select **R Document**:
+
+![](workflow/images/select-new-r-file.png){width=90%}
+
+Choosing **R Document** opens an untitled tab in the Editor with R syntax highlighting already turned on. Type this single arithmetic expression on line 1, and press `Enter` once so there is a blank line underneath it:
+
+```{.r filename="warmup.R"}
+1 + 2
+
+```
+
+*(Why add a blank line at the end of a file? Traditional Unix tools and R's own file readers treat a newline character `\n` as the proper terminator of every line of text; ending files with a trailing newline avoids "incomplete final line" warnings in R and messy diffs in Git.)*
+
+Now save the file as `warmup.R` at the top level of `codespace-starter` by pressing `Cmd/Ctrl + S`. In the Save dialog that appears at the top of the Editor, check that the path reads `/workspaces/codespace-starter/warmup.R`, and click **OK**:
+
+![](workflow/images/save-warmup.png){width=90%}
+
+Pay attention to two small details whenever you save R scripts in VS Code:
+
+1. **The unsaved-changes dot:** When an Editor tab has unsaved edits you typed, VS Code displays a solid dark circle right next to the filename on the tab. Pressing `Cmd/Ctrl + S` writes those bytes to disk and makes the dot vanish. (Our Codespace also enables automatic saving after a brief pause, so you may notice the dot disappear on its own!) Once saved, `warmup.R` appears immediately in the Explorer Side Bar.
+2. **Exact capitalization (`warmup.R` vs. `warmup.r`):** VS Code's Save dialog sometimes suggests a lowercase `.r` extension by default. While R itself will happily execute either `.r` or `.R`, **Linux filenames are strictly case-sensitive**: to bash and Git, `warmup.R` and `warmup.r` are two completely different names. By strong R community convention, R scripts always use a capital `.R` suffix — make sure yours is named `warmup.R`.
+
+Now execute your new script from the bash Terminal using `Rscript`:
+
+```{.bash filename="bash Terminal"}
+Rscript warmup.R
+```
+
+```{.output}
+codespace-starter $ Rscript warmup.R
+[1] 3
+codespace-starter $
+```
+
+An R script is simply a plain-text file containing R expressions. Running `Rscript warmup.R` launches a fresh non-interactive R session, executes every command in `warmup.R` from top to bottom, prints `[1] 3`, and closes that temporary R session — while your code remains safely saved inside `warmup.R`, ready to inspect, edit, and run again as many times as you like.
+
+### Why `codespace-starter` cannot hold your permanent work
+
+Confirm that `warmup.R` is sitting in `/workspaces/codespace-starter` by running `ls` (remember: lowercase `L` followed by lowercase `S`) in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+codespace-starter $ ls
+warmup.R
+codespace-starter $
+```
+
+Here is the catch. Right now, `warmup.R` lives inside `/workspaces/codespace-starter`, which is a working copy of `PPBDS/codespace-starter` — a public template repository owned by the course organization, **not by you**. Because you do not own `PPBDS/codespace-starter`, GitHub will rightly refuse if you try to push your files there.
+
+Closing your browser tab does not erase `warmup.R` right away (your Codespace pauses its virtual disk in the cloud), **but Codespaces are temporary machines**: if you ever delete a Codespace, let it expire after weeks of inactivity, or rebuild its container, every unpushed file inside it vanishes forever. Professional data scientists treat cloud machines as disposable cattle, never irreplaceable pets. To make your work permanent, backed up, and shareable, you need a repository on GitHub that belongs to **you**.
+
+---
+
+## Git and GitHub
+
+### Repositories, local history, and cloud hosting
+
+Newcomers often hear **Git** and **GitHub** used in the same breath and assume they are two names for the same thing. Keeping them distinct makes everything you do next much clearer:
+
+- **Git** is an open-source version-control program installed right inside your Codespace (and on millions of developers' computers worldwide). When you initialize Git in a project folder, that folder becomes a **repository** (or **repo**) — a directory whose full history of snapshots Git tracks inside a hidden `.git` subfolder. Git works completely locally on disk, even without an internet connection.
+- **GitHub** ([github.com](https://github.com)) is a website and cloud hosting service that stores remote copies of Git repositories online. Pushing your local Git commits up to GitHub backs your work up off the Codespace, gives your project a permanent web URL, and lets instructors, teammates, or employers view your code.
+
+In `codespace-starter`, you started inside a repository owned by `PPBDS`. Now we will create a brand-new repository named `workflow` under **your own GitHub account**, clone a local working copy into `/workspaces/workflow`, and switch VS Code into that folder.
+
+### Authenticating and creating `workflow` with `connect-repo`
+
+Setting up a fresh GitHub repository from inside a Codespace normally requires a handful of subtle plumbing steps: clearing out the Codespace's restricted built-in token, logging into GitHub's CLI (`gh`), configuring Git's credential helper, creating the remote repo, cloning it into `/workspaces/`, and opening the new folder. To save you from memorizing boilerplate on day two — while hiding *zero* details about how Linux and Git actually work — your Codespace includes a helper script called `connect-repo` that runs each command and **prints every single command it executes** right in the terminal after an arrow (`→`).
+
+*(Notice the naming convention we will follow across the entire course: starting here with "Workflow," each project repository is named after the tutorial title in lowercase kebab-case — `workflow`, `terminal-1`, `github-1`, and so on.)*
+
+In the bash Terminal, run the exact command the `READY` banner has been suggesting since your Codespace opened:
+
+```{.bash filename="bash Terminal"}
+connect-repo workflow
+```
+
+Watch the first two lines `connect-repo` prints before pausing to ask you a question:
+
+```{.output}
+codespace-starter $ connect-repo workflow
+→ unset GITHUB_TOKEN   (the built-in token acts as the Codespace, not as you; also in every new terminal)
+→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false
+   Authorize in the browser/code prompt, then come back here.
+? Authenticate Git with your GitHub credentials? (Y/n) 
+```
+
+![](workflow/images/connect-repo-prompt-1.png){width=90%}
+
+Why was `unset GITHUB_TOKEN` necessary first? Whenever GitHub boots a Codespace from `PPBDS/codespace-starter`, it automatically injects an environment variable named `GITHUB_TOKEN` whose permissions are locked solely to that starter repository. If `GITHUB_TOKEN` remained set, the GitHub CLI (`gh`) would try to act as that restricted Codespace bot instead of your personal GitHub account, and creating a new repository would fail with a permissions error! Clearing `GITHUB_TOKEN` allows `gh auth login` to sign in as *you*.
+
+At the `? Authenticate Git with your GitHub credentials? (Y/n)` prompt (where capital `Y` indicates the default choice), press `Enter` to answer `Yes`. `gh` immediately generates a unique eight-character **one-time device code**:
+
+```{.output}
+? Authenticate Git with your GitHub credentials? Yes
+
+! First copy your one-time code: 7A6F-7093
+Press Enter to open https://github.com/login/device in your browser... 
+```
+
+![](workflow/images/connect-repo-prompt-2-code.png){width=90%}
+
+Your code will be completely different from `7A6F-7093` (it is generated fresh every single time). Highlight and copy the **entire code, including the hyphen in the middle** — GitHub's web form accepts the whole pasted string at once. *(If a few strange escape characters appear after the `Press Enter to open...` line in the terminal, ignore them completely; they are harmless browser-opener signals inside a cloud container.)*
+
+Now press `Enter`. Your browser opens a new tab on GitHub's **Device Activation** page (`https://github.com/login/device`):
+
+![](workflow/images/github-device-page.png){width=90%}
+
+Click inside the character boxes, paste your copied code, and click **Continue**. Next, GitHub asks you to confirm that you want to authorize **GitHub CLI** to access your account — click the green **Authorize github** button:
+
+![](workflow/images/authorize.png){width=90%}
+
+As soon as GitHub confirms that your device is connected, switch back to your VS Code browser tab. In the bash Terminal, `connect-repo` automatically detects the completed login and finishes setting up your repository:
+
+```{.output}
+→ git config --global credential.helper store   (saves your token in ~/.git-credentials so the Sync button pushes as you; see --help)
+→ gh repo create workflow --public --clone
+✓ Created repository davekane-student/workflow on github.com
+  https://github.com/davekane-student/workflow
+→ cp codespace-starter/.devcontainer/AGENTS.md /workspaces/workflow/   (how AI assistants work with you in this course; --no-agents skips)
+
+   ✅  Connected: /workspaces/workflow  →  https://github.com/davekane-student/workflow
+
+workflow $ 
+```
+
+![](workflow/images/connect-repo-connected-line.png){width=90%}
+
+*(The screenshot above shows an older version of the script's status messages and a different sample repository name; on your screen, it creates `workflow`.)* Look at what those three `→` commands accomplished in two seconds:
+
+1. `git config --global credential.helper store` saved your personal GitHub token in `~/.git-credentials` so that clicking VS Code's graphical **Publish Branch** and **Sync Changes** buttons will authenticate as *you*.
+2. `gh repo create workflow --public --clone` created a brand-new public repository at `https://github.com/<your-username>/workflow` and cloned a local Git working copy to `/workspaces/workflow`.
+3. `cp codespace-starter/.devcontainer/AGENTS.md /workspaces/workflow/` placed the course's `AGENTS.md` file into your new repository root.
+4. Finally, `connect-repo` restarted your shell inside `/workspaces/workflow` — notice how the prompt on the bottom line changed from `codespace-starter $` to `workflow $`!
+
+### Switching VS Code to `/workspaces/workflow`
+
+Right after `connect-repo` finishes, VS Code needs to point its Explorer, Editor, and AI chat at `/workspaces/workflow` instead of `/workspaces/codespace-starter`. What happens next takes one of two forms — **both are completely normal**:
+
+1. **Most of the time, VS Code switches folders automatically.** The window reloads around `/workspaces/workflow`, displays a "Restricted Mode" banner at the top, and asks *"Do you trust the authors of the files in this folder?"* Because *you* are the author of `/workspaces/workflow`, click **Trust Folder & Continue**:
+
+   ![](workflow/images/trust-after-connect-repo.png){width=90%}
+
+   Once trusted, VS Code rebuilds its workspace around `/workspaces/workflow`: the old terminals (including the **R Tutorial** tab) disappear from the Panel, a Welcome tab briefly flashes and closes, Copilot Chat reopens on the right, a single fresh **bash** terminal opens already standing at `workflow $`, and the Explorer header on the left now reads `WORKFLOW` with `AGENTS.md` inside it. *(Even though the **R Tutorial** terminal tab is no longer listed in the Panel after the window switch, the background R process serving your tutorial stays alive, so your open tutorial browser tab keeps working smoothly!)*
+
+   ![](workflow/images/workflow-after-trust.png){width=90%}
+
+2. **Occasionally, the window does not switch automatically.** Your bash Terminal prompt says `workflow $`, yet the Explorer header on the left still reads `CODESPACE-STARTER`. Whenever you spot that mismatch, open the folder manually: click the Application Menu (`☰`) at the top left, choose **File -> Open Folder...**, type `/workspaces/workflow` into the input box, and click **OK** (then click **Trust Folder & Continue** when prompted):
+
+   ![](workflow/images/open-folder-dialog.png){width=90%}
+
+Once VS Code is rooted in `WORKFLOW`, run `ls` in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+workflow $ ls
+AGENTS.md
+workflow $ 
+```
+
+Step back and picture the directory tree inside your Codespace now. Two separate project folders sit side by side inside `/workspaces/`:
+
+```{.output}
+/workspaces/codespace-starter
+/workspaces/workflow
+```
+
+`/workspaces/codespace-starter` supplied the cloud container and tutorials; `/workspaces/workflow` belongs to you and will hold every script and plot you build in this chapter.
+
+### Verifying new terminals, `.git`, and `AGENTS.md`
+
+`connect-repo` also updated your Codespace profile so that **every new bash Terminal you open from now on starts automatically inside `/workspaces/workflow`**, not back in `codespace-starter`. If you click `+` on the right side of the Panel to open a fresh bash Terminal and run `pwd`, you will see:
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+```{.output}
+workflow $ pwd
+/workspaces/workflow
+workflow $
+```
+
+::: {.callout-tip}
+## Quick recovery if you ever land in `codespace-starter`
+- If `pwd` in a bash Terminal ever still ends in `/workspaces/codespace-starter`, that particular terminal was opened before the switch — either run `cd /workspaces/workflow` (`cd` stands for **c**hange **d**irectory) or click `+` to open a fresh bash Terminal that starts in `/workspaces/workflow`.
+- If the **Explorer** Side Bar still says `CODESPACE-STARTER`, use **File -> Open Folder...** to open `/workspaces/workflow` and click **Trust Folder & Continue**. If reloading the window happens to stop a running tutorial, simply relaunch it from **R Tutorials** in the Activity Bar under **techne.tutorials** — all of your previously submitted answers are stored in your browser and will still be waiting for you.
+:::
+
+Now let's reveal the hidden files inside `/workspaces/workflow` by running `ls -a` in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+ls -a
+```
+
+```{.output}
+workflow $ ls -a
+.  ..  AGENTS.md  .git
+workflow $ 
+```
+
+Compare this clean four-item listing to `codespace-starter` earlier! Aside from `.` (current directory) and `..` (parent directory `/workspaces`), there are just two entries, and both play important roles:
+
+- **`.git`:** This hidden directory *is* the Git repository. Every commit you make, every branch pointer, and the remote address of your GitHub repo (`origin`) are stored in compressed files inside `.git`. Git manages `.git` completely behind the scenes — **never edit, move, or delete files inside `.git` by hand**.
+- **`AGENTS.md`:** A plain-text guide that `connect-repo` copied into the root of your repository. Modern AI coding tools — including GitHub Copilot in VS Code as well as command-line agents like `agy` and `claude` — automatically check for an `AGENTS.md` file at the root of a project and obey its instructions: take short, narrated steps, ask once for permission, and guide you rather than silently completing entire assignments on their own. You can read its full text anytime by running `cat AGENTS.md` in the bash Terminal. *(If you ever create a personal repo outside coursework where you do not want `AGENTS.md`, running `connect-repo --no-agents <name>` skips copying it; for course repos, leave `AGENTS.md` right where it is and include it in your first commit.)*
+
+### Viewing your empty repository on GitHub and `git status`
+
+Let's confirm that your new repository already exists on GitHub's servers. Open a new browser tab, go to [github.com](https://github.com) (signing in with the same account if prompted), click your profile avatar in the top-right corner, and choose **Your repositories**:
+
+![](workflow/images/repo-1.png){width=90%}
+
+Right at the top of your repositories list sits **workflow**. Click it to open its main page:
+
+![](workflow/images/repo-2.png){width=90%}
+
+Notice two things on that page:
+
+1. Look at the browser address bar and the header at the upper left (`your-username / workflow`, such as `github.com/davekane-student/workflow`): your own GitHub username comes before `/workflow`, proving that **you** own this repository and have full permission to push to it.
+2. Because you have not pushed any commits yet, GitHub displays a blue **"Quick setup — if you've done this kind of thing before"** banner instead of a file list. As soon as you push your first commit in the next section, your project files will replace that banner. *(In the interactive tutorial, you verify this step by taking a region screenshot from `your-username / workflow` down through the blue "Quick setup" box — using `Cmd + Ctrl + Shift + 4` on Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook — and pasting it with `Cmd/Ctrl + V`.)*
+
+Finally, switch back to your Codespace and ask Git directly what it sees inside `/workspaces/workflow` by running `git status` in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+git status
+```
+
+```{.output}
+workflow $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        AGENTS.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+workflow $ 
+```
+
+`git status` is Git's dashboard command — it never alters anything, and experienced programmers run it constantly. Every phrase in its output tells part of the story:
+
+- **`On branch main`:** Git organizes commit history along named timelines called *branches*, and the primary branch is called `main`.
+- **`No commits yet`:** Local `.git` has zero recorded snapshots so far.
+- **`Untracked files: AGENTS.md`:** Git notices `AGENTS.md` sitting in `/workspaces/workflow`, but because it has never been committed yet, Git marks it *untracked* until our first commit includes it.
+
+---
+
+## Script 1: GitHub Copilot
+
+### Opening Chat and verifying the agent's working folder
+
+Now let's pair up with **GitHub Copilot** — the AI assistant built straight into VS Code that you met in "Orientation" — to write, run, and refine our first real analysis script in `workflow`. We start with Copilot because it is pre-installed in every Codespace and works immediately out of the box.
+
+Copilot's **Chat** pane normally sits in the Secondary Side Bar along the right side of the VS Code window. If it is closed, click the **Toggle Secondary Side Bar** icon in the upper-right corner of the VS Code title bar:
+
+![](workflow/images/toggle-chat.png){width=90%}
+
+::: {.callout-warning}
+## Always check where your AI agent is standing first
+Before sending a prompt to *any* AI agent (whether Copilot in the Side Bar or a command-line agent in a terminal), verify that your open workspace and terminal are `/workspaces/workflow`, **not** `/workspaces/codespace-starter`. AI agents read and write files relative to the folder they start in! An agent accidentally working inside `codespace-starter` will write scripts and plots into the wrong directory, where they never show up in your `workflow` Explorer and never reach your GitHub repository.
+:::
+
+### Prompting Copilot to write and run `script-1.R`
+
+Our first goal is simple: have Copilot create an R script named `script-1.R` that adds the integers from `1` through `10`, prints the sum, and runs the script with `Rscript` without installing any extra packages. Send Copilot a clear, specific prompt like this:
+
+```default
+Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages.
+```
+
+As Copilot works in Agent mode, review and approve each action one step at a time — first drafting `script-1.R`, and then running `Rscript script-1.R` in a shell.
+
+Once Copilot reports the sum (`55`), let's inspect the exact contents of `script-1.R` directly from the bash Terminal using `cat`:
+
+```{.bash filename="bash Terminal"}
+cat script-1.R
+```
+
+`cat` (short for *con**cat**enate*) prints the entire contents of one or more text files straight to your terminal output. Whenever you want to verify what an AI actually wrote into a file — or show a file's exact contents to an instructor or another AI — `cat` is the fastest tool in your kit.
+
+While Copilot's exact variable names may vary slightly from run to run, a clean `script-1.R` looks like this:
+
+```{.r filename="script-1.R"}
+numbers <- 1:10
+total <- sum(numbers)
+print(total)
+```
+
+Let's execute those exact three lines in R to see their output:
+
+```{r}
+#| label: workflow-script-1-sum
+numbers <- 1:10
+total <- sum(numbers)
+print(total)
+```
+
+Each line uses a core building block of R:
+
+- `1:10` uses R's colon sequence operator (`:`) to build the integer vector `1, 2, 3, 4, 5, 6, 7, 8, 9, 10`, and `<-` stores that vector in `numbers`.
+- `sum(numbers)` adds all ten elements together (`55`) and stores the result in `total`.
+- `print(total)` explicitly prints `[1] 55` when the script runs under `Rscript`.
+
+### Keeping AI edits and recognizing untracked files (`U`)
+
+Copilot's visual interface updates frequently across VS Code releases, so button placements occasionally shift slightly, while the two-step review pattern stays the same. Right after Copilot drafts `script-1.R`, look at the **Explorer** Side Bar:
+
+![](workflow/images/sc-1.png){width=90%}
+
+See the **dark dot enclosed inside a small square** next to `script-1.R`? Recall from "Orientation" how VS Code distinguishes human edits from AI edits: a plain dark dot means *you* typed unsaved changes, whereas a **boxed dark dot** means *an AI agent* created or modified the file and is waiting for you to accept or discard its work.
+
+To finalize and save the file, click **Keep** in the Editor or Chat review bar:
+
+![](workflow/images/sc-2.png){width=90%}
+
+As soon as you click **Keep**, the boxed dark dot vanishes and is replaced by **`U`** — telling you that `script-1.R` is now saved on disk as an **untracked** file that Git has not committed yet. Running `ls` in the bash Terminal confirms both files sitting cleanly in `/workspaces/workflow`:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+workflow $ ls
+AGENTS.md  script-1.R
+workflow $ 
+```
+
+### Adding a `diamonds` visualization (`diamonds-1.png`)
+
+Now let's ask Copilot to expand `script-1.R` so that it keeps the `1:10` sum at the top and then builds and saves a polished chart of the `diamonds` dataset included with **ggplot2** (part of the [**tidyverse**](https://www.tidyverse.org/) collection of R packages):
+
+```default
+Update script-1.R so that it keeps the addition example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Save the plot as diamonds-1.png. Run the script and fix any errors. Do not install packages.
+```
+
+Notice two smart guardrails built right into that prompt:
+
+- **"Use `library(tidyverse)` and no other library calls or data sets"** keeps the script self-contained and readable using tools already loaded in every Codespace.
+- **"Do not install packages"** prevents an eager AI agent from spending three minutes trying to download extra theme or color-palette packages from CRAN when **tidyverse** already has everything needed.
+
+In VS Code, Copilot proposes its additions to `script-1.R` and asks to run the updated script:
+
+![](workflow/images/sc-3.png){width=90%}
+
+Click **Keep** to accept the edits and allow Copilot to run `Rscript script-1.R` (fixing any minor typos automatically if needed). Inspecting the finished script with `cat script-1.R` in the bash Terminal shows a complete script like this:
+
+```{.bash filename="bash Terminal"}
+cat script-1.R
+```
+
+```{.r filename="script-1.R"}
+library(tidyverse)
+
+numbers <- 1:10
+total <- sum(numbers)
+print(total)
+
+diamonds_plot <- diamonds |>
+  count(cut) |>
+  ggplot(aes(x = cut, y = n, fill = cut)) +
+  geom_col(show.legend = FALSE) +
+  labs(
+    title = "Diamonds at Every Level of Cut",
+    subtitle = "Counts in the ggplot2 diamonds data set",
+    x = NULL,
+    y = "Number of diamonds"
+  ) +
+  theme_minimal(base_size = 14)
+
+ggsave("diamonds-1.png", diamonds_plot, width = 8, height = 5)
+```
+
+When `Rscript script-1.R` runs, `ggsave()` writes `diamonds-1.png` directly into `/workspaces/workflow` (you can click `diamonds-1.png` in the Explorer Side Bar anytime to view the saved PNG image right inside VS Code's Editor!). Here is the exact plot that code produces:
+
+```{r}
+#| label: workflow-diamonds-1
+#| message: false
+#| warning: false
+library(tidyverse)
+
+diamonds |>
+  count(cut) |>
+  ggplot(aes(x = cut, y = n, fill = cut)) +
+  geom_col(show.legend = FALSE) +
+  labs(
+    title = "Diamonds at Every Level of Cut",
+    subtitle = "Counts in the ggplot2 diamonds data set",
+    x = NULL,
+    y = "Number of diamonds"
+  ) +
+  theme_minimal(base_size = 14)
+```
+
+Even when an AI writes the first draft of a script, **your job is to read and understand what every block of code is doing**:
+
+1. **`library(tidyverse)`** loads the core **tidyverse** packages — including [**dplyr**](https://dplyr.tidyverse.org/) for data wrangling and **ggplot2** for plotting — along with the built-in `diamonds` dataset containing measurements on 53,940 round-cut diamonds.
+2. **`diamonds |> count(cut)`** uses R's base pipe operator (`|>`, read *"and then"*) to pass `diamonds` into `count()`, tallying how many rows belong to each of the five ordered quality grades (`Fair`, `Good`, `Very Good`, `Premium`, and `Ideal`) in a new summary column named `n`.
+3. **`ggplot(aes(x = cut, y = n, fill = cut))`** initializes the graphic and defines its *aesthetic mappings* (`aes()`): `cut` goes along the horizontal axis and sets each bar's interior fill color, while the count `n` sets bar height.
+4. **`+ geom_col(show.legend = FALSE)`** adds a column/bar layer (`+` stacks visual layers in **ggplot2**). Setting `show.legend = FALSE` drops the redundant color legend on the side because the five cuts are already labeled right along the x-axis.
+5. **`labs(...)` and `theme_minimal(base_size = 14)`** add clear title/subtitle/axis text (omitting the self-explanatory `"cut"` axis title with `x = NULL`) and apply a clean, readable 14-point minimal theme.
+6. **`ggsave("diamonds-1.png", diamonds_plot, width = 8, height = 5)`** renders the `diamonds_plot` object out to an 8-inch wide by 5-inch tall PNG file named `diamonds-1.png`.
+
+### Committing and publishing to GitHub via Source Control
+
+Right now, `AGENTS.md`, `script-1.R`, and `diamonds-1.png` exist *only* inside your cloud Codespace. Let's record our first Git **commit** (a permanent local snapshot) and **push** (upload) that commit to GitHub using VS Code's graphical **Source Control** view.
+
+Click the **Source Control** icon (the branching lines icon, third from the top) in the Activity Bar on the far left. Under **Changes**, all three files appear — `AGENTS.md`, `diamonds-1.png`, and `script-1.R` — each marked with `U` (**untracked**):
+
+![](workflow/images/source-control.png){width=90%}
+
+(`AGENTS.md` belongs in this first commit alongside your script and plot.) Walk through these four steps in the Source Control Side Bar:
+
+1. **Inspect the list under Changes:** Always glance over every filename before committing. Never commit secret API keys, passwords, tokens, massive raw data dumps, or mystery files you do not recognize.
+2. **Write a clear commit message:** Click inside the **Message** box at the top of Source Control and type a short, active-voice summary of what this snapshot adds:
+
+   ```default
+   Add script-1 and diamonds plot
+   ```
+
+3. **Click Commit:** Our Codespace is configured so that clicking the blue **Commit** button automatically stages and snapshots all listed files under **Changes** into your local `.git` history.
+4. **Click Publish Branch:** Immediately after the commit succeeds, the blue button changes to **Publish Branch**. Click **Publish Branch** to push your local `main` branch and its commit up to GitHub!
+
+Once **Publish Branch** finishes, switch back to your `workflow` browser tab on `github.com` and refresh the page:
+
+![](workflow/images/github-repository.png){width=90%}
+
+Look how the page transformed: the blue "Quick setup" box is gone, replaced by `AGENTS.md`, `diamonds-1.png`, and `script-1.R`, stamped with your commit message `"Add script-1 and diamonds plot"`.
+
+Back in your Codespace, inspect Git's commit ledger from the bash Terminal by running `git log`:
+
+```{.bash filename="bash Terminal"}
+git log
+```
+
+```{.output}
+workflow $ git log
+commit b65be73dbdf149c48b4cbc177e9d0a996caa6797 (HEAD -> main, origin/main)
+Author: davekane-student <dave.kane+student@gmail.com>
+Date:   Thu Aug 13 05:44:10 2026 +0000
+
+    Add script-1 and diamonds plot
+workflow $ 
+```
+
+Every line of `git log` carries exact meaning:
+
+- **`commit b65be73d...`:** A unique 40-character cryptographic fingerprint (SHA-1 hash) computed from your files, author info, timestamp, and message.
+- **`(HEAD -> main, origin/main)`:** `HEAD -> main` marks the latest commit in your local Codespace; `origin/main` marks the latest commit stored on GitHub (`origin` is Git's standard nickname for your GitHub remote). Seeing both labels side by side on the same commit proves your Codespace and GitHub match 100%.
+- **The golden rule of cloud work:** *The Codespace is where you work; the GitHub repo is where you keep and share it.* If your laptop screen cracked or your Codespace vanished ten seconds from now, every file in that commit would still be completely safe on GitHub.
+
+### One human workflow across every AI agent
+
+GitHub Copilot in the VS Code Side Bar is only one of several AI coding tools you will meet. Your Codespace can also run command-line agents from Google (`agy` / Antigravity), OpenAI, Anthropic (`claude`), and open-weight model routers. Their user interfaces, underlying models, rate limits, and account logins differ, **but the five-step human workflow never changes**:
+
+1. **Describe** the exact outcome and constraints you want.
+2. **Let the AI inspect** the relevant project files.
+3. **Review** every proposed edit and terminal command before accepting.
+4. **Run or render** the script or document to prove it executes cleanly.
+5. **Inspect** the actual output (numbers, plots, web pages) and ask for revisions if anything looks off.
+
+---
+
+## Script 2: AI agnostic
+
+From this point forward — both here and throughout the rest of the book — we are **AI agnostic**. Whenever a workflow says *"ask AI,"* use whichever coding assistant you prefer: GitHub Copilot, Antigravity, or any other agent available in your Codespace.
+
+### Creating `script-2.R` with vectors, `sum()`, and `mean()`
+
+First, ask your chosen AI agent to build a short numerical script named `script-2.R`:
+
+```default
+Create script-2.R. Choose ten positive numbers, store them in a vector, and print their sum and mean. Run the script with Rscript and fix any errors. Do not install packages.
+```
+
+After keeping the file and letting the agent verify it with `Rscript script-2.R`, run `cat script-2.R` in the bash Terminal to inspect the code:
+
+```{.bash filename="bash Terminal"}
+cat script-2.R
+```
+
+The specific ten positive numbers your AI picks do not matter at all; what matters is a clean, saved script that runs without errors under `Rscript`. Here is one representative result:
+
+```{.r filename="script-2.R"}
+numbers <- c(5, 12, 8, 23, 15, 7, 19, 11, 31, 9)
+
+sum_result <- sum(numbers)
+mean_result <- mean(numbers)
+
+print(paste("Vector:", paste(numbers, collapse = ", ")))
+print(paste("Sum:", sum_result))
+print(paste("Mean:", mean_result))
+```
+
+Running that script produces:
+
+```{r}
+#| label: workflow-script-2-numbers
+numbers <- c(5, 12, 8, 23, 15, 7, 19, 11, 31, 9)
+
+sum_result <- sum(numbers)
+mean_result <- mean(numbers)
+
+print(paste("Vector:", paste(numbers, collapse = ", ")))
+print(paste("Sum:", sum_result))
+print(paste("Mean:", mean_result))
+```
+
+Notice `c(5, 12, ...)` on line 1: while `1:10` creates consecutive integers, `c()` (short for **c**ombine) glues *any* list of comma-separated values into a single vector, which `sum()` and `mean()` then summarize and `paste()` formats into readable labeled text strings.
+
+### Replacing code, reading AI diffs, and building `diamonds-2.png`
+
+Real work rarely writes files once from scratch — much more often, you ask an AI to *revise* an existing file by removing old lines and adding new ones. Give your AI this prompt to replace the number example in `script-2.R` with a brand-new kind of `diamonds` plot saved to `diamonds-2.png`:
+
+```default
+Update script-2.R so that it deletes the number example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Make a different kind of plot from the one in script-1.R, save it as diamonds-2.png, run the script, and fix any errors. Do not install packages.
+```
+
+When an AI simultaneously proposes deleting old lines, inserting new lines, saving a file, and running a shell command, VS Code's screen can suddenly look crowded and intimidating:
+
+![](workflow/images/confuse.png){width=90%}
+
+Take ten seconds to decode all six elements visible in that screenshot — once you know what each badge and color means, this screen stops being confusing forever:
+
+1. **Boxed black dot in the Explorer (`script-2.R`):** Indicates an AI-edited file waiting for you to accept or undo its changes.
+2. **Boxed black dot on the Editor tab (`script-2.R`):** Repeats the exact same pending-AI-edit badge right on the open file tab.
+3. **Red-shaded vs. green-shaded code in the Editor (the *diff* view):** Instead of silently overwriting your file, VS Code highlights lines the AI wants to **remove in red** (our ten-number example) and lines the AI wants to **add in green** (the new `diamonds` plot). Reading red-and-green diffs is how programmers review code at a glance.
+4. **Three different "Keep" buttons:** Depending on which toolbars are open, VS Code may display **Keep** at the top of the Editor, in the floating bar near the bottom of the Editor, *and* above the Chat input box. Do not overthink which one to click — all three **Keep** buttons do the exact same thing!
+5. **What changes when you click Keep:** Clicking any **Keep** button accepts the green additions, deletes the red removals, saves `script-2.R` to disk, and clears both boxed black dots, leaving `U` in the Explorer because `script-2.R` has not been committed to Git yet.
+6. **Terminal command approval in Chat:** Notice on the right side of the screenshot that the AI is also asking permission to run `Rscript script-2.R` in the bash Terminal. If you click to approve, the AI runs the script itself and reads the output; if you reject it, you can simply run `Rscript script-2.R` yourself in the bash Terminal. *(Once experienced users trust their workflow inside a disposable Codespace, they often configure their agent not to ask permission for every routine shell step.)*
+
+After keeping the changes and running the script, check `script-2.R` with `cat script-2.R` in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+cat script-2.R
+```
+
+Here is a polished scatterplot solution that complements our earlier bar chart:
+
+```{.r filename="script-2.R"}
+library(tidyverse)
+
+diamonds_plot <- diamonds |>
+  slice_sample(n = 5000) |>
+  ggplot(aes(x = carat, y = price, color = cut)) +
+  geom_point(alpha = 0.35, size = 1.2) +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Price Rises Rapidly with Diamond Weight",
+    subtitle = "A random sample of 5,000 diamonds, colored by cut",
+    x = "Weight (carats)",
+    y = "Price",
+    color = "Cut"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom")
+
+ggsave("diamonds-2.png", diamonds_plot, width = 8, height = 5)
+```
+
+Let's render that plot live so you can see how `diamonds-2.png` looks:
+
+```{r}
+#| label: workflow-diamonds-2
+#| message: false
+#| warning: false
+set.seed(2026)
+
+diamonds |>
+  slice_sample(n = 5000) |>
+  ggplot(aes(x = carat, y = price, color = cut)) +
+  geom_point(alpha = 0.35, size = 1.2) +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Price Rises Rapidly with Diamond Weight",
+    subtitle = "A random sample of 5,000 diamonds, colored by cut",
+    x = "Weight (carats)",
+    y = "Price",
+    color = "Cut"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom")
+```
+
+Look at three thoughtful visualization techniques at work in this script:
+
+- **`slice_sample(n = 5000)` prevents overplotting:** The full `diamonds` table has 53,940 rows. Plotting nearly 54,000 dots on an 8×5-inch canvas turns the center of the chart into an opaque blotch of ink. Drawing a random sample of 5,000 diamonds with `slice_sample()` preserves the true nonlinear curve between weight (`carat`) and `price` — as well as how `Ideal` (yellow) diamonds command higher prices at any given weight than `Fair` (purple) ones — while keeping individual points legible.
+- **`geom_point(alpha = 0.35, size = 1.2)` uses transparency:** Setting `alpha = 0.35` makes each point 35% opaque (65% transparent), so regions where hundreds of diamonds cluster together naturally appear darker than isolated outliers.
+- **`scales::label_dollar()` formats currency cleanly:** Rather than printing raw numbers like `15000` on the y-axis, reaching into the [**scales**](https://scales.r-lib.org/) package with `::` formats tick labels cleanly as `$5,000`, `$10,000`, and `$15,000` — without violating our constraint against adding extra `library()` calls!
+
+### Committing, **Sync Changes**, and `git log -1`
+
+Let's save this second milestone to Git and push it up to GitHub. Open the **Source Control** view in the Activity Bar, confirm that `diamonds-2.png` and `script-2.R` appear under **Changes**, type the commit message:
+
+```default
+Add script-2 and second diamonds plot
+```
+
+and click **Commit**:
+
+![](workflow/images/commit-2.png){width=90%}
+
+Look at the blue button that appears right after your second commit finishes:
+
+![](workflow/images/push-2.png){width=90%}
+
+This time the button says **Sync Changes 1** (with a small upward arrow `1↑`) rather than **Publish Branch**! Why did the label change?
+
+- On your **very first push**, GitHub did not yet have a `main` branch at all, so VS Code offered **Publish Branch** to create `origin/main` on GitHub and link it to your local `main`.
+- On **every commit after the first**, `origin/main` already exists, so VS Code shows **Sync Changes** along with a badge (`1`) counting how many new local commits are waiting to be pushed up to GitHub.
+
+Click **Sync Changes 1** to push your commit. Then verify from the bash Terminal using `git log -1`:
+
+```{.bash filename="bash Terminal"}
+git log -1
+```
+
+```{.output}
+workflow $ git log -1
+commit 757d4dfd030339a67d164b0c846c5152c559a544 (HEAD -> main, origin/main)
+Author: davekane-student <dave.kane+student@gmail.com>
+Date:   Thu Aug 13 06:21:02 2026 +0000
+
+    Add script-2 and second diamonds plot
+workflow $ 
+```
+
+Passing `-1` tells `git log` to print **only the single most recent commit** (similarly, `git log -3` prints the last three commits — a great trick once a project grows to dozens of commits). And look once again at `(HEAD -> main, origin/main)` on the top line: both your local `main` branch in the Codespace and `origin/main` on GitHub point to commit `757d4dfd...`, confirming that your second script and plot are safely backed up online.
+
+---
+
+## Summary
+
+In this chapter, you practiced every step of the modern data science workflow from end to end:
+
+- **Navigating VS Code and the bash Terminal:** Opening terminals via `` Ctrl + ` ``, checking working directories with `pwd`, reading built-in command documentation safely with `--help`, listing visible and hidden files with `ls` and `ls -a`, and inspecting file contents with `cat`.
+- **Owning your repository with `connect-repo`:** Understanding why work left inside `PPBDS/codespace-starter` is temporary, authenticating via GitHub's device flow, creating `/workspaces/workflow` alongside `codespace-starter`, and understanding `.git` and `AGENTS.md`.
+- **Directing and supervising AI agents:** Writing clear, constrained prompts for GitHub Copilot or any other agent, reading red-and-green inline diffs, accepting edits with **Keep**, executing scripts cleanly via `Rscript`, and verifying both numerical results and saved PNG plots (`diamonds-1.png` and `diamonds-2.png`).
+- **Recording and backing up history with Git and GitHub:** Checking working-tree state with `git status`, committing snapshots and pushing via **Publish Branch** and **Sync Changes**, and confirming synchronization with `git log` and `git log -1`.
+
+### Your standard project startup routine
+
+From now on, begin every new tutorial and project with the exact same four-step habit:
+
+1. Launch a Codespace on `main` from `PPBDS/codespace-starter`.
+2. Start the tutorial from **R Tutorials** in the Activity Bar.
+3. When instructed, run `connect-repo <name>` in the bash Terminal to create and switch into a personal GitHub repository named after the tutorial.
+4. Open whichever AI coding agent you prefer — GitHub Copilot is always ready, or use a command-line agent — and review every file change and command it proposes before approving it.
+
+Later chapters and tutorials will stop spelling out every click and simply say *"create and connect to a repo,"* *"ask AI,"* *"run,"* or *"commit and push"* — every one of those shorthand phrases refers to the exact routine you just mastered.
+
+::: {.callout-important}
+## Know your permanent GitHub URL vs. temporary Codespace URLs
+Whenever you share or submit the link to a repository — such as at the end of the Workflow tutorial — always copy the permanent `github.com` repository URL:
+
+```default
+https://github.com/your-username/workflow
+```
+
+Never submit a URL containing `github.dev` or `githubpreview.dev`! Those addresses point to your temporary, private cloud editor or live preview inside a running Codespace — nobody else can open them, and they stop working as soon as the Codespace sleeps. Your `https://github.com/<your-username>/<repo>` URL is the permanent public home of your work.
+:::
