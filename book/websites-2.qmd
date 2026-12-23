@@ -15,14 +15,14 @@ Some material is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz
 
 All work for this chapter belongs in a dedicated GitHub repository named `websites-2`, cloned locally at `/workspaces/websites-2`. Why give every single website its own repository instead of putting several sites inside subfolders of one giant project? Keeping one website per repository gives each site an independent commit history, separate collaborators and permissions, and its own isolated GitHub Pages deployment branch (`gh-pages`) and URL (`https://<your-username>.github.io/websites-2/`). Just as importantly, if you later archive or delete an old practice site, nothing else in your GitHub account is touched.
 
-If your VS Code Explorer is not already open to `/workspaces/websites-2`, create the repository and open it now. Because you configured GitHub authentication and dotfiles in "Dotfiles," you can create and clone `websites-2` directly in the **bash Terminal** with `gh`:
+If your VS Code Explorer is not already open to `/workspaces/websites-2`, create the repository and open it now. The simplest way is to run `connect-repo websites-2` in the **bash Terminal**, which creates the repository, clones it, and points VS Code at `/workspaces/websites-2`. As in "Websites 1," it also copies `AGENTS.md`, its short file of instructions for AI tools, into the new repo; the file listings in this chapter assume it is there. Because you configured GitHub authentication and dotfiles in "Dotfiles," you could instead create and clone `websites-2` by hand in the **bash Terminal** with `gh` (a repo made this way has no `AGENTS.md`):
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
 gh repo create websites-2 --public --clone
 ```
 
-Then open `/workspaces/websites-2` in VS Code via `File -> Open Folder...` (or run `connect-repo websites-2` in the **bash Terminal**, which creates the repository, drops in `AGENTS.md`, and points VS Code at `/workspaces/websites-2`). Once your window reloads, verify in the **bash Terminal** that your prompt reads `websites-2 $` and that your remote repository exists on GitHub at a URL matching your username:
+and then open `/workspaces/websites-2` in VS Code via `File -> Open Folder...`. Once your window reloads, verify in the **bash Terminal** that your prompt reads `websites-2 $` and that your remote repository exists on GitHub at a URL matching your username:
 
 ```{.output}
 https://github.com/ppbds-student/websites-2
@@ -986,11 +986,12 @@ Step back and notice the **two-stage development rhythm** we followed across thi
 1. **Stage 1 — Get something working in one place:** Prototype interactively inside a single `.qmd` (or scratch script) with AI assistance until you understand the data and like how the plot looks. Do not over-engineer folder structures before you even have a working chart!
 2. **Stage 2 — Split slow steps into scripts:** Once the analysis works, extract data wrangling into `process_data.R` (`-> clean_data.rds`) and figure generation into `make_plot.R` (`-> billboard.png`) so `.qmd` pages simply assemble prose and pre-computed outputs. *(As projects grow even larger, you will typically organize these files into dedicated subdirectories such as `code/`, `data/`, and `images/` rather than keeping everything in the top-level project folder.)*
 
-If you visit `https://github.com/<your-username>/websites-2` in your browser, your repository file listing on the `main` branch now shows all eleven project files cleanly tracked together:
+If you visit `https://github.com/<your-username>/websites-2` in your browser, your repository file listing on the `main` branch now shows all twelve project files cleanly tracked together. (One of them, `AGENTS.md`, is the short file of instructions for AI tools that `connect-repo` copied into the new repo; it went in with your first commit.)
 
 ```{.output}
 .gitignore      initial version           2 days ago
-_quarto.yml     Added source pages        2 hours ago
+AGENTS.md       initial version           2 days ago
+_quarto.yml    Added source pages        2 hours ago
 about.qmd       Added plot to home page   3 hours ago
 billboard.png   Use saved plot on home... 1 hour ago
 clean_data.rds  Use saved plot on home... 1 hour ago

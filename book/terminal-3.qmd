@@ -328,10 +328,9 @@ AGENTS.md  grepping
 terminal-3 $
 ```
 
-Two details in that `ls` output deserve a quick note:
+One detail in that `ls` output deserves a quick note. Your repository held only `AGENTS.md` before this command (a freshly connected repo contains just that file, which `connect-repo` adds to tell AI tools how to work with you, plus the hidden `.git` directory), so `ls` now shows `AGENTS.md` and the new `grepping` folder.
 
-1. **`AGENTS.md`:** This file was placed automatically in `/workspaces/terminal-3` when you ran `connect-repo`, giving AI coding assistants workspace instructions for your project.
-2. **Why `grepping` instead of `grep`?** Never name a file or directory after a built-in command (`grep`, `ls`, `test`, `rm`). Although Linux technically permits a folder named `grep`, having the exact same token mean a command at the start of a line and a folder later on the line breeds endless human confusion!
+**Why `grepping` instead of `grep`?** Never name a file or directory after a built-in command (`grep`, `ls`, `test`, `rm`). Although Linux technically permits a folder named `grep`, having the exact same token mean a command at the start of a line and a folder later on the line breeds endless human confusion!
 
 Now move into `grepping` with `cd grepping`, build a four-line text file named `files.txt`, and print its contents with `cat files.txt` in the bash Terminal:
 

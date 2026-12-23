@@ -45,7 +45,7 @@ If this is your first time authenticating GitHub in the current Codespace, follo
 ✅  Connected: /workspaces/code  →  https://github.com/your-username/code
 ```
 
-and updates the prompt to `code $`.
+and updates the prompt to `code $`. Just above that line, as in the Workflow chapter, is a `→ cp ... code/AGENTS.md` line: because `connect-repo` created this repo, it copied in the same short `AGENTS.md` file of instructions for AI tools. (It adds the file only when it creates a repo, never when it reconnects to one that already exists.)
 
 Immediately afterward, VS Code transitions your workspace into `/workspaces/code` in one of two ways:
 
@@ -403,7 +403,7 @@ Right now, `script-1.R` exists in only *one* place: the virtual hard drive of th
 Let's commit and push `script-1.R` using VS Code's Source Control sidebar:
 
 1. Click the **Source Control** icon in the Activity Bar on the far left (the branching lines icon showing a numbered badge).
-2. Under **Changes**, verify that `script-1.R` is listed (alongside `AGENTS.md`, an AI instruction file that `connect-repo` placed in your folder when setting up the repository).
+2. Under **Changes**, verify that `AGENTS.md` and `script-1.R` are listed. `AGENTS.md` is the short file of instructions for AI tools that `connect-repo` added when it created this repo, just as it did for `workflow` in the Workflow chapter. `connect-repo` never commits it for you, so this first commit is where it goes in. Commit it along with your script.
 3. Type a concise, descriptive commit message in the message box — such as `Add script-1` — and click **Commit**:
 
    ![](code/images/git-1.png){width=90%}
@@ -460,7 +460,7 @@ Start by creating a new empty R script:
 1. Click `File -> New File ... -> R Document`. At the top of the Editor, VS Code assigns a temporary tab name such as *`Untitled-1`*.
 2. Press `Cmd/Ctrl + S` right away to give the file its real name: `script-2.R` inside `/workspaces/code`. Double-check that the `.R` suffix is present — VS Code does not always append `.R` automatically!
 
-Confirm in the **bash Terminal** with `ls` that both scripts now sit side by side next to `AGENTS.md`:
+Confirm in the **bash Terminal** with `ls` that both scripts now sit side by side in the repo folder, next to `AGENTS.md`:
 
 ```{.bash filename="bash Terminal"}
 ls
@@ -488,7 +488,7 @@ AGENTS.md  script-1.R  script-2.R
 code $
 ```
 
-All three files are untouched — saved files live on disk and survive restarting R (or even stopping and restarting your entire Codespace).
+Both scripts are untouched — saved files live on disk and survive restarting R (or even stopping and restarting your entire Codespace).
 
 Next, switch to the newly opened **R Terminal** and run `ls()`:
 
@@ -776,7 +776,7 @@ As a final check, open <https://github.com> in your web browser, click your prof
 https://github.com/your-username/code
 ```
 
-Confirm that `AGENTS.md`, `script-1.R`, `script-2.R`, and `diamonds.png` all appear in the file listing (you can even click `diamonds.png` right on GitHub to view your rendered chart in the browser!). Near the top right of the file table, the **Commits** link displays the complete history of snapshots you recorded along the way (`Add script-1`, `Add script-2`, and `Finish code tutorial`). Most importantly, this GitHub URL outlives your Codespace: even if your cloud container is deleted tomorrow, every line of code, saved graphic, and commit message remains safe on GitHub.
+Confirm that `script-1.R`, `script-2.R`, and `diamonds.png` all appear in the file listing (you can even click `diamonds.png` right on GitHub to view your rendered chart in the browser!). Near the top right of the file table, the **Commits** link displays the complete history of snapshots you recorded along the way (`Add script-1`, `Add script-2`, and `Finish code tutorial`). Most importantly, this GitHub URL outlives your Codespace: even if your cloud container is deleted tomorrow, every line of code, saved graphic, and commit message remains safe on GitHub.
 
 ### Key takeaways
 

@@ -46,7 +46,7 @@ git commit --allow-empty -m "Initial commit"
 git push -u origin main
 ```
 
-Then click `File -> Open Folder...` in VS Code and open `/workspaces/your-starter`. (Alternatively, running `connect-repo --no-agents your-starter` in the **bash Terminal** inside `codespace-starter` creates a public `your-starter` repository with an initial commit, skips dropping the course-specific `AGENTS.md` file into your permanent starter, and opens `/workspaces/your-starter` in VS Code.)
+Then click `File -> Open Folder...` in VS Code and open `/workspaces/your-starter`. (Alternatively, running `connect-repo --clean your-starter` in the **bash Terminal** inside `codespace-starter` creates a public `your-starter` repository and opens `/workspaces/your-starter` in VS Code. The `--clean` option matters here. Without it, `connect-repo` copies an `AGENTS.md` file of instructions for AI tools into every new repo it creates, the same short file you have seen in earlier chapters; with `--clean`, it prints a `skipped:` line instead and leaves the repo with nothing but `.git`. A starter is a tool you keep and hand to every future project, so it should hold only what you deliberately put there; course-specific AI instructions would otherwise be copied into every repository you ever create from it. If you already made the repo without `--clean`, delete its `AGENTS.md`.)
 
 Once VS Code reloads in `/workspaces/your-starter`, your repository lives on GitHub at a URL matching your account:
 
@@ -231,6 +231,8 @@ Recognize that structure? It is a streamlined twin of the workflow you read in "
   - Pushing a Git tag matching `tags: ['v*']` (for example, `v1.0.0` when you create a GitHub release) runs a build where `type=semver,pattern={{version}}` strips the leading `v` and publishes `ghcr.io/<your-username>/your-starter:1.0.0` — the exact immutable version tag your `devcontainer.json` will pin.
 - **Zero human passwords (`permissions:` + `secrets.GITHUB_TOKEN`):** For every workflow run, GitHub mints a short-lived token (`secrets.GITHUB_TOKEN`) scoped strictly to that run and destroys it as soon as the job finishes. Declaring `packages: write` authorizes `docker/login-action@v4` to sign in to `ghcr.io` as `${{ github.actor }}` using that temporary token, so you never create or paste a personal access token into repository secrets.
 - **Metadata wired straight into build-and-push:** Step `meta` (`docker/metadata-action@v6`) computes the target image tags according to what triggered the workflow and exposes them as `${{ steps.meta.outputs.tags }}`. The final step (`docker/build-push-action@v7`) runs `docker build` in the repository root (`context: .`, where `Dockerfile` sits) and `docker push` (`push: true`) under those computed tags.
+
+Look at the Explorer: there is no `.github` folder in it, even though `cat` just printed a file from inside one. The folder is there. This Codespace's `devcontainer.json` has a setting, `"files.exclude": { "**/.github": true }`, which tells the Explorer not to list any folder with that name, in the same way that VS Code never lists `.git`. The setting belongs to the Codespace, not to a repo, so it also applies to `your-starter`. Hidden from the Explorer does not mean hidden from anything else: `ls -a`, `cat`, `code .github/workflows/build.yml` and Git all work as usual. The Codespace you create later from your own `devcontainer.json` will show `.github`, because you will not have set this.
 
 ### Triggering and monitoring your first cloud build
 

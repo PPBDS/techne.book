@@ -12,7 +12,9 @@ Under the hood, a **static website** is simpler than most beginners expect. Ther
 
 Every data science project — and especially every website — belongs in its own dedicated GitHub repository. Giving each website its own repository keeps commit histories clean, avoids tangling configuration files from unrelated projects, and gives the finished site its own clean public web address on GitHub Pages.
 
-All work in this chapter takes place inside a repository named `websites-1` located at `/workspaces/websites-1`. If you are not already working inside `/workspaces/websites-1`, create the repository on GitHub, clone it into `/workspaces/websites-1`, and open that folder in VS Code. Because you configured your `GH_TOKEN` secret and Git identity in "Dotfiles," you can create and clone `websites-1` directly in the **bash Terminal** without signing in again:
+All work in this chapter takes place inside a repository named `websites-1` located at `/workspaces/websites-1`. If you are not already working inside `/workspaces/websites-1`, create the repository on GitHub, clone it into `/workspaces/websites-1`, and open that folder in VS Code. The simplest way is to run `connect-repo websites-1` in the **bash Terminal**: it checks your authentication, creates and clones `websites-1`, and opens the folder for you. Because the repo is new, `connect-repo` also copies in one file, `AGENTS.md`, which we will meet in a moment. The outputs in this chapter assume you used `connect-repo`.
+
+Because you configured your `GH_TOKEN` secret and Git identity in "Dotfiles," you could instead create and clone `websites-1` by hand in the **bash Terminal** without signing in again:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
@@ -20,7 +22,7 @@ gh repo create websites-1 --public --clone
 cd websites-1
 ```
 
-Then click `File -> Open Folder...` in VS Code and open `/workspaces/websites-1` (clicking **Trust Folder & Continue** if prompted). Alternatively, running `connect-repo websites-1` in the **bash Terminal** works just as well — it checks your authentication, creates and clones `websites-1`, and drops an `AGENTS.md` file into the folder.
+and then click `File -> Open Folder...` in VS Code and open `/workspaces/websites-1` (clicking **Trust Folder & Continue** if prompted). A repo made by hand this way has no `AGENTS.md`, so your `ls` listings below will simply lack that one file.
 
 Once VS Code opens `/workspaces/websites-1`, your repository already has a permanent home on GitHub at a URL matching your username:
 
@@ -85,13 +87,15 @@ ls
 
 ```{.output}
 websites-1 $ ls
-_quarto.yml     about.qmd       index.qmd       styles.css
+AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 
-Only four files show up! *(Note: if you created the repository with `connect-repo websites-1` rather than `gh repo create`, you will also see `AGENTS.md` in this listing.)* Those four visible files are the core building blocks of a Quarto website: one project configuration file (`_quarto.yml`), two content pages (`index.qmd` and `about.qmd`), and one custom stylesheet (`styles.css`).
+Only four of Quarto's files show up, plus one that Quarto did not make. Those four Quarto files are the core building blocks of a Quarto website: one project configuration file (`_quarto.yml`), two content pages (`index.qmd` and `about.qmd`), and one custom stylesheet (`styles.css`).
 
-Where did the fifth file — `.gitignore` — go? Recall from "Orientation" and "Terminal 1" that plain `ls` hides any file or directory whose name begins with a period (`.`). Passing the `-a` ("all") flag in the **bash Terminal** reveals every entry in `/workspaces/websites-1`:
+`AGENTS.md` came from `connect-repo`, not Quarto. AI tools such as Copilot and Antigravity look for a file with exactly that name and read it before they do anything in a project. This one is a few lines long: it tells them to use R, Quarto, and GitHub Pages, to use Quarto's own commands rather than writing those files by hand, and to do only what you ask with short explanations. That keeps an AI assistant from overwhelming a beginner. It is your file: edit or delete it whenever you like. (`ls` sorts capital letters before `_` and lowercase letters, which is why `AGENTS.md` comes first.)
+
+Where did Quarto's fifth file — `.gitignore` — go? Recall from "Orientation" and "Terminal 1" that plain `ls` hides any file or directory whose name begins with a period (`.`). Passing the `-a` ("all") flag in the **bash Terminal** reveals every entry in `/workspaces/websites-1`:
 
 ```{.bash filename="bash Terminal"}
 ls -a
@@ -99,8 +103,7 @@ ls -a
 
 ```{.output}
 websites-1 $ ls -a
-.               .git            about.qmd       styles.css
-..              .gitignore      _quarto.yml     index.qmd
+.  ..  .git  .gitignore  AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 
@@ -280,7 +283,7 @@ Sometimes tools write `.gitignore` entries on our behalf, as `quarto create` jus
 
 ### Recording the initial commit
 
-Before rendering any HTML output, save a clean baseline snapshot of your five starter source files on GitHub. Stage all files, commit them with the message `"initial version"`, and push to `origin`:
+Before rendering any HTML output, save a clean baseline snapshot of your five starter source files, plus `AGENTS.md`, on GitHub. (`connect-repo` left `AGENTS.md` uncommitted, so this first commit is where it joins the repo.) Stage all files, commit them with the message `"initial version"`, and push to `origin`:
 
 ```{.bash filename="bash Terminal"}
 git add -A
@@ -340,8 +343,7 @@ ls
 
 ```{.output}
 websites-1 $ ls
-_site           index.qmd
-_quarto.yml     about.qmd       styles.css
+AGENTS.md  _quarto.yml  _site  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 

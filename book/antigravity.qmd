@@ -30,7 +30,7 @@ Check your **bash Terminal** prompt first. If it already reads `antigravity $` (
 connect-repo antigravity
 ```
 
-As you saw in "Workflow," `connect-repo antigravity` creates a public `antigravity` repository under your GitHub account, clones it to `/workspaces/antigravity`, copies the course `AGENTS.md` configuration file into that folder, and reloads VS Code into `/workspaces/antigravity` with your bash prompt set to `antigravity $` (click **Trust Folder & Continue** if VS Code asks whether you trust the folder).
+As you saw in "Workflow," `connect-repo antigravity` creates a public `antigravity` repository under your GitHub account, clones it to `/workspaces/antigravity`, and reloads VS Code into `/workspaces/antigravity` with your bash prompt set to `antigravity $` (click **Trust Folder & Continue** if VS Code asks whether you trust the folder).
 
 ---
 
@@ -285,27 +285,49 @@ Select **`2`** (or, if a newer CLI version words the choices slightly differentl
   Reviewing Repository Contents
   Here is what is currently in this repository:
 
-  1. AGENTS.md – A configuration file containing rules and guidelines for AI assistants
-  helping out in this course (covering R, Quarto, tidyverse, and data-science workflow
-  conventions).
-  2. .git – The hidden directory where Git tracks version control history for your
+  1. .git – The hidden directory where Git tracks version control history for your
   project.
+  2. AGENTS.md – Instructions for AI tools like me: use R, Quarto, and GitHub Pages,
+  show you the commands I run, and keep explanations short.
 
-  It looks like a fresh workspace ready for your analysis files or Quarto (.qmd)
-  documents! What are you working on today?
+  Nothing else yet. The repository is ready for your R and Quarto work.
 ```
 
 Look at the anatomy of that response:
 
 - **`▸ Thought for 18s, 299 tokens`:** Shows how long the model spent planning and how many reasoning tokens it used before acting.
 - **`● Bash(ls -la) (ctrl+o to expand)`:** Marks the exact shell command Antigravity ran. By default, Antigravity collapses raw command output to keep your screen tidy, but pressing `Ctrl + O` at any time expands the full terminal output so you can see exactly what bash returned.
-- **Grounded summary:** Instead of guessing what might be in a brand-new repository, Antigravity discovered two real items on disk: `.git` and a file you never created yourself — `AGENTS.md`!
+- **Grounded summary:** Instead of guessing what might be in a brand-new repository, Antigravity reported the two real items on disk: the hidden `.git` directory, which Git created when `connect-repo` cloned your new repository, and `AGENTS.md`, which `connect-repo` copied in when it created the repository. That is all a freshly connected repo contains. Because `.git` starts with a dot, a plain `ls` would show only `AGENTS.md` — which is why the prompt asked for `ls -a`, the flag that shows hidden entries.
 
-### Opening a second bash Terminal to read `AGENTS.md`
+`AGENTS.md` deserves a closer look, because it shapes everything Antigravity does from here on. Antigravity, Copilot, and the other AI tools look for a file named `AGENTS.md` in the folder they are working in and read it before they do anything, then follow its instructions. This one is plain text, and it is short:
 
-Where did `AGENTS.md` come from, and what is inside it? Let's inspect the file directly using bash — which immediately highlights an essential habit when working with terminal agents.
+```markdown
+Unless I tell you otherwise:
 
-Right now, your first terminal is **occupied by Antigravity**: its prompt is `>`, not `antigravity $`. If you typed a bash command like `cat AGENTS.md` straight into `>`, you would be chatting with the AI rather than talking to `/bin/bash`!
+* Use R.
+* Use Quarto for documents, web pages, and websites.
+* Publish with GitHub Pages.
+* Use Quarto's own commands, like `quarto create project website` and `quarto publish gh-pages`, rather than creating those files by hand. Show me the commands you run.
+* Do only what I ask, and keep explanations short.
+```
+
+It tells the tools how to work with a beginner: use R, Quarto, and GitHub Pages, show you the commands they run, and do only what you ask. Without it, an AI tool asked a simple question might pick a different language, set up a pile of files you never asked for, or bury the answer in paragraphs of explanation. You can see the file at work in Antigravity's reply above: it described `AGENTS.md` in its own words and kept its answer short. The file is yours to edit or delete. (`connect-repo` adds it only when it creates a repository, and `connect-repo --clean <name>` skips it.)
+
+### Writing `README.md` from a prompt
+
+Now ask Antigravity to create a brand-new file in your repository. At the `>` prompt, type:
+
+```default
+Create a file called README.md containing two sentences that describe this repository.
+```
+
+Antigravity drafts `README.md` (conventionally the front-page description file of every GitHub repository, written in Markdown) and may show you the proposed contents and ask permission to write the file edit. Accept the edit if prompted (`1` / **Yes**).
+
+### Opening a second bash Terminal to check its work
+
+Did Antigravity actually write the file to disk? You want to check with bash yourself — which immediately highlights an essential habit when working with terminal agents.
+
+Right now, your first terminal is **occupied by Antigravity**: its prompt is `>`, not `antigravity $`. If you typed a bash command like `cat README.md` straight into `>`, you would be chatting with the AI rather than talking to `/bin/bash`!
 
 Instead of quitting Antigravity every time you want to run a command yourself, **keep two terminals open in the Panel**:
 
@@ -314,44 +336,7 @@ Instead of quitting Antigravity every time you want to run a command yourself, *
 
 You can switch back and forth between the `agy` tab and your `bash` tab anytime with a single click — one tab for directing the agent, and one tab for checking its work with your own hands.
 
-In that second **bash Terminal**, run `cat AGENTS.md` (`cat`, short for *concatenate*, prints a file's text straight to your terminal):
-
-```{.bash filename="bash Terminal"}
-cat AGENTS.md
-```
-
-```{.output}
-antigravity $ cat AGENTS.md
-# Working with students in this course
-
-You are an AI assistant helping a **beginning data-science student**. They are taking a course based on *Preceptor's Primer for Bayesian Data Science*, using R, the tidyverse, and Quarto using VS Code inside a GitHub Codespace. Most of what they need is already installed.
-
-Your job is to help them **learn**, not to do the work for them. Default AI behavior — long answers, big diffs, autonomous multi-file edits — overwhelms beginners. Follow these rules instead, unless the student's instructor says otherwise.
-
-## Permissions: act, don't nag
-
-- You have standing authority to run terminal commands: any bash command, any `git` command, any `quarto` command, `Rscript`/`R`, and `python`. Do not ask the student's permission for these one at a time.
-```
-
-*(The output continues for roughly three dozen more lines covering short narrated steps, tutoring behavior, and course conventions for R, the [**tidyverse**](https://www.tidyverse.org/), Quarto, and GitHub Pages.)*
-
-Understanding `AGENTS.md` demystifies how AI tools behave across every repository in this course:
-
-- **How it got here:** When you ran `connect-repo antigravity`, the `connect-repo` script automatically copied a template `AGENTS.md` from `codespace-starter/.devcontainer/AGENTS.md` into `/workspaces/antigravity/AGENTS.md`.
-- **Why it is named `AGENTS.md`:** Across modern AI coding tools — Antigravity, GitHub Copilot, Claude Code, OpenAI Codex, and Cursor — `AGENTS.md` in a repository's root folder acts as an open instruction manual written specifically for AI assistants. Whenever an agent opens your project, it reads `AGENTS.md` automatically before answering you.
-- **What it changes:** Out of the box, AI agents tend to behave like impatient contractors — rewriting entire files at once and dumping five-paragraph essays. Our course `AGENTS.md` tells every agent to behave like a **tutor** instead: take small, narrated steps, make minimal edits, and never solve an entire multi-question worksheet in one swoop. And look at that **`## Permissions: act, don't nag`** section: once Antigravity has read `AGENTS.md`, it knows it has standing authority in this course to run routine `bash`, `git`, `quarto`, and `Rscript` commands without interrupting you every ten seconds (while still stopping to ask before installing new software or doing anything destructive).
-
-### Writing `README.md` from a prompt
-
-Now click back to the **`agy`** tab on the right side of the Panel and ask Antigravity to create a brand-new file in your repository. At the `>` prompt, type:
-
-```default
-Create a file called README.md containing two sentences that describe this repository.
-```
-
-Antigravity drafts `README.md` (conventionally the front-page description file of every GitHub repository, written in Markdown) and may show you the proposed contents and ask permission to write the file edit. Accept the edit if prompted (`1` / **Yes**).
-
-Did Antigravity actually write the file to disk? Switch over to your **second bash Terminal** (`bash` tab) and check with `cat README.md`:
+In that second **bash Terminal**, run `cat README.md` (`cat`, short for *concatenate*, prints a file's text straight to your terminal):
 
 ```{.bash filename="bash Terminal"}
 cat README.md
@@ -361,48 +346,49 @@ cat README.md
 antigravity $ cat README.md
 # antigravity
 
-This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and currently contains the course guidance file, AGENTS.md.
+This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and holds only this README and an AGENTS.md file of instructions for AI tools.
+antigravity $
 ```
 
 Your two sentences will be worded slightly differently — remember, language models sample words probabilistically each time — and that is completely fine. Pause and appreciate the workflow pattern you just executed: **a plain-English sentence you typed into `>` became a real file on disk, with no text editor opened at all**, and a two-second `cat README.md` in your bash Terminal confirmed the exact result. Describing clearly what you want and then verifying what landed on disk is the foundational rhythm of agent-assisted data science.
 
 ### Counting lines with `wc -l`
 
-Next, let's give Antigravity a job that combines running a Unix command with reporting a specific number. Switch back to the **`agy`** tab and ask:
+Next, let's give Antigravity a job that needs a command. Switch back to the **`agy`** tab and ask:
 
 ```default
-How many lines are in AGENTS.md? Use wc -l.
+How many lines are in README.md? Use wc -l.
 ```
 
 ```{.output}
-> How many lines are in AGENTS.md? Use wc -l.
+> How many lines are in README.md? Use wc -l.
 
-● Bash(wc -l AGENTS.md) (ctrl+o to expand)
+● Bash(wc -l README.md) (ctrl+o to expand)
 
-  AGENTS.md has 41 lines.
+  README.md has 3 lines.
 ```
 
 Two important lessons show up in this tiny exchange:
 
-1. **Why tell an AI to use `wc -l` instead of counting lines by eye?** Large language models do not read text character by character or line by line — they break text into multi-character fragments called *tokens*. Because of tokenization, asking a bare chatbot *"How many lines (or how many letter `r`'s) are in this passage?"* is famously unreliable. By running the Unix utility `wc` (**w**ord **c**ount) with the `-l` (**l**ines) flag, the agent delegates counting to a deterministic C program that never miscounts.
-2. **Notice there was no permission prompt this time!** Because `AGENTS.md` granted standing permission for routine bash commands, Antigravity ran `wc -l AGENTS.md` smoothly without nagging you first.
+1. **Why tell an AI to use `wc -l` instead of counting lines by eye?** Large language models do not read text character by character or line by line — they break text into multi-character fragments called *tokens*. Because of tokenization, asking a bare chatbot *"How many lines (or how many letter `r`'s) are in this passage?"* is famously unreliable. By running the Unix utility `wc` (**w**ord **c**ount) with the `-l` (**l**ines) flag, the agent delegates counting to a deterministic C program that never miscounts. Antigravity ran `wc -l README.md` and read the number from its output rather than guessing.
+2. **The permission prompt may come back.** Earlier you allowed commands starting with `ls`, but `wc` is a different command, so the CLI may pause and ask again. If it does, choose **`2`** so Antigravity can run `wc` for the rest of the conversation without asking.
 
-*(Note: Depending on when your Codespace was created, `AGENTS.md` in `codespace-starter` may have `41` lines or `46` lines as minor course updates are made.)* How do you verify that Antigravity reported the exact right number for *your* copy of `AGENTS.md`? Switch to your **second bash Terminal** and run the exact same command yourself:
+How do you verify that Antigravity reported the right number for *your* `README.md`? Switch to your **second bash Terminal** and run the exact same command yourself:
 
 ```{.bash filename="bash Terminal"}
-wc -l AGENTS.md
+wc -l README.md
 ```
 
 ```{.output}
-antigravity $ wc -l AGENTS.md
-41 AGENTS.md
+antigravity $ wc -l README.md
+3 README.md
 ```
 
-Whenever your bash Terminal prints the identical number (`41` or `46`), you know with 100% certainty that the agent did not hallucinate.
+Your count depends on what Antigravity wrote in your `README.md`, so it may not be `3`. What matters is that your bash Terminal prints the same number the agent reported. That match is how you check an agent's claim: you know it did not hallucinate.
 
 ### Committing and pushing to GitHub
 
-Right now, `AGENTS.md` and `README.md` exist inside `/workspaces/antigravity` on your temporary cloud container, **but neither file has been saved to GitHub yet**. In "Workflow," you saved files using VS Code's graphical Source Control sidebar (typing a commit message, clicking **Commit**, and clicking **Publish Branch** or **Sync Changes**). Because Git itself is a command-line tool underneath VS Code's buttons, a terminal agent can run the entire Git workflow for you from a single sentence.
+Right now, `README.md` exists inside `/workspaces/antigravity` on your temporary cloud container, **but it has not been saved to GitHub yet**. In "Workflow," you saved files using VS Code's graphical Source Control sidebar (typing a commit message, clicking **Commit**, and clicking **Publish Branch** or **Sync Changes**). Because Git itself is a command-line tool underneath VS Code's buttons, a terminal agent can run the entire Git workflow for you from a single sentence.
 
 Switch back to the **`agy`** tab and enter:
 
@@ -423,8 +409,8 @@ If Antigravity asks permission to run any of the `git` commands along the way, c
 ● Bash(git commit -m "Add README describing the repository") (ctrl+o to expand)
 ● Bash(git push -u origin main) (ctrl+o to expand)
 
-  Done. I committed two files — AGENTS.md and README.md — as "Add README describing the
-  repository" and pushed main to https://github.com/your-username/antigravity. This was the
+  Done. I committed two files — AGENTS.md and README.md — as "Add README describing the repository"
+  and pushed main to https://github.com/your-username/antigravity. This was the
   repository's first commit.
 
 ───────────────────────────────────────────────────────────────────────────────────────────
@@ -435,7 +421,7 @@ If Antigravity asks permission to run any of the `git` commands along the way, c
 
 Even when an agent runs Git for you, being able to read those four `● Bash(...)` lines lets you supervise every step with confidence:
 
-1. **`git status`** — Checks the current state of the folder first so the agent sees which files are untracked (`AGENTS.md` and `README.md`) and confirms no unintended junk files are sitting around.
+1. **`git status`** — Checks the current state of the folder first so the agent sees which files are untracked (`AGENTS.md` and `README.md`: `connect-repo` left `AGENTS.md` uncommitted, so it goes in with your first commit) and confirms no unintended junk files are sitting around.
 2. **`git add -A`** — **Stages** all new and modified files in the repository, preparing them to be included in the next snapshot.
 3. **`git commit -m "Add README describing the repository"`** — **Records** a permanent snapshot in `.git` labeled with a concise summary message (`-m` stands for *message*). This is the exact command VS Code runs behind the scenes when you click **Commit**.
 4. **`git push -u origin main`** — **Uploads** your local `main` branch commits over the network to `origin` (Git's nickname for `https://github.com/your-username/antigravity`) and links the two branches (`-u`, short for `--set-upstream`) — the exact action performed by VS Code's **Publish Branch** / **Sync Changes** button.
@@ -499,13 +485,12 @@ In this chapter, you added a second AI coding agent to your toolkit alongside Gi
 - You signed in to Google's **[Antigravity CLI](https://antigravity.google/product/antigravity-cli)** (`agy`) using out-of-band Google OAuth with your **`@ncf.edu`** account and connected it to the course Google Cloud project (`techne-fall-2026`) via **Other plan options → Gemini platform API**.
 - You distinguished **slash commands** (`/help`, `/model`, `/quit`) — which talk locally and deterministically to the `agy` program itself — from **natural-language prompts**, which are sent to the Gemini model.
 - You practiced the core **two-terminal agent workflow** inside `/workspaces/antigravity`: keeping `agy` open in one terminal tab while maintaining a second **bash Terminal** tab (`+`) to inspect and verify everything the agent claimed:
-  1. Reading the repository contents (`ls -a` / `ls -la`) and discovering `AGENTS.md`.
-  2. Inspecting `AGENTS.md` directly with `cat AGENTS.md` to see how `connect-repo` configures AI tutors in this course.
-  3. Asking Antigravity to write `README.md` and verifying the file on disk with `cat README.md`.
-  4. Asking Antigravity to count lines deterministically with `wc -l AGENTS.md` and checking the count yourself.
-  5. Asking Antigravity to stage, commit, and push everything to GitHub (`git status`, `git add -A`, `git commit`, `git push`), then proving the push landed with `git log --oneline` (`HEAD -> main, origin/main`).
+  1. Reading the repository contents (`ls -a` / `ls -la`) and finding only the hidden `.git` directory and `AGENTS.md` (the instructions AI tools read before they do anything) in a freshly connected repo.
+  2. Asking Antigravity to write `README.md` and verifying the file on disk with `cat README.md`.
+  3. Asking Antigravity to count lines deterministically with `wc -l README.md` and checking the count yourself.
+  4. Asking Antigravity to stage, commit, and push everything to GitHub (`git status`, `git add -A`, `git commit`, `git push`), then proving the push landed with `git log --oneline` (`HEAD -> main, origin/main`).
 
-You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Your repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays both committed files — `AGENTS.md` and `README.md`, with `README.md` rendered automatically across the bottom of the page — along with the commit message Antigravity wrote:
+You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Your repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays `AGENTS.md` and `README.md`, the files Antigravity committed — with `README.md` rendered automatically across the bottom of the page — along with the commit message Antigravity wrote:
 
 ```{.output}
 https://github.com/your-username/antigravity

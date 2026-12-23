@@ -36,7 +36,7 @@ Everything in this chapter happens in **the Terminal** (paired with a few settin
 
 ### Setting up your `openrouter` repository
 
-Start inside a dedicated GitHub repository named `openrouter`. Thanks to the private `dotfiles` repository and `GH_TOKEN` secret you configured in the "Dotfiles" chapter, creating, cloning, and opening `/workspaces/openrouter` takes three lines in the **bash Terminal** (or `connect-repo openrouter` if you prefer the starter script):
+Start inside a dedicated GitHub repository named `openrouter`. The simplest way to create, clone, and open `/workspaces/openrouter` is `connect-repo openrouter` in the **bash Terminal**. As with every repo `connect-repo` creates, it also copies in `AGENTS.md`, the short file of instructions for AI tools you have met in earlier chapters, and leaves it uncommitted; you will commit it along with your own work at the end of this chapter. Thanks to the private `dotfiles` repository and `GH_TOKEN` secret you configured in the "Dotfiles" chapter, you could instead do it by hand in three lines (a repo made this way has no `AGENTS.md`, so leave that file out of the `git add` at the end):
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
@@ -44,7 +44,7 @@ gh repo create openrouter --public --clone
 code /workspaces/openrouter
 ```
 
-Once VS Code opens `/workspaces/openrouter`, your empty repository is backed on GitHub at a URL under your username:
+Once VS Code opens `/workspaces/openrouter`, your new, almost empty repository is backed on GitHub at a URL under your username:
 
 ```{.output}
 https://github.com/ppbds-student/openrouter
@@ -562,11 +562,11 @@ Whenever you exceed the per-minute or daily limit (or hit a temporarily overload
 
 ### Committing and pushing your work by hand
 
-Back in `/workspaces/openrouter`, let's inspect what files are sitting in your repository, commit `hello.R` and `.gitignore`, push them to GitHub, and inspect your commit history. In the **bash Terminal**, run:
+Back in `/workspaces/openrouter`, let's inspect what files are sitting in your repository, commit `hello.R`, `.gitignore`, and the `AGENTS.md` that `connect-repo` added, push them to GitHub, and inspect your commit history. In the **bash Terminal**, run:
 
 ```{.bash filename="bash Terminal"}
 git status
-git add hello.R .gitignore
+git add hello.R .gitignore AGENTS.md
 git commit -m "Add hello.R and .gitignore"
 git push -u origin main
 git log --oneline

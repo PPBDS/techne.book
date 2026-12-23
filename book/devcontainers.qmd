@@ -19,14 +19,14 @@ How does GitHub know *which* container image to pull, *which* VS Code extensions
 
 ### Setting up your `devcontainers` repository and inspecting its URLs
 
-To follow along with the exercises in the companion tutorial, start inside your usual `PPBDS/codespace-starter` Codespace and create a new GitHub repository named `devcontainers`. Because you configured automatic authentication in the "Dotfiles" chapter, you can create, clone, and open it from the **bash Terminal** with `gh`:
+To follow along with the exercises in the companion tutorial, start inside your usual `PPBDS/codespace-starter` Codespace and create a new GitHub repository named `devcontainers` by running `connect-repo devcontainers` in the **bash Terminal**. Because the repo is new, `connect-repo` also copies in its short `AGENTS.md` file of instructions for AI tools; the listings below assume you used it. Because you configured automatic authentication in the "Dotfiles" chapter, you could instead create, clone, and open the repo by hand with `gh`, which gives you the same repo without `AGENTS.md`:
 
 ```{.bash filename="bash Terminal"}
 gh repo create devcontainers --public --clone
 code devcontainers
 ```
 
-*(If you have not yet completed "Dotfiles," running `connect-repo devcontainers` in the **bash Terminal** performs the exact same setup.)* Once the workspace reloads in `/workspaces/devcontainers`, your repository lives on GitHub at a URL matching your username:
+Once the workspace reloads in `/workspaces/devcontainers`, your repository lives on GitHub at a URL matching your username:
 
 ```{.output}
 https://github.com/ppbds-student/devcontainers
@@ -58,13 +58,11 @@ ls -a
 devcontainers $ pwd
 /workspaces/devcontainers
 devcontainers $ ls -a
-.  ..  .git
+.  ..  .git  AGENTS.md
 devcontainers $
 ```
 
-*(Note: if you created the repository with `connect-repo` rather than `gh repo create`, you will also see `AGENTS.md` alongside `.git`.)*
-
-Look closely at that listing. Inside `/workspaces/devcontainers`, the `.git` directory proves that Git is tracking this folder, **but there is nothing else here — and in particular, there is no `.devcontainer` directory!** That raises an immediate puzzle: if `/workspaces/devcontainers` has no `.devcontainer` directory, how does this Codespace know to run R, Quarto, [**learnr2**](https://ppbds.github.io/learnr2/), and our custom short prompt?
+Look closely at that listing. Inside `/workspaces/devcontainers`, the `.git` directory proves that Git is tracking this folder, and `AGENTS.md` is the file `connect-repo` adds for AI tools, **but there is nothing else here — and in particular, there is no `.devcontainer` directory!** That raises an immediate puzzle: if `/workspaces/devcontainers` has no `.devcontainer` directory, how does this Codespace know to run R, Quarto, [**learnr2**](https://ppbds.github.io/learnr2/), and our custom short prompt?
 
 Remember how you launched this Codespace in the first place: you created the Codespace on `PPBDS/codespace-starter`, and only *afterward* cloned your `devcontainers` repository onto the same machine and switched VS Code's open folder to `/workspaces/devcontainers`. Both repositories still sit side by side inside `/workspaces`!
 
@@ -498,7 +496,7 @@ Pay close attention to both the **exact spelling** and the **leading dot**:
 
 - GitHub Codespaces looks specifically for a file named `devcontainer.json` inside a directory named `.devcontainer` at the root of your repository (`.devcontainer/devcontainer.json`). A tiny typo — forgetting the leading period (`devcontainer/devcontainer.json`), capitalizing a letter (`Devcontainer.json`), or writing `.jsonc` — causes Codespaces to ignore the file silently and boot the generic default environment instead!
 - As you learned in "Orientation," the leading dot makes `.devcontainer` a **hidden directory** in Unix: plain `ls` at the root of the repo will not list `.devcontainer` without `-a`, whereas `ls .devcontainer/` lists the visible files *inside* it (`devcontainer.json`).
-- Notice, however, that `.devcontainer` **is** visible right there in VS Code's **Explorer**! VS Code shows dot-folders in the Explorer by default. Why didn't you see `.devcontainer` in the Explorer back in "Orientation" when looking at `codespace-starter`? Because `codespace-starter` is a deliberate exception: its `.vscode/settings.json` explicitly hides housekeeping folders from the Explorer so day-one beginners see a clean workspace, which is why "Orientation" had you uncover `.devcontainer` in the **bash Terminal** with `ls -a`.
+- Notice, however, that `.devcontainer` **is** visible right there in VS Code's **Explorer**! VS Code shows dot-folders in the Explorer by default, as it does here in your own repo.
 
 ### Drafting with AI — and knowing what to trim
 

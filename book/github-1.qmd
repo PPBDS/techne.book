@@ -11,7 +11,7 @@ Beginners often blur Git and GitHub together because their names start the same 
 - **Git** is free, open-source command-line software (originally created by Linus Torvalds in 2005 to manage the Linux kernel) that runs **locally** on whatever computer you are using. It stores snapshots of your project inside a hidden `.git` folder right next to your files. Git works even without an internet connection and does not belong to any company.
 - **GitHub** is a **website and cloud service** (`github.com`) that hosts copies of Git repositories on remote servers. It adds user accounts, web views of your files and commit history, permission tokens, collaboration tools, and static website hosting through GitHub Pages.
 
-In this chapter, you will first pull back the curtain on `connect-repo` by comparing a brand-new "raw" Codespace against your connected `github-introduction` Codespace and reproducing all five setup steps by hand. Then you will walk through the everyday Git workflow — creating a Quarto document, hiding generated clutter with `.gitignore`, recording snapshots with commits, and pushing them to GitHub — before publishing a polished R graphic to a live public URL with GitHub Pages.
+In this chapter, you will first pull back the curtain on `connect-repo` by comparing a brand-new "raw" Codespace against your connected `github-introduction` Codespace and reproducing each of its four GitHub setup steps by hand. Then you will walk through the everyday Git workflow — creating a Quarto document, hiding generated clutter with `.gitignore`, recording snapshots with commits, and pushing them to GitHub — before publishing a polished R graphic to a live public URL with GitHub Pages.
 
 ---
 
@@ -134,16 +134,17 @@ How do we make the **raw Codespace** match? As long as the `GITHUB_TOKEN` enviro
 ```{.bash filename="bash Terminal"}
 unset GITHUB_TOKEN
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
-gh auth login --hostname github.com --git-protocol https --web --clipboard=false
+gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
 ```
 
 Here is what each of those three commands accomplishes:
 
 1. `unset GITHUB_TOKEN` deletes the built-in machine token from your *current* bash session so `gh` stops using it immediately.
 2. `echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh` writes that same one-line command into `codespace-starter`'s `bashrc.d` startup directory. Every new bash Terminal reads all `.sh` files in `bashrc.d` when it starts, ensuring `GITHUB_TOKEN` stays unset in every future terminal too.
-3. `gh auth login --hostname github.com --git-protocol https --web --clipboard=false` walks you through an interactive browser login:
+3. `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring` walks you through an interactive browser login:
    - First, `gh` asks `Authenticate Git with your GitHub credentials? (Y/n)`. Press `Enter` to accept `Y`.
    - Next, `gh` prints a one-time eight-character device code and says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`, paste that one-time code into the GitHub tab that opens, click **Authorize**, and return to the bash Terminal.
+   - The last option, `--no-expiring`, asks GitHub for a token that stays valid. That matters because a later step saves this very token in a file (`~/.git-credentials`) for `git push` to use, so the saved copy needs to keep working.
 
 Running `gh auth status` in the raw Codespace's **bash Terminal** confirms that `gh` now matches your `github-introduction` Codespace:
 
@@ -187,7 +188,7 @@ github-introduction $ ls -l ~/.git-credentials
 
 ::: {.callout-warning}
 ## Never print `.git-credentials` on screen
-Never run `cat ~/.git-credentials` while sharing your screen, recording a video, or pasting terminal output into a tutorial or chat window. That file contains your live OAuth token in plain text — anyone who sees it can push to or modify your GitHub repositories until the token expires or is revoked. Inspecting its permissions with `ls -l ~/.git-credentials` is completely safe because `ls -l` shows only metadata, never the file's contents.
+Never run `cat ~/.git-credentials` while sharing your screen, recording a video, or pasting terminal output into a tutorial or chat window. That file contains your live OAuth token in plain text — anyone who sees it can push to or modify your GitHub repositories until the token is revoked (and because `connect-repo` asks for a non-expiring token, it will not simply time out on its own). Inspecting its permissions with `ls -l ~/.git-credentials` is completely safe because `ls -l` shows only metadata, never the file's contents.
 :::
 
 To set up `~/.git-credentials` by hand in the **raw Codespace**, run these four commands one at a time in its **bash Terminal**:
@@ -275,7 +276,7 @@ scratch-repo $ ls -a
 scratch-repo $
 ```
 
-Here `.` refers to the current directory (`scratch-repo`), `..` refers to its parent directory (`/workspaces`), and `.git` is the hidden database directory where Git stores every version of every file, commit metadata, and remote settings like `origin`. **Never manually edit or delete anything inside `.git`** — let `git` commands manage that folder for you.
+Here `.` refers to the current directory (`scratch-repo`), `..` refers to its parent directory (`/workspaces`), and `.git` is the hidden database directory where Git stores every version of every file, commit metadata, and remote settings like `origin`. **Never manually edit or delete anything inside `.git`** — let `git` commands manage that folder for you. A repo made by `gh repo create` holds nothing else.
 
 Now compare `ls -a` in the **bash Terminal** of your **`github-introduction` Codespace**:
 
@@ -285,35 +286,35 @@ ls -a
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  AGENTS.md  .git
+.  ..  .git  AGENTS.md
 github-introduction $
 ```
 
-Spot the single difference: `AGENTS.md`. Whenever `connect-repo` creates a repository, it copies a starter `AGENTS.md` file from `/workspaces/codespace-starter/.devcontainer/AGENTS.md` into the root of your new project. Modern AI coding assistants automatically read `AGENTS.md` when they start up in a folder; our version instructs AI assistants to take short, narrated steps rather than rewriting everything silently at once. To Git, `AGENTS.md` is just an ordinary text file, so it will become part of your first commit.
+There is one more entry than in `scratch-repo`: `AGENTS.md`. (`ls` sorts dot-entries first and capital letters before lowercase, which is why it sits right after `.git`.) When `connect-repo` creates a repo, it copies this file in from `/workspaces/codespace-starter/.devcontainer/student-AGENTS.md`, and that copy is its fifth and last job. A repo made by hand with `gh repo create` gets no such file.
 
-Let's copy `AGENTS.md` into `scratch-repo` in the **raw Codespace's** bash Terminal to complete the setup:
+Why would a setup script drop a file into your repo? AI tools such as Copilot and Antigravity look for a file named `AGENTS.md` at the top of a project and read it before they do anything, treating it as standing instructions from you. Left to themselves, those tools tend to reach for whatever language and framework they like, generate pages of explanation, and do more than you asked, which is a lot for a beginner to untangle. This file heads that off:
 
-```{.bash filename="bash Terminal"}
-cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-ls -a
+```markdown
+Unless I tell you otherwise:
+
+* Use R.
+* Use Quarto for documents, web pages, and websites.
+* Publish with GitHub Pages.
+* Use Quarto's own commands, like `quarto create project website` and `quarto publish gh-pages`, rather than creating those files by hand. Show me the commands you run.
+* Do only what I ask, and keep explanations short.
 ```
 
-```{.output}
-scratch-repo $ cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-scratch-repo $ ls -a
-.  ..  AGENTS.md  .git
-scratch-repo $
-```
+It is your file, like everything else in the repo: edit it or delete it whenever you like. If you want a new repo without it, run `connect-repo --clean <name>` (or `-c`), which skips the copy. Notice also that `connect-repo` adds the file but does not commit it, so Git sees it as untracked until your first commit. Every other file you see in `github-introduction` from here on is one that you create in this chapter.
 
-That completes every single step that `connect-repo` automates for you! If you ever want `connect-repo` to skip copying `AGENTS.md` for a project, pass the `--no-agents` flag (`connect-repo --no-agents <name>`). Here is the full blueprint of `connect-repo`'s five jobs in one place:
+Adding `AGENTS.md` was the last of `connect-repo`'s five jobs: drop the built-in token, sign in, store the credential, create the repo, add `AGENTS.md`. Apart from that file, the raw Codespace now matches yours, and you have reproduced every GitHub step that `connect-repo` automates for you! Here is the full blueprint of `connect-repo`'s five jobs in one place:
 
 | Step | What `connect-repo` does | Manual command(s) |
 |---:|---|---|
 | 1 | Drop the restricted container token now and in future shells | `unset GITHUB_TOKEN` and write `30-github-token.sh` in `~/.config/codespace-starter/bashrc.d/` |
-| 2 | Sign in to `gh` as yourself via browser OAuth | `gh auth login --hostname github.com --git-protocol https --web --clipboard=false` |
+| 2 | Sign in to `gh` as yourself via browser OAuth, with a non-expiring token | `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring` |
 | 3 | Store your OAuth token securely for `git push` | Configure `credential.helper store`, write `~/.git-credentials`, and `chmod 600 ~/.git-credentials` |
 | 4 | Create the GitHub repository and clone it locally | `cd /workspaces && gh repo create <name> --public --clone` |
-| 5 | Copy AI guidance into the project root (skipped with `--no-agents`) | `cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .` |
+| 5 | Add `AGENTS.md` to the new repo (skipped with `--clean`), uncommitted | `cp /workspaces/codespace-starter/.devcontainer/student-AGENTS.md /workspaces/<name>/AGENTS.md` |
 
 Now that `scratch-repo` has served its purpose as a testbed, let's clean it up. What happens if you try to delete `scratch-repo` directly from the **bash Terminal** in the raw Codespace using `gh repo delete scratch-repo`?
 
@@ -407,7 +408,7 @@ Next, click the **Source Control** icon in the Activity Bar (the branching-nodes
 
 ![](github-1/images/analysis-git.png){width=90%}
 
-The **Changes** section at the top of the Source Control pane lists every new or modified file in your working directory. Right now both `AGENTS.md` and `analysis-1.qmd` carry a green **`U`** badge: Git sees them sitting in `/workspaces/github-introduction`, but neither file has ever been committed yet. Meanwhile, the history area at the bottom of the Source Control pane is completely empty because this repository still has zero commits.
+The **Changes** section at the top of the Source Control pane lists every new or modified file in your working directory. Right now `analysis-1.qmd` carries a green **`U`** badge at the end of its line: Git has noticed it sitting in `/workspaces/github-introduction`, but the file is **U**ntracked because it has never been committed. `AGENTS.md` is listed with a `U` too: `connect-repo` added it but did not commit it. (The screenshot was taken before `connect-repo` added `AGENTS.md`, so it does not show that file.) Meanwhile, the history area at the bottom of the Source Control pane is completely empty because this repository still has zero commits.
 
 Now render `analysis-1.qmd` by pressing `Cmd/Ctrl + Shift + K`. Three things happen at once:
 
@@ -443,15 +444,15 @@ ls
 
 ```{.output}
 github-introduction $ ls
-AGENTS.md  analysis-1_files  analysis-1.html  analysis-1.qmd
-github-introduction $ 
+AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
+github-introduction $
 ```
 
 Rendering `analysis-1.qmd` produced `analysis-1.html` *and* a new directory called `analysis-1_files`. Glance at the Source Control pane now — the **Changes** count jumped dramatically:
 
 ![](github-1/images/analysis-git-2.png){width=90%}
 
-Every one of those new items carries a `U` badge, and almost all of them live inside `analysis-1_files`. We can inspect the entire tree inside `analysis-1_files` from the **bash Terminal** using `ls -R`, where `-R` stands for **r**ecursive (walking into every subdirectory and listing its files too):
+Every one of those new items carries a `U` badge, and almost all of them live inside `analysis-1_files`. (Again, the screenshot predates `AGENTS.md`.) We can inspect the entire tree inside `analysis-1_files` from the **bash Terminal** using `ls -R`, where `-R` stands for **r**ecursive (walking into every subdirectory and listing its files too):
 
 ```{.bash filename="bash Terminal"}
 ls -R analysis-1_files
@@ -491,7 +492,7 @@ ls -a
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  AGENTS.md  analysis-1_files  analysis-1.html  analysis-1.qmd  .git  .gitignore
+.  ..  .git  .gitignore  AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
 github-introduction $ 
 ```
 
@@ -517,7 +518,7 @@ Now look back at the Source Control pane:
 
 ![](github-1/images/analysis-git-3.png){width=90%}
 
-Every single file inside `analysis-1_files` disappeared from Source Control instantly! Git now reports just **four** untracked (`U`) files that genuinely belong in our repository: `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd`. (Notice that `.gitignore` itself *is* tracked and committed into Git so that anyone else — or any future Codespace — who clones your repository inherits the exact same ignore rules.)
+Every single file inside `analysis-1_files` disappeared from Source Control instantly! Git now reports just **four** changes: four untracked (`U`) files that genuinely belong in our repository, `AGENTS.md`, `.gitignore`, `analysis-1.html`, and `analysis-1.qmd`. (The screenshot predates `AGENTS.md`, so it shows three.) (Notice that `.gitignore` itself *is* tracked and committed into Git so that anyone else — or any future Codespace — who clones your repository inherits the exact same ignore rules.)
 
 ::: {.callout-tip}
 ## Ignore generated folders *before* your first commit
@@ -555,7 +556,7 @@ Date:   Tue Oct 13 00:05:06 2026 +0000
     initial version
 ```
 
-Compare this with `scratch-repo` earlier, where `git log` printed `fatal: your current branch 'main' does not have any commits yet`. Your `github-introduction` repository started out empty in the exact same way, and this commit — capturing `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` — is the very first entry in its history! Read each line of that `git log` entry:
+Compare this with `scratch-repo` earlier, where `git log` printed `fatal: your current branch 'main' does not have any commits yet`. Your `github-introduction` repository started out with zero commits in the exact same way, and this commit — capturing `AGENTS.md`, `.gitignore`, `analysis-1.html`, and `analysis-1.qmd` — is the very first entry in its history! Read each line of that `git log` entry:
 
 - **`commit 81f70abb...`:** Every Git commit receives a unique 40-character hexadecimal SHA-1 hash computed from the exact contents of every file in the snapshot, the parent commit, the timestamp, and the author. Your hash will differ from `81f70abb...`, and you can use that address anytime to inspect or revert back to how your project looked at that exact moment.
 - **`(HEAD -> main)`:** `HEAD` is Git's pointer meaning *"where you are currently standing,"* which points to your local `main` branch. Notice there is **no mention of `origin/main` yet** — this commit exists only inside your Codespace!
@@ -651,7 +652,7 @@ Open your `github-introduction` repository page on GitHub (`https://github.com/y
 
 ![](github-1/images/analysis-1-gh-1.png){width=90%}
 
-All four tracked files — `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` — sit safely on GitHub, while `analysis-1_files` is nowhere to be seen thanks to `.gitignore`. Even if your laptop died or your Codespace were deleted right now, you would not lose a single line of work.
+All four tracked files — `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` — sit safely on GitHub, while `analysis-1_files` is nowhere to be seen thanks to `.gitignore`. (The screenshot predates `AGENTS.md`.) Even if your laptop died or your Codespace were deleted right now, you would not lose a single line of work.
 
 Clicking the **2 Commits** link near the upper-right corner of the file table opens GitHub's commit history page:
 
@@ -922,7 +923,7 @@ This chapter introduced [Git](https://git-scm.com/) and [GitHub](https://github.
 Here are the core ideas and workflows to carry forward:
 
 - **Filing cabinet versus desk:** Your GitHub repository (`https://github.com/<your-username>/<repo-name>`) is the permanent filing cabinet where code and commit history live; your Codespace (`https://*.github.dev`) is a disposable cloud desk that you can delete anytime once your commits are pushed. Deleting one never deletes the other.
-- **What `connect-repo` actually does:** Comparing a raw Codespace against `github-introduction` revealed all five steps `connect-repo` automates: removing the restricted `GITHUB_TOKEN` container variable (in the current shell and via `~/.config/codespace-starter/bashrc.d/30-github-token.sh`), logging into `gh` via browser OAuth (`hosts.yml` with `'repo'` scope, intentionally omitting `delete_repo` so repositories can only be deleted deliberately via **Settings -> Danger Zone** on GitHub.com), saving your token into `~/.git-credentials` with `chmod 600` for `git push`, running `gh repo create <name> --public --clone` inside `/workspaces`, and copying `AGENTS.md` (unless `--no-agents` is passed).
+- **What `connect-repo` actually does:** Comparing a raw Codespace against `github-introduction` revealed all five steps `connect-repo` automates: removing the restricted `GITHUB_TOKEN` container variable (in the current shell and via `~/.config/codespace-starter/bashrc.d/30-github-token.sh`), logging into `gh` via browser OAuth with a non-expiring token (`--no-expiring`; `hosts.yml` with `'repo'` scope, intentionally omitting `delete_repo` so repositories can only be deleted deliberately via **Settings -> Danger Zone** on GitHub.com), saving your token into `~/.git-credentials` with `chmod 600` for `git push`, running `gh repo create <name> --public --clone` inside `/workspaces`, and copying in an uncommitted `AGENTS.md` that tells AI tools how to work with a beginner (`connect-repo --clean` skips it). Apart from that file, the new repo holds nothing but `.git`.
 - **The local-to-remote Git cycle:** Files start out **U**ntracked (`U`), generated clutter like `analysis-1_files` is hidden with `.gitignore`, commits record immutable 40-character SHA-1 snapshots locally inside `.git` (`HEAD -> main`), and **Publish Branch** / **Sync Changes** pushes those commits to `origin/main` on GitHub.
 - **Publishing to the web with GitHub Pages:** Running `quarto publish gh-pages analysis-1.qmd` renders your Quarto document onto an isolated `gh-pages` branch and deploys it to `https://<your-username>.github.io/<repo-name>/` without cluttering `main`.
 

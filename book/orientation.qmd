@@ -112,20 +112,19 @@ ls -a
 
 ```{.output}
 codespace-starter $ ls -a
-.  ..  .devcontainer  .git  .github  .vscode
+.  ..  .devcontainer  .git  .github
 codespace-starter $
 ```
 
-Every single entry in `codespace-starter` begins with a dot, which explains why plain `ls` printed nothing at all. Each of those six items has a specific role:
+Every single entry in `codespace-starter` begins with a dot, which explains why plain `ls` printed nothing at all. Each of those five items has a specific role:
 
 - `.` — shorthand for **this current directory** (`/workspaces/codespace-starter`).
 - `..` — shorthand for the **parent directory** one level up (`/workspaces`).
 - `.devcontainer` — instructions telling GitHub Codespaces which container image and setup scripts to use when building this machine.
 - `.git` — the database where Git stores the project's full version history.
 - `.github` — GitHub-specific files such as automated workflows.
-- `.vscode` — settings for the VS Code editor in this folder.
 
-There is nothing mystical about those four folders — any file or directory you ever name with a leading dot (such as `.gitignore` or `.Renviron`) will likewise stay hidden from plain `ls` and appear under `ls -a`.
+There is nothing mystical about those three folders — any file or directory you ever name with a leading dot (such as `.gitignore` or `.Renviron`) will likewise stay hidden from plain `ls` and appear under `ls -a`.
 
 ### Silent commands and interrupting a process
 
@@ -347,7 +346,7 @@ James Madison
 James Monroe
 ```
 
-Why did the **Explorer** look completely empty *before* `presidents.txt` appeared, even though `ls -a` showed four dot-folders (`.devcontainer`, `.git`, `.github`, and `.vscode`)? Normally, VS Code's Explorer displays dot-folders too, hiding only internal bookkeeping like `.git`. However, `codespace-starter` intentionally hides `.devcontainer`, `.github`, and `.vscode` via a workspace setting inside `.vscode/settings.json` so that a new student's first view of VS Code is clean and uncluttered. Later, when you create your own repositories, the Explorer will show everything `ls -a` shows except `.git`.
+The **Explorer** lists the files in your working directory, dot-folders included, with two exceptions: VS Code hides `.git` by default, and this Codespace is set up (through a `files.exclude` setting in its `devcontainer.json`) to hide `.github` as well. So next to `presidents.txt` you also see `.devcontainer`, one of the three dot-folders `ls -a` showed you. Later, when you create your own repositories, the Explorer will show everything `ls -a` shows except `.git`.
 
 Whenever you want to inspect or edit a file directly, click the **Explorer** icon (outlined in red below) and click the filename to open it in the Editor:
 

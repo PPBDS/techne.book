@@ -4,7 +4,7 @@
 
 Every GitHub Codespace you have opened so far has started out identical to every other student's Codespace. A fresh cloud machine built from `PPBDS/codespace-starter` knows how to run R, Quarto, Git, and bash, yet it knows nothing at all about *you* as an individual — not your name, not your GitHub credentials, not your shell shortcuts, and not your API keys. That blank-slate design is why "GitHub Advanced" ended with five sign-in commands you had to run "once per fresh Codespace," and why `connect-repo` existed in the earlier chapters to paper over that setup for beginners.
 
-This chapter retires those once-per-machine setup rituals permanently. When you finish, every brand-new Codespace you launch for the rest of this course — and in your future work on GitHub — will boot up already signed in to GitHub as you, configured with your Git identity and command shortcuts, and equipped with your personal API keys before you type a single character.
+This chapter retires those once-per-machine setup rituals permanently. When you finish, every brand-new Codespace you launch for the rest of this course — and in your future work on GitHub — will boot up already signed in to GitHub as you, configured with your Git identity and command shortcuts, equipped with your personal API keys, and carrying your VS Code settings before you type a single character.
 
 ### What is a dotfile, and why the strange names?
 
@@ -25,13 +25,15 @@ Every earlier repository you created in this course (`workflow`, `quarto`, `gith
 Our plan unfolds in four clear stages:
 
 1. **Inspect what a fresh Codespace lacks:** Check two custom shell settings — an environment variable (`COOLEST_TEACHER`) and a command shortcut (`agyd`) — that do not exist yet.
-2. **Build your private `dotfiles` repository:** Inspect the three machine-local authentication pieces `connect-repo` created on your current Codespace, switch your `dotfiles` repository to private, remove `AGENTS.md`, write two configuration fragments (`bashrc` and `gitconfig`) plus an executable `install.sh` script that appends them cleanly, and push to GitHub.
+2. **Build your private `dotfiles` repository:** Inspect the three machine-local authentication pieces `connect-repo` created on your current Codespace, switch your `dotfiles` repository to private, confirm that it starts out empty, write two configuration fragments (`bashrc` and `gitconfig`) plus an executable `install.sh` script that appends them cleanly, and push to GitHub.
 3. **Store secrets where secrets belong:** Generate a classic GitHub personal access token and a free US Census API key, and store them as encrypted **Codespaces secrets** (`GH_TOKEN` and `CENSUS_API_KEY`) rather than committing passwords into Git history.
-4. **Turn dotfiles on and test a brand-new Codespace:** Flip the automatic dotfiles switch in your GitHub account settings, launch a fresh Codespace from `PPBDS/codespace-starter`, verify that every setting and secret arrived untouched, and delete the test machine.
+4. **Turn dotfiles and Settings Sync on and test a brand-new Codespace:** Flip the automatic dotfiles switch and enable VS Code **Settings Sync** in your GitHub account settings, launch a fresh Codespace from `PPBDS/codespace-starter`, verify that every setting and secret arrived untouched, switch off VS Code's "Do you trust the authors?" question for good, and delete the test machine.
 
 ### Checking two settings that do not exist yet
 
-To follow along step by step, start inside a repository named `dotfiles` (if you have not created it yet, run `connect-repo dotfiles` in a **bash Terminal** inside `codespace-starter` — this is the very last time you will ever need `connect-repo` to log you in!).
+To follow along step by step, start inside a repository named `dotfiles` (if you have not created it yet, run `connect-repo --clean dotfiles` in a **bash Terminal** inside `codespace-starter` — this is the very last time you will ever need `connect-repo` to log you in!).
+
+Why `--clean`? Normally, when `connect-repo` creates a repository, it also copies in a short `AGENTS.md` file, the instructions that tell AI tools such as Copilot and Antigravity how to work with a beginner. That file makes sense in a project repository, but `dotfiles` is different: GitHub copies this repository onto every Codespace you ever create, so it should hold only files you chose yourself. The `--clean` option (short form `-c`) tells `connect-repo` to skip `AGENTS.md`, and it prints `→ skipped: AGENTS.md — you asked for a repo without it (--clean)` to say so.
 
 Once your prompt reads `dotfiles $`, check the value of an environment variable named `COOLEST_TEACHER` in the **bash Terminal**:
 
@@ -141,7 +143,7 @@ Step back and tally all three pieces sitting on this single Codespace:
 
 Instead of recreating three fragile files on every machine, a single secret (`GH_TOKEN`) plus two lines in `gitconfig` will replace all three cleanly.
 
-### Making `dotfiles` private and removing `AGENTS.md`
+### Making `dotfiles` private and confirming it starts empty
 
 By default, `connect-repo` creates **public** repositories so instructors can view course exercises and GitHub Pages can host websites for free. Your `dotfiles` repository, however, stores your personal workstation preferences rather than public coursework. Even though we will never put passwords inside `dotfiles`, there is no reason to broadcast your personal setup to strangers on the internet — and because GitHub Codespaces clones your `dotfiles` repository using *your own account permissions*, a **private** `dotfiles` repository works identically to a public one.
 
@@ -166,22 +168,20 @@ Two details in those flags are worth understanding:
 - **`--accept-visibility-change-consequences`:** When a public GitHub repository is switched to private, GitHub permanently detaches any public stars or forks on that repository. Rather than pausing for an interactive confirmation prompt (or failing in non-interactive mode), `gh repo edit` requires this explicit flag so you confirm you understand that rule.
 - **`--json visibility --jq .visibility`:** Instead of dumping a long human-oriented summary page, `--json visibility` asks GitHub's API for a structured JSON object (`{"visibility":"PRIVATE"}`), and `--jq .visibility` extracts just the raw value `PRIVATE`.
 
-Next, clean out the one file `connect-repo` dropped into `/workspaces/dotfiles` that does not belong here: `AGENTS.md`. Remember that `AGENTS.md` gives AI coding assistants standing instructions for R data science exercises in this course. Your `dotfiles` repository holds permanent shell and Git configuration, not R coursework. Delete `AGENTS.md` and check `ls -a` in the **bash Terminal**:
+Next, see what the new repository holds so far. A plain `ls` would print nothing at all, so use `ls -a`, which also lists hidden entries whose names begin with a dot. In the **bash Terminal**, run:
 
 ```{.bash filename="bash Terminal"}
-rm AGENTS.md
 ls -a
 ```
 
 ```{.output}
-dotfiles $ rm AGENTS.md
 dotfiles $ ls -a
 .  ..  .git
 ```
 
-*(Tip for the future: passing `--no-agents` — as in `connect-repo --no-agents dotfiles` — tells `connect-repo` to skip copying `AGENTS.md` in the first place.)*
+Nothing but `.git` (plus `.` for the current directory and `..` for `/workspaces`). With `--clean`, `connect-repo` creates the repository and puts no files in it; the hidden `.git` directory is simply where Git keeps the repository's history and settings. That clean slate is exactly how a permanent `dotfiles` repository should begin: every single file inside it from this moment forward is something you deliberately chose to carry onto every future machine.
 
-With `AGENTS.md` removed, `/workspaces/dotfiles` contains nothing at all apart from `.git` (plus `.` for the current directory and `..` for `/workspaces`). That clean slate is exactly how a permanent `dotfiles` repository should begin: every single file inside it from this moment forward is something you deliberately chose to carry onto every future machine.
+If your listing also shows `AGENTS.md` (`.  ..  .git  AGENTS.md`), you ran plain `connect-repo dotfiles` without `--clean`. Nothing is broken, and the file is not yet committed, so simply delete it with `rm AGENTS.md` before going on.
 
 ### How GitHub installs dotfiles: symlinks vs. `install.sh`
 
@@ -523,6 +523,28 @@ Stay on (or return to) <https://github.com/settings/codespaces> and find the **D
 
 Notice an important architectural fact: **both Dotfiles and Codespaces secrets are account-level settings on GitHub**, not settings tucked inside one repository's folder. From this moment forward, your `dotfiles` repository will be cloned and executed automatically on *every* new Codespace you ever create under your GitHub account, from any repository in the world.
 
+### Enabling Settings Sync and trusting `PPBDS/codespace-starter`
+
+One more switch sits on the same page, <https://github.com/settings/codespaces>:
+
+1. Under **Settings Sync**, select **Enable**.
+2. Under **Trusted repositories**, choose **Selected repositories** and add `PPBDS/codespace-starter`.
+
+When you are done, Settings Sync is enabled and `PPBDS/codespace-starter` is listed as a trusted repository.
+
+Why a second switch, when you already have dotfiles? Because the two features carry different kinds of settings:
+
+| Feature | What it carries | Where those settings live |
+|---|---|---|
+| **Dotfiles** | Your **shell** settings: environment variables, aliases, Git configuration | Files in your `dotfiles` repo, appended by `install.sh` |
+| **Settings Sync** | Your **VS Code** settings | A copy GitHub keeps for you and hands to each new Codespace |
+
+Your `dotfiles` repository configures bash and Git, the programs that run *inside* the container. It does nothing for VS Code, the editor wrapped around them. Settings Sync fills that gap: GitHub stores a copy of your VS Code settings and hands it to every new Codespace as it opens.
+
+The **Trusted repositories** list controls the direction of that flow. Every Codespace *receives* your synced settings, but only a Codespace built from a trusted repository also *sends changes back*. Because you trusted `PPBDS/codespace-starter` — the repository all your Codespaces are built from — a setting you change inside one of those Codespaces is sent to GitHub and reaches every Codespace you create after it. You will put that to use shortly.
+
+If you also use VS Code on your own computer with Settings Sync turned on, these are the very same settings, extensions included. A preference you set in one place follows you to the other.
+
 ### Why your current Codespace has not changed
 
 Let's test a natural beginner expectation right away. Back inside your **current** `dotfiles` Codespace, click the `+` button on the right side of the **Panel** to open a brand-new **bash Terminal** tab, and run:
@@ -682,6 +704,33 @@ Look how cleanly those two functions verify the secret without printing sensitiv
 - `Sys.getenv("CENSUS_API_KEY")` asks R to read the `CENSUS_API_KEY` environment variable from the Linux container (returning `""` if missing), and `nzchar()` (*non-zero characters*) returns `TRUE` when the string contains at least one character — proving your key reached R intact while keeping the actual 40-character key off the terminal transcript!
 - `file.exists("~/.Renviron")` returns `FALSE`, proving there is no `.Renviron` file anywhere on disk. The key traveled straight from GitHub's encrypted Codespaces secrets vault into the operating system environment, so every **tidycensus** call like `get_acs()` on this machine works out of the box.
 
+### Switching off the workspace-trust question
+
+When the new Codespace started, VS Code asked **"Do you trust the authors of the files in this folder?"**, just as it has in every Codespace so far. VS Code asks because a folder can contain settings and tasks that run code, and it wants your permission before treating a folder's contents as safe. You can turn the question off, and with Settings Sync enabled you only need to do it once.
+
+Still in the **new** Codespace, open the Command Palette with `Cmd/Ctrl + Shift + P`, type `>user settings json`, and select **"Preferences: Open User Settings (JSON)"**. VS Code opens your user settings file. Add this line between the braces:
+
+```json
+"security.workspace.trust.enabled": false
+```
+
+Save the file. Its contents now read:
+
+```{.output}
+{
+    "security.workspace.trust.enabled": false
+}
+```
+
+Your file may already hold other settings as well. If it does, separate each setting from the next with a comma, because the file is a single JSON object and JSON requires commas between its entries.
+
+Why do this here, in user settings, rather than in `codespace-starter` itself? This is a **user** setting — the kind Settings Sync carries — and it cannot come from `codespace-starter`, because VS Code does not let a repository declare itself trusted. (If it did, any repository could switch off the very question meant to protect you from it.) Because this Codespace was built from `PPBDS/codespace-starter`, a trusted repository, Settings Sync now sends the change to GitHub, and every Codespace you create from here on opens straight into your work without the question.
+
+::: {.callout-warning}
+#### Trusting everything is a choice for disposable machines
+The setting follows you to any VS Code where you turn on Settings Sync, your own computer included. A Codespace is disposable, so trusting everything in it costs little. On a computer you care about, think before you open a folder you did not write.
+:::
+
 ### Deleting the test Codespace
 
 Now that the test Codespace has proved every piece of your setup works, throw it away — just as you practiced in "GitHub Advanced":
@@ -690,7 +739,7 @@ Now that the test Codespace has proved every piece of your setup works, throw it
 2. Locate the test Codespace you just created (be careful to pick the newer `codespace-starter` machine from a few minutes ago, **not** the older Codespace if you are still running an interactive tutorial inside it!).
 3. Click its `...` menu on the right, select **Delete**, and confirm.
 
-Once deleted, <https://github.com/codespaces> shows only your original working Codespace remaining. Deleting that test machine cost you **zero setup effort**: everything that made it yours lives permanently on GitHub inside your private `dotfiles` repository and your two Codespaces secrets.
+Once deleted, <https://github.com/codespaces> shows only your original working Codespace remaining. Deleting that test machine cost you **zero setup effort**: everything that made it yours lives permanently on GitHub inside your private `dotfiles` repository and your two Codespaces secrets (and the VS Code settings, including the workspace-trust change, that Settings Sync now keeps for you there).
 
 ::: {.callout-important}
 #### Download tutorial answers before deleting a Codespace running a tutorial
@@ -701,13 +750,14 @@ Remember from "Orientation" that [**learnr2**](https://ppbds.github.io/learnr2/)
 
 ## Summary
 
-You began this chapter with `echo $COOLEST_TEACHER` printing an empty line and `alias agyd` reporting `not found`. You finished with a brand-new cloud machine — built from scratch while you watched — arriving with `COOLEST_TEACHER` set to `Preceptor`, `agyd` ready to run, Git configured with your real name, `noreply` email, aliases, and credential helper, `gh` already authenticated as you via `(GH_TOKEN)`, and R holding your `CENSUS_API_KEY` in memory with no `.Renviron` file on disk.
+You began this chapter with `echo $COOLEST_TEACHER` printing an empty line and `alias agyd` reporting `not found`. You finished with a brand-new cloud machine — built from scratch while you watched — arriving with `COOLEST_TEACHER` set to `Preceptor`, `agyd` ready to run, Git configured with your real name, `noreply` email, aliases, and credential helper, `gh` already authenticated as you via `(GH_TOKEN)`, and R holding your `CENSUS_API_KEY` in memory with no `.Renviron` file on disk. You also turned on Settings Sync and used it to switch off VS Code's "Do you trust the authors?" question, so every new Codespace opens straight into your work.
 
 Here is the permanent architecture you now own on GitHub:
 
 1. **A private, permanent `dotfiles` repository (`your-username/dotfiles`):** Contains two non-dotted fragments (`bashrc` and `gitconfig`) and an executable `install.sh` (`chmod +x install.sh`) that **appends** (`>>`) your fragments safely onto `~/.bashrc` and `~/.gitconfig` without overwriting starter configuration.
 2. **Two encrypted Codespaces secrets (`GH_TOKEN` and `CENSUS_API_KEY`):** Stored at <https://github.com/settings/codespaces> with repository access granted to `PPBDS/codespace-starter`, keeping revocable credentials completely out of Git history while injecting them automatically into the environment of every new Codespace.
 3. **Automatic dotfiles installation enabled:** Ticked under **Dotfiles** at <https://github.com/settings/codespaces> so GitHub clones and executes `your-username/dotfiles` on every Codespace you create.
+4. **Settings Sync enabled, with `PPBDS/codespace-starter` trusted:** Also at <https://github.com/settings/codespaces>, so GitHub hands your VS Code settings to every new Codespace and accepts changes back from Codespaces built from `PPBDS/codespace-starter` — including `"security.workspace.trust.enabled": false`, which retires the workspace-trust question.
 
 ### Your streamlined workflow from here on
 
@@ -719,6 +769,6 @@ gh repo create whatever --public --clone
 cd whatever
 ```
 
-Followed by **`File -> Open Folder...`** on `/workspaces/whatever` (and copying `/workspaces/codespace-starter/.devcontainer/AGENTS.md` if you want course AI guidance in that folder). Even `connect-repo` benefits if you still choose to run it: `connect-repo` checks whether you are already signed in, immediately sees `(GH_TOKEN)`, skips the entire browser login ceremony, creates the repository, and drops in `AGENTS.md` on the way.
+Followed by **`File -> Open Folder...`** on `/workspaces/whatever`. Even `connect-repo` benefits if you still choose to run it: `connect-repo` checks whether you are already signed in, immediately sees `(GH_TOKEN)`, skips the entire browser login ceremony, and goes straight to creating the repository, adding `AGENTS.md` unless you use `--clean`.
 
 Carry one rule forward whenever you update `dotfiles` or add a new API secret in later chapters: **settings that apply at creation do not reach a machine that already exists.** Push to `dotfiles` (or save your new secret), open a fresh Codespace, and your new configuration will be waiting for you at the prompt.

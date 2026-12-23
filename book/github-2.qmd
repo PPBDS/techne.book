@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In the "GitHub Introduction" chapter, you compared a raw Codespace against one initialized by `connect-repo` and reproduced each configuration step by hand on a throwaway repository. Why go further now? Because `connect-repo` is merely a convenience script sitting inside `PPBDS/codespace-starter` — a starter repository you do not control, and a script that could change, disappear, or simply not exist on the machine in front of you. When you sit down at your personal laptop, collaborate inside a colleague's workspace, or spin up a standard cloud server at a summer internship, there is no `connect-repo` waiting to set up your environment.
+In the "GitHub Introduction" chapter, you compared a raw Codespace against one initialized by `connect-repo` and reproduced each of its GitHub configuration steps by hand on a throwaway repository. Why go further now? Because `connect-repo` is merely a convenience script sitting inside `PPBDS/codespace-starter` — a starter repository you do not control, and a script that could change, disappear, or simply not exist on the machine in front of you. When you sit down at your personal laptop, collaborate inside a colleague's workspace, or spin up a standard cloud server at a summer internship, there is no `connect-repo` waiting to set up your environment.
 
 By the end of this chapter, that will not matter. You will run the **entire repository lifecycle** — creating a repository on GitHub, wiring a local workspace to it, authoring and rendering an analysis, pushing a root commit with upstream tracking, cloning onto a brand-new untouched machine, pushing changes from there, pulling those changes back home, and deleting a cloud machine while every line of work survives on GitHub — completely with your own hands.
 
@@ -63,17 +63,19 @@ Why does that tiny difference between `hosts.yml` (`gho_...`) and `(GITHUB_TOKEN
 - **`GITHUB_TOKEN` (`ghu_...`)** is an automatic, tightly restricted token that GitHub injects into every new Codespace at boot time. It acts *as the Codespace itself*, not *as you*. Because this Codespace was launched from `PPBDS/codespace-starter`, that built-in token is only allowed to read `codespace-starter` — it has no `'repo'` scope to create repositories under your account or push commits to them.
 - **`~/.config/gh/hosts.yml` (`gho_...`)** holds your personal OAuth token granted when you sign in through your browser. Look at its scopes line: `'gist', 'read:org', 'repo', 'workflow'`. That `'repo'` scope empowers every `gh` and `git` command you run — as well as any AI coding agent pushing commits on your behalf — to create and update repositories under `your-username`. Crucially, `~/.config/gh/hosts.yml` lives inside *this specific Codespace's disk only*; a brand-new Codespace starts without it.
 
-If `gh auth status` already shows `(/home/rstudio/.config/gh/hosts.yml)`, you are ready to create your repository. If it shows `(GITHUB_TOKEN)` instead, run the five sign-in commands from "GitHub Introduction" one at a time in the **bash Terminal**, then re-run `gh auth status` to confirm:
+If `gh auth status` already shows `(/home/rstudio/.config/gh/hosts.yml)`, you are ready to create your repository. If it shows `(GITHUB_TOKEN)` instead, run the seven sign-in commands from "GitHub Introduction" one at a time in the **bash Terminal**, then re-run `gh auth status` to confirm:
 
 ```{.bash filename="bash Terminal"}
 unset GITHUB_TOKEN
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
-gh auth login --hostname github.com --git-protocol https --web --clipboard=false
-git config --global credential.helper store
+gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
+git config --global --replace-all credential.helper ""
+git config --global --add credential.helper store
 printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+chmod 600 ~/.git-credentials
 ```
 
-During `gh auth login`, `gh` first asks `Authenticate Git with your GitHub credentials? (Y/n)` — press `Enter` to accept `Yes`. Next, it prints an eight-character one-time code (such as `5076-D3B6`) and prompts `Press Enter to open https://github.com/login/device in your browser...`. Copy that code, press `Enter`, paste the code into the GitHub browser tab that opens, authorize the login, and return to the **bash Terminal**. (We will dissect what each of those five lines does under the hood in the next section, when we sign in on a brand-new machine from scratch.)
+During `gh auth login`, `gh` first asks `Authenticate Git with your GitHub credentials? (Y/n)` — press `Enter` to accept `Yes`. Next, it prints an eight-character one-time code (such as `5076-D3B6`) and prompts `Press Enter to open https://github.com/login/device in your browser...`. Copy that code, press `Enter`, paste the code into the GitHub browser tab that opens, authorize the login, and return to the **bash Terminal**. (The last option on that login line, `--no-expiring`, asks GitHub for a token that stays valid, because a later line saves that token in a file. We will dissect what each of those seven lines does under the hood in the next section, when we sign in on a brand-new machine from scratch.)
 
 ### Creating and cloning the repository
 
@@ -132,7 +134,7 @@ Look at how cleanly the pieces fit together:
 - **`(fetch)` and `(push)`** show that Git uses the same HTTPS address both when downloading changes from GitHub (`fetch` / `pull`) and when uploading commits to GitHub (`push`).
 - **The `.git` suffix** (`.../github-advanced.git`) marks the HTTPS endpoint that the `git` command-line program speaks to directly. Drop `.git` off the end — `https://github.com/your-username/github-advanced` — and you have the human-readable webpage you open in a browser.
 
-### Switching the VS Code window and adding AGENTS.md
+### Switching the VS Code window and looking inside
 
 Although your bash Terminal is now standing inside `/workspaces/github-advanced`, VS Code's **Explorer** and **Source Control** views are still pointed at whatever folder you had open previously. Let's point the entire VS Code window at your new repository:
 
@@ -145,25 +147,23 @@ Although your bash Terminal is now standing inside `/workspaces/github-advanced`
 Reloading the VS Code window shuts down background processes attached to the previous window, which can stop an interactive tutorial if you have one open alongside this chapter. If your tutorial tab stops responding after the reload, restart it the exact way you launched it originally: click **R Tutorials** in the Activity Bar on the far left, locate the tutorial under [**techne.tutorials**](https://github.com/PPBDS/techne.tutorials), and click the play arrow to launch it. Because [**learnr2**](https://ppbds.github.io/learnr2/) stores your progress in your browser's local storage, every saved answer will still be waiting for you.
 :::
 
-Notice a pleasant side effect of `File -> Open Folder...`: the window reload automatically opens a fresh **bash Terminal** in the Panel whose working directory is already `/workspaces/github-advanced` (`github-advanced $`). Run these two commands one at a time in that **bash Terminal**:
+Notice a pleasant side effect of `File -> Open Folder...`: the window reload automatically opens a fresh **bash Terminal** in the Panel whose working directory is already `/workspaces/github-advanced` (`github-advanced $`). In that **bash Terminal**, list everything in the folder, hidden entries included:
 
 ```{.bash filename="bash Terminal"}
-cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-ls
+ls -a
 ```
 
 ```{.output}
-github-advanced $ cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-github-advanced $ ls
-AGENTS.md
+github-advanced $ ls -a
+.  ..  .git
 github-advanced $
 ```
 
-Don't overlook the trailing space and period (`.`) at the end of `cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .`! Recall that `cp <source> <destination>` copies a file from `<source>` to `<destination>`, and `.` means **the current working directory** (`/workspaces/github-advanced`).
+The `-a` flag (for *all*) tells `ls` to show the entries whose names begin with a dot, which plain `ls` hides. Of the three entries, `.` is the current directory itself and `..` is its parent, `/workspaces`; every directory lists those two. The only real item is `.git`, the hidden database where Git will store every snapshot you commit. Plain `ls` would have printed nothing at all.
 
-What is `AGENTS.md`? Nothing mysterious at all — it is simply a plain-text Markdown file stored inside `codespace-starter` that `connect-repo` copies into every newly created project. AI coding assistants such as [GitHub Copilot](https://github.com/copilot) and Antigravity automatically look for `AGENTS.md` in the root of your workspace to read standing instructions on coding style (such as preferring modern base R pipes `|>` and tidyverse conventions).
+So there is nothing but `.git`: a repository made by `gh repo create` is empty. A repository made by `connect-repo` also holds the `AGENTS.md` file it copies in, the short set of instructions that tells AI tools such as Copilot and Antigravity how to work with a beginner, unless you run `connect-repo --clean`. Every file that ends up in `github-advanced` will be one you created yourself.
 
-Pause and appreciate what you have accomplished so far: with `AGENTS.md` in place, **you have performed by hand every substantive action `connect-repo` ever did** — signing in with `gh`, configuring Git's persistent credential store, creating the GitHub repository, cloning it into `/workspaces`, switching the VS Code window, and copying `AGENTS.md`. Everything else inside `connect-repo` (automatically switching the terminal directory, configuring terminal startup paths, and hushing the initial `READY` banner) is purely cosmetic polish.
+Pause and appreciate what you have accomplished so far: **you have performed by hand every substantive action `connect-repo` ever did** — signing in with `gh`, configuring Git's persistent credential store, creating the GitHub repository, cloning it into `/workspaces`, and switching the VS Code window. Everything else inside `connect-repo` is optional: the `AGENTS.md` copy (which you could do by hand with `cp /workspaces/codespace-starter/.devcontainer/student-AGENTS.md AGENTS.md` from inside the repo), automatically switching the terminal directory, configuring terminal startup paths, and hushing the initial `READY` banner. None of those touch Git or GitHub at all.
 
 ### Building an analysis document and .gitignore
 
@@ -260,7 +260,6 @@ No commits yet
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
         .gitignore
-        AGENTS.md
         analysis.html
         analysis.qmd
 
@@ -270,12 +269,12 @@ nothing added to commit but untracked files present (use "git add" to track)
 Read every part of that status report:
 
 1. **`On branch main` / `No commits yet`:** You are standing on the default `main` branch of a brand-new repository that has never recorded a snapshot.
-2. **Four `Untracked files`:** `.gitignore`, `AGENTS.md`, `analysis.html`, and `analysis.qmd` sit on disk, waiting to be staged. Notice that `git status` reports the exact same state as VS Code's graphical **Source Control** view — where untracked files carry a **`U`** badge — just in plain text. Knowing how to read `git status` means you understand what GUI buttons actually do behind the scenes, and it gives you an instant, reliable way to audit what an AI agent changed in your project.
+2. **Three `Untracked files`:** `.gitignore`, `analysis.html`, and `analysis.qmd` sit on disk, waiting to be staged. Notice that `git status` reports the exact same state as VS Code's graphical **Source Control** view — where untracked files carry a **`U`** badge — just in plain text. Knowing how to read `git status` means you understand what GUI buttons actually do behind the scenes, and it gives you an instant, reliable way to audit what an AI agent changed in your project.
 3. **What is *missing* from the list:** Look closely — `analysis_files` is nowhere to be seen, even though rendering `analysis.qmd` created `/workspaces/github-advanced/analysis_files/` on disk! Because `.gitignore` lists `analysis_files`, Git silently ignores all the generated JavaScript, CSS, and figure files inside that folder right from commit number one.
 
 ### Making the root commit and setting the upstream branch
 
-Now stage all four files, commit the snapshot, and push it to GitHub by running these three commands one at a time in the **bash Terminal**:
+Now stage all three files, commit the snapshot, and push it to GitHub by running these three commands one at a time in the **bash Terminal**:
 
 ```{.bash filename="bash Terminal"}
 git add -A
@@ -287,14 +286,13 @@ git push -u origin main
 github-advanced $ git add -A
 github-advanced $ git commit -m "First analysis"
 [main (root-commit) 1a2b3c4] First analysis
- 4 files changed, 152 insertions(+)
+ 3 files changed, 106 insertions(+)
  create mode 100644 .gitignore
- create mode 100644 AGENTS.md
  create mode 100644 analysis.html
  create mode 100644 analysis.qmd
 github-advanced $ git push -u origin main
-Enumerating objects: 6, done.
-Writing objects: 100% (6/6), 24.31 KiB | 8.10 MiB/s, done.
+Enumerating objects: 5, done.
+Writing objects: 100% (5/5), 21.81 KiB | 7.27 MiB/s, done.
 To https://github.com/your-username/github-advanced.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
@@ -321,7 +319,7 @@ Open a browser tab and visit your repository page at `https://github.com/your-us
 https://github.com/your-username/github-advanced
 ```
 
-Confirm that all four tracked files — `.gitignore`, `AGENTS.md`, `analysis.html`, and `analysis.qmd` — appear in the file listing, while `analysis_files` does not. Look at the middle column right next to each filename: GitHub prints `"First analysis"`, the commit message from the most recent commit that touched each file. Writing concise, informative commit messages leaves a readable project history right on your repository's front page, not only hidden inside `git log`.
+Confirm that all three tracked files — `.gitignore`, `analysis.html`, and `analysis.qmd` — appear in the file listing, while `analysis_files` does not. Look at the middle column right next to each filename: GitHub prints `"First analysis"`, the commit message from the most recent commit that touched each file. Writing concise, informative commit messages leaves a readable project history right on your repository's front page, not only hidden inside `git log`.
 
 ---
 
@@ -345,18 +343,20 @@ https://zany-computing-machine-vpvrv9p59jxpc66v6.github.dev/
 
 The boot sequence takes roughly a minute. When it finishes, the **Panel** at the bottom holds a single open **bash Terminal** displaying the `READY` banner that invites you to run `connect-repo`. **Ignore that banner** — remember, we are doing everything by hand! *(And as in "Orientation," the tiny warning triangle `⚠` on that initial bash terminal's **tab** simply means the R extension finished loading right after the terminal opened; it is completely harmless.)*
 
-What actually happened during that sixty-second wait while GitHub built your second computer? Inside `PPBDS/codespace-starter`, a configuration file at `.devcontainer/devcontainer.json` told GitHub Codespaces exactly how to assemble the machine. Its core setting points to a pre-built container image hosted on GitHub Container Registry: `ghcr.io/ppbds/devcontainer:1.3.12`. That single image already has Linux, R, **tidyverse**, Quarto, Git, `gh`, and command-line utilities installed and tested together; `devcontainer.json` simply switches that image on and layers VS Code extensions and editor settings on top. Because nothing has to be compiled from source at startup, every Codespace boots rapidly and arrives **100% identical** to every other — which also means this fresh machine knows *nothing* about you yet.
+What actually happened during that sixty-second wait while GitHub built your second computer? Inside `PPBDS/codespace-starter`, a configuration file at `.devcontainer/devcontainer.json` told GitHub Codespaces exactly how to assemble the machine. Its core setting points to a pre-built container image hosted on GitHub Container Registry: `ghcr.io/ppbds/devcontainer:1.4.6`. That single image already has Linux, R, **tidyverse**, Quarto, Git, `gh`, and command-line utilities installed and tested together; `devcontainer.json` simply switches that image on and layers VS Code extensions and editor settings on top. Because nothing has to be compiled from source at startup, every Codespace boots rapidly and arrives **100% identical** to every other — which also means this fresh machine knows *nothing* about you yet.
 
 ### Signing in and persisting credentials on a new machine
 
-Switch to your **new** Codespace browser tab and click inside the already-open **bash Terminal**, whose prompt reads `codespace-starter $`. Because this computer has never met you, its only GitHub credential right now is the restricted built-in `GITHUB_TOKEN`. Let's run the complete sign-in ritual by hand, entering these six commands one at a time in the **bash Terminal**:
+Switch to your **new** Codespace browser tab and click inside the already-open **bash Terminal**, whose prompt reads `codespace-starter $`. Because this computer has never met you, its only GitHub credential right now is the restricted built-in `GITHUB_TOKEN`. Let's run the complete sign-in ritual by hand, entering these eight commands one at a time in the **bash Terminal**:
 
 ```{.bash filename="bash Terminal"}
 unset GITHUB_TOKEN
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
-gh auth login --hostname github.com --git-protocol https --web --clipboard=false
-git config --global credential.helper store
+gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
+git config --global --replace-all credential.helper ""
+git config --global --add credential.helper store
 printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+chmod 600 ~/.git-credentials
 gh auth status
 ```
 
@@ -370,7 +370,7 @@ When `gh auth login` runs, step through its interactive prompts just as describe
 The `gh auth login` transcript finishes like this:
 
 ```{.output}
-codespace-starter $ gh auth login --hostname github.com --git-protocol https --web --clipboard=false
+codespace-starter $ gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
 ? Authenticate Git with your GitHub credentials? Yes
 
 ! First copy your one-time code: 5076-D3B6
@@ -395,15 +395,17 @@ github.com
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 ```
 
-Those five setup commands are the foundation of cloud Git authentication. Let's make sure every single line makes complete conceptual sense so it never feels like a magic incantation:
+Those seven setup commands are the foundation of cloud Git authentication, and the whole ritual happens once per machine. Let's make sure every single line makes complete conceptual sense so it never feels like a magic incantation:
 
 1. **Clearing the built-in token (`unset GITHUB_TOKEN` and `30-github-token.sh`):** Whenever an environment variable named `GITHUB_TOKEN` exists in a shell, `gh` obeys that environment variable *first* and completely ignores `~/.config/gh/hosts.yml` — even refusing to let `gh auth login` overwrite it! Running `unset GITHUB_TOKEN` deletes that variable from your *current* bash session so `gh` uses your personal login instead. Writing `'unset GITHUB_TOKEN'` into `~/.config/codespace-starter/bashrc.d/30-github-token.sh` ensures that every *future* bash Terminal you open in this Codespace automatically clears `GITHUB_TOKEN` at startup too. *(On your own personal laptop, nobody injected `GITHUB_TOKEN` into your environment in the first place — so installing `gh` and running `gh auth login` is all you need, with no `unset` step at all!)*
-2. **Authenticating `gh` (`gh auth login ...`):** Runs GitHub's secure OAuth device flow in your browser and saves your `'repo'`-scoped personal token (`gho_...`) inside `~/.config/gh/hosts.yml`.
-3. **Making Git remember your token past one hour (`credential.helper store` and `~/.git-credentials`):** Why do we need two extra lines *after* `gh auth login` already said `✓ Configured git protocol`? Because `gh auth login` hands your token to Git's pre-configured credential helper — and by default in a Codespace, that helper is an in-memory **cache** that **forgets after one hour**! If you skip those two lines, `git push` works smoothly for sixty minutes and then abruptly halts mid-push asking `Username for 'https://github.com':`.
-   - `git config --global credential.helper store` instructs Git to also look up credentials in a permanent file on disk: `~/.git-credentials`.
+2. **Authenticating `gh` (`gh auth login ...`):** Runs GitHub's secure OAuth device flow in your browser and saves your `'repo'`-scoped personal token (`gho_...`) inside `~/.config/gh/hosts.yml`. Its last option, `--no-expiring`, asks for a token that stays valid, because the lines that follow save that token in a file.
+3. **Making Git use your token everywhere (`credential.helper` and `~/.git-credentials`):** Why do we need four extra lines *after* `gh auth login` already said `✓ Configured git protocol`? Because `git` does not ask `gh` for a password; it looks in its own places, called **credential helpers**. Every Codespace comes pre-configured in `/etc/gitconfig` with a *system* credential helper that hands Git the Codespace's built-in `GITHUB_TOKEN`. In the bash Terminal you just cleared `GITHUB_TOKEN`, so `gh` uses your own login — but VS Code's Source Control view still carries `GITHUB_TOKEN` in its own environment, and Git consults system helpers *before* global ones unless an empty entry resets the list. The four lines fix that:
+   - `git config --global --replace-all credential.helper ""` writes that empty entry into your global Git configuration, clearing the inherited system helper.
+   - `git config --global --add credential.helper store` adds the `store` helper after the empty entry, making a permanent file on disk, `~/.git-credentials`, the **only** place Git looks.
    - `printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials` calls `gh auth token` inside `$(...)` to retrieve your fresh `gho_...` token and writes it into `~/.git-credentials` in the exact URL format Git's `store` helper expects.
+   - `chmod 600 ~/.git-credentials` changes the file's permissions so that it is readable (and writable) by you alone, since it now holds your token in plain text.
 
-From this moment on, every command-line `git push` and `git pull` on this Codespace authenticates as you automatically, today or next week. *(One subtle detail: `connect-repo` goes half a step further by making `~/.git-credentials` the **only** place Git checks, overriding the system helper that still holds the Codespace's built-in token inside VS Code's GUI environment; that extra tweak is what lets the graphical Source Control **Sync Changes** button push as you too. And if `git push` in a terminal ever does stop at `Username for 'https://github.com':`, press `Ctrl + C` to cancel and re-run `gh auth login` rather than typing your GitHub account password, which GitHub does not accept over HTTPS.)*
+From this moment on, every push on this Codespace — from the bash Terminal or from the graphical Source Control **Sync Changes** button — goes out as you, today or next week. *(If `git push` in a terminal ever does stop at `Username for 'https://github.com':`, press `Ctrl + C` to cancel and re-run the sign-in lines rather than typing your GitHub account password, which GitHub does not accept over HTTPS.)*
 
 ### Cloning your existing repository
 
@@ -420,12 +422,12 @@ ls
 codespace-starter $ cd /workspaces
 workspaces $ gh repo clone github-advanced
 Cloning into 'github-advanced'...
-remote: Enumerating objects: 6, done.
-remote: Counting objects: 100% (6/6), done.
-Receiving objects: 100% (6/6), 24.31 KiB | 3.04 MiB/s, done.
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+Receiving objects: 100% (5/5), 21.81 KiB | 2.73 MiB/s, done.
 workspaces $ cd github-advanced
 github-advanced $ ls
-AGENTS.md  analysis.html  analysis.qmd
+analysis.html  analysis.qmd
 github-advanced $
 ```
 
@@ -436,7 +438,7 @@ Compare this with Section 1: earlier we created a *brand-new* repository (`gh re
   git clone https://github.com/your-username/github-advanced.git
   ```
   That standard `git clone <url>` command works on **every machine on earth** with Git installed, even servers where `gh` is not installed.
-- **`.gitignore` traveled with the repo:** Look at the `ls` output — `AGENTS.md`, `analysis.html`, and `analysis.qmd` arrived (along with the hidden `.gitignore` and `.git` entries), while `analysis_files` is completely absent. Because you ignored `analysis_files` on the first desk, it was never uploaded to GitHub, and because you committed `.gitignore` itself, this second desk immediately inherits the exact same ignore rule whenever you render `analysis.qmd` here!
+- **`.gitignore` traveled with the repo:** Look at the `ls` output — `analysis.html` and `analysis.qmd` arrived (along with the hidden `.gitignore` and `.git` entries), while `analysis_files` is completely absent. Because you ignored `analysis_files` on the first desk, it was never uploaded to GitHub, and because you committed `.gitignore` itself, this second desk immediately inherits the exact same ignore rule whenever you render `analysis.qmd` here!
 
 ### Editing, committing, and pushing from the second machine
 
@@ -627,16 +629,18 @@ The machine that authored `5d6e7f8` is gone forever, yet every character of its 
 
 ## Summary
 
-You have now run the complete Git and GitHub lifecycle by hand without touching `connect-repo`: signing in with `gh auth login`, persisting HTTPS Git credentials in `~/.git-credentials` via `git config --global credential.helper store`, creating a public repository with `gh repo create --public --clone`, verifying its remote wiring with `git remote -v`, pushing a root commit with `git push -u origin main`, cloning onto a brand-new machine with `gh repo clone`, pushing follow-up changes with plain `git push`, bringing those changes back with `git pull`, auditing commit history with `git log --oneline`, and deleting a Codespace without losing a single byte.
+You have now run the complete Git and GitHub lifecycle by hand without touching `connect-repo`: signing in with `gh auth login`, making that login stick everywhere by resetting `credential.helper` to `store` and saving your token in `~/.git-credentials`, creating a public repository with `gh repo create --public --clone`, verifying its remote wiring with `git remote -v`, pushing a root commit with `git push -u origin main`, cloning onto a brand-new machine with `gh repo clone`, pushing follow-up changes with plain `git push`, bringing those changes back with `git pull`, auditing commit history with `git log --oneline`, and deleting a Codespace without losing a single byte.
 
 Here is the complete toolkit you now command:
 
 ```{.bash filename="Manual Git & GitHub toolkit"}
-unset GITHUB_TOKEN                           # once per terminal, and once per machine via:
+unset GITHUB_TOKEN                                         # once per terminal, and once per machine via:
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
-gh auth login                                # once per machine
-git config --global credential.helper store  # once per machine, right after the login
-printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials   # once per machine, right after that
+gh auth login --no-expiring                                # once per machine
+git config --global --replace-all credential.helper ""     # once per machine: clear Codespaces' built-in helper
+git config --global --add credential.helper store          # once per machine: use ~/.git-credentials instead
+printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+chmod 600 ~/.git-credentials
 gh repo create <name> --public --clone
 gh repo clone <name>
 git status
@@ -653,10 +657,10 @@ Grouping those commands by *when* you run them shows just how compact everyday G
 
 | Frequency | Commands | Purpose |
 |---|---|---|
-| **Once per fresh Codespace** | `unset GITHUB_TOKEN`, `30-github-token.sh`, `gh auth login`, `credential.helper store`, `~/.git-credentials` | Replace the Codespace's built-in token with your persistent personal GitHub login |
+| **Once per fresh Codespace** | `unset GITHUB_TOKEN`, `30-github-token.sh`, `gh auth login --no-expiring`, `--replace-all credential.helper ""`, `--add credential.helper store`, `~/.git-credentials`, `chmod 600` | Replace the Codespace's built-in token with your persistent personal GitHub login |
 | **Once per repository / branch** | `gh repo create <name> --public --clone` *(or `gh repo clone <name>`)*, `git push -u origin main` | Create or download a repository and pair local `main` with `origin/main` |
 | **Every work session** | `git pull`, `git status`, `git add -A`, `git commit -m "..."`, `git push`, `git log --oneline` | Receive remote updates, inspect changes, record snapshots, and send commits to GitHub |
 
 `connect-repo` was training wheels — a helpful convenience, never a dependency — and your finished repository lives permanently at `https://github.com/your-username/github-advanced`.
 
-Notice that the only part of the table above that still feels repetitive is the top row: typing those five "once per fresh Codespace" credential lines every time you spin up a new machine. In the very next chapter, "Dotfiles," you will retire those lines too — setting up a private `dotfiles` repository and GitHub Codespaces secrets so that every brand-new Codespace you ever launch arrives already signed in and personalized as you. Whenever you hit a Git puzzle along the way, consult [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) or ask your AI assistant, whose command of Git internals and recovery recipes is remarkably strong.
+Notice that the only part of the table above that still feels repetitive is the top row: typing those seven "once per fresh Codespace" sign-in and credential lines every time you spin up a new machine. In the very next chapter, "Dotfiles," you will retire those lines too — setting up a private `dotfiles` repository and GitHub Codespaces secrets so that every brand-new Codespace you ever launch arrives already signed in and personalized as you. Whenever you hit a Git puzzle along the way, consult [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) or ask your AI assistant, whose command of Git internals and recovery recipes is remarkably strong.

@@ -4,7 +4,7 @@
 
 In the "Devcontainers" chapter, you explored a stock Python and Jupyter devcontainer configuration and then wrote a minimal R `devcontainer.json` from scratch. Now it is time to pull back the curtain on the machine you have actually been working inside since the beginning of this course: [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter).
 
-Unlike a minimal five-line configuration, `codespace-starter` is a production classroom environment designed so that hundreds of students on Macs, Windows laptops, Chromebooks, and iPads all land in the exact same ready-to-work studio within seconds. Instead of assembling tools piece by piece each time a student clicks "Create codespace," `codespace-starter` pairs a **pinned custom container image** (`ghcr.io/ppbds/devcontainer:1.3.12`) with a carefully tuned `.devcontainer/devcontainer.json` and lightweight startup scripts (`setup.sh`, `welcome.sh`, and `connect-repo.sh`). Every field in that file — and even several settings and extensions that are *deliberately left out* — solves a specific real-world rough edge in browser-based cloud computing.
+Unlike a minimal five-line configuration, `codespace-starter` is a production classroom environment designed so that hundreds of students on Macs, Windows laptops, Chromebooks, and iPads all land in the exact same ready-to-work studio within seconds. Instead of assembling tools piece by piece each time a student clicks "Create codespace," `codespace-starter` pairs a **pinned custom container image** (`ghcr.io/ppbds/devcontainer:1.4.6`) with a carefully tuned `.devcontainer/devcontainer.json` and lightweight startup scripts (`setup.sh`, `welcome.sh`, and `connect-repo.sh`). Every field in that file — and even several settings and extensions that are *deliberately left out* — solves a specific real-world rough edge in browser-based cloud computing.
 
 ### Why launch from `codespace-starter` instead of your project repo?
 
@@ -13,11 +13,11 @@ Before inspecting a single configuration line, pause to notice an architectural 
 The answer comes down to two big wins — **startup speed** and **clean separation of concerns**:
 
 1. **GitHub Codespaces prebuilds:** Pulling and extracting a multi-gigabyte data science image with R, Python, Quarto, system C++ libraries, and AI tools from scratch takes several minutes. On `PPBDS/codespace-starter`, instructors enable **Codespaces prebuilds** (configured under the repository's `Settings → Codespaces` page and backed by GitHub Actions prebuild workflows). Whenever `codespace-starter` updates, GitHub automatically builds a warm snapshot of the container — image extracted, extensions ready, and `onCreateCommand` already executed — and stores it on fast cloud disks. Because every student launches directly from `PPBDS/codespace-starter` rather than a personal fork or template copy, every student gets that prebuilt snapshot and boots in seconds.
-2. **Work repositories stay pure project data:** Your personal repositories (`workflow`, `quarto`, `our-codespace-starter`) do not need to duplicate 250 lines of `.devcontainer` configuration or maintain their own prebuilds. They hold only your code, data, writing, and `.git` history, opened as a folder inside the shared workstation.
+2. **Work repositories stay pure project data:** Your personal repositories (`workflow`, `quarto`, `our-codespace-starter`) do not need to duplicate `codespace-starter`'s `.devcontainer` configuration or maintain their own prebuilds. They hold only your code, data, writing, and `.git` history, opened as a folder inside the shared workstation.
 
 ### Setting up `our-codespace-starter` and comparing your two URLs
 
-To follow along step by step, work inside a repository named `our-codespace-starter`. With your personal `dotfiles` repository and `GH_TOKEN` secret in place from the "Dotfiles" chapter, you can create and clone it directly from the **bash Terminal** (or run `connect-repo our-codespace-starter` if you prefer the starter helper):
+To follow along step by step, work inside a repository named `our-codespace-starter`. The simplest way to make it is to run `connect-repo our-codespace-starter` in the **bash Terminal**; the outputs in this chapter assume you did. With your personal `dotfiles` repository and `GH_TOKEN` secret in place from the "Dotfiles" chapter, you could instead create and clone it by hand:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
@@ -31,7 +31,7 @@ Once VS Code opens `/workspaces/our-codespace-starter`, your new repository live
 https://github.com/ppbds-student/our-codespace-starter
 ```
 
-Right now, `/workspaces/our-codespace-starter` is completely empty except for its hidden `.git` folder (and `AGENTS.md` if you created it via `connect-repo`). In particular, **there is no `.devcontainer` folder here.** The `devcontainer.json` file that built and configured this cloud machine lives next door in `/workspaces/codespace-starter`, not inside `our-codespace-starter`.
+Right now, `/workspaces/our-codespace-starter` is almost empty: it holds its hidden `.git` folder and, if `connect-repo` created it, one `AGENTS.md` file (a repo made by hand with `gh repo create` has only `.git`). In particular, **there is no `.devcontainer` folder here.** The `devcontainer.json` file that built and configured this cloud machine lives next door in `/workspaces/codespace-starter`, not inside `our-codespace-starter`.
 
 Compare that GitHub repository URL with the address in your browser bar when you are working inside your Codespace (or running VS Code in the browser):
 
@@ -56,7 +56,7 @@ ls .devcontainer
 ```{.output}
 our-codespace-starter $ cd ../codespace-starter
 codespace-starter $ ls .devcontainer
-AGENTS.md  STUDENT_WORKFLOW.md  connect-repo.sh  devcontainer.json  setup.sh  tests  welcome.sh
+connect-repo.sh  devcontainer.json  setup.sh  student-AGENTS.md  welcome.sh
 ```
 
 Watch the prompt change from `our-codespace-starter $` to `codespace-starter $`! Both `/workspaces/our-codespace-starter` and `/workspaces/codespace-starter` live side by side inside `/workspaces` on the exact same Linux container:
@@ -64,21 +64,20 @@ Watch the prompt change from `our-codespace-starter $` to `codespace-starter $`!
 ```default
 /workspaces/
 ├── codespace-starter/          <-- Checkout GitHub read to build this Codespace
-│   ├── .devcontainer/
-│   │   ├── AGENTS.md           <-- Default AI instructions copied into student repos
-│   │   ├── STUDENT_WORKFLOW.md <-- Reference guide to the course repo workflow
-│   │   ├── connect-repo.sh     <-- Helper script behind the `connect-repo` command
-│   │   ├── devcontainer.json   <-- Master blueprint configuring this Codespace
-│   │   ├── setup.sh            <-- One-time setup script run by `onCreateCommand`
-│   │   ├── tests/              <-- Automated end-to-end tests guarding the launcher
-│   │   └── welcome.sh          <-- Script that prints the READY banner once
-│   └── .vscode/
-│       └── settings.json       <-- Hides dotfiles in Explorer ONLY in codespace-starter
+│   └── .devcontainer/
+│       ├── connect-repo.sh     <-- Helper script behind the `connect-repo` command
+│       ├── devcontainer.json   <-- Master blueprint configuring this Codespace
+│       ├── setup.sh            <-- One-time setup script run by `onCreateCommand`
+│       ├── student-AGENTS.md   <-- Copied into each new repo as AGENTS.md
+│       └── welcome.sh          <-- Script that prints the READY banner once
 └── our-codespace-starter/      <-- Your own GitHub repository (clean project folder)
-    └── .git/
+    ├── .git/
+    └── AGENTS.md
 ```
 
 `codespace-starter` is the original checkout GitHub read when building this machine, and `.devcontainer/devcontainer.json` is the file that drove every decision.
+
+`student-AGENTS.md` is the file `connect-repo` copies into each repo it creates, renamed to `AGENTS.md`, like the one now sitting in your `our-codespace-starter` repo. AI tools such as Copilot and Antigravity look for a file named `AGENTS.md` and read it before they do anything in a project. This one is a few lines telling them how to work with a beginner: use R, Quarto, and GitHub Pages, use Quarto's own commands, and do only what you ask. Why the different name inside `codespace-starter`? An AI tool asked to work on `codespace-starter` itself would find an `AGENTS.md` there and take it as its own instructions. Calling the stored copy `student-AGENTS.md` keeps it inert until `connect-repo` puts it, under its real name, into a student's repo.
 
 ---
 
@@ -86,7 +85,7 @@ Watch the prompt change from `our-codespace-starter $` to `codespace-starter $`!
 
 Now let's read through `codespace-starter`'s `.devcontainer/devcontainer.json` field by field: its display name and pinned custom image, its port-forwarding rules, its VS Code extensions array (both what is included and what is intentionally left out), its editor, R, and Git settings, the `onCreateCommand` hook behind your startup banner, and the retired `postCreateCommand`. Afterward, we will practice installing additional R and Python packages — both manually and with an AI assistant — since everything the course itself needs is already baked into the image.
 
-### Opening `devcontainer.json` (and why Explorer hid `.devcontainer`)
+### Opening `devcontainer.json` from the bash Terminal
 
 In the **bash Terminal**, make sure you are in `/workspaces/codespace-starter` and open `.devcontainer/devcontainer.json` directly in a VS Code editor tab using the `code` command:
 
@@ -96,32 +95,28 @@ code .devcontainer/devcontainer.json
 ```
 
 ::: {.callout-note}
-## Why didn't `.devcontainer` appear in the Explorer sidebar at startup?
+## The Explorer shows your repo, but `code` opens any file by its path
 
-If you ever looked at the VS Code **Explorer** sidebar when `codespace-starter` first opened, it looked completely blank — even though `.devcontainer`, `.github`, and `.vscode` were sitting right there on disk! That is **not** a VS Code default, and your own repositories (`our-codespace-starter`, `dotfiles`, and so on) hide nothing in the Explorer.
+The VS Code **Explorer** sidebar is showing your `our-codespace-starter` repository, not `codespace-starter`, so you will not find `.devcontainer` by browsing there. That does not matter: `code` opens any file on the machine by its path, whichever folder the Explorer happens to display.
 
-Instead, `codespace-starter` includes a small folder-scoped `.vscode/settings.json` file:
+When the Explorer does display a folder, it hides only two things. `.git` is hidden by a VS Code default. `.github` is hidden by a `files.exclude` setting in this Codespace's own `devcontainer.json`:
 
-```{.json filename="codespace-starter/.vscode/settings.json"}
-{
-  "files.exclude": {
-    ".devcontainer": true,
-    ".github": true,
-    ".devcontainer/tests": true,
-    ".vscode": true
-  }
-}
+```{.json filename=".devcontainer/devcontainer.json (excerpt)"}
+// The Explorer hides .github, as VS Code already hides .git.
+"files.exclude": {
+  "**/.github": true
+},
 ```
 
-Notice the clever scoping distinction: settings placed in `codespace-starter/.vscode/settings.json` apply **only while `codespace-starter` itself is the open workspace folder**, keeping the initial screen calm so beginners focus on the **bash Terminal** and the `READY` banner. Settings placed inside `.devcontainer/devcontainer.json`, by contrast, apply **machine-wide to every folder** you open in the Codespace — so putting `files.exclude` in `devcontainer.json` would have hidden `.github` inside your own repositories too! And even while `files.exclude` hides a folder from the graphical Explorer tree, terminal commands like `ls -a` and `code .devcontainer/devcontainer.json` always reach any file directly by path.
+Settings placed inside `devcontainer.json` apply **machine-wide, to every folder** you open in the Codespace, so this one hides `.github` inside your own repositories too. Everything else, including `.devcontainer`, shows up normally whenever its folder is open in the Explorer. And even when `files.exclude` hides a folder from the graphical Explorer tree, terminal commands like `ls -a` still list it, and `code` still opens any file inside it by path.
 :::
 
-Here is the core structure of `codespace-starter/.devcontainer/devcontainer.json` (with long prose comments condensed for an initial bird's-eye view before we inspect each section in detail):
+Here is the core structure of `codespace-starter/.devcontainer/devcontainer.json`, with its `//` comments stripped out for an initial bird's-eye view before we inspect each section, and its comments, in detail:
 
 ```{.json filename=".devcontainer/devcontainer.json (structure overview)"}
 {
   "name": "Preceptor's Primer",
-  "image": "ghcr.io/ppbds/devcontainer:1.3.12",
+  "image": "ghcr.io/ppbds/devcontainer:1.4.6",
 
   "portsAttributes": {
     "7446": {
@@ -134,20 +129,18 @@ Here is the core structure of `codespace-starter/.devcontainer/devcontainer.json
     }
   },
 
-  // NO postCreateCommand right now — RETIRED 2026-07-30...
   "onCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
 
   "customizations": {
     "vscode": {
       "extensions": [
-        "reditorsupport.r@3.0.1",
+        "reditorsupport.r@3.6.0",
         "quarto.quarto",
         "ritwickdey.LiveServer",
         "tomoki1207.pdf",
         "mechatroner.rainbow-csv"
       ],
       "settings": {
-        "chat.useAgentsMdFile": true,
         "r.consolePath": "/usr/local/bin/arf",
         "r.bracketedPaste": true,
         "r.plot.backend": "httpgd",
@@ -164,6 +157,9 @@ Here is the core structure of `codespace-starter/.devcontainer/devcontainer.json
         "git.terminalAuthentication": false,
         "git.autofetch": true,
         "files.autoSave": "afterDelay",
+        "files.exclude": {
+          "**/.github": true
+        },
         "extensions.ignoreRecommendations": true,
         "git.openRepositoryInParentFolders": "never",
         "workbench.welcomePage.walkthroughs.openOnInstall": false,
@@ -192,10 +188,10 @@ The `"name"` field is purely cosmetic — changing it never alters what software
 
 #### 2. `"image"` and why version pinning matters
 
-Scrolling past the introductory comments brings you to the single most important line in the entire file:
+A few lines further down sits the single most important line in the entire file:
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.3.12",
+"image": "ghcr.io/ppbds/devcontainer:1.4.6",
 ```
 
 Let's break that string into its four parts from left to right:
@@ -203,11 +199,23 @@ Let's break that string into its four parts from left to right:
 - `ghcr.io` — **GitHub Container Registry**, GitHub's service for hosting pre-built Docker container images alongside source repositories.
 - `ppbds` — The GitHub organization (`PPBDS`) that builds and publishes the image.
 - `devcontainer` — The name of the image repository (built from the Dockerfile in [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers), which we will read top to bottom in the next chapter, "The Devcontainer Dockerfile").
-- `:1.3.12` — An exact **version tag** pinning a specific tested release of the image.
+- `:1.4.6` — An exact **version tag** pinning a specific tested release of the image.
 
-Why does `codespace-starter` pin `:1.3.12` instead of writing `:latest`? In Docker registries, `:latest` is a **floating tag** — every time a maintainer pushes a new build, `:latest` silently moves to point at the new image. In a classroom, floating tags are a recipe for chaos: two students opening Codespaces an hour apart could get different versions of R packages or encounter a subtle regression right before an assignment deadline.
+The three-line comment just above the `"image"` line records the policy:
 
-By pinning `"ghcr.io/ppbds/devcontainer:1.3.12"`, every student receives a byte-for-byte identical filesystem pre-loaded with Quarto, R, Python, the course tutorial packages (including [**learnr2**](https://ppbds.github.io/learnr2/) and `PPBDS/techne.tutorials`), and five terminal-based AI coding tools (`claude`, `codex`, `agy`, `grok`, and `aider`). When instructors want to roll out an update, they build and test a new numbered release first and then deliberately bump this version pin in a single commit. (If you inspect a live `codespace-starter` checkout later in the term, you may see a slightly newer patch number such as `1.3.13` or `1.4.0` for that exact reason.)
+```{.output}
+// One image for everyone, pinned to an exact release, never `:latest`.
+// Its contents are in the PPBDS/devcontainers Dockerfile. The tests and
+// the banner read the tag from this line.
+```
+
+Standard JSON does not allow comments, but `devcontainer.json` is **JSONC** (JSON with Comments), so a `//` note like this one can record a decision right next to the code it affects. (We will look at JSONC more closely when we reach the extensions.)
+
+Why does `codespace-starter` pin `:1.4.6` instead of writing `:latest`? In Docker registries, `:latest` is a **floating tag** — every time a maintainer pushes a new build, `:latest` silently moves to point at the new image. In a classroom, floating tags are a recipe for chaos: two students opening Codespaces an hour apart could get different versions of R packages or encounter a subtle regression right before an assignment deadline.
+
+A `:latest` tag would hand each new Codespace whatever image was built most recently, so two students could get different setups. By pinning `"ghcr.io/ppbds/devcontainer:1.4.6"`, every student receives a byte-for-byte identical filesystem pre-loaded with Quarto, R, Python, the four course tutorial packages (among them `PPBDS/techne.tutorials`, which runs on [**learnr2**](https://ppbds.github.io/learnr2/)), and five terminal-based AI coding tools (`claude`, `codex`, `agy`, `grok`, and `aider`). When instructors want to roll out an update, they build and test a new numbered release first and then deliberately bump this version pin in a single commit. (If you inspect a live `codespace-starter` checkout later in the term, you may see a newer version number than `1.4.6` for that exact reason.)
+
+The comment's last sentence points out that other code depends on this line too. The banner reads the tag from here to print the image this Codespace runs, on the line just above the "✅ YOUR CODESPACE IS READY" box in your first terminal. Scroll back to that first terminal and you will find `ghcr.io/ppbds/devcontainer:1.4.6` printed there. "The tests" are the automated checks that guard this setup; they read the tag from the same line.
 
 #### 3. Silent port forwarding (`"portsAttributes"`)
 
@@ -219,29 +227,38 @@ Normally, VS Code also pops up a toast notification offering an **"Open in Brows
 
 ### JSONC comments and the VS Code `"extensions"` array
 
-Scroll down to `"customizations" -> "vscode" -> "extensions"`. Before reading the five strings inside `"extensions"`, notice all the `//` lines surrounding them.
+Scroll down to `"customizations" -> "vscode" -> "extensions"`. Before reading the five strings inside `"extensions"`, notice the `//` lines just above the array and inside it.
 
 Strict JSON (the format used by web APIs and data files) **forbids comments completely** — putting `//` inside an ordinary `.json` data file causes a syntax error. Because configuration files desperately need human explanations recording *why* tricky settings exist, Microsoft introduced **JSONC (JSON with Comments)** for VS Code settings and `devcontainer.json`. In JSONC, `//` starts a single-line comment and `/* ... */` wraps a multi-line comment, allowing maintainers to keep institutional memory right next to the lines it governs.
 
-Let's examine every extension inside `"extensions"` — and the three major categories of extensions that the comments explicitly mark as **deliberately absent**.
+Let's examine every extension inside `"extensions"` — and the extensions that are notably **absent** from it.
 
 #### 1. `"reditorsupport.r"` and extension version pinning
 
 The first entry in `"extensions"` installs R language support for VS Code:
 
 ```{.output}
-"reditorsupport.r@3.0.1",
+"reditorsupport.r@3.6.0",
 ```
 
 `reditorsupport.r` (often called `vscode-R`) is the extension that gives VS Code R syntax highlighting, code completion, help-page previews (`?mean`), workspace inspection, and the **R Terminal** menu item.
 
-Look closely at the `@3.0.1` suffix (which moves in lockstep with the image build — for instance, advancing to `"reditorsupport.r@3.2.2"` in newer image releases when tested alongside `VSCODE_R_VERSION` in the Dockerfile). Adding `@<version>` **pins** the extension to one exact release. Without an `@` pin, VS Code reaches out to the Microsoft Marketplace and auto-updates extensions in students' Codespaces the very day an upstream author publishes a new release.
+Look closely at the `@3.6.0` suffix. Adding `@<version>` **pins** the extension to one exact release. Without an `@` pin, VS Code reaches out to the Microsoft Marketplace and auto-updates extensions in students' Codespaces the very day an upstream author publishes a new release.
 
-The comment directly above `"reditorsupport.r"` explains why an uninvited auto-update would be disastrous here:
+The comment directly above `"reditorsupport.r"` explains why an uninvited update matters here:
 
-- Version `3.0` of `reditorsupport.r` changed how VS Code attaches to a running R session — the mechanism that routes plots into the VS Code plot pane and updates the workspace viewer.
-- That `3.x` attachment mechanism requires a matching companion R package named **sess**, which comes bundled inside that exact version of the `.vsix` extension package and is baked into the container image alongside it.
-- Before pinning was enforced, an automatic jump from `2.8.8` to `3.0.1` broke plotting mid-semester (silently writing invisible `Rplots.pdf` files instead of opening the plot pane) or prompted students to compile a mismatched `sess` package by hand. Pinning ensures extension updates only happen when the course tests `plot(1:10)` and `?mean` in a fresh Codespace and updates the image and `devcontainer.json` together.
+```{.output}
+// Must be the version the image bakes (VSCODE_R_VERSION in its
+// Dockerfile), or the editor reinstalls it and asks every student
+// to install the R package `sess`. Without a version it would
+// update itself.
+```
+
+Unpacking that comment:
+
+- The image bakes in this exact version of the extension (set by the `VSCODE_R_VERSION` build argument in the PPBDS/devcontainers Dockerfile), together with the R package **sess** that the extension needs to attach to a running R session. That attachment is what gets plots into the VS Code plot pane.
+- If `devcontainer.json` named any other version, VS Code would install that version over the baked one, and every student would be asked to install `sess`.
+- An uninvited update from the Marketplace could therefore break plotting mid-semester. Pinning lets the course decide *when* to take a change like that: the image and `devcontainer.json` are updated together, so the pin here always matches what the image bakes.
 
 #### 2. `"quarto.quarto"`
 
@@ -257,15 +274,18 @@ The second entry adds Quarto authoring support:
 
 If you glance at the **Activity Bar** on the far left edge of your Codespace, you see the **R Tutorials** icon — powered by the `PPBDS.vscode-r-tutorials` extension in which course tutorials run. Yet `PPBDS.vscode-r-tutorials` does not appear anywhere inside the `"extensions"` array!
 
-Look at the comment right above `"extensions"` explaining why:
+Look at the three-line comment just above `"extensions"` explaining why:
 
 ```{.output}
-// NOTE — PPBDS.vscode-r-tutorials is deliberately NOT in this list.
-// We publish it to Open VSX, and this list can only install from the
+// All of these are already in the image, so nothing installs when the
+// editor opens. The R Tutorials extension is in the image only: it is
+// not on the Marketplace this list installs from.
 ```
 
+The first sentence tells you something about every extension in the array: each one is already baked into the image, so the list installs nothing when the editor opens. The array still matters, because it tells VS Code which extensions belong in this Codespace and (through the `@3.6.0` pin) which version of `reditorsupport.r` to keep. The second sentence explains the missing R Tutorials extension.
+
 ::: {.callout-tip}
-## Microsoft Marketplace vs. Open VSX (and streamlined comments)
+## Microsoft Marketplace vs. Open VSX
 
 In the VS Code ecosystem, there are two separate extension registries:
 
@@ -273,26 +293,14 @@ In the VS Code ecosystem, there are two separate extension registries:
 2. **Open VSX (`open-vsx.org`)** — An open-source, vendor-neutral registry operated by the Eclipse Foundation and used by open-source editors like Positron and VSCodium.
 
 Because PPBDS publishes `PPBDS.vscode-r-tutorials` to **Open VSX**, listing it inside `"extensions"` would fail (or pull a stale copy). Instead, the `PPBDS/devcontainers` Dockerfile downloads the exact `.vsix` archive from Open VSX at image-build time (controlled by the `RT_EXT_VERSION` build argument) and pre-extracts it into the container's extensions directory. Pre-baking it has a nice side benefit too: the **R Tutorials** icon is present on the Activity Bar from the very first window paint, without needing an attach-time download or window reload!
-
-*(Note: If you are reading a recently streamlined checkout of `codespace-starter/.devcontainer/devcontainer.json`, you will find this exact note — along with the Python and AI extension notes below — grouped together under a single `// DELIBERATELY ABSENT:` bullet list right above `"extensions"`.)*
 :::
 
-#### 4. Why Python and Jupyter editor extensions are deliberately absent
+#### 4. Why Python and Jupyter editor extensions are absent
 
-In `devcontainer.json`, another comment documents two extensions that *used* to be installed and were intentionally removed:
+Scan the array once more and you will notice that the Python editor extensions (`ms-python.python` and `ms-toolsai.jupyter`) are absent too. Yet Python still works in this Codespace. That highlights a crucial distinction between **command-line language runtimes** and **VS Code editor extensions**:
 
-```{.output}
-// ALSO DELIBERATELY ABSENT (dropped 2026-08-20, David): the Python
-// extensions (ms-python.python, ms-toolsai.jupyter). Students use
-// only a handful of Activity Bar icons, and these two added Python/
-// Jupyter icons plus Welcome-page walkthrough cards for tooling the
-// course doesn't teach interactively. Removing them does NOT break
-```
-
-This highlights a crucial distinction between **command-line language runtimes** and **VS Code editor extensions**:
-
-- **Python and Jupyter are still completely installed in your Codespace!** The container image includes Python 3.12, `pip`, `ipykernel`, `numpy`, `pandas`, `matplotlib`, and more inside `/opt/venv`. When you run `quarto render` on a `.qmd` document containing `{python}` code chunks, Quarto invokes Jupyter directly from the command line — no VS Code extension is involved at all.
-- **What went away is only the in-editor GUI clutter:** `ms-python.python` and `ms-toolsai.jupyter` added extra Activity Bar icons, Jupyter notebook tabs, interactive run buttons, Welcome-page walkthrough cards, and automatic shell-startup hooks that students did not need (and that occasionally interfered with R tutorial terminals). Dropping the GUI extensions keeps the Activity Bar clean while leaving Python execution intact.
+- **Python and Jupyter are still completely installed in your Codespace!** The container image includes Python 3.12, `pip`, `ipykernel`, `numpy`, `pandas`, `matplotlib`, and more inside `/opt/venv`. When you run `quarto render` on a `.qmd` document containing `{python}` code chunks, Quarto runs them through the image's Jupyter engine directly from the command line — no VS Code extension is involved at all.
+- **What is missing is only the in-editor layer:** without `ms-python.python` and `ms-toolsai.jupyter`, you do not get Jupyter notebook tabs, interactive run buttons, or code completion for Python inside the editor, and the Activity Bar stays down to the few icons the course uses. Python execution itself is untouched.
 
 #### 5. `"ritwickdey.LiveServer"`, `"tomoki1207.pdf"`, and `"mechatroner.rainbow-csv"`
 
@@ -409,6 +417,14 @@ Right above `"customizations"`, look at `"onCreateCommand"`:
 "onCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
 ```
 
+The value is the command itself: `bash` running `setup.sh`. Just above it sits a three-line comment summarizing what that script does:
+
+```{.output}
+// Runs once, when the prebuild is made: installs the `connect-repo`
+// command, the short prompt and the banner. See setup.sh. Nothing is
+// downloaded when a Codespace starts.
+```
+
 This single line is the machinery behind both your short `<folder> $` prompt and the `✅ YOUR CODESPACE IS READY` banner that greeted you the very first time you opened your Codespace! Let's trace exactly how it works:
 
 - **`${containerWorkspaceFolder}`** is a built-in devcontainer variable that expands to the absolute path of the starter checkout (`/workspaces/codespace-starter`), ensuring the path resolves cleanly regardless of what folder a student opens later.
@@ -433,28 +449,27 @@ Why go through `~/.bashrc` instead of using `"postAttachCommand"` to run `welcom
 
 #### 2. Why `"postCreateCommand"` was retired
 
-You might naturally expect `devcontainer.json` to also contain a `"postCreateCommand"` that updates R packages whenever a student creates a new Codespace. There isn't one! Look at the comment explaining its absence:
+You might naturally expect `devcontainer.json` to also contain a `"postCreateCommand"` — a command that runs every time a Codespace is created, for example to update R packages. There isn't one! The reason is the last sentence of the three-line comment just above `"onCreateCommand"`, which you read a moment ago:
 
 ```{.output}
-// NO postCreateCommand right now — RETIRED 2026-07-30. All course
-// packages ship at whatever versions the image baked; the live at-create
-// refresh of a course package was removed because the baked version is
-// recent enough, making creates faster and GitHub-independent.
+// Runs once, when the prebuild is made: installs the `connect-repo`
+// command, the short prompt and the banner. See setup.sh. Nothing is
+// downloaded when a Codespace starts.
 ```
 
-*(Note: In the recently condensed live `codespace-starter/.devcontainer/devcontainer.json`, this note appears in short two-line form — `// NO postCreateCommand. All course packages ship at the versions the image baked...` — with the dormant recipe preserved in Git commit history.)*
+"Nothing is downloaded when a Codespace starts." Here is the engineering trade-off behind that sentence:
 
-Here is the engineering trade-off recorded by that comment:
+- **How it used to work:** Earlier versions of `codespace-starter` had a `postCreateCommand` here that refreshed the course packages from GitHub, with a command such as `R -q -e 'pak::pkg_install(...)'`, every single time a student created a Codespace.
+- **Why retiring it made Codespaces better:** The course packages now ship at the versions baked into `ghcr.io/ppbds/devcontainer:1.4.6`, and updates reach students through a tested new image release plus a bump of the `"image"` pin you read earlier. That makes Codespace creation significantly faster and independent of GitHub being reachable, so a network hiccup at the start of class cannot stall a new Codespace, and a bad commit to an upstream package can never break newly created student Codespaces mid-lecture.
+- **Why any per-create refresh *would* have to be `postCreateCommand`, never `onCreateCommand`:** Notice that this is the opposite choice from `setup.sh`! Setup can be frozen into the prebuild via `onCreateCommand`, because it does the same thing every time. A live package refresh cannot: if you put `pak::pkg_install()` inside `onCreateCommand`, it would fetch whatever was current *when the prebuild ran*, not when the Codespace was created, defeating the entire point of fetching fresh commits when a student clicks "Create codespace"! Only `postCreateCommand` runs live at individual Codespace creation time after a prebuild is restored.
 
-- **How it used to work:** Earlier, `devcontainer.json` ran a `postCreateCommand` such as `R -q -e 'pak::pkg_install(...)'` to download the very latest commits of course tutorial packages from GitHub every single time a student created a Codespace.
-- **Why retiring it made Codespaces better:** Baking the course packages directly into `ghcr.io/ppbds/devcontainer:1.3.12` (and shipping updates via a tested new image release + bumping the `"image"` pin) makes Codespace creation significantly faster, works even if GitHub or CRAN experiences a network hiccup at the start of class, and guarantees a bad commit to an upstream package can never break newly created student Codespaces mid-lecture.
-- **Why a revived refresh *would* have to be `postCreateCommand`, never `onCreateCommand`:** Notice the symmetry with `setup.sh`! `setup.sh` never changes from day to day, so freezing it into the prebuild via `onCreateCommand` is ideal. A live package refresh is the exact opposite: if you put `pak::pkg_install()` inside `onCreateCommand`, it would run *when the prebuild ran* and freeze that old snapshot, defeating the entire point of fetching fresh commits when a student clicks "Create codespace"! Only `postCreateCommand` runs live at individual Codespace creation time after a prebuild is restored.
+The baked packages cover only the course. Anything else you need, you install yourself, by hand or by asking AI — which is exactly what the next section practices.
 
 ---
 
 ### Installing extra R and Python packages by hand and with AI
 
-Because `ghcr.io/ppbds/devcontainer:1.3.12` bakes in every package our course tutorials use — and runs no `postCreateCommand` — you never wait for startup installs. What happens, though, when you work on an independent project and want an extra R package from CRAN or an extra Python library from PyPI that was *not* baked into the image?
+Because `ghcr.io/ppbds/devcontainer:1.4.6` bakes in every package our course tutorials use — and runs no `postCreateCommand` — you never wait for startup installs. What happens, though, when you work on an independent project and want an extra R package from CRAN or an extra Python library from PyPI that was *not* baked into the image?
 
 You install it on the fly! Let's practice all four combinations: installing an R package by hand, installing a Python package by hand, asking an AI coding agent to install an R package, and asking an AI coding agent to install a Python package — paying close attention to how you **verify** what the AI ran.
 
@@ -492,7 +507,7 @@ downloaded 6431 bytes
 Compare base R's `install.packages()` with [**pak**](https://pak.r-lib.org/) (`pak::pkg_install()`), which you will see throughout the Dockerfile in the next chapter:
 
 - **`install.packages()`** comes built into every R installation anywhere in the world, requires zero extra packages, and downloads and installs CRAN packages one step at a time. For installing one small package interactively, it is simple and universal.
-- **`pak::pkg_install()`** resolves entire dependency trees upfront, downloads and installs dozens of packages in parallel, and natively understands GitHub `owner/repo` syntax alongside CRAN names — which is why our image builds (and the dormant `postCreateCommand` recipe) use `pak::pkg_install()` when installing large sets of packages.
+- **`pak::pkg_install()`** resolves entire dependency trees upfront, downloads and installs dozens of packages in parallel, and natively understands GitHub `owner/repo` syntax alongside CRAN names — which is why the image build uses `pak::pkg_install()` for the course packages.
 
 #### 2. Installing a Python library by hand (`/opt/venv/bin/pip`)
 
@@ -568,7 +583,7 @@ Here, checking the exact command the AI ran pays off even more dramatically than
 ::: {.callout-important}
 ## Remember: ad-hoc package installs live in *this* Codespace, not in Git!
 
-Installing `praise`, `cowsay`, `emoji`, and `pyfiglet` wrote files into this container's R library and `/opt/venv`. As long as you merely **stop and restart** this Codespace, those packages stay installed. If you **delete** this Codespace (or open a brand-new one), however, the new machine starts fresh from `ghcr.io/ppbds/devcontainer:1.3.12` without them! In "The Devcontainer Dockerfile" and "Your Starter," you will see how to bake your own favorite tools into a starter setup permanently when a project outgrows one-off installs.
+Installing `praise`, `cowsay`, `emoji`, and `pyfiglet` wrote files into this container's R library and `/opt/venv`. As long as you merely **stop and restart** this Codespace, those packages stay installed. If you **delete** this Codespace (or open a brand-new one), however, the new machine starts fresh from `ghcr.io/ppbds/devcontainer:1.4.6` without them! In "The Devcontainer Dockerfile" and "Your Starter," you will see how to bake your own favorite tools into a starter setup permanently when a project outgrows one-off installs.
 :::
 
 ---
@@ -578,8 +593,8 @@ Installing `praise`, `cowsay`, `emoji`, and `pyfiglet` wrote files into this con
 This chapter toured the real `.devcontainer/devcontainer.json` behind `PPBDS/codespace-starter`:
 
 - **The launcher model:** Launching from `PPBDS/codespace-starter` gives every student fast Codespaces prebuilds while keeping personal repositories like `our-codespace-starter` clean and independent side by side under `/workspaces/`.
-- **Pinned custom image & silent ports:** `"image": "ghcr.io/ppbds/devcontainer:1.3.12"` guarantees an identical, reproducible environment across the entire class (never floating `:latest`), while `"portsAttributes"` silently forwards ports `7446` (R tutorials) and `5500–5510` (Live Server) without duplicate browser pop-ups.
-- **Curated extensions (and documented omissions):** JSONC `//` comments explain why `reditorsupport.r` is version-pinned (lockstep with its **sess** companion package), why `quarto.quarto`, `ritwickdey.LiveServer`, `tomoki1207.pdf`, and `mechatroner.rainbow-csv` are included, and why `PPBDS.vscode-r-tutorials` (published on Open VSX and baked into the image), the Python/Jupyter GUI extensions, and broken webview AI extensions are deliberately omitted.
+- **Pinned custom image & silent ports:** `"image": "ghcr.io/ppbds/devcontainer:1.4.6"` guarantees an identical, reproducible environment across the entire class (never floating `:latest`), while `"portsAttributes"` silently forwards ports `7446` (R tutorials) and `5500–5510` (Live Server) without duplicate browser pop-ups.
+- **Curated extensions (and notable omissions):** every extension in the array (`reditorsupport.r`, `quarto.quarto`, `ritwickdey.LiveServer`, `tomoki1207.pdf`, and `mechatroner.rainbow-csv`) is already baked into the image, so nothing installs when the editor opens. JSONC `//` comments explain why `reditorsupport.r` is version-pinned (it must match the version the image bakes alongside its **sess** companion package) and why `PPBDS.vscode-r-tutorials` is missing (published on Open VSX and baked into the image only). The Python/Jupyter editor extensions and AI-assistant extensions are absent too, while Python itself and the terminal-based AI tools still work.
 - **Beginner-proof VS Code settings:** `"settings"` points the R Terminal to `/usr/local/bin/arf`, streams graphics through `httpgd`, echoes sourced scripts (`"r.source.echo": true`), streamlines Git commits (`"git.enableSmartCommit": true`), and enables auto-save, word wrap, and permanent tabs (`"workbench.editor.enablePreview": false`).
 - **Lifecycle hooks and ad-hoc packages:** `"onCreateCommand"` runs `setup.sh` during the prebuild to install `connect-repo`, set the `<folder> $` prompt, and hook `welcome.sh` into `~/.bashrc` via `~/.config/codespace-starter/bashrc.d/`, whereas `"postCreateCommand"` was retired so course packages ship baked into the image and extra R (`install.packages()`) or Python (`/opt/venv/bin/pip install`) packages are added on demand.
 
@@ -595,11 +610,18 @@ git status
 ```{.output}
 our-codespace-starter $ git status
 On branch main
-nothing to commit, working tree clean
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AGENTS.md
+
+nothing added to commit but untracked files present (use "git add" to track)
 our-codespace-starter $
 ```
 
-Seeing `nothing to commit, working tree clean` is completely expected! Throughout this chapter, you inspected files in `/workspaces/codespace-starter` and installed packages into container library directories outside `/workspaces/our-codespace-starter`, leaving your project repository clean. Meanwhile, your remote repository on GitHub (`https://github.com/ppbds-student/our-codespace-starter`) exists completely independently of this virtual machine — you or an instructor can clone or reconnect to it anytime, even long after this Codespace is gone.
+This is completely expected! The only file is the untracked `AGENTS.md` that `connect-repo` added, and `No commits yet` means the repo has no history at all. `connect-repo` deliberately leaves `AGENTS.md` uncommitted, so it would join the repo with your first commit. Throughout this chapter, you inspected files in `/workspaces/codespace-starter` and installed packages into container library directories outside `/workspaces/our-codespace-starter`, so you never changed anything in your own repository. (If you made the repo by hand with `gh repo create`, there is no `AGENTS.md`, and `git status` instead reports `nothing to commit (create/copy files and use "git add" to track)`.) Meanwhile, your remote repository on GitHub (`https://github.com/ppbds-student/our-codespace-starter`) exists completely independently of this virtual machine — you or an instructor can clone or reconnect to it anytime, even long after this Codespace is gone.
 
 To finish cleanly and conserve your monthly GitHub Codespaces compute quota, **stop** your current Codespace:
 
@@ -608,8 +630,10 @@ To finish cleanly and conserve your monthly GitHub Codespaces compute quota, **s
 3. Visit <https://github.com/codespaces> in your browser to confirm that your Codespace row now shows `Stopped`:
 
 ```{.output}
-our-codespace-starter    ppbds-student/our-codespace-starter    main    Stopped
+congenial-space-broccoli    PPBDS/codespace-starter    main    Stopped
 ```
+
+Notice that the row lists `PPBDS/codespace-starter`, not your `our-codespace-starter` repository: the Codespace was launched from the starter, and your repository is just a folder opened inside it.
 
 Understanding the difference between **Stopped** and **Deleted** on <https://github.com/codespaces> lets you manage cloud machines confidently:
 

@@ -25,7 +25,7 @@ Behind the scenes, an interactive tutorial is a live web application served by a
 Before running any commands, let's review the five regions that make up the VS Code interface:
 
 - **Activity Bar (far left):** The narrow vertical strip of icons for switching views. Its two most important icons for daily work are the **Explorer** (two overlapping pages, for browsing project files) and **Source Control** (a branching graph icon, for committing and pushing with Git).
-- **Side Bar (left column next to the Activity Bar):** Displays whichever view you selected in the Activity Bar. In `codespace-starter`, the Explorer Side Bar initially looks almost empty — showing only files you created yourself, such as `presidents.txt` from "Orientation" — because `codespace-starter` deliberately hides its internal configuration folders (`.devcontainer`, `.github`, `.vscode`) to keep your workspace uncluttered.
+- **Side Bar (left column next to the Activity Bar):** Displays whichever view you selected in the Activity Bar. In `codespace-starter`, the Explorer Side Bar shows one folder, `.devcontainer`, which holds the setup for this Codespace, plus any files you created yourself, such as `presidents.txt` from "Orientation." Two other folders stay out of sight to keep your workspace uncluttered: `.git`, which VS Code hides by default, and `.github`, which a `files.exclude` setting in this Codespace's `devcontainer.json` hides.
 - **Editor (center):** The large main workspace where files open for reading and editing, organized by tabs along the top.
 - **Panel (bottom):** Holds text-based diagnostic and interactive views — **Problems**, **Output**, **Ports**, and most importantly **the Terminal**, where you type shell and R commands.
 - **Status Bar (very bottom strip):** A thin horizontal bar showing live context about your workspace, such as the active Git branch (`main`), line/column cursor position, and file type.
@@ -194,7 +194,7 @@ Watch the first two lines `connect-repo` prints before pausing to ask you a ques
 ```{.output}
 codespace-starter $ connect-repo workflow
 → unset GITHUB_TOKEN   (the built-in token acts as the Codespace, not as you; also in every new terminal)
-→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false
+→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
    Authorize in the browser/code prompt, then come back here.
 ? Authenticate Git with your GitHub credentials? (Y/n) 
 ```
@@ -231,7 +231,7 @@ As soon as GitHub confirms that your device is connected, switch back to your VS
 → gh repo create workflow --public --clone
 ✓ Created repository davekane-student/workflow on github.com
   https://github.com/davekane-student/workflow
-→ cp codespace-starter/.devcontainer/AGENTS.md /workspaces/workflow/   (how AI assistants work with you in this course; --no-agents skips)
+→ cp codespace-starter/.devcontainer/student-AGENTS.md workflow/AGENTS.md   (added AGENTS.md: it tells AI tools how to work with you; --clean skips it)
 
    ✅  Connected: /workspaces/workflow  →  https://github.com/davekane-student/workflow
 
@@ -244,7 +244,7 @@ workflow $
 
 1. `git config --global credential.helper store` saved your personal GitHub token in `~/.git-credentials` so that clicking VS Code's graphical **Publish Branch** and **Sync Changes** buttons will authenticate as *you*.
 2. `gh repo create workflow --public --clone` created a brand-new public repository at `https://github.com/<your-username>/workflow` and cloned a local Git working copy to `/workspaces/workflow`.
-3. `cp codespace-starter/.devcontainer/AGENTS.md /workspaces/workflow/` placed the course's `AGENTS.md` file into your new repository root.
+3. `cp codespace-starter/.devcontainer/student-AGENTS.md workflow/AGENTS.md` copied a short file named `AGENTS.md` into your new folder. You will see what it is for in a moment.
 4. Finally, `connect-repo` restarted your shell inside `/workspaces/workflow` — notice how the prompt on the bottom line changed from `codespace-starter $` to `workflow $`!
 
 ### Switching VS Code to `/workspaces/workflow`
@@ -255,7 +255,7 @@ Right after `connect-repo` finishes, VS Code needs to point its Explorer, Editor
 
    ![](workflow/images/trust-after-connect-repo.png){width=90%}
 
-   Once trusted, VS Code rebuilds its workspace around `/workspaces/workflow`: the old terminals (including the **R Tutorial** tab) disappear from the Panel, a Welcome tab briefly flashes and closes, Copilot Chat reopens on the right, a single fresh **bash** terminal opens already standing at `workflow $`, and the Explorer header on the left now reads `WORKFLOW` with `AGENTS.md` inside it. *(Even though the **R Tutorial** terminal tab is no longer listed in the Panel after the window switch, the background R process serving your tutorial stays alive, so your open tutorial browser tab keeps working smoothly!)*
+   Once trusted, VS Code rebuilds its workspace around `/workspaces/workflow`: the old terminals (including the **R Tutorial** tab) disappear from the Panel, a Welcome tab briefly flashes and closes, Copilot Chat reopens on the right, a single fresh **bash** terminal opens already standing at `workflow $`, and the Explorer header on the left now reads `WORKFLOW`, with one file in it, `AGENTS.md`. *(Even though the **R Tutorial** terminal tab is no longer listed in the Panel after the window switch, the background R process serving your tutorial stays alive, so your open tutorial browser tab keeps working smoothly!)*
 
    ![](workflow/images/workflow-after-trust.png){width=90%}
 
@@ -272,8 +272,22 @@ ls
 ```{.output}
 workflow $ ls
 AGENTS.md
-workflow $ 
+workflow $
 ```
+
+`AGENTS.md` is the one file `connect-repo` put in your new folder. AI tools such as Copilot and Antigravity look for a file with exactly this name and read it before they do anything else in a project; whatever it says becomes standing instructions for them. Left to themselves, these tools tend to do too much for a beginner: they pick other languages, write long explanations, and quietly create files you never asked for. This file reins them in. Here is everything in it:
+
+```markdown
+Unless I tell you otherwise:
+
+* Use R.
+* Use Quarto for documents, web pages, and websites.
+* Publish with GitHub Pages.
+* Use Quarto's own commands, like `quarto create project website` and `quarto publish gh-pages`, rather than creating those files by hand. Show me the commands you run.
+* Do only what I ask, and keep explanations short.
+```
+
+In short, it tells them how to work with a beginner: use R and Quarto, show the commands they run, do only what you ask, and keep explanations short. It is your file to edit or delete, like anything else in your repo. Running `connect-repo --clean workflow` would have made the repo without it; later in the course, once you are comfortable steering AI tools yourself, you may prefer that.
 
 Step back and picture the directory tree inside your Codespace now. Two separate project folders sit side by side inside `/workspaces/`:
 
@@ -282,9 +296,9 @@ Step back and picture the directory tree inside your Codespace now. Two separate
 /workspaces/workflow
 ```
 
-`/workspaces/codespace-starter` supplied the cloud container and tutorials; `/workspaces/workflow` belongs to you and will hold every script and plot you build in this chapter.
+The result of `connect-repo` is a GitHub repository named `workflow` and a folder at `/workspaces/workflow`, the second of the two folders above. `/workspaces/codespace-starter` supplied the cloud container and tutorials; `/workspaces/workflow` belongs to you and will hold every script and plot you build in this chapter.
 
-### Verifying new terminals, `.git`, and `AGENTS.md`
+### Verifying new terminals and `.git`
 
 `connect-repo` also updated your Codespace profile so that **every new bash Terminal you open from now on starts automatically inside `/workspaces/workflow`**, not back in `codespace-starter`. If you click `+` on the right side of the Panel to open a fresh bash Terminal and run `pwd`, you will see:
 
@@ -312,14 +326,13 @@ ls -a
 
 ```{.output}
 workflow $ ls -a
-.  ..  AGENTS.md  .git
-workflow $ 
+.  ..  .git  AGENTS.md
+workflow $
 ```
 
-Compare this clean four-item listing to `codespace-starter` earlier! Aside from `.` (current directory) and `..` (parent directory `/workspaces`), there are just two entries, and both play important roles:
+Compare this short listing to `codespace-starter` earlier! Aside from `.` (current directory) and `..` (parent directory `/workspaces`), there are just two entries: `AGENTS.md`, which you have already met, and one hidden directory:
 
-- **`.git`:** This hidden directory *is* the Git repository. Every commit you make, every branch pointer, and the remote address of your GitHub repo (`origin`) are stored in compressed files inside `.git`. Git manages `.git` completely behind the scenes — **never edit, move, or delete files inside `.git` by hand**.
-- **`AGENTS.md`:** A plain-text guide that `connect-repo` copied into the root of your repository. Modern AI coding tools — including GitHub Copilot in VS Code as well as command-line agents like `agy` and `claude` — automatically check for an `AGENTS.md` file at the root of a project and obey its instructions: take short, narrated steps, ask once for permission, and guide you rather than silently completing entire assignments on their own. You can read its full text anytime by running `cat AGENTS.md` in the bash Terminal. *(If you ever create a personal repo outside coursework where you do not want `AGENTS.md`, running `connect-repo --no-agents <name>` skips copying it; for course repos, leave `AGENTS.md` right where it is and include it in your first commit.)*
+- **`.git`:** This hidden directory *is* the Git repository — it is what defines a folder as a Git repository. Every commit you make, every branch pointer, and the remote address of your GitHub repo (`origin`) are stored in compressed files inside `.git`, and Git fills it with your work as you proceed. Git manages `.git` completely behind the scenes — you never work directly in, or even examine, the `.git` folder, and you should **never edit, move, or delete files inside `.git` by hand**.
 
 ### Viewing your empty repository on GitHub and `git status`
 
@@ -350,17 +363,18 @@ No commits yet
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-        AGENTS.md
+	AGENTS.md
 
 nothing added to commit but untracked files present (use "git add" to track)
-workflow $ 
+workflow $
 ```
 
 `git status` is Git's dashboard command — it never alters anything, and experienced programmers run it constantly. Every phrase in its output tells part of the story:
 
 - **`On branch main`:** Git organizes commit history along named timelines called *branches*, and the primary branch is called `main`.
 - **`No commits yet`:** Local `.git` has zero recorded snapshots so far.
-- **`Untracked files: AGENTS.md`:** Git notices `AGENTS.md` sitting in `/workspaces/workflow`, but because it has never been committed yet, Git marks it *untracked* until our first commit includes it.
+- **`Untracked files:`** This heading lists files that sit in the folder but that Git has not been told to watch. `AGENTS.md` is the only one so far. `connect-repo` copied the file into the folder but deliberately did not commit it, so it will go in with your first commit, along with the files you create.
+- **`nothing added to commit but untracked files present (use "git add" to track)`:** Nothing has been marked for the next commit yet, but there is something Git *could* record. Your first commit will change all of this.
 
 ---
 
@@ -432,7 +446,7 @@ To finalize and save the file, click **Keep** in the Editor or Chat review bar:
 
 ![](workflow/images/sc-2.png){width=90%}
 
-As soon as you click **Keep**, the boxed dark dot vanishes and is replaced by **`U`** — telling you that `script-1.R` is now saved on disk as an **untracked** file that Git has not committed yet. Running `ls` in the bash Terminal confirms both files sitting cleanly in `/workspaces/workflow`:
+As soon as you click **Keep**, the boxed dark dot vanishes and is replaced by **`U`** — telling you that `script-1.R` is now saved on disk as an **untracked** file that Git has not committed yet. Running `ls` in the bash Terminal confirms that `script-1.R` now sits in `/workspaces/workflow` beside `AGENTS.md`:
 
 ```{.bash filename="bash Terminal"}
 ls
@@ -441,7 +455,7 @@ ls
 ```{.output}
 workflow $ ls
 AGENTS.md  script-1.R
-workflow $ 
+workflow $
 ```
 
 ### Adding a `diamonds` visualization (`diamonds-1.png`)
@@ -521,13 +535,13 @@ Even when an AI writes the first draft of a script, **your job is to read and un
 
 ### Committing and publishing to GitHub via Source Control
 
-Right now, `AGENTS.md`, `script-1.R`, and `diamonds-1.png` exist *only* inside your cloud Codespace. Let's record our first Git **commit** (a permanent local snapshot) and **push** (upload) that commit to GitHub using VS Code's graphical **Source Control** view.
+Right now, `script-1.R` and `diamonds-1.png` exist *only* inside your cloud Codespace. Let's record our first Git **commit** (a permanent local snapshot) and **push** (upload) that commit to GitHub using VS Code's graphical **Source Control** view.
 
-Click the **Source Control** icon (the branching lines icon, third from the top) in the Activity Bar on the far left. Under **Changes**, all three files appear — `AGENTS.md`, `diamonds-1.png`, and `script-1.R` — each marked with `U` (**untracked**):
+Click the **Source Control** icon (the branching lines icon, third from the top) in the Activity Bar on the far left. Under **Changes**, three files appear — `AGENTS.md` and your two new files, `diamonds-1.png` and `script-1.R` — each marked with `U` (**untracked**): Git can see the file, but it is not yet part of any commit.
 
 ![](workflow/images/source-control.png){width=90%}
 
-(`AGENTS.md` belongs in this first commit alongside your script and plot.) Walk through these four steps in the Source Control Side Bar:
+Walk through these four steps in the Source Control Side Bar:
 
 1. **Inspect the list under Changes:** Always glance over every filename before committing. Never commit secret API keys, passwords, tokens, massive raw data dumps, or mystery files you do not recognize.
 2. **Write a clear commit message:** Click inside the **Message** box at the top of Source Control and type a short, active-voice summary of what this snapshot adds:
@@ -539,7 +553,7 @@ Click the **Source Control** icon (the branching lines icon, third from the top)
 3. **Click Commit:** Our Codespace is configured so that clicking the blue **Commit** button automatically stages and snapshots all listed files under **Changes** into your local `.git` history.
 4. **Click Publish Branch:** Immediately after the commit succeeds, the blue button changes to **Publish Branch**. Click **Publish Branch** to push your local `main` branch and its commit up to GitHub!
 
-Once **Publish Branch** finishes, switch back to your `workflow` browser tab on `github.com` and refresh the page:
+Once **Publish Branch** finishes, switch back to your `workflow` browser tab on `github.com` and refresh the page. It looks like this, with three files: `AGENTS.md`, `diamonds-1.png`, and `script-1.R`:
 
 ![](workflow/images/github-repository.png){width=90%}
 
@@ -752,7 +766,7 @@ Passing `-1` tells `git log` to print **only the single most recent commit** (si
 In this chapter, you practiced every step of the modern data science workflow from end to end:
 
 - **Navigating VS Code and the bash Terminal:** Opening terminals via `` Ctrl + ` ``, checking working directories with `pwd`, reading built-in command documentation safely with `--help`, listing visible and hidden files with `ls` and `ls -a`, and inspecting file contents with `cat`.
-- **Owning your repository with `connect-repo`:** Understanding why work left inside `PPBDS/codespace-starter` is temporary, authenticating via GitHub's device flow, creating `/workspaces/workflow` alongside `codespace-starter`, and understanding `.git` and `AGENTS.md`.
+- **Owning your repository with `connect-repo`:** Understanding why work left inside `PPBDS/codespace-starter` is temporary, authenticating via GitHub's device flow, creating `/workspaces/workflow` alongside `codespace-starter`, understanding the `AGENTS.md` file `connect-repo` adds for your AI tools (and `--clean`, which skips it), and understanding the hidden `.git` directory.
 - **Directing and supervising AI agents:** Writing clear, constrained prompts for GitHub Copilot or any other agent, reading red-and-green inline diffs, accepting edits with **Keep**, executing scripts cleanly via `Rscript`, and verifying both numerical results and saved PNG plots (`diamonds-1.png` and `diamonds-2.png`).
 - **Recording and backing up history with Git and GitHub:** Checking working-tree state with `git status`, committing snapshots and pushing via **Publish Branch** and **Sync Changes**, and confirming synchronization with `git log` and `git log -1`.
 

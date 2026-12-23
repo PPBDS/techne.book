@@ -105,7 +105,7 @@ AGENTS.md
 quarto $
 ```
 
-The only file on disk so far is `AGENTS.md`, which `connect-repo` automatically copied into `/workspaces/quarto` when it initialized the repository (`AGENTS.md` stores project instructions for AI coding assistants working alongside you). *(If your Codespace auto-saved or you already pressed Save, `quarto-1.qmd` would appear in `ls` as well — minor differences like that are completely normal.)*
+The repository holds only `AGENTS.md`, the short file of instructions for AI tools that `connect-repo` added when it created the repo (just as in the Workflow chapter), and the hidden `.git` directory, which `ls` does not show. Since the new document has not been saved yet, it does not appear in this listing. *(If your Codespace auto-saved or you already pressed Save, `quarto-1.qmd` would appear in `ls` as well — minor differences like that are completely normal.)*
 
 Now write the file to disk by clicking `File -> Save` or pressing `Cmd/Ctrl + S`, and name the file `quarto-1.qmd`:
 
@@ -384,7 +384,7 @@ How should you choose between the two preview tools?
 
 ### Committing and pushing `quarto-1`
 
-With `quarto-1.qmd` complete, let's record a clean Git snapshot and push it to GitHub. Open the **Source Control** view in the Activity Bar and inspect **Changes** before committing: you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html` — and **no** `quarto-1_files` directory, proving that `.gitignore` is doing its job.
+With `quarto-1.qmd` complete, let's record a clean Git snapshot and push it to GitHub. Open the **Source Control** view in the Activity Bar and inspect **Changes** before committing: you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html` — and **no** `quarto-1_files` directory, proving that `.gitignore` is doing its job. (`AGENTS.md` is listed because `connect-repo` never commits it for you; it goes in with this first commit.)
 
 Type `Add quarto-1` in the commit message box, click **Commit**, and then click **Publish Branch**. *(Because this is the very first push from a brand-new repository, the blue button is labeled **Publish Branch** to create the `main` branch on GitHub; on every subsequent commit in this repo, that button will say **Sync Changes**.)*
 

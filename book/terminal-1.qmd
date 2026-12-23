@@ -107,7 +107,7 @@ example $
 Notice four things happening in those four commands:
 
 1. **`mkdir example` prints nothing.** As you saw in "Orientation," most Unix commands stay silent when they succeed — returning directly to the prompt is bash's way of saying *"done."*
-2. **`ls` shows two items: `AGENTS.md` and `example`.** `example` is the empty directory you just created; `AGENTS.md` is the plain-text instruction file that `connect-repo` automatically placed in your repository for AI coding assistants.
+2. **`ls` shows two items: `AGENTS.md` and `example`.** `example` is the empty directory you just created. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you. Apart from that file, your repository starts out with nothing visible in it (it also contains the hidden `.git` directory, which plain `ls` does not show). `ls` lists `AGENTS.md` first because it sorts names with capital letters ahead of lowercase ones.
 3. **`cd example` moves your shell one level deeper** into the filesystem hierarchy, from `/workspaces/terminal-1` down into `/workspaces/terminal-1/example`.
 4. **The prompt immediately changes from `terminal-1 $` to `example $`.** Because the prompt always shows the name of your current working directory, a single glance at `example $` tells you where your shell is standing even before `pwd` prints `/workspaces/terminal-1/example`.
 
@@ -221,7 +221,7 @@ AGENTS.md
 terminal-1 $
 ```
 
-Options starting with a hyphen (`-`) modify how a command behaves. In `rm -r`, the `r` stands for **r**ecursive: to delete a directory, the operating system must first step inside it and recursively delete every file and subdirectory it contains (`my_2.txt`), and then remove the `example` directory itself. With `example` gone, our repository is clean again, holding only `AGENTS.md`.
+Options starting with a hyphen (`-`) modify how a command behaves. In `rm -r`, the `r` stands for **r**ecursive: to delete a directory, the operating system must first step inside it and recursively delete every file and subdirectory it contains (`my_2.txt`), and then remove the `example` directory itself. With `example` gone, `ls` now shows only `AGENTS.md`, and our repository is back to the way `connect-repo` left it.
 
 Here is a quick summary of every command from this first tour:
 
@@ -452,7 +452,7 @@ paths $
 Look at what `mv lessons/tbd .` accomplished:
 
 1. **Moving a directory works identically to moving a file.** Unlike `rm` (which requires `-r` for directories), `mv` needs no special option to move a whole directory — `tbd` and `does-not-belong` inside it moved together instantly because bash only updated `tbd`'s parent pointer from `lessons` to `paths`.
-2. **`.` stands in for "the current working directory."** Anytime a command expects a destination folder and you want that destination to be *right where your shell is standing*, `.` is the exact two-keystroke answer (`mv lessons/tbd .` or `cp ../AGENTS.md .`).
+2. **`.` stands in for "the current working directory."** Anytime a command expects a destination folder and you want that destination to be *right where your shell is standing*, `.` is the exact two-keystroke answer (`mv lessons/tbd .` or `cp ../notes.txt .`).
 
 ### Cleaning up (`rm -r`)
 
@@ -542,7 +542,7 @@ symbols $
 
 Trace both outputs up the directory tree:
 
-1. **One level up (`..`) is `/workspaces/terminal-1`**, your repository root. There `symbols` sits beside `AGENTS.md`, the plain-text file `connect-repo` copies into every new repository so AI assistants like Copilot can read course conventions automatically. (Your repo also holds hidden items like the `.git` version-control folder, which plain `ls ..` hides because we did not pass `-a`.)
+1. **One level up (`..`) is `/workspaces/terminal-1`**, your repository root. There `AGENTS.md` and `symbols` are the only visible items. (Your repo also holds a hidden directory, `.git`, the version-control folder, which plain `ls ..` hides because we did not pass `-a`.)
 2. **Two levels up (`../..`) is `/workspaces`**, the parent folder where GitHub Codespaces keeps repositories. Inside `/workspaces`, your `terminal-1` repo sits beside `codespace-starter` (the template folder that originally supplied this Codespace), along with any repositories from earlier chapters if you reused the same Codespace.
 
 The pattern extends as far as the tree goes: `..` is one level up, `../..` is two levels up, `../../..` is three levels up, and so on.
@@ -597,7 +597,6 @@ Crucially, `.`, `..`, and `~` are **not** tied exclusively to `cd`. They stand f
 └── workspaces/
     ├── codespace-starter/
     └── terminal-1/
-        ├── AGENTS.md
         └── symbols/
 ```
 
