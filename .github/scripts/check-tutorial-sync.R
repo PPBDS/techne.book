@@ -8,7 +8,8 @@
 # By default:
 #   - Uses ../techne.tutorials if present locally, otherwise queries GitHub
 #     (PPBDS/techne.tutorials@main, using GITHUB_PAT / GITHUB_TOKEN if set).
-#   - Verifies that every chapter listed in book/_quarto.yml (beyond index.qmd)
+#   - Verifies that every chapter listed in book/_quarto.yml (beyond the front matter,
+#     index.qmd and getting-started.qmd)
 #     matches a tutorial slug in techne.tutorials and appears in strictly
 #     increasing `learnr2: ordering:` order.
 #   - Verifies that for every chapter present in book/_quarto.yml, every image
@@ -121,7 +122,10 @@ for (ln in quarto_yml) {
   }
 }
 
-book_chapters <- setdiff(book_files, "index.qmd")
+# Front matter with no matching tutorial: the Welcome page and the Getting
+# Started preface (copied from PPBDS/primer).
+front_matter  <- c("index.qmd", "getting-started.qmd")
+book_chapters <- setdiff(book_files, front_matter)
 book_slugs    <- sub("\\.qmd$", "", book_chapters)
 
 # --- Load tutorial metadata ---

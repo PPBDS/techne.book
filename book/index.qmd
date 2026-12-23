@@ -7,4 +7,4 @@ Most students complete the interactive tutorials directly inside Visual Studio C
 1. **Deeper conceptual context** for curious readers who want to understand *why* shells, Git, R sessions, Quarto, containers, and AI coding agents work the way they do underneath the hood.
 2. **A calm, step-by-step walkthrough** for anyone who gets stuck in a tutorial and wants every screen, command, file, and pitfall explained clearly in one place.
 
-If you have not yet set up your GitHub account and launched your first Codespace from `PPBDS/codespace-starter`, start with [Getting Started](https://ppbds.github.io/primer/getting-started.html), then dive into Chapter 1, "Orientation."
+If you have not yet set up your GitHub account and launched your first Codespace from `PPBDS/codespace-starter`, start with [Getting Started](getting-started.qmd), then dive into Chapter 1, "Orientation."
