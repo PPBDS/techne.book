@@ -439,7 +439,7 @@ Look at the **Graph** section at the bottom of the **Source Control** Side Bar a
 
 In the Source Control Graph, the blue `main` pill marks your current local branch, and the **purple cloud icon** beside it indicates that this commit has been pushed to your remote repository on GitHub.
 
-To see the live repository on the web, open <https://github.com>, click your profile picture in the upper-right corner, select **Your repositories**, and click `codespaces-jupyter`. Its URL will match your GitHub username:
+To see the live repository on the web, open <https://github.com>, click your profile picture in the upper-right corner, select **Repositories**, and click `codespaces-jupyter`. Its URL will match your GitHub username:
 
 ```{.output}
 https://github.com/ppbds-student/codespaces-jupyter
@@ -665,7 +665,7 @@ main $
 
 Once again, `(HEAD -> main, origin/main)` on the top commit confirms that your local `main` branch and GitHub's `origin/main` branch point to the exact same snapshot. *(Notice too how the bash prompt changed after rebuilding onto the Rocker image — different base images configure their own default shell prompts unless overridden by your personal `dotfiles`!)*
 
-Open <https://github.com>, click your profile picture in the upper-right corner, select **Your repositories**, and click `r-devcontainer` to inspect your published repository:
+Open <https://github.com>, click your profile picture in the upper-right corner, select **Repositories**, and click `r-devcontainer` to inspect your published repository:
 
 ```{.output}
 https://github.com/ppbds-student/r-devcontainer

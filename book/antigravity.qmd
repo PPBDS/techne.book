@@ -490,7 +490,7 @@ In this chapter, you added a second AI coding agent to your toolkit alongside Gi
   3. Asking Antigravity to count lines deterministically with `wc -l README.md` and checking the count yourself.
   4. Asking Antigravity to stage, commit, and push everything to GitHub (`git status`, `git add -A`, `git commit`, `git push`), then proving the push landed with `git log --oneline` (`HEAD -> main, origin/main`).
 
-You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Your repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays `AGENTS.md` and `README.md`, the files Antigravity committed — with `README.md` rendered automatically across the bottom of the page — along with the commit message Antigravity wrote:
+You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays `AGENTS.md` and `README.md`, the files Antigravity committed — with `README.md` rendered automatically across the bottom of the page — along with the commit message Antigravity wrote:
 
 ```{.output}
 https://github.com/your-username/antigravity
