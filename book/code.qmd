@@ -770,7 +770,7 @@ Remember what is happening behind the scenes whenever you click **Commit** and *
 
 ### Verifying your repository on GitHub
 
-As a final check, open <https://github.com> in your web browser, click your profile picture in the upper-right corner, select **Your repositories**, and click `code`. You will land on your permanent repository page:
+As a final check, open <https://github.com> in your web browser, click your profile picture in the upper-right corner, select **Repositories**, and click `code`. You will land on your permanent repository page:
 
 ```{.output}
 https://github.com/your-username/code

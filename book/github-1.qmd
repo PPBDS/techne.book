@@ -32,7 +32,7 @@ For each piece of setup, we will inspect the raw Codespace, compare it against `
 
 When working through the companion tutorial, you work inside a repository named `github-introduction` (created in a fresh Codespace by running `connect-repo github-introduction` in the **bash Terminal**, just as in the Workflow chapter).
 
-Once created, that repository has a permanent address on GitHub. You can find it anytime by visiting <https://github.com>, clicking your profile picture in the upper-right corner, choosing **Your repositories**, and clicking `github-introduction`:
+Once created, that repository has a permanent address on GitHub. You can find it anytime by visiting <https://github.com>, clicking your profile picture in the upper-right corner, choosing **Repositories**, and clicking `github-introduction`:
 
 ```{.output}
 https://github.com/your-username/github-introduction
