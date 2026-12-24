@@ -182,11 +182,11 @@ Every Quarto document is built from these three layers:
 
 ### Rendering and previewing with `Cmd/Ctrl + Shift + K`
 
-Let's render `quarto-1.qmd` right now. With your cursor inside `quarto-1.qmd`, press the keyboard shortcut `Cmd/Ctrl + Shift + K`:
+Let's render `quarto-1.qmd` right now. With your cursor inside `quarto-1.qmd`, press the keyboard shortcut `Cmd/Ctrl + Shift + K`. Doing so splits your Editor area and opens a live **Quarto Preview** pane on the right. That pane displays your rendered HTML document, which so far is just its title:
 
 ![](quarto/images/q-5.png){width=90%}
 
-Pressing `Cmd/Ctrl + Shift + K` splits your Editor area and opens a live **Quarto Preview** pane on the right displaying your rendered HTML document. (VS Code also pops up a small toast notification in the corner announcing that an application is running on a port with an **Open in Browser** button; you can ignore that pop-up for now.) Use `Cmd/Ctrl + Shift + K` whenever you want to preview a Quarto document — professionals rely on keyboard shortcuts rather than hunting for toolbar buttons.
+(VS Code also pops up a small toast notification in the corner announcing that an application is running on a port with an **Open in Browser** button; you can ignore that pop-up for now.) Use `Cmd/Ctrl + Shift + K` whenever you want to preview a Quarto document — professionals rely on keyboard shortcuts rather than hunting for toolbar buttons.
 
 Look closely at the toolbar across the top of the **Quarto Preview** pane:
 
@@ -359,7 +359,7 @@ Why do we need an extension like Live Server to open an `.html` file? If `quarto
 
 To launch it, locate `quarto-1.html` in the **Explorer** file tree on the left side of VS Code, right-click `quarto-1.html`, and select **"Open with Live Server"**:
 
-![](quarto/images/live-server.png){width=90%}
+![](quarto/images/live-server.png){width=60%}
 
 Two small toast notifications appear in the bottom-right corner — `"Server is Started at port : 5500"` and `"Your application running on port 5500 is available"` — and **Port : 5500** appears in the Status Bar along the bottom edge of VS Code:
 

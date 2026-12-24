@@ -152,7 +152,7 @@ You now have **two independent Linux computers** running simultaneously in the c
 
 ![](devcontainers/images/open-codespaces.png){width=90%}
 
-You will see two **Active** rows corresponding to your two open workstations — one for your course Codespace and one created from `github/codespaces-jupyter` (which, once published to your account later in this section, will appear under `ppbds-student/codespaces-jupyter`):
+You will see two **Active** rows corresponding to your two open workstations — one for your course Codespace, created from `PPBDS/codespace-starter`, and one created from `github/codespaces-jupyter` (which, once published to your account later in this section, will appear under `ppbds-student/codespaces-jupyter`):
 
 ```{.output}
 devcontainers         ppbds-student/devcontainers          main    Active
@@ -161,8 +161,8 @@ codespaces-jupyter    ppbds-student/codespaces-jupyter     main    Active
 
 Bookmark <https://github.com/codespaces> mentally: it is mission control for your cloud machines, and it directly affects your GitHub account's monthly usage limits. Every free GitHub account receives a generous — but finite — monthly quota of **compute hours** and **storage** (currently 120 core-hours of compute and 15 GB of storage per month on free personal accounts, and more with GitHub Education):
 
-- **Compute hours** are consumed *only* while a Codespace is **Active** — and bigger machines burn hours faster! Look closely at the hardware specs on the right side of the screenshot above: the top Codespace uses a **2-core • 8GB RAM** machine (burning 2 core-hours per wall-clock hour), whereas the Jupyter template requested a **4-core • 16GB RAM** machine (burning **4 core-hours** per wall-clock hour — twice as fast!). Codespaces automatically pause after 30 minutes of inactivity by default, but stopping unused machines right away saves hours.
-- **Storage** is consumed by *both* **Active** and **Stopped** Codespaces until you permanently **Delete** them.
+- **Compute hours** are consumed *only* while a Codespace is **Active** — and bigger machines burn hours faster! Look closely at the right side of the screenshot above: the course Codespace, in the bottom row, uses a **2-core** machine (burning 2 core-hours per wall-clock hour), whereas the Jupyter template, in the top row, requested a **4-core** machine (burning **4 core-hours** per wall-clock hour — twice as fast!). Codespaces automatically pause after 30 minutes of inactivity by default, but stopping unused machines right away saves hours.
+- **Storage** (the size in GB shown next to the core count) is consumed by *both* **Active** and **Stopped** Codespaces until you permanently **Delete** them.
 
 ### Inside the Jupyter template's `devcontainer.json`
 

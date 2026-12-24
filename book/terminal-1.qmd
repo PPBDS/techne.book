@@ -43,13 +43,13 @@ To understand how everything fits together, it helps to separate two pieces of s
 
 When a terminal window hosts the bash shell, we call that combination a **bash Terminal**. Because the terminal itself is just a text window, however, it can host other interactive programs instead: an **R Terminal** is the exact same kind of window running R rather than bash.
 
-Look at the small toolbar icons in the upper-right corner of the Panel, just above the list of terminal tabs:
+Look at the small toolbar icons in the upper-right corner of the Panel, just above the list of terminal tabs (when only one terminal is open, there is no list, and its name appears beside the icons instead):
 
 - **`+` (plus icon):** Opens a brand-new bash Terminal. Clicking the small drop-down arrow (`⌄`) right beside `+` lets you open other kinds of terminals, such as an **R Terminal**.
 - **Split icon (a rectangle divided vertically):** Places two terminals side by side in the Panel so you can watch both at once.
 - **Trash can icon:** Closes (terminates) whichever terminal tab is currently selected.
 
-You may also notice a small warning triangle (`⚠`) on the very first `bash` tab in the list. That icon simply means a VS Code extension finished activating right after that initial terminal started up. It is completely harmless and safe to ignore.
+You may also notice a small warning triangle (`⚠`) next to the name of the very first `bash` terminal. That icon simply means a VS Code extension finished activating right after that initial terminal started up. It is completely harmless and safe to ignore.
 
 ![](terminal-1/images/terminal-on-open.png){width=90%}
 
