@@ -392,9 +392,9 @@ At the top right of the file preview box on GitHub, click the **"Download raw fi
 
 ![](terminal-2/images/download-file.png){width=90%}
 
-Now switch back to your Codespace browser tab. Open the **Explorer** in VS Code's left Side Bar and **right-click** the `options` folder. Near the bottom of the pop-up context menu you will see two transfer commands, **Download...** and **Upload...** (the screenshot below was captured in another repository, `positron-1`, but the Explorer menu is identical in every Codespace):
+Now switch back to your Codespace browser tab. Open the **Explorer** in VS Code's left Side Bar and **right-click** the `options` folder. Near the bottom of the pop-up context menu you will see two transfer commands, **Download...** and **Upload...** (the screenshot below was captured in another repository, `github-introduction`, but these two entries appear in the menu in every Codespace):
 
-![](terminal-2/images/explorer-upload-menu.png){width=90%}
+![](terminal-2/images/explorer-upload-menu.png){width=45%}
 
 Click **Upload...**, select `TODO.txt` from your computer's `Downloads` folder in the file picker dialog that opens, and then run `ls` in the bash Terminal to verify that `TODO.txt` arrived inside `options/`:
 

@@ -82,7 +82,7 @@ When you run an interactive tutorial in VS Code, the R process serving that web 
 
 To experiment with R interactively and source scripts, open a fresh **R Terminal**: click the small down arrow (`⌄`) next to the `+` button in the upper-right corner of the Panel, and choose **R Terminal** from the drop-down menu:
 
-![](code/images/new-r-terminal.png){width=90%}
+![](code/images/new-r-terminal.png){width=70%}
 
 That new R session appears on the right side of the Panel under a tab labeled **R Interactive**. Whenever you have multiple sessions open — such as **bash**, **R Tutorial**, and **R Interactive** — simply click the corresponding tab on the right side of the Panel to switch between them.
 

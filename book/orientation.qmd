@@ -27,14 +27,14 @@ Throughout this book, keyboard shortcuts written with `Cmd/Ctrl` mean: press `Co
 
 Most everyday software uses a *graphical user interface* (GUI): you click folders, drag files, and press buttons. A **bash Terminal** is a *command-line interface*: a text-based window where you type a short command, press `Enter` (labeled `return` on a Mac and `enter` on Windows or Linux — "running" and "executing" a command mean the exact same thing), and read whatever response the computer prints back. Text commands may look old-fashioned, but they have two superpowers that menus cannot match: commands can be copied, shared, and re-run identically every time, and AI coding agents do almost all of their work by running terminal commands on your behalf. Understanding what happens in the bash Terminal lets you read and supervise everything an AI assistant does.
 
-Look at the **Panel** at the bottom of VS Code. It already shows an open bash Terminal:
+Look at the **Panel** at the bottom of VS Code. It already shows an open bash Terminal, listed as **bash** on the right side. In the picture below, a second terminal named **R Tutorial**, which runs the interactive tutorial, is selected; clicking the **bash** tab brings the bash Terminal to the front:
 
 ![](orientation/images/gs-2.png){width=90%}
 
-Notice three details in that view before typing anything:
+Notice three details before typing anything:
 
 1. **The small `⚠` icon on the terminal tab:** On the right side of the Panel, the **bash** tab often carries a tiny warning triangle ("extensions want to relaunch the terminal") because that initial terminal opened a split second before the R extension finished loading. The icon is completely harmless — ignore it.
-2. **The `READY` banner and `connect-repo`:** The welcome message announces that your Codespace is `READY` and suggests running `connect-repo` to create your own GitHub repository. Do **not** run `connect-repo` during Orientation. Right now we are simply exploring the shared `codespace-starter` workspace; the next chapter, "Workflow," walks through `connect-repo` step by step to create a repository that belongs to you.
+2. **The `READY` banner and `connect-repo`:** The welcome message printed in the bash Terminal announces that your Codespace is `READY` and suggests running `connect-repo` to create your own GitHub repository. Do **not** run `connect-repo` during Orientation. Right now we are simply exploring the shared `codespace-starter` workspace; the next chapter, "Workflow," walks through `connect-repo` step by step to create a repository that belongs to you.
 3. **The `+` button on the right side of the Panel:** Clicking `+` opens an additional bash Terminal whenever you want one.
 
 At the bottom of the welcome text sits the **prompt**:
@@ -281,7 +281,7 @@ When you complete the companion Orientation tutorial (and every tutorial after i
 
 Your Codespace includes **GitHub Copilot**, an AI coding assistant built directly into VS Code that can answer questions, explain errors, write and edit files, and run terminal commands for you.
 
-Copilot Chat usually opens on the right side of your workspace automatically when a Codespace starts. If you do not see it, click the menu icon (`☰`) in the top-left corner of VS Code, hover over **View**, and select **Chat** — or press the keyboard shortcut `Cmd/Ctrl + Alt + I`:
+Copilot Chat usually opens on the right side of your workspace automatically when a Codespace starts. If you do not see it, click the menu icon (`☰`) in the top-left corner of VS Code, hover over **View**, and select **Chat** — or press the keyboard shortcut `Ctrl + Cmd + I` on a Mac or `Ctrl + Alt + I` on Windows:
 
 ![](orientation/images/cs-open-copilot-chat.png){width=90%}
 

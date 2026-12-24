@@ -408,13 +408,15 @@ Next, click the **Source Control** icon in the Activity Bar (the branching-nodes
 
 ![](github-1/images/analysis-git.png){width=90%}
 
-The **Changes** section at the top of the Source Control pane lists every new or modified file in your working directory. Right now `analysis-1.qmd` carries a green **`U`** badge at the end of its line: Git has noticed it sitting in `/workspaces/github-introduction`, but the file is **U**ntracked because it has never been committed. `AGENTS.md` is listed with a `U` too: `connect-repo` added it but did not commit it. (The screenshot was taken before `connect-repo` added `AGENTS.md`, so it does not show that file.) Meanwhile, the history area at the bottom of the Source Control pane is completely empty because this repository still has zero commits.
+The **Changes** section at the top of the Source Control pane lists every new or modified file in your working directory. Right now `analysis-1.qmd` carries a green **`U`** badge at the end of its line: Git has noticed it sitting in `/workspaces/github-introduction`, but the file is **U**ntracked because it has never been committed. `AGENTS.md` is listed with a `U` too: `connect-repo` added it but did not commit it. Meanwhile, the Graph area at the bottom of the Source Control pane reports that there are no "source control history items" because this repository still has zero commits.
 
 Now render `analysis-1.qmd` by pressing `Cmd/Ctrl + Shift + K`. Three things happen at once:
 
 1. A new terminal tab named **Quarto Preview** opens in the **Panel** and prints Quarto's build log. Look at its very first line to see the exact command the keyboard shortcut ran on your behalf: `quarto preview /workspaces/github-introduction/analysis-1.qmd --no-browser --no-watch-inputs`.
 2. A **Quarto Preview** pane opens in the Editor right beside `analysis-1.qmd`, displaying your rendered HTML page.
 3. VS Code pops up a small corner notification announcing that your application is running on port `NNNN` with an **Open in Browser** button (which you can safely ignore since the preview is already visible inside VS Code).
+
+The **Panel** should look something like this, with the notification overlapping the build log:
 
 ![](github-1/images/analysis-preview.png){width=90%}
 
@@ -450,9 +452,9 @@ github-introduction $
 
 Rendering `analysis-1.qmd` produced `analysis-1.html` *and* a new directory called `analysis-1_files`. Glance at the Source Control pane now — the **Changes** count jumped dramatically:
 
-![](github-1/images/analysis-git-2.png){width=90%}
+![](github-1/images/analysis-git-2.png){width=45%}
 
-Every one of those new items carries a `U` badge, and almost all of them live inside `analysis-1_files`. (Again, the screenshot predates `AGENTS.md`.) We can inspect the entire tree inside `analysis-1_files` from the **bash Terminal** using `ls -R`, where `-R` stands for **r**ecursive (walking into every subdirectory and listing its files too):
+Every one of those new items carries a `U` badge, and almost all of them live inside `analysis-1_files`. We can inspect the entire tree inside `analysis-1_files` from the **bash Terminal** using `ls -R`, where `-R` stands for **r**ecursive (walking into every subdirectory and listing its files too):
 
 ```{.bash filename="bash Terminal"}
 ls -R analysis-1_files
@@ -516,9 +518,9 @@ github-introduction $
 
 Now look back at the Source Control pane:
 
-![](github-1/images/analysis-git-3.png){width=90%}
+![](github-1/images/analysis-git-3.png){width=45%}
 
-Every single file inside `analysis-1_files` disappeared from Source Control instantly! Git now reports just **four** changes: four untracked (`U`) files that genuinely belong in our repository, `AGENTS.md`, `.gitignore`, `analysis-1.html`, and `analysis-1.qmd`. (The screenshot predates `AGENTS.md`, so it shows three.) (Notice that `.gitignore` itself *is* tracked and committed into Git so that anyone else — or any future Codespace — who clones your repository inherits the exact same ignore rules.)
+Every single file inside `analysis-1_files` disappeared from Source Control instantly! Git now reports just **four** changes: four untracked (`U`) files that genuinely belong in our repository, `AGENTS.md`, `.gitignore`, `analysis-1.html`, and `analysis-1.qmd`. (Notice that `.gitignore` itself *is* tracked and committed into Git so that anyone else — or any future Codespace — who clones your repository inherits the exact same ignore rules.)
 
 ::: {.callout-tip}
 ## Ignore generated folders *before* your first commit
@@ -584,7 +586,7 @@ Right now, `analysis-1.qmd` on disk holds the new sentence, while commit `81f70a
 
 Hover your cursor over `analysis-1.qmd` in the Source Control pane to inspect the status badge and action buttons that appear to the right of the filename:
 
-![](github-1/images/analysis-git-4.png){width=90%}
+![](github-1/images/analysis-git-4.png){width=45%}
 
 First, notice that `analysis-1.qmd` now displays an orange **`M`** instead of a green **`U`**: Git is already tracking this file from your first commit, and it has been **M**odified since that commit. Second, look at the three hover icons just to the left of `M`, from left to right:
 
@@ -615,13 +617,13 @@ Notice the top line still says only `(HEAD -> main)`. You now have two commits s
 
 Look at how the Source Control pane reflects that state:
 
-![](github-1/images/analysis-1-post-commit.png){width=90%}
+![](github-1/images/analysis-1-post-commit.png){width=45%}
 
-Hovering your cursor over the blue **Publish Branch** button reveals the pop-up tooltip **`Publish Branch "main"`**. Why does the button say **Publish Branch** instead of **Sync Changes**? Because this is the repository's very first push: GitHub's copy of `github-introduction` is still completely empty and does not have a `main` branch to sync with yet! Look down at the **Graph** view at the bottom of the Source Control pane as well: your commits appear newest on top (the screenshot above was captured after one commit; at this point you have two), marked only with the blue `main` label and **no cloud icon anywhere**, confirming nothing has reached GitHub yet.
+Hovering your cursor over the blue **Publish Branch** button reveals the pop-up tooltip **`Publish Branch "main"`**. Why does the button say **Publish Branch** instead of **Sync Changes**? Because this is the repository's very first push: GitHub's copy of `github-introduction` is still completely empty and does not have a `main` branch to sync with yet! Look down at the **Graph** view at the bottom of the Source Control pane as well: your two commits appear newest on top, marked only with the blue `main` label and **no cloud icon anywhere**, confirming nothing has reached GitHub yet.
 
 Now click **Publish Branch**. Watch how both the Source Control pane and `git log` update once the push completes:
 
-![](github-1/images/analysis-1-post-sync.png){width=90%}
+![](github-1/images/analysis-1-post-sync.png){width=45%}
 
 The **Publish Branch** button disappears, and a purple cloud icon pops up right next to `main` on your newest commit in the Source Control Graph! That cloud symbol represents **`origin/main`** — Git's remote-tracking pointer recording where the `main` branch on `origin` (GitHub) currently sits. Until you clicked **Publish Branch**, `origin/main` did not exist.
 
@@ -652,7 +654,7 @@ Open your `github-introduction` repository page on GitHub (`https://github.com/y
 
 ![](github-1/images/analysis-1-gh-1.png){width=90%}
 
-All four tracked files — `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` — sit safely on GitHub, while `analysis-1_files` is nowhere to be seen thanks to `.gitignore`. (The screenshot predates `AGENTS.md`.) Even if your laptop died or your Codespace were deleted right now, you would not lose a single line of work.
+All four tracked files — `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` — sit safely on GitHub, while `analysis-1_files` is nowhere to be seen thanks to `.gitignore`. Even if your laptop died or your Codespace were deleted right now, you would not lose a single line of work.
 
 Clicking the **2 Commits** link near the upper-right corner of the file table opens GitHub's commit history page:
 

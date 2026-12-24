@@ -58,11 +58,11 @@ First, check that the Terminal view is visible at the bottom of your VS Code win
 
 Even faster, memorize the keyboard shortcut shown right beside that menu item: `` Ctrl + ` `` (hold `Ctrl` and press the backtick/tilde key located just above `Tab` on the upper-left of your keyboard — note that Mac users also press `` Ctrl + ` `` here rather than `Cmd`). Pressing `` Ctrl + ` `` toggles the Terminal view open and closed instantly.
 
-Inside the Terminal view, make sure you are typing in a **bash Terminal**. When your Codespace booted up, it automatically opened one displaying the `READY` banner. Look at the right side of the Panel in the screenshot below: **TERMINAL** is selected along the top of the Panel, the **bash** tab is highlighted in the terminal list on the right, and right above that list sit the `+` button and down-arrow (`⌄`) menu for launching additional terminals whenever you need one:
+Inside the Terminal view, make sure you are typing in a **bash Terminal**. When your Codespace booted up, it automatically opened one displaying the `READY` banner. Look at the right side of the Panel in the screenshot below: the **Terminal** view is selected along the top of the Panel, the name **bash** appears toward the right, and just beside it sit the `+` button and down-arrow (`⌄`) menu for launching additional terminals whenever you need one:
 
 ![](workflow/images/terminal-on-open.png){width=90%}
 
-When you have a tutorial running alongside your work, that right-hand tab list shows two terminals: **bash** (where you run all your commands) and **R Tutorial** (which is busy serving the tutorial web page — leave it untouched).
+As soon as a second terminal opens, VS Code replaces that single name with a list of tabs down the right side of the Panel. When you have a tutorial running alongside your work, the list shows two terminals: **bash** (where you run all your commands) and **R Tutorial** (which is busy serving the tutorial web page — leave it untouched).
 
 ### Checking your location and reading `--help`
 
@@ -110,7 +110,7 @@ Click the **Application Menu** icon (the three horizontal bars `☰` in the top-
 
 ![](workflow/images/create-new-file.png){width=90%}
 
-VS Code pops open a quick-pick menu near the top of the window asking what type of file you want to create. Notice that **Text File** (or **Text Document**) is highlighted first by default — look down the list (or start typing `R`) and select **R Document**:
+VS Code pops open a quick-pick menu near the top of the window asking what type of file you want to create. **Text File** comes first in the list, but it is not the one you want — look down the list (or start typing `R`) and select **R Document**, which appears as **R Document (r)**:
 
 ![](workflow/images/select-new-r-file.png){width=90%}
 
@@ -208,13 +208,13 @@ At the `? Authenticate Git with your GitHub credentials? (Y/n)` prompt (where ca
 ```{.output}
 ? Authenticate Git with your GitHub credentials? Yes
 
-! First copy your one-time code: 7A6F-7093
+! First copy your one-time code: F16C-23FE
 Press Enter to open https://github.com/login/device in your browser... 
 ```
 
 ![](workflow/images/connect-repo-prompt-2-code.png){width=90%}
 
-Your code will be completely different from `7A6F-7093` (it is generated fresh every single time). Highlight and copy the **entire code, including the hyphen in the middle** — GitHub's web form accepts the whole pasted string at once. *(If a few strange escape characters appear after the `Press Enter to open...` line in the terminal, ignore them completely; they are harmless browser-opener signals inside a cloud container.)*
+Your code will be completely different from `F16C-23FE` (it is generated fresh every single time). Highlight and copy the **entire code, including the hyphen in the middle** — GitHub's web form accepts the whole pasted string at once. *(If a few strange escape characters appear after the `Press Enter to open...` line in the terminal, ignore them completely; they are harmless browser-opener signals inside a cloud container.)*
 
 Now press `Enter`. Your browser opens a new tab on GitHub's **Device Activation** page (`https://github.com/login/device`):
 
@@ -240,7 +240,7 @@ workflow $
 
 ![](workflow/images/connect-repo-connected-line.png){width=90%}
 
-*(The screenshot above shows an older version of the script's status messages and a different sample repository name; on your screen, it creates `workflow`.)* Look at what those three `→` commands accomplished in two seconds:
+Look at what those three `→` commands accomplished in two seconds:
 
 1. `git config --global credential.helper store` saved your personal GitHub token in `~/.git-credentials` so that clicking VS Code's graphical **Publish Branch** and **Sync Changes** buttons will authenticate as *you*.
 2. `gh repo create workflow --public --clone` created a brand-new public repository at `https://github.com/<your-username>/workflow` and cloned a local Git working copy to `/workspaces/workflow`.
@@ -336,7 +336,7 @@ Compare this short listing to `codespace-starter` earlier! Aside from `.` (curre
 
 ### Viewing your empty repository on GitHub and `git status`
 
-Let's confirm that your new repository already exists on GitHub's servers. Open a new browser tab, go to [github.com](https://github.com) (signing in with the same account if prompted), click your profile avatar in the top-right corner, and choose **Your repositories**:
+Let's confirm that your new repository already exists on GitHub's servers. Open a new browser tab, go to [github.com](https://github.com) (signing in with the same account if prompted), click your profile avatar in the top-right corner, and choose **Repositories**:
 
 ![](workflow/images/repo-1.png){width=90%}
 
@@ -475,7 +475,7 @@ In VS Code, Copilot proposes its additions to `script-1.R` and asks to run the u
 
 ![](workflow/images/sc-3.png){width=90%}
 
-Click **Keep** to accept the edits and allow Copilot to run `Rscript script-1.R` (fixing any minor typos automatically if needed). Inspecting the finished script with `cat script-1.R` in the bash Terminal shows a complete script like this:
+Click **Keep** to accept the edits, and click **Allow Once** to let Copilot run `Rscript script-1.R` (fixing any minor typos automatically if needed). Inspecting the finished script with `cat script-1.R` in the bash Terminal shows a complete script like this:
 
 ```{.bash filename="bash Terminal"}
 cat script-1.R
@@ -659,7 +659,7 @@ Take ten seconds to decode all six elements visible in that screenshot — once 
 3. **Red-shaded vs. green-shaded code in the Editor (the *diff* view):** Instead of silently overwriting your file, VS Code highlights lines the AI wants to **remove in red** (our ten-number example) and lines the AI wants to **add in green** (the new `diamonds` plot). Reading red-and-green diffs is how programmers review code at a glance.
 4. **Three different "Keep" buttons:** Depending on which toolbars are open, VS Code may display **Keep** at the top of the Editor, in the floating bar near the bottom of the Editor, *and* above the Chat input box. Do not overthink which one to click — all three **Keep** buttons do the exact same thing!
 5. **What changes when you click Keep:** Clicking any **Keep** button accepts the green additions, deletes the red removals, saves `script-2.R` to disk, and clears both boxed black dots, leaving `U` in the Explorer because `script-2.R` has not been committed to Git yet.
-6. **Terminal command approval in Chat:** Notice on the right side of the screenshot that the AI is also asking permission to run `Rscript script-2.R` in the bash Terminal. If you click to approve, the AI runs the script itself and reads the output; if you reject it, you can simply run `Rscript script-2.R` yourself in the bash Terminal. *(Once experienced users trust their workflow inside a disposable Codespace, they often configure their agent not to ask permission for every routine shell step.)*
+6. **Terminal command approval in Chat:** Notice on the right side of the screenshot that the AI is also asking permission to run `Rscript script-2.R` in the bash Terminal. If you click **Allow Once**, the AI runs the script itself and reads the output; if you click **Skip**, you can simply run `Rscript script-2.R` yourself in the bash Terminal. *(Once experienced users trust their workflow inside a disposable Codespace, they often configure their agent not to ask permission for every routine shell step.)*
 
 After keeping the changes and running the script, check `script-2.R` with `cat script-2.R` in the bash Terminal:
 
