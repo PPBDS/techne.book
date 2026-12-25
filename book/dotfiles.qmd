@@ -49,7 +49,7 @@ dotfiles $
 
 Look closely at what happened: `echo` printed a completely blank line and returned immediately to `dotfiles $`. **The command did not fail or print an error.** Unlike R — where typing an undefined object name stops execution with `Error: object 'COOLEST_TEACHER' not found` — bash silently treats any variable nobody has defined yet as the empty string (`""`). Passing an empty string to `echo` simply prints a newline. By the end of this chapter, running that exact `echo $COOLEST_TEACHER` command on a brand-new machine that does not even exist yet will print `Preceptor`.
 
-Next, recall from the "Antigravity" chapter that the `agy` terminal agent normally pauses to ask your permission before editing files or running shell commands, whereas starting it with `agy --dangerously-skip-permissions` launches it in an autonomous mode that does not stop to ask. Typing `--dangerously-skip-permissions` by hand is tedious and error-prone, so we will give that long command a short four-letter nickname: `agyd`.
+Next, recall from the "Antigravity" chapter that the `agy` terminal agent normally pauses to ask your permission before editing files or running shell commands, and that you ended the chapter by starting it with `agy --dangerously-skip-permissions`, an autonomous mode that does not stop to ask. Typing `--dangerously-skip-permissions` by hand is tedious and error-prone, so we will give that long command a short four-letter nickname: `agyd`.
 
 First, verify in the **bash Terminal** that no shortcut named `agyd` exists yet:
 
