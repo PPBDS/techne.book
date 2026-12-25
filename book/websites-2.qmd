@@ -164,7 +164,7 @@ Notice the data-wrangling puzzle hidden in `wk1` through `wk76`: "`wk1`" does *n
 You can collaborate with AI to design and refine this visualization in whichever workflow you prefer:
 
 1. **Chat window workflow:** Open an AI chat in your browser or sidebar (Grok, ChatGPT, Claude, or GitHub Copilot Chat), describe the plot you want, paste the code into a second `{r}` chunk in `index.qmd`, press `Cmd/Ctrl + Shift + K` to render, and iterate back and forth until warnings disappear and the visual design is crisp.
-2. **Command-line agent workflow:** Launch an agentic CLI tool such as `agy` (or `agyd` from "Dotfiles") in a separate **bash Terminal** and ask it to inspect `tidyr::billboard`, edit `index.qmd` directly, and refine the plot.
+2. **Command-line agent workflow:** Launch an agentic CLI tool such as Antigravity (`agy --dangerously-skip-permissions`, or `agyd` for short after "Dotfiles") in a separate **bash Terminal** and ask it to inspect `tidyr::billboard`, edit `index.qmd` directly, and refine the plot.
 
 Here is a representative prompt stating our analytical and visual goal clearly:
 

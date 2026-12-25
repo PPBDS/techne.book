@@ -50,17 +50,19 @@ Notice what happens on the right side of the **Panel**: while `agy` is running, 
 
 The cursor (`>`) already highlights the default choice, **`1. Continue with Google`**, which is the one you want. Press `Enter` to select it.
 
-Next, Antigravity prints a long Google authentication URL along with a clickable link and an input prompt waiting for an authorization code:
-
-![](antigravity/images/agy-2.png){width=90%}
-
-Why doesn't `agy` simply pop open a login window by itself, or ask you to type your Google password directly into the terminal? Think about *where* each program is running: `agy` is executing on a remote Linux container inside a GitHub data center, whereas your web browser is running on your own laptop. Typing a Google password straight into a third-party terminal would be insecure, so Antigravity uses **out-of-band OAuth 2.0**: you sign in directly with Google in your own browser, Google hands you a single-use cryptographic verification code, and you paste that code back into the remote terminal to prove your identity without ever exposing your password.
-
-Hold `Cmd/Ctrl + Click` on either the big URL or the **`→ Click here to authenticate`** link. VS Code intercepts external links with a confirmation dialog to make sure a terminal program isn't opening an unexpected site behind your back:
+Antigravity now needs to send you to Google to sign in, and it tries to open that page itself. VS Code intercepts external links with a confirmation dialog, to make sure a terminal program isn't opening an unexpected site behind your back, so this question usually appears right away:
 
 ![](antigravity/images/agy-3.png){width=90%}
 
 Click **Open** to launch the link in your web browser.
+
+If VS Code does not ask, or you closed the question, look at the terminal behind it. Antigravity has printed the long Google authentication URL, along with a clickable link and an input prompt waiting for an authorization code:
+
+![](antigravity/images/agy-2.png){width=90%}
+
+Hold `Cmd/Ctrl + Click` on either the big URL or the **`→ Click here to authenticate`** link, and the same question appears.
+
+Why does `agy` send you to a browser and back, rather than ask you to type your Google password directly into the terminal? Think about *where* each program is running: `agy` is executing on a remote Linux container inside a GitHub data center, whereas your web browser is running on your own laptop. Typing a Google password straight into a third-party terminal would be insecure, so Antigravity uses **out-of-band OAuth 2.0**: you sign in directly with Google in your own browser, Google hands you a single-use cryptographic verification code, and you paste that code back into the remote terminal to prove your identity without ever exposing your password.
 
 ::: {.callout-important}
 ### Sign in with your `@ncf.edu` Google account, not personal Gmail
@@ -77,6 +79,8 @@ Once you approve the sign-in request in your browser, Google redirects to a **Go
 Click the **Copy to clipboard** button. Then switch back to your VS Code browser tab, click inside the Antigravity terminal right where the cursor sits on `authorization code...`, paste the verification code (`Cmd/Ctrl + V`), and press `Enter`:
 
 ![](antigravity/images/agy-5.png){width=90%}
+
+The code works only once, and it expires after a few minutes. If you wait too long, Antigravity reports `token exchange failed` with an `invalid_grant` error. Nothing is broken: press any key to go back, and sign in again to get a new code.
 
 ### Selecting the course Google Cloud project
 
@@ -123,7 +127,7 @@ The remaining three setup screens only take a few seconds, and the default selec
 
    Notice that this is **Antigravity's own security check**, separate from the VS Code "Do you trust the authors of the files in this folder?" dialog you clicked earlier when `connect-repo` switched folders. Why does an AI CLI ask separately before entering a folder? Suppose you downloaded a stranger's repository from the internet and ran `agy` inside it; a malicious file in that repository could hide secret instructions telling the AI to run harmful shell commands (an attack known as *indirect prompt injection*). Asking folder-by-folder ensures Antigravity only reads and executes files in workspaces you explicitly trust.
 
-   Glance at the bold folder path printed right above the question: in your workspace it will read **`/workspaces/antigravity`**, confirming that `agy` is standing inside your `antigravity` repository. *(The screenshot above was captured inside `/workspaces/codespace-starter`; yours will show `/workspaces/antigravity`.)* With **`> Yes, I trust this folder`** selected, press `Enter`.
+   Glance at the bold folder path printed right above the question: it reads **`/workspaces/antigravity`**, confirming that `agy` is standing inside your `antigravity` repository. With **`> Yes, I trust this folder`** selected, press `Enter`.
 
 Antigravity clears the setup wizard and lands at its main interactive interface:
 
@@ -131,7 +135,7 @@ Antigravity clears the setup wizard and lands at its main interactive interface:
 antigravity $ agy
 
 
-      ▄▀▀▄        Antigravity CLI 1.6.0
+      ▄▀▀▄        Antigravity CLI 1.6.1
      ▀▀▀▀▀▀       dakane@ncf.edu
     ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
    ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
@@ -145,7 +149,7 @@ antigravity $ agy
 
 Every line of that startup banner tells you something useful at a glance:
 
-- **Version (`Antigravity CLI 1.6.0`):** The installed CLI version (yours may be newer as Google ships updates).
+- **Version (`Antigravity CLI 1.6.1`):** The installed CLI version (yours may be newer as Google ships updates).
 - **Account (`dakane@ncf.edu`):** Confirms you are authenticated under your `@ncf.edu` identity.
 - **Billing project (`GCP Project: techne-fall-2026`):** Confirms API calls are routed through the course Google Cloud project.
 - **Model & working directory (`Gemini Carbon (Medium)` and `/workspaces/antigravity`):** Shows which model and reasoning tier will answer your prompts, and which folder's files Antigravity can see.
@@ -172,7 +176,7 @@ Antigravity CLI   general    commands    shortcuts   (←/→ or tab to cycle)
 Antigravity CLI understands your codebase, makes edits with your permission,
 and executes commands — right from your terminal.
 
-Version 1.1.11
+Version 1.6.1
 dakane@ncf.edu
 Workspace:      /workspaces/antigravity
 Project Config: ~/.gemini/config/projects/default-cli-project.json
@@ -184,7 +188,7 @@ Quick Reference
 Keyboard: ↑/↓ Navigate  ←/→ Switch View  esc Close
 ```
 
-Your help screen may look slightly different from the transcript above — CLI tools evolve rapidly, and minor layout or version changes (such as `1.1.11` versus `1.6.0`) are completely normal. Notice two helpful details reported on the `general` tab:
+Your help screen may look slightly different from the transcript above — CLI tools evolve rapidly, and minor layout or version changes are completely normal. Notice two helpful details reported on the `general` tab:
 
 - **`Project Config` and `Log File` under `~/.gemini/`:** Antigravity stores all of its saved credentials, project settings, and session logs inside a hidden `.gemini` folder in your Linux home directory (`/home/rstudio/.gemini/`).
 - **Navigation hints at the bottom:** You can cycle across the `general`, `commands`, and `shortcuts` tabs with the left/right arrow keys (`←`/`→`) or `Tab` (and typing `/` at an empty `>` prompt anytime pops up an autocomplete list of every available slash command).
@@ -193,7 +197,7 @@ Press `esc` (`Escape`) to close the help overlay and return to the `>` prompt.
 
 ### Models and reasoning effort: `/model`
 
-To check which Gemini model and reasoning level your session is using — without asking the AI to guess — run the `/model` slash command:
+To check which model and reasoning level your session is using — without asking the AI to guess — run the `/model` slash command:
 
 ```default
 /model
@@ -204,24 +208,35 @@ To check which Gemini model and reasoning level your session is using — withou
 ───────────────────────────────────────────────────────────────────────────────────────────
 Switch Model
 
-> Gemini 3.6 Flash (current)
-  Gemini 3.5 Flash
-  Gemini 3.1 Pro
+  Search:
 
-  Effort  ◂        ●━━━━━━━━━━━━━━●━━━━━━━━━━━━━━◉        ▸
+> Gemini Carbon     (current)
+  Gemini Helium
+  Gemini Neon
+  Gemini Hydrogen
+  Gemini Argon
+  Gemini 3.8 Flash
+  Gemini 3.7 Flash
+  Gemini 3.6 Flash
+  Gemini 3.1 Pro
+  Claude Opus 5.5
+  Claude Sonnet 5.5
+  GPT-6.2 Sol
+  GPT-6 Luna
+  Orchestrator       Gemini Neon
+
+  Effort  ◂        ●━━━━━━━━━━━━━━◉──────────────○        ▸
                   low          medium          high
-            Deepest reasoning for complex problems — slower but strongest
+            Balanced speed and reasoning quality for most tasks
 
 Keyboard: ↑/↓ Navigate  ←/→ Effort  enter Select  esc Go Back
 
-                                                                    Gemini 3.6 Flash · high
+                                                                    Gemini Carbon · medium
 ```
 
 Look at the two dimensions controlled on this screen:
 
-1. **Model tier (`Flash` vs. `Pro`, selected with `↑`/`↓`):**
-   - **Flash** models (such as `Gemini 3.6 Flash` or `Gemini 3.5 Flash`) are engineered for speed and cost efficiency. They respond in a few seconds and use a small fraction of the per-token budget while handling everyday data-science scripting, Quarto formatting, and Git commands with ease.
-   - **Pro** models (such as `Gemini 3.1 Pro`) are larger, heavier frontier models built for thorny multi-file debugging or intricate mathematical reasoning — noticeably slower and significantly more expensive per prompt.
+1. **Model (selected with `↑`/`↓`):** The list is longer than you might expect from a Google tool. Most entries are Google's own Gemini models, but Claude comes from Anthropic and GPT from OpenAI. `(current)` marks the one you are using. In general, lighter models answer quickly and cost little, which suits everyday scripting, Quarto formatting, and Git commands. Heavier ones are slower and cost more, and are meant for thorny multi-file debugging or intricate mathematical reasoning. The list changes often, so yours may differ from ours.
 2. **Reasoning effort (`low`, `medium`, `high`, adjusted with `←`/`→`):** Modern "thinking" models spend time generating hidden reasoning tokens — planning steps, checking edge cases, and catching their own mistakes — before printing a final answer. Higher effort thinks longer and deeper at the cost of extra seconds and tokens; lower effort replies almost instantaneously.
 
 For everything in this course, **the default model and effort setting are completely fine** (later chapters, "OpenRouter" and "Models And Money," explore model families, token pricing, and benchmarks in full detail). Press `esc` to leave the `/model` menu without changing anything.
@@ -251,52 +266,53 @@ Start by asking Antigravity what is currently inside `/workspaces/antigravity`. 
 Please explain the contents of this repository. Run ls -a to check the contents.
 ```
 
-Because this is the first shell command Antigravity has tried to run in this conversation, it pauses and asks your permission before executing anything:
+Because `ls` is the first shell command Antigravity has tried to run in this conversation, it pauses and asks your permission before executing anything:
 
 ```{.output}
 Requesting permission for:
-   ls -la
+   ls -a
 
-Do you want to proceed?
-> 1. Yes
+Run this command?
+> 1. Yes, run command
   2. Yes, and always allow in this conversation for commands that start with 'ls'
   3. Yes, and always allow for commands that start with 'ls' (Persist to settings.json)
-  4. No
+  4. No, cancel
 ```
 
-Notice two details in that permission prompt:
+Look closely at that permission prompt. It shows the exact command Antigravity wants to run, `ls -a`, and then offers four scopes:
 
-- **Command translation (`ls -a` → `ls -la`):** You asked for `ls -a` (show all files, including dot-files), and Antigravity chose `ls -la` — combining `-a` (**a**ll entries) with `-l` (**l**ong listing format, which also shows file sizes, permissions, and timestamps) so it gets richer detail in a single step. Slight variations like this are normal because the model chooses the exact flag combination when invoking its bash tool.
-- **Four permission scopes:** Option `1` approves just this single command; Option `2` approves any `ls ...` command for the rest of the current session; Option `3` writes a permanent rule to `settings.json` for future sessions; and Option `4` blocks the command and tells the agent you said no.
+- **Option `1`** approves just this single command.
+- **Option `2`** approves any `ls ...` command for the rest of the current conversation.
+- **Option `3`** writes a permanent rule to `settings.json` for future sessions.
+- **Option `4`** blocks the command and tells the agent you said no.
+
+The exact command can vary. Sometimes the model picks a variation such as `ls -la`, which adds file sizes, permissions, and timestamps. That is normal, because the model decides which command best answers your request. Reading the command before you approve it is the point of the prompt.
 
 Select **`2`** (or, if a newer CLI version words the choices slightly differently, select whichever option allows Antigravity to run `ls` without asking again). Antigravity executes the command, reads the directory listing, and prints its explanation:
 
 ```{.output}
 > Please explain the contents of this repository. Run ls -a to check the contents.
 
-▸ Thought for 18s, 299 tokens
-  Exploring Repository Contents
-  I'll check the repository contents using ls -a to see what files and directories are
-  present.
+○ Thought for 5.4s (Analyzing Repository Contents)
+● Ran (ls -a) (ctrl+o to expand)
 
-● Bash(ls -la) (ctrl+o to expand)
+▸ Thought for 5s, 173 tokens
 
-▸ Thought for 9s, 122 tokens
-  Reviewing Repository Contents
-  Here is what is currently in this repository:
+  Command run:
 
-  1. .git – The hidden directory where Git tracks version control history for your
-  project.
-  2. AGENTS.md – Instructions for AI tools like me: use R, Quarto, and GitHub Pages,
-  show you the commands I run, and keep explanations short.
+    ls -a
 
-  Nothing else yet. The repository is ready for your R and Quarto work.
+  The repository currently contains:
+
+  • .git: Git version control metadata directory.
+  • AGENTS.md: Instructions for AI agents specifying project defaults (using R,
+  Quarto CLI commands, GitHub Pages, and keeping explanations short).
 ```
 
 Look at the anatomy of that response:
 
-- **`▸ Thought for 18s, 299 tokens`:** Shows how long the model spent planning and how many reasoning tokens it used before acting.
-- **`● Bash(ls -la) (ctrl+o to expand)`:** Marks the exact shell command Antigravity ran. By default, Antigravity collapses raw command output to keep your screen tidy, but pressing `Ctrl + O` at any time expands the full terminal output so you can see exactly what bash returned.
+- **`○ Thought for 5.4s` and `▸ Thought for 5s, 173 tokens`:** Show how long the model spent planning, and how many reasoning tokens it used.
+- **`● Ran (ls -a) (ctrl+o to expand)`:** Marks the exact shell command Antigravity ran. By default, Antigravity collapses raw command output to keep your screen tidy, but pressing `Ctrl + O` expands it so you can see exactly what bash returned.
 - **Grounded summary:** Instead of guessing what might be in a brand-new repository, Antigravity reported the two real items on disk: the hidden `.git` directory, which Git created when `connect-repo` cloned your new repository, and `AGENTS.md`, which `connect-repo` copied in when it created the repository. That is all a freshly connected repo contains. Because `.git` starts with a dot, a plain `ls` would show only `AGENTS.md` — which is why the prompt asked for `ls -a`, the flag that shows hidden entries.
 
 `AGENTS.md` deserves a closer look, because it shapes everything Antigravity does from here on. Antigravity, Copilot, and the other AI tools look for a file named `AGENTS.md` in the folder they are working in and read it before they do anything, then follow its instructions. This one is plain text, and it is short:
@@ -321,7 +337,15 @@ Now ask Antigravity to create a brand-new file in your repository. At the `>` pr
 Create a file called README.md containing two sentences that describe this repository.
 ```
 
-Antigravity drafts `README.md` (conventionally the front-page description file of every GitHub repository, written in Markdown) and may show you the proposed contents and ask permission to write the file edit. Accept the edit if prompted (`1` / **Yes**).
+Antigravity drafts `README.md` (conventionally the front-page description file of every GitHub repository, written in Markdown) and shows you the proposed contents, with each new line marked `+` on a green background. Below them it asks for permission to write the file:
+
+```{.output}
+Allow creation of this file?
+> 1. Yes, allow creation
+  2. No, deny creation
+```
+
+Read the text, then choose **`1`**.
 
 ### Opening a second bash Terminal to check its work
 
@@ -344,9 +368,7 @@ cat README.md
 
 ```{.output}
 antigravity $ cat README.md
-# antigravity
-
-This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and holds only this README and an AGENTS.md file of instructions for AI tools.
+This repository is a workspace configured for creating documents and websites with R and Quarto. It includes agent instructions in `AGENTS.md` for using Quarto CLI commands and publishing with GitHub Pages.
 antigravity $
 ```
 
@@ -363,15 +385,20 @@ How many lines are in README.md? Use wc -l.
 ```{.output}
 > How many lines are in README.md? Use wc -l.
 
-● Bash(wc -l README.md) (ctrl+o to expand)
+○ Thought for 4.4s (Executing Command)
+● Ran (wc -l README.md) (ctrl+o to expand)
 
-  README.md has 3 lines.
+  Command run:
+
+    wc -l README.md
+
+  There is 1 line in README.md.
 ```
 
 Two important lessons show up in this tiny exchange:
 
 1. **Why tell an AI to use `wc -l` instead of counting lines by eye?** Large language models do not read text character by character or line by line — they break text into multi-character fragments called *tokens*. Because of tokenization, asking a bare chatbot *"How many lines (or how many letter `r`'s) are in this passage?"* is famously unreliable. By running the Unix utility `wc` (**w**ord **c**ount) with the `-l` (**l**ines) flag, the agent delegates counting to a deterministic C program that never miscounts. Antigravity ran `wc -l README.md` and read the number from its output rather than guessing.
-2. **The permission prompt may come back.** Earlier you allowed commands starting with `ls`, but `wc` is a different command, so the CLI may pause and ask again. If it does, choose **`2`** so Antigravity can run `wc` for the rest of the conversation without asking.
+2. **The permission prompt comes back.** Earlier you allowed commands starting with `ls`, but `wc` is a different command, so the CLI pauses and asks again. Choose **`2`** so Antigravity can run `wc` for the rest of the conversation without asking.
 
 How do you verify that Antigravity reported the right number for *your* `README.md`? Switch to your **second bash Terminal** and run the exact same command yourself:
 
@@ -381,10 +408,10 @@ wc -l README.md
 
 ```{.output}
 antigravity $ wc -l README.md
-3 README.md
+1 README.md
 ```
 
-Your count depends on what Antigravity wrote in your `README.md`, so it may not be `3`. What matters is that your bash Terminal prints the same number the agent reported. That match is how you check an agent's claim: you know it did not hallucinate.
+Your count depends on what Antigravity wrote in your `README.md`, so it may not be `1`. Ours holds two sentences and still counts as one line, because `wc -l` counts line breaks, not sentences. What matters is that your bash Terminal prints the same number the agent reported. That match is how you check an agent's claim: you know it did not hallucinate.
 
 ### Committing and pushing to GitHub
 
@@ -401,30 +428,30 @@ If Antigravity asks permission to run any of the `git` commands along the way, c
 ```{.output}
 > Please commit everything in this repo with a good message, and push to GitHub.
 
-▸ Thought for 4s, 210 tokens
-  Reviewing Repository State
+○ Thought for 4.0s (Checking Current Git State)
+● Ran 2 commands (git status · git add) (ctrl+o to expand)
 
-● Bash(git status) (ctrl+o to expand)
-● Bash(git add -A) (ctrl+o to expand)
-● Bash(git commit -m "Add README describing the repository") (ctrl+o to expand)
-● Bash(git push -u origin main) (ctrl+o to expand)
+  Commands run:
 
-  Done. I committed two files — AGENTS.md and README.md — as "Add README describing the repository"
-  and pushed main to https://github.com/your-username/antigravity. This was the
-  repository's first commit.
+    git status && git remote -v
+    git add -A && git commit -m "Initial commit: add AGENTS.md and README.md" && git push -u origin main
+
+  Committed AGENTS.md and README.md to main and pushed to origin on GitHub.
 
 ───────────────────────────────────────────────────────────────────────────────────────────
 >
 ───────────────────────────────────────────────────────────────────────────────────────────
-? for shortcuts                                                             Gemini 3.6 Flash · high
+? for shortcuts                                                           Gemini Carbon · medium
 ```
 
-Even when an agent runs Git for you, being able to read those four `● Bash(...)` lines lets you supervise every step with confidence:
+Even when an agent runs Git for you, being able to read the commands it lists lets you supervise every step with confidence:
 
-1. **`git status`** — Checks the current state of the folder first so the agent sees which files are untracked (`AGENTS.md` and `README.md`: `connect-repo` left `AGENTS.md` uncommitted, so it goes in with your first commit) and confirms no unintended junk files are sitting around.
+1. **`git status && git remote -v`** — Checks the current state of the folder, and which GitHub repository it is connected to, so the agent sees which files are untracked (`AGENTS.md` and `README.md`: `connect-repo` left `AGENTS.md` uncommitted, so it goes in with your first commit) and confirms no unintended junk files are sitting around.
 2. **`git add -A`** — **Stages** all new and modified files in the repository, preparing them to be included in the next snapshot.
-3. **`git commit -m "Add README describing the repository"`** — **Records** a permanent snapshot in `.git` labeled with a concise summary message (`-m` stands for *message*). This is the exact command VS Code runs behind the scenes when you click **Commit**.
+3. **`git commit -m "Initial commit: add AGENTS.md and README.md"`** — **Records** a permanent snapshot in `.git` labeled with a concise summary message (`-m` stands for *message*). This is the exact command VS Code runs behind the scenes when you click **Commit**.
 4. **`git push -u origin main`** — **Uploads** your local `main` branch commits over the network to `origin` (Git's nickname for `https://github.com/your-username/antigravity`) and links the two branches (`-u`, short for `--set-upstream`) — the exact action performed by VS Code's **Publish Branch** / **Sync Changes** button.
+
+The `&&` between the commands means "run the next command only if the last one worked." If the commit had failed, Antigravity would never have tried to push. Joining the steps also means that one approval covers all three, so read the whole line before you choose `1`.
 
 ### Verifying the push with `git log --oneline`
 
@@ -438,15 +465,15 @@ git log --oneline
 
 ```{.output}
 antigravity $ git log --oneline
-3b7e9c2 (HEAD -> main, origin/main) Add README describing the repository
+368fa1e (HEAD -> main, origin/main, origin/HEAD) Initial commit: add AGENTS.md and README.md
 ```
 
 Every piece of that single output line carries specific meaning:
 
-- **`3b7e9c2`:** The shortened 7-character **commit hash** — a unique cryptographic ID computed from your files, author info, and timestamp (yours will be a different 7-character code).
+- **`368fa1e`:** The shortened 7-character **commit hash** — a unique cryptographic ID computed from your files, author info, and timestamp (yours will be a different 7-character code).
 - **`HEAD -> main`:** Shows that your local folder inside the Codespace (`HEAD`) is currently on the `main` branch at this commit.
-- **`origin/main`:** **This is the proof you are looking for.** Seeing `origin/main` inside the parentheses right beside `HEAD -> main` proves that GitHub's remote server (`origin`) has received this exact commit. If `origin/main` were absent, your commit would still be sitting only inside the Codespace!
-- **`Add README describing the repository`:** The commit message Antigravity wrote (yours will match whatever message your agent chose).
+- **`origin/main`:** **This is the proof you are looking for.** Seeing `origin/main` inside the parentheses right beside `HEAD -> main` proves that GitHub's remote server (`origin`) has received this exact commit. If `origin/main` were absent, your commit would still be sitting only inside the Codespace! (`origin/HEAD` marks GitHub's default branch, which is also `main`.)
+- **`Initial commit: add AGENTS.md and README.md`:** The commit message Antigravity wrote (yours will match whatever message your agent chose).
 
 ### Quitting Antigravity and checking the version
 
@@ -466,15 +493,54 @@ agy --version
 
 ```{.output}
 antigravity $ agy --version
-1.1.11
+1.6.4
 ```
 
-*(Again, your version number — such as `1.6.0` or higher — may be newer than `1.1.11`.)* Notice the difference between running bare `agy` (which launches the full interactive agent interface) and `agy --version` (which prints the version string and exits immediately back to `antigravity $`, a standard convention across almost all Linux command-line programs).
+This is higher than the `1.6.1` in our opening banner, because Antigravity updates itself. Your number may be newer still. Notice the difference between running bare `agy` (which launches the full interactive agent interface) and `agy --version` (which prints the version string and exits immediately back to `antigravity $`, a standard convention across almost all Linux command-line programs).
 
 What happens the *next* time you run `agy`?
 
 - **Inside this same Codespace:** Because Antigravity saved your OAuth token, `techne-fall-2026` Google Cloud project, and folder trust inside `~/.gemini/`, running `agy` again skips every setup screen and drops you straight to the `>` prompt in one second.
 - **Inside a brand-new Codespace:** Whenever you delete an old Codespace or create a fresh one later in the term, that new cloud machine boots from a clean container image with an empty `~/.gemini/` folder. On first launch in a new Codespace, `agy` will walk you through the exact same sign-in flow (`@ncf.edu` Google account → `Other plan options` → `Gemini platform API` → `techne-fall-2026`). Once you have done it once or twice, the entire sign-in takes under thirty seconds.
+
+### Working without permission prompts
+
+Approving each new kind of command was a good way to see what an agent does. It gets slow once the jobs grow, because the agent stops and waits for you several times in each one. Antigravity can also start in a mode that does not ask. In the same **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+agy --dangerously-skip-permissions
+```
+
+You land at the same banner and `>` prompt, still signed in. The difference shows when you give it work:
+
+```default
+Add a third sentence to README.md that says Antigravity wrote this file. Then commit and push.
+```
+
+```{.output}
+> Add a third sentence to README.md that says Antigravity wrote this file. Then commit and push.
+
+○ Thought for 7.5s (Synthesizing README Content)
+● Explored 1 file (README.md)
+● Ran (git status)
+● Edited 1 file (README.md)
+● Ran (git add README.md && git commit -m "Add third sentence to README.md" && git push) (ctrl+o to expand)
+
+  Updated README.md with the third sentence (Antigravity wrote this file.), then committed and
+  pushed to main.
+```
+
+Compare this with the earlier jobs. Antigravity read the file, edited it, made a commit, and pushed to GitHub without asking once. Each `●` line is a step it took on its own. This is how we start Antigravity from now on.
+
+::: {.callout-warning}
+### Why the option says "dangerously"
+
+The prompts were a chance to stop a mistake before it happened. Without them, Antigravity can delete files or push a mistake to GitHub before you notice. A Codespace limits the damage, because it is a separate machine and holds none of the files on your own computer. Your GitHub repositories are still within reach.
+
+So the checking habit from this chapter matters more now, not less: run `git log --oneline` and `cat` in a second bash Terminal after each job. Do not use this mode on your own computer, or in a folder whose contents you do not trust.
+:::
+
+Type `/quit` to leave Antigravity. The "Dotfiles" chapter gives this long command a short name, `agyd`.
 
 ---
 
@@ -489,8 +555,9 @@ In this chapter, you added a second AI coding agent to your toolkit alongside Gi
   2. Asking Antigravity to write `README.md` and verifying the file on disk with `cat README.md`.
   3. Asking Antigravity to count lines deterministically with `wc -l README.md` and checking the count yourself.
   4. Asking Antigravity to stage, commit, and push everything to GitHub (`git status`, `git add -A`, `git commit`, `git push`), then proving the push landed with `git log --oneline` (`HEAD -> main, origin/main`).
+- You restarted Antigravity with `agy --dangerously-skip-permissions`, which does not stop to ask, and saw why checking its work matters more in that mode.
 
-You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays `AGENTS.md` and `README.md`, the files Antigravity committed — with `README.md` rendered automatically across the bottom of the page — along with the commit message Antigravity wrote:
+You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays `AGENTS.md` and `README.md`, the files Antigravity committed — with `README.md` rendered automatically across the bottom of the page — along with the commit messages Antigravity wrote:
 
 ```{.output}
 https://github.com/your-username/antigravity
