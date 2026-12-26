@@ -1,0 +1,510 @@
+# Analysis 2
+
+```{r}
+#| label: analysis-2-setup
+#| include: false
+# The tutorial's data file is downloaded rather than stored in this repo. The
+# chapter's code then runs from the analysis-2 directory, as a student's does.
+data_file <- "analysis-2/data/music.csv"
+if (!file.exists(data_file)) {
+  dir.create(dirname(data_file), recursive = TRUE, showWarnings = FALSE)
+  download.file(
+    paste0("https://raw.githubusercontent.com/PPBDS/techne.tutorials/main/inst/tutorials/", data_file),
+    data_file,
+    mode = "wb"
+  )
+}
+knitr::opts_knit$set(root.dir = "analysis-2")
+```
+
+## Introduction
+
+The Billboard data in "Analysis 1" was clean. Someone had prepared it with care, and its columns held what their names said. Most data is not like that. This chapter is about a file that looks complete at first glance and turns out to be missing most of what it claims to hold.
+
+The tools are the same as before: a Quarto document, the Terminal, Git, and an AI agent. The R ideas involved (importing a CSV, handling missing values, and exploratory data analysis) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/). The data is a sample of the Million Song Dataset, and the question is a simple one: where do the artists come from? Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
+
+Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output. This chapter will show you why the last two steps cannot be handed over. An AI will happily draw a map from this file. The map will be wrong, the code will be right, and nothing will warn you.
+
+### Setting up the project
+
+The setup is the one from "Analysis 1," so it goes faster here. Create and connect to a repo named `analysis-2`, all lowercase:
+
+```{.bash filename="bash Terminal"}
+connect-repo analysis-2
+```
+
+Create `work.qmd` with the title `"Million Song Dataset"` and your name as the author, and render it in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+quarto render work.qmd
+```
+
+Open `work.html` with Live Server (right-click it in the Explorer, then **Open with Live Server**), and keep the tab open. "Render" from here on means to render in the bash Terminal and then glance at the refreshed tab.
+
+```{.output}
+analysis-2 $ ls
+AGENTS.md  work_files  work.html  work.qmd
+analysis-2 $
+```
+
+If `work.qmd` is not in this listing, you saved it somewhere else. Move it into the `analysis-2` folder before going on.
+
+Next, create a `.gitignore` with `work_files` followed by a blank line, and commit and push. You can check the file from the R Terminal with `show_file(".gitignore")`, after `library(learnr2)`.
+
+### Packages and options
+
+This analysis needs one package beyond the [**tidyverse**](https://www.tidyverse.org/): [**maps**](https://cran.r-project.org/package=maps), which holds the outlines of the world's countries. Load both in one chunk, and hide code in the YAML header:
+
+````{.markdown filename="work.qmd"}
+---
+title: "Million Song Dataset"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| message: false
+library(tidyverse)
+library(maps)
+```
+````
+
+Render. Only the title and author should appear.
+
+Finally, in the R Terminal, make a place for the data:
+
+```{.r filename="R Terminal"}
+getwd()
+dir.create("data")
+list.files()
+```
+
+```{.output}
+> getwd()
+[1] "/workspaces/analysis-2"
+> dir.create("data")
+> list.files()
+[1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
+>
+```
+
+You could ask an AI to do this, and soon you will. "Make a data directory" is an easy thing to ask for and an easy thing to check.
+
+---
+
+## Million Song Dataset
+
+The [Million Song Dataset](http://millionsongdataset.com/) is a research collection of audio features and metadata for a million contemporary tracks. In full, it takes up 280 GB. The [version we use](https://corgis-edu.github.io/corgis/csv/music/) was made for teaching by a project called CORGIS. It has 10,000 songs, and it flattens the handful of fields that students care about into a single comma-separated table with 35 columns about artists, songs, and audio features.
+
+That short history matters. The data has been through at least two pairs of hands: the researchers who collected it, and the teachers who simplified it. Each of them made decisions, and each decision may have changed something. When a file behaves strangely, the reason is often in a step like that, and not in the world.
+
+### Downloading and reading
+
+```{.r filename="R Terminal"}
+download.file(
+  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-2/data/music.csv",
+  "data/music.csv"
+)
+```
+
+```{.output}
+analysis-2 $ ls data
+music.csv
+analysis-2 $
+```
+
+`music.csv` is about 3 MB: 10,000 rows, one per song. Like any CSV, it is a plain table, with one line per row and a first line that names the columns. Here is a sliver of it:
+
+```{.output}
+"artist.name","artist.familiarity","song.year"
+"Casual",0.581793766,0
+"The Box Tops",0.630630038,1969
+```
+
+No types, no formulas, no formatting. But look at the last value in the row for Casual. The year is `0`. Keep it in mind.
+
+Ask your AI:
+
+```default
+In work.qmd, add a new code chunk that reads data/music.csv into an object named music and then prints it. Suppress the column specification message from readr.
+```
+
+```{r}
+#| label: analysis-2-read
+#| message: false
+library(tidyverse)
+library(maps)
+
+music <- read_csv("data/music.csv", show_col_types = FALSE)
+
+music
+```
+
+A tibble shows ten rows and as many columns as fit, and squeezes the rest into a list at the bottom. So the printed output only hints at what the data contains. It is still worth reading, though. Look at the types. `artist.location` is `<dbl>`, a number. How can a location be a number?
+
+`read_csv()` from [**readr**](https://readr.tidyverse.org/) guessed a type for each of the 35 columns and converted 350,000 values. It makes the guess by looking at the values, not at the name. This file uses the number `0` for "we don't know," even in columns that ought to hold text. When nearly every location is `0`, `read_csv()` sees a column of zeros and concludes, sensibly, that it holds numbers. The same thing happens to `song.title`. A title that is a number is a strange thing, and the type told us before we looked at a single value.
+
+What happened to the names? A handful of locations and titles did survive, and they give the answer away. Look at them:
+
+```{r}
+#| label: analysis-2-survivors
+music |>
+  filter(song.title != 0) |>
+  select(artist.name, song.title)
+```
+
+U2's "40," Britney Spears's "3," and "1969" by Iggy and the Stooges. The only song titles left in the file are the ones that happen to be numbers. Somewhere in its history, a program tried to turn every title into a number and wrote 0 whenever it failed. The one surviving location, 780, is a telephone area code. The names were lost long before the file reached you, and nothing you do in R can bring them back.
+
+### One chunk, one job, and a cache
+
+As in "Analysis 1," the data chunk should do nothing but read the data. Delete the printing line, and add `#| cache: true` as the first line:
+
+````{.markdown filename="work.qmd (data chunk)"}
+```{{r}}
+#| cache: true
+music <- read_csv("data/music.csv", show_col_types = FALSE)
+```
+````
+
+Render, and a `work_cache` directory appears:
+
+```{.output}
+analysis-2 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-2 $
+```
+
+A 10,000-row CSV parses in a fraction of a second, so the saving here is small. The full Million Song Dataset ships as 280 GB of files in a scientific format called HDF5. At that size, reading and cleaning the raw data is by far the slowest step in an analysis, the one step you want to pay for once rather than on every render.
+
+The change count on Source Control has jumped again. Cached files should never go to GitHub, because they are specific to your machine and regenerated on every render. Add `work_cache` to `.gitignore`, below `work_files`:
+
+```{.default filename=".gitignore"}
+work_files
+work_cache
+```
+
+Now the only changes Git sees are `work.qmd`, `.gitignore`, and `data/music.csv`, the files that someone else would need to rebuild your page.
+
+### What columns are there?
+
+Start a working chunk below the data chunk.
+
+```default
+In a new chunk, print the names of every column in music.
+```
+
+```{r}
+#| label: analysis-2-names
+names(music)
+```
+
+The names follow a pattern. The part before the first dot says what the column is about: `artist.*` columns describe the performer, `release.*` columns describe the album, and `song.*` columns describe the track.
+
+Knowing the exact names pays off when you talk to an AI. There is a column called `artist.hotttnesss`, with three `t`s and three `s`es. That is not a typo in this book. It is how the original company spelled it. If you ask an AI for "the hotness column," it has to guess, and it may write code for a column called `hotness` that does not exist. If you write `artist.hotttnesss`, there is nothing to guess.
+
+### Looking at one group of columns
+
+Thirty-five columns are too many to take in at once. Take one group:
+
+```default
+In the working chunk, show the structure of just the artist columns: the type of each one and a few example values.
+```
+
+```{r}
+#| label: analysis-2-artist-columns
+music |>
+  select(starts_with("artist")) |>
+  glimpse()
+```
+
+`starts_with("artist")` picks columns by the beginning of their names. `glimpse()` shows one line for each, with its type and first few values. This compact view works because the artist group has only 10 columns.
+
+Two things stand out. `artist.latitude` and `artist.longitude` are mostly `0`. And `artist.terms`, which is supposed to give the genre, holds a whole string of tags for some artists rather than a single category.
+
+### Reading a few rows
+
+```default
+In the working chunk, print the artist name, location, latitude, longitude, terms, familiarity, hotttnesss, song title, and song year for the first eight rows.
+```
+
+```{r}
+#| label: analysis-2-first-rows
+music |>
+  select(
+    artist.name,
+    artist.location,
+    artist.latitude,
+    artist.longitude,
+    artist.terms,
+    artist.familiarity,
+    artist.hotttnesss,
+    song.title,
+    song.year
+  ) |>
+  slice_head(n = 8) |>
+  print(width = Inf)
+```
+
+`print(width = Inf)` tells R to show every column, continuing on a second row of columns if it must. `artist.name` and `artist.terms` are filled in. But `artist.location`, `song.title`, and half the `song.year` values are `0`. A list of songs without the titles of the songs is not much of a list.
+
+**A column that exists is not the same as a column you can use.** The names alone promised us locations, titles, and years. It took eight rows to find out otherwise. Always look at some rows.
+
+### What do the scores measure?
+
+Two columns hold scores, `artist.familiarity` and `artist.hotttnesss`. Neither name explains itself, and no amount of staring at the numbers will. This is a job for the [dataset's documentation](https://corgis-edu.github.io/corgis/csv/music/), which describes every column. An AI can also tell you, but ask it for its source and check. A guess about what a variable means is worse than not knowing, because you will build on it.
+
+- **Familiarity** is an estimate of how well known an artist is, overall.
+- **Hotttnesss** is an estimate of how much attention the artist was getting when the data was collected.
+
+Both are meant to run from 0 to 1. The two are related and not the same. An artist can be widely known without being especially hot at that moment, like a band your parents loved. Or an artist can be newly hot without being familiar to everyone. In both columns, values that are not positive mean "missing," rather than an artist nobody has heard of.
+
+Both scores came from a company called the Echo Nest, which scanned the web for mentions of artists. Spotify bought the company in 2014, and its public service shut down two years later. So `artist.hotttnesss` is a snapshot of buzz from before the dataset's release in 2011, and it can never be refreshed. You could not use it to say who is popular now.
+
+### Checking the extremes
+
+```default
+In the working chunk, show the minimum, maximum, median, and quartiles for artist.familiarity, artist.hotttnesss, song.year, and song.tempo.
+```
+
+```{r}
+#| label: analysis-2-summary
+music |>
+  select(artist.familiarity, artist.hotttnesss, song.year, song.tempo) |>
+  summary()
+```
+
+Read the `Min.` and `Max.` lines first, and ask of each value whether it is possible.
+
+`song.year` has a minimum of 0. Nobody was recording songs in the year 0. Worse, the median is 0 as well, so at least half of the songs have no year. The mean comes out around 935, in the middle of the Middle Ages. It is a perfectly correct average of the numbers in the column, and it is nonsense. If you had asked an AI for "the average release year," it might well have told you 935.
+
+The scores have minimums of 0, which as you now know means missing. The maximum of `artist.hotttnesss` is 1.08, a little above the 1 it was meant to stop at. Only 15 rows go over, and it does no harm here, but it is a reminder that a description of a column and the column itself can disagree. And a song with a tempo of 0 beats per minute is not a song.
+
+Scanning the minimum and maximum of each numeric column is one of the fastest ways to spot placeholder values. A **placeholder** is a value that stands in for "no answer." Common ones are 0, -1, 99, 999, and January 1, 1970. They are always numbers that someone thought could never be a real value, at the time.
+
+### When were the songs released?
+
+The summary did not give a clear picture of the years, because the zeros swamp everything. Take them out, and say so on the plot:
+
+```default
+In the working chunk, make a histogram of song.year, leaving out the rows where song.year is 0. Put the number of songs used in the subtitle.
+```
+
+```{r}
+#| label: analysis-2-year-histogram
+music |>
+  filter(song.year > 0) |>
+  ggplot(aes(x = song.year)) +
+  geom_histogram(binwidth = 5, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribution of songs by release year",
+    subtitle = "n = 4,680 songs with a recorded release year",
+    x = "Release year",
+    y = "Number of songs",
+    caption = "Source: Million Song Dataset (teaching sample)"
+  )
+```
+
+The data leans heavily toward recent music: over half the songs with a year are from the 2000s, with a long tail of older recordings going back to the 1920s.
+
+The most important thing on the plot is the number in the subtitle. The n = 4,680 is much smaller than the 10,000 rows in the file, because 53% of the songs carry a placeholder year of 0. Leaving them out was right. Leaving them out *silently* would not have been. A reader who knows that the file has 10,000 songs would assume that all of them are in the picture.
+
+There is one more question to ask, even though this file cannot answer it. Are the songs with no year like the others? If years are more often missing for old, obscure recordings, then the true picture has more old songs than this one does. Throwing out missing data is only safe when what is missing is like what remains.
+
+### How bad is it?
+
+You have found placeholders by accident, one column at a time. Now count them on purpose:
+
+```default
+In the working chunk, count how many rows have placeholder values in artist.location, release.name, song.title, song.year, artist.familiarity, and artist.hotttnesss. Treat 0 and NA as placeholders in the first four, and any value of 0 or less in the two scores.
+```
+
+```{r}
+#| label: analysis-2-placeholders
+music |>
+  summarise(
+    rows = n(),
+    artist_location_zero = sum(artist.location == "0" | is.na(artist.location)),
+    release_name_zero = sum(release.name == "0" | is.na(release.name)),
+    song_title_zero = sum(song.title == "0" | is.na(song.title)),
+    song_year_zero = sum(song.year == 0 | is.na(song.year)),
+    familiarity_zero = sum(artist.familiarity <= 0, na.rm = TRUE),
+    hotttnesss_zero = sum(artist.hotttnesss <= 0, na.rm = TRUE)
+  ) |>
+  glimpse()
+```
+
+The pattern is the one from "Analysis 1": a question with a yes-or-no answer for each row, and then `sum()` to count the yeses. The vertical bar, `|`, means "or." (It is not the pipe, `|>`.) `glimpse()` at the end is only there to show the wide result on narrow paper.
+
+The missing values are wildly uneven. `artist.location` (9,999), `song.title` (9,992), and `release.name` (9,989) are placeholders in nearly every one of the 10,000 rows, so those columns are useless. `artist.familiarity` has only 24, less than 1%, while `artist.hotttnesss` has 496, nearly 5%.
+
+This table is the kind of thing to make for every new file, before you decide what to do with it. It tells you which questions the data can answer. "What words are common in song titles?" is a fine question, and this file has eight titles.
+
+### Where are the artists?
+
+The location column is useless, but there is another way to know where an artist is from: the latitude and longitude. Make a map of them:
+
+```default
+In the working chunk, make a world map with a point for every row of music, using artist.longitude and artist.latitude exactly as they are in the file. Use map_data("world") from the maps package for the background.
+```
+
+```{r}
+#| label: analysis-2-map-raw
+world <- map_data("world")
+
+music |>
+  ggplot() +
+  geom_map(
+    data = world, map = world,
+    aes(map_id = region),
+    fill = "gray90", color = "gray70", linewidth = 0.2
+  ) +
+  geom_point(
+    aes(x = artist.longitude, y = artist.latitude),
+    alpha = 0.3, color = "steelblue", size = 0.6
+  ) +
+  expand_limits(x = world$long, y = world$lat) +
+  labs(
+    title = "Artist locations in the Million Song Dataset",
+    subtitle = "One point per song, plotted exactly as the file records it",
+    x = NULL,
+    y = NULL,
+    caption = "Source: Million Song Dataset teaching CSV"
+  ) +
+  theme_minimal() +
+  theme(axis.text = element_blank(), axis.ticks = element_blank())
+```
+
+A map is a scatterplot with a picture behind it. `map_data("world")` gives the outlines of the countries as a table of points. `geom_map()` draws them in gray, and `geom_point()` puts a dot for each song on top. Longitude, which is how far east or west, goes on the `x` axis. Latitude, how far north or south, goes on the `y` axis. AIs, and people, often swap them, because we say "latitude and longitude" in that order. If your map looks like the world lying on its side, that is why. `expand_limits()` makes sure that the whole world is shown, and the last two lines remove the axes, which nobody needs on a map.
+
+It is a respectable map. There are clouds of points over the United States and Europe, as you might expect. Now look at the dark spot in the Gulf of Guinea, off the west coast of Africa. Is there a thriving music scene in the middle of the ocean?
+
+That spot is where the equator crosses the prime meridian: latitude 0, longitude 0. It is sometimes called **Null Island**. There is no island, only a weather buoy, and no artist lives there. It is where every unknown location landed. The file used 0 for "we don't know," and on a map, 0 is a place.
+
+The dot is small because all of the unknown artists are in *exactly* the same spot, one on top of another. Its size gives you no idea how many there are.
+
+### Counting them
+
+```default
+In the working chunk, count how many rows have both latitude and longitude equal to 0, and how many do not.
+```
+
+```{r}
+#| label: analysis-2-coordinates
+music |>
+  summarise(
+    total = n(),
+    placeholder_coords = sum(artist.latitude == 0 & artist.longitude == 0),
+    usable_coords = sum(!(artist.latitude == 0 & artist.longitude == 0))
+  )
+```
+
+`&` means "and," and `!` means "not." The test asks for *both* to be 0, and that matters. A place on the equator really does have a latitude of 0. There are towns there. Only the combination is impossible.
+
+6,258 of the 10,000 rows, or 63%, sit at (0, 0). So that one small dot held most of the data, and the rest of the map was drawn from the other 3,742.
+
+Storing "unknown" as 0 rather than as `NA` is a classic data-quality trap. R knows what `NA` means. It will not plot it without a warning, and it will not average it without being told to. It has no way of knowing that this 0 is not a real one. 0 is a perfectly valid coordinate, and nothing in the file marks those rows as missing.
+
+### An honest map
+
+```default
+In the working chunk, change the map to leave out the rows where both latitude and longitude are 0. Give it a title, and a subtitle that says what share of the artists have usable coordinates and where most of them are.
+```
+
+```{r}
+#| label: analysis-2-map-final
+world <- map_data("world")
+
+music |>
+  filter(!(artist.latitude == 0 & artist.longitude == 0)) |>
+  ggplot() +
+  geom_map(
+    data = world, map = world,
+    aes(map_id = region),
+    fill = "gray90", color = "gray70", linewidth = 0.2
+  ) +
+  geom_point(
+    aes(x = artist.longitude, y = artist.latitude),
+    alpha = 0.3, color = "steelblue", size = 0.6
+  ) +
+  expand_limits(x = world$long, y = world$lat) +
+  labs(
+    title = "Artist locations in the Million Song Dataset",
+    subtitle = "Only 37% of artists have usable coordinates; US and Western Europe dominate",
+    x = NULL,
+    y = NULL,
+    caption = "Source: Million Song Dataset teaching CSV"
+  ) +
+  theme_minimal() +
+  theme(axis.text = element_blank(), axis.ticks = element_blank())
+```
+
+Only one line of the plotting code changed, the `filter()`. The false island is gone.
+
+The subtitle does two jobs. It gives the takeaway, and it admits the weakness. Compare it with the first version, "One point per song," which was true and told the reader nothing. If someone copies your map into their own report, the 37% goes with it.
+
+The map reveals a strong geographic bias: most artists with usable coordinates are from the United States and Western Europe. Be careful about what that means. It does *not* show that most of the world's music comes from there. It shows where the artists in this collection are from, among those whose location was recorded. A database built in the United States, from sources mostly in English, will have more American artists and will know more about them. Maps built on incomplete location data are still useful. They show where the data is and is not, which is itself a finding.
+
+### Committing the work
+
+Commit and push with the message `Add Million Song analysis`:
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+a1b2c3d (HEAD -> main, origin/main) Add Million Song analysis
+e4f5a6b Add work.qmd and .gitignore
+```
+
+---
+
+## Summary
+
+This chapter used AI to explore a sample of the Million Song Dataset. You downloaded and parsed a CSV file, cached the parse so that it runs once per change, and looked up what the familiarity and hotness scores measure. You discovered that the file uses 0 for "unknown" in text columns, release years, and coordinates. You mapped the artists, watched the unknown ones pile up at Null Island, and then filtered them out for an honest map of where the data comes from.
+
+### Finishing and publishing
+
+Render one last time, and check that the page has clean versions of your plots and nothing left over. Commit and push. Your source is on GitHub at an address like this:
+
+```{.output}
+https://github.com/your-username/analysis-2/blob/main/work.qmd
+```
+
+Then publish:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+```{.output}
+? Publish site to https://your-username.github.io/analysis-2/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+...
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-2.git
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-2/
+```
+
+Your page tells one story: where the artists behind the Million Song sample are located, and how little of the sample that map can honestly include. It shows only the 3,742 songs with usable coordinates, fewer than four in ten of the 10,000 rows in `music.csv`.
+
+As before, `data/music.csv` belongs in the repo but `work_cache/` does not. The CSV is the input that someone else needs, while the cache is something their own render rebuilds.
+
+### What to take away
+
+- A column that exists is not the same as a column you can use. Look at some rows.
+- Check the minimum and maximum of every numeric column. Impossible values are usually placeholders.
+- When a type surprises you, find out why.
+- Look up what a variable means. Do not infer it from the name.
+- When you leave data out, say how much, on the plot.
+
+The next chapter, "Analysis 3," starts from a kind of file that is less plain than it looks: an Excel spreadsheet.

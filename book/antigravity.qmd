@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In earlier chapters, you worked with [GitHub Copilot](https://github.com/copilot) inside VS Code's sidebar to generate text, write R scripts, and build Quarto documents. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is a second AI coding assistant, built by Google and powered by Google's Gemini models, that lives directly inside your **bash Terminal**. Like Copilot in Agent mode, Antigravity can inspect your project directory, read and write files, and execute shell commands on your behalf — asking your permission before taking sensitive actions. This chapter walks through signing in to Antigravity for the first time, configuring it to use the course Google Cloud project, and putting it to work on four small, practical jobs: exploring a repository, creating a file, running a Unix command, and committing and pushing changes to GitHub.
+In earlier chapters, you worked with [GitHub Copilot](https://github.com/copilot) inside VS Code's sidebar to generate text, write R scripts, and build Quarto documents. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is a second AI coding assistant, built by Google and powered by Google's Gemini models, that lives directly inside your **bash Terminal**. Like Copilot in Agent mode, Antigravity can inspect your project directory, read and write files, and execute shell commands on your behalf — asking your permission before taking sensitive actions. This chapter walks through signing in to Antigravity for the first time, configuring it to use the course Google Cloud project, and putting it to work on four small, practical jobs: exploring a repository, creating a file, running a Unix command, and committing and pushing changes to GitHub. Then you direct it through a first analysis: a Quarto document with a plot, which you publish to the web.
 
 ### Chatbots, sidebar assistants, and terminal agents
 
@@ -22,9 +22,9 @@ Because a terminal agent runs inside your shell's working directory with zero gr
 
 ### Connecting your repository
 
-Just like the "Workflow," "Code," and "Quarto" chapters before it, the companion tutorial for this chapter takes place inside its own dedicated GitHub repository named `antigravity`.
+Just like the chapters before it, the companion tutorial for this chapter takes place inside its own dedicated GitHub repository named `antigravity`.
 
-Check your **bash Terminal** prompt first. If it already reads `antigravity $` (meaning your working directory is `/workspaces/antigravity`), you are ready to go. If you just opened a fresh Codespace on `codespace-starter` — or if your workspace is still sitting inside an earlier project folder such as `/workspaces/quarto` — run `connect-repo antigravity` in the **bash Terminal**:
+Check your **bash Terminal** prompt first. If it already reads `antigravity $` (meaning your working directory is `/workspaces/antigravity`), you are ready to go. If you just opened a fresh Codespace on `codespace-starter` — or if your workspace is still sitting inside an earlier project folder such as `/workspaces/publishing` — run `connect-repo antigravity` in the **bash Terminal**:
 
 ```{.bash filename="bash Terminal"}
 connect-repo antigravity
@@ -84,7 +84,7 @@ The code works only once, and it expires after a few minutes. If you wait too lo
 
 ### Selecting the course Google Cloud project
 
-As soon as Google verifies your code, Antigravity advances to the **Select plan** screen. Before pressing any key, **check the first line directly under the rainbow logo** — it displays the exact email address you signed in with (for example, `Signed in as your-name@ncf.edu`, shown as `dakane@ncf.edu` below):
+As soon as Google verifies your code, Antigravity advances to the **Select plan** screen. Before pressing any key, **check the first line directly under the rainbow logo** — it displays the exact email address you signed in with (for example, `Signed in as your-name@ncf.edu`):
 
 ![](antigravity/images/agy-6.png){width=90%}
 
@@ -136,7 +136,7 @@ antigravity $ agy
 
 
       ▄▀▀▄        Antigravity CLI 1.6.1
-     ▀▀▀▀▀▀       dakane@ncf.edu
+     ▀▀▀▀▀▀       your-name@ncf.edu
     ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
    ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
   ▄▀▀      ▀▀▄    /workspaces/antigravity
@@ -150,7 +150,7 @@ antigravity $ agy
 Every line of that startup banner tells you something useful at a glance:
 
 - **Version (`Antigravity CLI 1.6.1`):** The installed CLI version (yours may be newer as Google ships updates).
-- **Account (`dakane@ncf.edu`):** Confirms you are authenticated under your `@ncf.edu` identity.
+- **Account (`your-name@ncf.edu`):** Confirms you are authenticated under your `@ncf.edu` identity.
 - **Billing project (`GCP Project: techne-fall-2026`):** Confirms API calls are routed through the course Google Cloud project.
 - **Model & working directory (`Gemini Carbon (Medium)` and `/workspaces/antigravity`):** Shows which model and reasoning tier will answer your prompts, and which folder's files Antigravity can see.
 - **The `>` prompt:** Just as `antigravity $` means bash is waiting for a shell command and `R 4.6.1>` means R is waiting for R code, the `>` box between horizontal dividers means **Antigravity is listening**.
@@ -177,7 +177,7 @@ Antigravity CLI understands your codebase, makes edits with your permission,
 and executes commands — right from your terminal.
 
 Version 1.6.1
-dakane@ncf.edu
+your-name@ncf.edu
 Workspace:      /workspaces/antigravity
 Project Config: ~/.gemini/config/projects/default-cli-project.json
 Log File:       ~/.gemini/antigravity-cli/log/cli-20260820_140552.log
@@ -313,7 +313,7 @@ Look at the anatomy of that response:
 
 - **`○ Thought for 5.4s` and `▸ Thought for 5s, 173 tokens`:** Show how long the model spent planning, and how many reasoning tokens it used.
 - **`● Ran (ls -a) (ctrl+o to expand)`:** Marks the exact shell command Antigravity ran. By default, Antigravity collapses raw command output to keep your screen tidy, but pressing `Ctrl + O` expands it so you can see exactly what bash returned.
-- **Grounded summary:** Instead of guessing what might be in a brand-new repository, Antigravity reported the two real items on disk: the hidden `.git` directory, which Git created when `connect-repo` cloned your new repository, and `AGENTS.md`, which `connect-repo` copied in when it created the repository. That is all a freshly connected repo contains. Because `.git` starts with a dot, a plain `ls` would show only `AGENTS.md` — which is why the prompt asked for `ls -a`, the flag that shows hidden entries.
+- **Grounded summary:** Instead of guessing what might be in a brand-new repository, Antigravity reported the two real items on disk: the hidden `.git` directory, which Git created when `connect-repo` cloned your new repository, and `AGENTS.md`, which `connect-repo` copied in when it created the repository. That is all a freshly connected repo contains. Because `.git` starts with a dot, a plain `ls` would show only `AGENTS.md` — which is why the prompt asked for `ls -a`, the flag that shows hidden entries. The repository is nearly empty, because we have not made anything in it yet.
 
 `AGENTS.md` deserves a closer look, because it shapes everything Antigravity does from here on. Antigravity, Copilot, and the other AI tools look for a file named `AGENTS.md` in the folder they are working in and read it before they do anything, then follow its instructions. This one is plain text, and it is short:
 
@@ -356,7 +356,11 @@ Right now, your first terminal is **occupied by Antigravity**: its prompt is `>`
 Instead of quitting Antigravity every time you want to run a command yourself, **keep two terminals open in the Panel**:
 
 1. Leave your **`agy`** terminal tab running so your conversation stays alive.
-2. Click the **`+`** button on the right side of the **Panel** to open a **second bash Terminal** (a new `bash` tab appears right below or beside `agy` in the tab list on the right side of the Panel, greeting you with `antigravity $`).
+2. Click the **`+`** button on the right side of the **Panel** to open a **second bash Terminal** (a new `bash` tab appears below `agy` in the tab list on the right side of the Panel, greeting you with `antigravity $`).
+
+In this picture, the `+` button and the two tabs are outlined in red, and the `bash` tab is selected:
+
+![](antigravity/images/two-terminals.png){width=90%}
 
 You can switch back and forth between the `agy` tab and your `bash` tab anytime with a single click — one tab for directing the agent, and one tab for checking its work with your own hands.
 
@@ -544,6 +548,177 @@ Type `/quit` to leave Antigravity. The "Dotfiles" chapter gives this long comman
 
 ---
 
+## A first analysis
+
+In the Publishing chapter, you built `work.qmd` by hand. Now Antigravity does the typing, and you check each result yourself. The subject is `diamonds`, a dataset that comes with the [**tidyverse**](https://www.tidyverse.org/).
+
+The division of labor is worth stating plainly. The agent is faster than you at typing code, and it rarely forgets a comma. It does not know what you want, and it does not know when it has gotten something wrong. Those two jobs, saying what you want and judging what comes back, are yours. Everything in this section is practice at one or the other.
+
+Keep two terminals open, as before: `agy` in one, and bash in the other.
+
+### Asking for the document
+
+If you left Antigravity, start it again:
+
+```{.bash filename="bash Terminal"}
+agy --dangerously-skip-permissions
+```
+
+At the `>` prompt, type the following, with your own name in place of `Your Name`:
+
+```default
+Create a file called work.qmd with the title "Diamonds" and the author "Your Name". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else.
+```
+
+Notice how much of that prompt uses words you learned by doing the job by hand: YAML header, `echo: false`, a chunk labeled `setup`. You can ask for exactly what you want because you know what the pieces are called.
+
+When it finishes, look at the file in your second bash Terminal:
+
+```{.bash filename="bash Terminal"}
+cat work.qmd
+```
+
+````{.output}
+antigravity $ cat work.qmd
+---
+title: "Diamonds"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| label: setup
+#| message: false
+library(tidyverse)
+```
+antigravity $
+````
+
+Yours will differ in small ways. You know what each of these lines does, because you have typed them yourself. That is what lets you check an agent's work: read the file, and look for the title, your name, `echo: false`, and `library(tidyverse)`. If something is missing, tell Antigravity what to fix. "The author line is missing. Add it." is a perfectly good prompt.
+
+### Asking for a plot
+
+```default
+Add a new code chunk to work.qmd that makes a bar chart of the number of diamonds of each cut, using the diamonds dataset. Then run quarto render work.qmd.
+```
+
+The prompt ends with the render, so that the agent finds out for itself whether its code works. If the render fails, Antigravity reads the error, fixes the code, and tries again, usually before you have noticed. When it finishes, list the directory:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+antigravity $ ls
+AGENTS.md  README.md  work_files  work.html  work.qmd
+antigravity $
+```
+
+`work.html` is the proof that the render worked. If it is missing, tell Antigravity so, and ask it to render again.
+
+The new chunk in `work.qmd` will be something like this:
+
+```r
+ggplot(diamonds, aes(x = cut)) +
+  geom_bar()
+```
+
+`geom_bar()` counts the rows for each value of `cut` and draws a bar of that height, so there is no need to count first. In the Workflow chapter, the script used `count()` and then `geom_col()`, which takes heights that are already worked out. Both give the same picture.
+
+### Improving the plot, one change at a time
+
+A file that exists can still be wrong, so look at the page. In the Explorer, right-click `work.html` and choose **Open with Live Server**. Keep that tab open.
+
+The plot has no title, and its labels are just the names from the code: `cut` and `count`. That is what you asked for, since you said nothing about titles. Ask for better:
+
+```default
+Give the plot in work.qmd a title and clear axis labels. Then run quarto render work.qmd.
+```
+
+The Live Server tab refreshes when the render finishes. Here is our result:
+
+```{r}
+#| label: antigravity-diamonds-cut
+#| message: false
+library(tidyverse)
+
+ggplot(diamonds, aes(x = cut)) +
+  geom_bar() +
+  labs(
+    title = "Number of Diamonds by Cut",
+    x = "Quality of cut",
+    y = "Number of diamonds"
+  )
+```
+
+Yours will differ, because Antigravity chooses the words and perhaps the colors.
+
+Could you have asked for everything in a single prompt? Yes, and with experience you often will. But there is a reason to go in steps while you are learning. Ask for one change, render, look, and then ask for the next. When a request is small, you can see at once whether you got what you wanted. When a request has eight parts, it is easy to miss that the agent did only seven.
+
+What does the chart show? It shows the number of diamonds of each cut, from Fair, the worst, to Ideal, the best. The bars get taller as the cut gets better, from fewer than 2,000 Fair diamonds to more than 20,000 Ideal ones. Most of the diamonds in this dataset are well cut.
+
+### Keeping support files out of Git
+
+Rendering created `work_files`, which does not belong on GitHub. Ask:
+
+```default
+Create a .gitignore file that lists work_files. Do not add anything else to it.
+```
+
+```{.output}
+antigravity $ cat .gitignore
+work_files
+antigravity $
+```
+
+Yours may say `work_files/`, with a slash at the end. Both work. The slash says "only if this is a directory," which it is.
+
+Agents like to do more than you ask. Asked for a `.gitignore` in an R project, one may well produce thirty lines, covering files that you do not have and have never heard of. "Do not add anything else" keeps the result small enough to check in one glance.
+
+### Saving and checking
+
+```default
+Commit everything with a good message, and push to GitHub.
+```
+
+When it finishes, check in your second bash Terminal:
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+antigravity $ git log --oneline -3
+b72c4d9 (HEAD -> main, origin/main, origin/HEAD) Add diamonds analysis and .gitignore
+5e01a3f Add third sentence to README.md
+368fa1e Initial commit: add AGENTS.md and README.md
+antigravity $
+```
+
+Your codes and messages will differ. The `-3` shows only the three most recent commits. As before, look for `origin/main` on the top line: it means that your newest commit is on GitHub, whatever Antigravity said.
+
+### Publishing the page yourself
+
+Run the last command with your own hands, in the second bash Terminal:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+Answer `Y` when it asks whether to publish. The last line of the output gives the address of your page, which can take a minute or two to appear:
+
+```{.output}
+https://your-username.github.io/antigravity/
+```
+
+Antigravity could have run this command too. But publishing puts your work in front of other people, so it is a good step to take yourself, after you have looked at the page. A bad commit can be fixed quietly. A bad page may already have been read.
+
+Open the page. It shows the title "Diamonds," your name, and one bar chart of the number of diamonds of each cut. The bars rise from Fair to Ideal, and none of the code appears. A reader sees only the finished result: most of these diamonds are well cut. How much of it was typed by a person is nobody's concern but yours. Your name is on it, so the checking was your job.
+
+---
+
 ## Summary
 
 In this chapter, you added a second AI coding agent to your toolkit alongside GitHub Copilot:
@@ -556,11 +731,12 @@ In this chapter, you added a second AI coding agent to your toolkit alongside Gi
   3. Asking Antigravity to count lines deterministically with `wc -l README.md` and checking the count yourself.
   4. Asking Antigravity to stage, commit, and push everything to GitHub (`git status`, `git add -A`, `git commit`, `git push`), then proving the push landed with `git log --oneline` (`HEAD -> main, origin/main`).
 - You restarted Antigravity with `agy --dangerously-skip-permissions`, which does not stop to ask, and saw why checking its work matters more in that mode.
+- You directed it through a first analysis: a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub. You published the page yourself. At each step, you checked the result with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
 
-You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The repository page displays `AGENTS.md` and `README.md`, the files Antigravity committed — with `README.md` rendered automatically across the bottom of the page — along with the commit messages Antigravity wrote:
+You can also see the finished result directly on the web: visit <https://github.com>, click your profile picture in the upper-right corner, choose **Repositories**, and click **`antigravity`** (at `https://github.com/your-username/antigravity`). The page shows the files Antigravity committed, including `README.md`, `work.qmd`, and `work.html`, and the commit messages it wrote. `work_files` is not there, because `.gitignore` lists it. Below the list, GitHub displays `README.md` as formatted text:
 
 ```{.output}
 https://github.com/your-username/antigravity
 ```
 
-Now that you have seen an AI agent work natively in bash, the next three chapters — "Terminal 1," "Terminal 2," and "Terminal 3" — build up your own command-line fluency from the ground up so you can read, run, and combine every shell command an agent uses. After that, later chapters bring everything together into the real daily workflow: asking an agent to edit `analysis.qmd`, rendering with Quarto, and inspecting the finished analysis.
+The next chapter, "Analysis 1," uses the same workflow on a larger question: ask an agent to change `work.qmd`, render, and look at the result.

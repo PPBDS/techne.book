@@ -1,0 +1,466 @@
+# Analysis 4
+
+```{r}
+#| label: analysis-4-setup
+#| include: false
+# The tutorial's data file is downloaded rather than stored in this repo. The
+# chapter's code then runs from the analysis-4 directory, as a student's does.
+data_file <- "analysis-4/data/nba_recruits.xlsx"
+if (!file.exists(data_file)) {
+  dir.create(dirname(data_file), recursive = TRUE, showWarnings = FALSE)
+  download.file(
+    paste0("https://raw.githubusercontent.com/PPBDS/techne.tutorials/main/inst/tutorials/", data_file),
+    data_file,
+    mode = "wb"
+  )
+}
+knitr::opts_knit$set(root.dir = "analysis-4")
+```
+
+## Introduction
+
+Every year, experts rank the best high school basketball players in the United States. Do the experts know what they are talking about? If you are ranked number 3 at seventeen, will you be a star at twenty-five?
+
+This chapter is practice with the basic tools (Quarto documents, the Terminal, Git, and an AI agent) in the course of a small data analysis. The R ideas involved, which are reading spreadsheets, factors, and exploratory data analysis, are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
+
+You will read a spreadsheet of top-ranked high school recruits with [**readxl**](https://readxl.tidyverse.org/), turn its text columns into factors with a meaningful order, and use [**ggplot2**](https://ggplot2.tidyverse.org/) to ask whether being a top-ranked teenager predicts an NBA career. The key techniques are ordered factors, proportional bar charts, and scatterplots with labeled outliers.
+
+The most useful lesson is about something else, though. Halfway through, you will make a chart that is correct in every detail and tells a lie. Spotting it has nothing to do with R, and an AI is unlikely to do it for you.
+
+Use AI however you like.
+
+### Setting up the project
+
+By now the setup should take you a couple of minutes. Create and connect to a repo named `analysis-4`:
+
+```{.bash filename="bash Terminal"}
+connect-repo analysis-4
+```
+
+Create `work.qmd` with the title `"Analyzing NBA Recruits"` and your name as the author, and render it in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+quarto render work.qmd
+```
+
+Open `work.html` with Live Server (right-click it in the Explorer, then **Open with Live Server**), and keep the tab open. It refreshes on every render. From here on, "Render" means to do both.
+
+Create a `.gitignore` with `work_files` followed by a blank line, and commit and push. `show_file(".gitignore")` in the R Terminal, after `library(learnr2)`, shows its contents:
+
+```{.output}
+work_files
+```
+
+Load the two packages, and hide messages and code:
+
+````{.markdown filename="work.qmd"}
+---
+title: "Analyzing NBA Recruits"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| message: false
+library(tidyverse)
+library(readxl)
+```
+````
+
+As in "Analysis 3," **readxl** needs its own `library()` line, because `library(tidyverse)` does not load it for you.
+
+Then create a `data` directory at the top level of the repo:
+
+```{.output}
+analysis-4 $ ls
+AGENTS.md  data  work_files  work.html  work.qmd
+analysis-4 $
+```
+
+### What goes wrong with spreadsheets
+
+Two things about spreadsheets are worth having in mind before you open one from R.
+
+First, **readxl** works out each column's type from the cells it sees. In a column of numbers, a single stray note, such as "see comment" or "n/a," is enough to make the whole column arrive as text. Then nothing that needs a number works on it. When a column you expected to be `<dbl>` shows up as `<chr>`, look for the stray cell.
+
+Second, when you find such a problem, do not fix it in Excel. Leave the downloaded workbook untouched in `data/`, and make every fix in code. That is what lets someone else run your analysis again and get the same answer.
+
+---
+
+## Basketball recruits
+
+In 2019, The Pudding published [*How Many High School Stars Actually Make It in the NBA?*](https://pudding.cool/2019/03/hype/). It followed every top-ranked high school recruit from 1998 onward to see how their careers turned out.
+
+![The Pudding's picture of how far the top 100 high school players got](analysis-4/images/nba-hype.jpg){width=90%}
+
+Each dot in the picture is a rank, from #1 on the left to #100 on the right, and each row is a stage that a player might reach. Going down the rows, there are fewer and fewer players: 98% went to college, 29% were drafted, and 2% became superstars. The rows near the bottom are denser on the left. That suggests that the highest-ranked players have better chances, and yet the "Superstar" row has a dot at the far right as well, for Draymond Green.
+
+The guiding question is whether being a top-ranked teenager predicts who becomes an NBA star. Our spreadsheet has The Pudding's own data, with one row per player: recruit ranking, draft information, and career statistics.
+
+### Downloading and looking
+
+Excel files are binary, so whatever fetches the file must write it in binary mode, `mode = "wb"`:
+
+```{.r filename="R Terminal"}
+download.file(
+  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-4/data/nba_recruits.xlsx",
+  "data/nba_recruits.xlsx",
+  mode = "wb"
+)
+```
+
+```{.output}
+analysis-4 $ ls data
+nba_recruits.xlsx
+analysis-4 $
+```
+
+The Pudding took the recruit rankings from 247Sports and the career statistics from Basketball-Reference. The recruit classes run from 1998 through 2013. Later players had not yet had enough of a career to judge.
+
+```default
+In a new chunk in work.qmd, read data/nba_recruits.xlsx with readxl and show its column names, their types, and a few example values.
+```
+
+```{r}
+#| label: analysis-4-glimpse
+#| message: false
+library(tidyverse)
+library(readxl)
+
+read_excel("data/nba_recruits.xlsx") |>
+  glimpse()
+```
+
+There is one row per player, 1,873 of them. Most of the column names explain themselves. Two do not:
+
+- **`nba_mean_ws48`** is Win Shares per 48 minutes, averaged over a career. A "win share" is an estimate of how much of a team's winning was due to one player. An NBA game lasts 48 minutes, so dividing by that puts everyone on the same footing, whether they play the whole game or come off the bench. An average player is at about 0.100.
+- **`top_mean_wa`** is "Wins Added," averaged over a player's five best seasons. It estimates how many more games a team won because this player was on it. It measures the peak of a career, rather than the whole of it.
+
+`nba_mean_ws48` is `NA` for the third and sixth players. They never played enough NBA minutes for a career statistic to mean anything. An `NA` here is not a gap in the record. It *is* the record: this player did not have much of a career.
+
+### Summary statistics
+
+```default
+In that chunk, show summary statistics for rank, nba_mean_ws48, top_mean_wa, total_seasons, and drafted.
+```
+
+```{r}
+#| label: analysis-4-summary
+read_excel("data/nba_recruits.xlsx") |>
+  select(rank, nba_mean_ws48, top_mean_wa, total_seasons, drafted) |>
+  summary()
+```
+
+After the minimum and maximum, look at the `NA's` line. `nba_mean_ws48` has 1,504 of them, 80% of all the players. Four in five of these young men, most of them among the best in the country at their age, never established themselves in the NBA.
+
+`rank` has 338 `NA`s. Those are players in the "Outside top 100" group, whom the ranking services never rated. Why are they in a file about top-100 recruits? Remember that question. It will matter.
+
+### Factors with an order
+
+```default
+Change that chunk to build a tibble named basketball_tibble from the spreadsheet. Make tier a factor with levels in this order: "Never played", "Brief career", "Solid career", "All-Star level", "Superstar". Make recruit_group a factor with levels "#1–10", "#11–25", "#26–50", "#51–100", "Outside top 100". Then count the players in each tier and in each recruit group.
+```
+
+```{r}
+#| label: analysis-4-read
+basketball_tibble <- read_excel("data/nba_recruits.xlsx") |>
+  mutate(
+    tier = factor(
+      tier,
+      levels = c("Never played", "Brief career", "Solid career",
+                 "All-Star level", "Superstar")
+    ),
+    recruit_group = factor(
+      recruit_group,
+      levels = c("#1–10", "#11–25", "#26–50", "#51–100", "Outside top 100")
+    )
+  )
+
+count(basketball_tibble, tier)
+
+count(basketball_tibble, recruit_group)
+```
+
+A spreadsheet stores a category as plain text, and plain text sorts alphabetically. "All-Star level" would come before "Brief career," and `"#11–25"` before `"#1–10"`. A factor with its levels in the right order fixes this everywhere at once: in tables, on axes, and in legends. (`ordered = TRUE`, which you saw in "Analysis 3," also lets you ask whether one level is higher than another. For sorting, giving `levels` in the right order is enough.)
+
+Look closely at the labels. The dash in `"#1–10"` is an **en dash**, a little longer than the hyphen on your keyboard. If you, or an AI, type `"#1-10"` with a hyphen, the level matches nothing in the data, and every one of those players turns into `NA`, without a warning. The two are almost impossible to tell apart by eye. The count is what protects you: no row says `NA`, so all the labels matched.
+
+Then read the counts. More than half of the 1,873 players, 1,014, never played. Another 640 had only a brief career, and just 40 reached "Superstar."
+
+The second table can be checked against what you know. There are 16 recruit classes, so there should be 16 × 10 = 160 players ranked in the top ten, and 240, 400, and 800 in the next groups. The actual numbers are 158, 232, 382, and 763. Every group falls slightly short, and the gap grows further down. Nobody forgets to write down the number 1 recruit in the country, but number 87 is another matter. It is a small gap and will not change our answer. It is still better to know about it.
+
+### Cleaning up, then caching
+
+`basketball_tibble` is what the rest of this chapter is built on, so the chunk that creates it should do nothing else. Delete the two counting lines, and add `#| cache: true` at the top:
+
+````{.markdown filename="work.qmd (data chunk)"}
+```{{r}}
+#| cache: true
+basketball_tibble <- read_excel("data/nba_recruits.xlsx") |>
+  mutate(
+    tier = factor(
+      tier,
+      levels = c("Never played", "Brief career", "Solid career",
+                 "All-Star level", "Superstar")
+    ),
+    recruit_group = factor(
+      recruit_group,
+      levels = c("#1–10", "#11–25", "#26–50", "#51–100", "Outside top 100")
+    )
+  )
+```
+````
+
+Render, and `work_cache` appears:
+
+```{.output}
+analysis-4 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-4 $
+```
+
+The change count on Source Control jumps with it, so add `work_cache` to `.gitignore`:
+
+```{.default filename=".gitignore"}
+work_files
+work_cache
+```
+
+### Getting to know the players
+
+Before plotting, it pays to wander around in the data a little. Ask your AI any question that comes to mind. For example:
+
+```default
+Which colleges sent the most players in basketball_tibble? What share of each recruit group was drafted?
+```
+
+```{r}
+#| label: analysis-4-explore
+basketball_tibble |>
+  count(college, sort = TRUE) |>
+  head(5)
+
+basketball_tibble |>
+  group_by(recruit_group) |>
+  summarize(
+    players = n(),
+    share_drafted = mean(drafted),
+    superstars = sum(tier == "Superstar")
+  )
+```
+
+`college` is `NA` for 81 players. Among them are the stars who went straight from high school to the NBA, before a 2006 rule put a stop to it: Amar'e Stoudemire (2002), LeBron James (2003), and Dwight Howard (2004). Again, `NA` means something real. Among the rest, Kentucky (41), Duke (39), and Kansas (38) come first.
+
+`drafted` is a logical column, so its `mean()` is the share of `TRUE`s. Being drafted means that an NBA team picked you in the yearly selection of new players. Only 618 of the 1,873 players ever were. But the differences between groups are large: 84% of the top-ten recruits were drafted, against 13% of those ranked 51 to 100.
+
+Now look at the last row. The unranked players were drafted more often than most of the ranked ones, and produced 8 of the 40 superstars. Are the best players the ones nobody has heard of?
+
+### A proportional bar chart
+
+```default
+Make a bar chart from basketball_tibble that shows the proportion of players in each career tier for each recruit group. Put the recruit groups on the y-axis with "#1–10" at the top, and use the tier as the fill color.
+```
+
+```{r}
+#| label: analysis-4-bars-all
+basketball_tibble |>
+  ggplot(aes(x = fct_rev(recruit_group), fill = tier)) +
+  geom_bar(position = "fill") +
+  coord_flip() +
+  scale_fill_brewer(palette = "RdYlGn", direction = 1) +
+  labs(
+    title = "Career Outcomes by High School Recruit Rank",
+    subtitle = "Higher-ranked recruits are more likely to reach the NBA",
+    x = "Recruit group",
+    y = "Proportion",
+    fill = "Career tier",
+    caption = "Source: The Pudding, 2019"
+  ) +
+  theme_minimal()
+```
+
+`geom_bar()` counts rows. `position = "fill"` stretches every bar to the same length, so the colors show *shares* rather than numbers. Without it, the "#51–100" bar would be nearly five times as long as the "#1–10" bar, simply because it covers more ranks, and comparing the colors would be hopeless. `coord_flip()` turns the bars on their sides, which leaves room for the labels. Flipping puts the first level at the bottom, and so `fct_rev()` reverses the order to bring "#1–10" to the top.
+
+Among the four ranked groups, the "Never played" part shrinks steadily from "#51–100" to "#1–10," while the share with solid, All-Star, or superstar careers grows. That is what the experts would hope to see.
+
+Then there is the bar at the bottom. According to this chart, *every single player* outside the top 100 made it to the NBA. If that were true, the best advice for a young player would be to stay off the rankings.
+
+### What the chart hides
+
+Of course it is not true. There are hundreds of thousands of unranked high school players, and nearly all of them never came close to the NBA. So where are they? They are not in the file.
+
+This was the question from before: why does a file about top-100 recruits have 338 players who were not in the top 100? Because those players reached the NBA, and The Pudding wanted to include everyone who did. The ranked players got into the file by being ranked at seventeen. The unranked ones got in by *succeeding* at twenty-two. Then we asked what share of each group succeeded.
+
+This mistake has a name, **selection bias**, and in this form it is often called survivorship bias. The rows you have were chosen, by someone or by circumstance, in a way that is linked to the very thing you want to measure. No step in the code is wrong. The colors are right, the proportions are right, and each row in the spreadsheet is correct. What is missing is not in the spreadsheet at all, and so nothing you could compute from it would reveal the problem. You need to know how the rows got there.
+
+An AI that writes your code has only the file. It sees five groups, and it will give you five bars. Asking "who is missing?" is your job.
+
+The honest solution is to leave that group out:
+
+```default
+In that chart, leave out the "Outside top 100" group, so that every bar includes the players who never reached the NBA. Say so in the subtitle.
+```
+
+```{r}
+#| label: analysis-4-bars-ranked
+basketball_tibble |>
+  filter(recruit_group != "Outside top 100") |>
+  ggplot(aes(x = fct_rev(recruit_group), fill = tier)) +
+  geom_bar(position = "fill") +
+  coord_flip() +
+  scale_fill_brewer(palette = "RdYlGn", direction = 1) +
+  labs(
+    title = "Career Outcomes by High School Recruit Rank",
+    subtitle = "Top-100 recruits only — all groups include players who never reached the NBA",
+    x = "Recruit group",
+    y = "Proportion",
+    fill = "Career tier",
+    caption = "Source: The Pudding, 2019"
+  ) +
+  theme_minimal()
+```
+
+Now the four bars can be compared. Each is a complete group, with the players who made it and those who did not. "Never played" is highest in the "#51–100" group, where it is more than 80%, and it falls steadily to about 16% in the "#1–10" group. The experts can tell who will reach the NBA.
+
+### The ten best
+
+Can they also tell who will be great when they get there?
+
+```default
+In place of the chart, show a table of the ten players with the highest nba_mean_ws48, with each one's name, rank, recruit_group, and nba_mean_ws48.
+```
+
+```{r}
+#| label: analysis-4-top-ten
+basketball_tibble |>
+  filter(!is.na(nba_mean_ws48)) |>
+  arrange(desc(nba_mean_ws48)) |>
+  select(name, rank, recruit_group, nba_mean_ws48) |>
+  head(10)
+```
+
+Chris Paul, ranked #6, is at the top, ahead of LeBron James, #1, and Kevin Durant, #2. So far, so good for the experts. But three of the ten have no rank at all: Stephen Curry (5th), Hassan Whiteside (7th), and Jimmy Butler (10th). None of the services thought that they were among the 100 best players of their year. Curry, who went on to change how basketball is played, was passed over as too small.
+
+Is it fair to use the unranked players here, after what we just said about them? It is, because the question is different. We are not asking what *share* of unranked players became great, which this file cannot answer. We are asking whether the rankings missed some great players, and one clear example is enough to show that they did.
+
+Ten players are a story, though, and not evidence. To see whether rank goes together with greatness, look at everyone.
+
+### Rank and greatness
+
+```default
+In place of the table, make a scatterplot of top_mean_wa against rank, colored by tier, with a straight trend line. Use only players who have both values. Label LeBron James, Kevin Durant, Klay Thompson, Draymond Green, and Gilbert Arenas by name. Add a title, a subtitle, axis labels, and a caption.
+```
+
+```{r}
+#| label: analysis-4-scatter
+#| message: false
+#| fig-width: 8
+basketball_tibble |>
+  filter(!is.na(rank), !is.na(top_mean_wa)) |>
+  ggplot(aes(x = rank, y = top_mean_wa, color = tier)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.5) +
+  geom_text(
+    data = \(d) d |> filter(name %in% c("LeBron James", "Kevin Durant",
+                                         "Klay Thompson")),
+    aes(label = name),
+    nudge_y = 1.2, hjust = 0,
+    size = 3, show.legend = FALSE
+  ) +
+  geom_text(
+    data = \(d) d |> filter(name %in% c("Draymond Green", "Gilbert Arenas")),
+    aes(label = name),
+    nudge_y = 1.2, hjust = 1,
+    size = 3, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c(
+    "Never played"   = "gray80",
+    "Brief career"   = "#74add1",
+    "Solid career"   = "#fee090",
+    "All-Star level" = "#f46d43",
+    "Superstar"      = "#d73027"
+  )) +
+  labs(
+    title = "Does High School Recruit Rank Predict NBA Stardom?",
+    subtitle = "Among players with an NBA career, rank says little about how good they became",
+    x = "High school recruit rank (1 = top recruit)",
+    y = "Peak Wins Added (best 5-season average)",
+    color = "Career level",
+    caption = "Source: The Pudding, 2019"
+  ) +
+  theme_minimal()
+```
+
+`geom_smooth(method = "lm")` adds the straight line that fits the points best. Each `geom_text()` writes names next to points. The odd-looking `\(d) d |> filter(...)` is a small function: "take the data for this plot, and keep only these players." There are two `geom_text()` layers because the names near the right edge must run to the left of their points, or they would be cut off. That is what `hjust` controls. Details like this are where an AI saves you real time.
+
+Rank 1 is at the *left*, so if the rankings predicted greatness, the points would slope down from left to right. The line is nearly flat. A number called the **correlation** says how closely two columns move together, from −1 through 0 (not at all) to 1. For the 267 players who have both values, it is about −0.09, which is close to nothing. The very best points, LeBron James and Kevin Durant, are on the left. But Klay Thompson (#58), Draymond Green (#95), and Gilbert Arenas (#99) are up there too, on the right. Career WS48 tells the same story: only 369 of the 1,873 players have it at all, and across the recruit groups the values overlap almost completely.
+
+Notice who is not on this plot. Stephen Curry and Damian Lillard have no rank, so there is nowhere to put them.
+
+And notice what kind of players *are* on it. Everyone here has a career in the NBA. A player ranked #95 who got that far must be much better than the ranking said. A player ranked #5 only had to live up to it. So the players on the right of this plot are a very special selection from their group, and the comparison is not the one the rankings were made for. It is selection again, more subtle than the first time. The careful conclusion has to include it: *among players who make it*, high school rank tells you little about how good they will be.
+
+### The finding, and the commit
+
+Put the two charts side by side, and the answer to the question has two parts. Recruit rank predicts who reaches the NBA, as the bar chart shows. It does not predict how good a player will be once there, as the scatterplot shows. Neither chart alone would have told you that.
+
+Commit and push with the message `Add basketball recruits analysis`:
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+f7e8d9c (HEAD -> main, origin/main) Add basketball recruits analysis
+e4f5a6b Add work.qmd and .gitignore
+```
+
+---
+
+## Summary
+
+This chapter read a spreadsheet of top-ranked high school basketball recruits with **readxl**, turned its text columns into factors with a meaningful order, and used **ggplot2** to ask whether being a top-ranked teenager predicts an NBA career. The key techniques were ordered factors, proportional bar charts, and scatterplots with labeled outliers.
+
+### Finishing and publishing
+
+Render one last time, and check in Live Server that the page is attractive and shows a clean version of your plot. Commit and push. Your source is at an address like this:
+
+```{.output}
+https://github.com/your-username/analysis-4/blob/main/work.qmd
+```
+
+Then publish the page:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+```{.output}
+? Publish site to https://your-username.github.io/analysis-4/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+[1/1] work.qmd
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-4.git
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-4/
+```
+
+Your page carries one finding: high school recruit rank predicts whether a player reaches the NBA, but not how good he becomes once there. A top-ten recruit was drafted 84% of the time, and yet 8 of the 40 superstars were never ranked in the top 100.
+
+The data stops with the class of 2013 for a reason. In this file, those players have at most 4 NBA seasons behind them, against up to 18 for the class of 1999. Anyone later would have had too little of a career to be placed in a tier at all. For the same reason, treat the most recent classes with some caution. A few of the players in "Brief career" had simply not finished yet.
+
+### What to take away
+
+- Turn categories into factors with the right order when you read the data. Then count the levels, to be sure that every label matched.
+- Compare your counts with what they ought to be.
+- `position = "fill"` compares shares, and plain bars compare numbers. Decide which one your question needs.
+- Before you compare groups, ask how each row got into the file. Who is missing?
+- When a result is too good to be true, look at the data before you look for an explanation.
+
+The next chapters, "Terminal 2," "Terminal 3," and "GitHub 1," return to the tools. "Analysis 5" then works with data too large to load casually, which lives in a database.

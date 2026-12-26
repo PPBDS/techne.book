@@ -13,9 +13,14 @@ Description: Not a real R package. This DESCRIPTION declares the R
 Depends:
     R (>= 4.1.0)
 Imports:
+    DBI,
+    dbplyr,
     downlit,
+    duckdb,
     knitr,
     learnr2,
+    maps,
+    readxl,
     scales,
     tidyverse,
     xml2

@@ -1,0 +1,655 @@
+# Analysis 1
+
+```{r}
+#| label: analysis-1-setup
+#| include: false
+# The tutorial's data file is downloaded rather than stored in this repo. The
+# chapter's code then runs from the analysis-1 directory, as a student's does.
+data_file <- "analysis-1/data/billboard.csv"
+if (!file.exists(data_file)) {
+  dir.create(dirname(data_file), recursive = TRUE, showWarnings = FALSE)
+  download.file(
+    paste0("https://raw.githubusercontent.com/PPBDS/techne.tutorials/main/inst/tutorials/", data_file),
+    data_file,
+    mode = "wb"
+  )
+}
+knitr::opts_knit$set(root.dir = "analysis-1")
+```
+
+## Introduction
+
+This is the first of five chapters that put the tools to work. Nothing in it is a new tool. You create a Quarto document, run commands in the Terminal, use Git, and direct an AI agent, all of which you have done. What is new is that they serve a purpose: finding something out from data. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
+
+The data is a year of rankings from the Billboard Hot 100, the weekly chart of the most popular songs in the United States. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show. The AI's job is to write the code.
+
+Use AI however you like: Copilot, Antigravity, or anything else. The rhythm is always the same:
+
+1. Describe the result you want.
+2. Let the agent edit your files.
+3. Review its changes.
+4. Render.
+5. Inspect the output, and decide what to ask for next.
+
+This chapter shows a prompt you might write at each step, the code that comes back, what the code does, and what the result says. Your AI's code will differ from ours. There are many ways to write the same analysis. What should *not* differ is the numbers. If your count of songs is not the same as the one here, one of us has made a mistake, and finding out which is a useful exercise.
+
+### Setting up the project
+
+The repo for this chapter is named `analysis-1`, all lowercase. Every path and address below assumes it, and Linux treats `Analysis-1` as a different name. If you are not in it already, create it and connect to it:
+
+```{.bash filename="bash Terminal"}
+connect-repo analysis-1
+```
+
+Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your name as the author:
+
+```yaml
+---
+title: "Billboard Hot 100"
+author: "Your Name"
+format: html
+---
+```
+
+Render it in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+quarto render work.qmd
+```
+
+Then right-click `work.html` in the Explorer, choose **Open with Live Server**, and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. From here on, "Render" means both steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
+
+```{.output}
+analysis-1 $ ls
+AGENTS.md  work_files  work.html  work.qmd
+analysis-1 $
+```
+
+If `work.qmd` is not in this listing, you saved it somewhere else. Move it into the `analysis-1` folder before going on. (The order of names in a listing depends on your computer's settings. Yours may show `work_files` last.)
+
+Why render an empty document? Because it tests everything except your analysis. If this render fails, the problem is in the setup, and there is almost nowhere for it to hide. Get the machinery running first, and then add to it.
+
+### Ignoring, committing, and pushing
+
+Create a `.gitignore` with one line, `work_files`, followed by a blank line. Then commit and push. In the R Terminal, `show_file()` confirms what the file says:
+
+```{.r filename="R Terminal"}
+library(learnr2)
+show_file(".gitignore")
+```
+
+```{.output}
+work_files
+```
+
+If `show_file()` fails, it is probably because you have not yet run `library(learnr2)` in this R Terminal.
+
+### Loading the tidyverse and hiding code
+
+Put `library(tidyverse)` in a new code chunk, with `#| message: false` so that the startup messages do not appear on the page. Add two lines to the YAML header to hide code:
+
+````{.markdown filename="work.qmd"}
+---
+title: "Billboard Hot 100"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| message: false
+library(tidyverse)
+```
+````
+
+Render again. Only the title and author should appear. A page with nothing on it is the correct result: the chunk ran, and both its code and its messages are hidden.
+
+### A place for the data
+
+By convention, data files live in a directory called `data`. You could make it with `mkdir data` in the bash Terminal. Here we use R, to show that R can do the same job:
+
+```{.r filename="R Terminal"}
+getwd()
+dir.create("data")
+list.files()
+```
+
+```{.output}
+> getwd()
+[1] "/workspaces/analysis-1"
+> dir.create("data")
+> list.files()
+[1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
+>
+```
+
+These are R's versions of `pwd`, `mkdir data`, and `ls`. Check the first result before running the second command. If `getwd()` does not end in `analysis-1`, stop and fix that, because `dir.create()` makes the directory wherever R happens to be. The usual cause is an R Terminal that was opened before you switched folders. Trash it and open a new one.
+
+### What a CSV is
+
+The data arrives the way most data in the world arrives: as a plain-text file that you fetch and parse yourself. A **CSV** is the plainest possible table, with one line per row, values separated by commas, and a first line naming the columns. Here are the first lines of the file you will download, cut off after five columns:
+
+```{.output}
+artist,track,date.entered,wk1,wk2
+2 Pac,Baby Don't Cry (Keep...,2000-02-26,87,82
+2Ge+her,The Hardest Part Of ...,2000-09-02,91,87
+```
+
+No types, no formulas, no formatting. That is exactly why every programming language, database, and spreadsheet program can read one.
+
+It is also why reading one takes some thought. To the file, `2000-02-26` is ten characters. Nothing says that it is a date. `87` is two characters, not a number. Whoever reads the file has to work that out. In R, `read_csv()` from [**readr**](https://readr.tidyverse.org/) does it for you. It looks at the values in each column, guesses a type (whole number, decimal number, text, date), and then tells you what it settled on. The guesses are usually right, and you should always look at them.
+
+The file is a copy of the `billboard` dataset that ships with [**tidyr**](https://tidyr.tidyverse.org/), one of the **tidyverse** packages: every song that was on the Hot 100 during 2000, with its rank in each of the 76 weeks after it entered the chart.
+
+---
+
+## Billboard Hot 100
+
+[Billboard](https://www.billboard.com/charts/hot-100/) has published the Hot 100 every week since August 1958. In 2000, the ranking combined radio airplay with sales. The file covers one year of it: one row per song, with the song's rank in each week after it entered the chart.
+
+### Downloading the file
+
+`download.file()` takes two arguments: the address to fetch from, and the path to save to.
+
+```{.r filename="R Terminal"}
+download.file(
+  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-1/data/billboard.csv",
+  "data/billboard.csv"
+)
+```
+
+```{.output}
+analysis-1 $ ls data
+billboard.csv
+analysis-1 $
+```
+
+The second argument is a relative path. It works because R is in `analysis-1`, and `data` is one level down.
+
+Notice that we ran this in the R Terminal and did not put it in `work.qmd`. A document that downloads its data every time you render is slow, and it breaks on the day the website is down. Download once, keep the file, and have the document read your copy.
+
+`billboard.csv` is about 85 KB: 317 rows, one per song, and 79 columns. Those are the artist, the track, the date it entered the chart, and its rank in each of the next 76 weeks. Most of the week cells hold `NA`, because few songs stay on the chart for more than a few months.
+
+### Reading the file
+
+Ask your AI:
+
+```default
+In work.qmd, add a new code chunk that reads data/billboard.csv into an object named billboard and then prints it. Suppress the column specification message from readr.
+```
+
+```{r}
+#| label: analysis-1-read
+#| message: false
+library(tidyverse)
+
+billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+
+billboard
+```
+
+`show_col_types = FALSE` stops `read_csv()` from printing its list of guesses onto your page. You can still see the guesses, because a **tibble**, which is the **tidyverse**'s kind of table, prints them under the column names.
+
+Read the printout from the top. The first line gives the size: 317 rows by 79 columns. Below the names, `<chr>` means text, `<date>` means a date, and `<dbl>` means a number. So `read_csv()` worked out that `date.entered` holds dates. The tibble shows ten rows and as many columns as fit, and starts a list of the rest at the bottom.
+
+That list is cut short too, so ask about the far end:
+
+```{r}
+#| label: analysis-1-last-weeks
+billboard |>
+  select(wk64:wk68) |>
+  glimpse()
+```
+
+`glimpse()` turns the table on its side, with one line for each column. From `wk66` on, through `wk76`, the type is `<lgl>`, for "logical," the type of `TRUE` and `FALSE`. That is odd for a ranking. The reason is that those last eleven columns are entirely `NA`. No song lasted that long, so `read_csv()` had nothing to go on, and `<lgl>` is what R uses for a column of nothing but missing values. It does no harm here. But a type that surprises you is always worth a minute, because it usually means that the column does not hold what you thought.
+
+### One chunk, one job
+
+That chunk does two jobs. It defines `billboard`, and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only this:
+
+```r
+billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+```
+
+While you are looking at the data, think about what the file does *not* tell you. Nothing in it says that a rank of 1 is best and 100 is worst. Nothing says that an `NA` means "not on the chart that week" rather than "not recorded." You know these things because you know what a music chart is. **readr** can guess a column's type, never its meaning. An AI may guess the meaning, often correctly, but it is your job to know.
+
+### Caching the data
+
+Add `#| cache: true` as the first line inside that chunk, and render:
+
+````{.markdown filename="work.qmd (data chunk)"}
+```{{r}}
+#| cache: true
+billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+```
+````
+
+```{.output}
+analysis-1 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-1 $
+```
+
+The new `work_cache` directory stores the parsed data, so later renders reload it instead of reading the file again. A 317-row CSV parses in a fraction of a second, so the saving here is small. Billboard's own archive runs to more than 3,000 weekly charts since 1958, and at that scale the one-time read is the step worth keeping. We cache now to make a habit of it.
+
+The change count on the Source Control icon just jumped, because `work_cache/` and everything inside it look like untracked work to Git. Cached files should never go to GitHub. They are specific to your machine and regenerated on every render. Add `work_cache` to `.gitignore`:
+
+```{.default filename=".gitignore"}
+work_files
+work_cache
+```
+
+With both generated directories ignored, the only changes Git now sees are `work.qmd`, `.gitignore`, and the new `data/billboard.csv`. Those are the files that someone else would need to rebuild your page, and that is a good test for what belongs in a repo.
+
+### A first look
+
+From here on, leave the data chunk alone and work in a new chunk below it. We call this your **working chunk**. You will change its contents again and again. Each version replaces the last, so the page always shows the current state of your thinking, not a pile of old attempts.
+
+Printing all 79 columns is hopeless, so start with a few:
+
+```default
+In a new chunk below the data chunk, print the artist, track, date entered, and first four week columns from billboard.
+```
+
+```{r}
+#| label: analysis-1-first-look
+billboard |>
+  select(artist, track, date.entered, wk1:wk4) |>
+  slice_head(n = 8)
+```
+
+`select()` picks columns. `wk1:wk4` means "from `wk1` through `wk4`." `slice_head(n = 8)` keeps the first eight rows. The pipe, `|>`, hands the result of one step to the next, so read it as "take `billboard`, then select these columns, then keep the top."
+
+Follow one row across. 2 Pac's song entered at 87, moved up to 82, then to 72, and then dropped back to 77. Moving "up" means that the number goes *down*, which is worth getting straight now.
+
+The weekly columns are relative to when each song entered the chart. `wk4` means the fourth chart week for that song. It is not the same calendar week for every song: for one it is March, for another it is September. That makes the data good for asking how songs behave over their lives, and awkward for asking what was popular in July.
+
+### What period does it cover?
+
+```default
+Replace the contents of the working chunk with a summary of the date.entered column.
+```
+
+```{r}
+#| label: analysis-1-dates
+summary(billboard$date.entered)
+```
+
+`billboard$date.entered` pulls out one column, and `summary()` gives its smallest and largest values and some points in between.
+
+This is supposed to be data for 2000, and the earliest date is in 1999. Is that a mistake? No. Every song here was on the Hot 100 at some point in 2000, but some first entered the chart in 1999 and were still on it when the new year began. Before interpreting any plot, ask what time period and population the data actually covers. The label on the box is not always right.
+
+It also hints at something missing. A song that entered in 1999 and dropped off before January is *not* here. So the 1999 songs in this file are not typical of 1999. They are the ones that lasted.
+
+### Where do songs start?
+
+```default
+In the working chunk, make a histogram of the wk1 rankings with ggplot2. Mention the number of songs in the subtitle.
+```
+
+```{r}
+#| label: analysis-1-week-1-histogram
+ggplot(billboard, aes(x = wk1)) +
+  geom_histogram(binwidth = 5, boundary = 0, fill = "steelblue", color = "white") +
+  labs(
+    title = "Most songs enter the Billboard chart at lower ranks",
+    subtitle = "Rank 1 is best; rank 100 is the bottom of the chart (n = 317 songs)",
+    x = "Week 1 rank",
+    y = "Songs",
+    caption = "Source: tidyr::billboard"
+  )
+```
+
+A **histogram** cuts the range of a variable into equal pieces and counts how many values fall in each. `binwidth = 5` makes each piece five ranks wide, and `boundary = 0` lines the edges up with 0, 5, 10, and so on.
+
+Most songs start near the bottom. A few arrive much higher. That makes sense, since a song usually needs time to be heard.
+
+Rankings run backward from most numeric measures. Rank 1 is more popular than rank 100, so smaller is better. That is easy to forget when reading a plot, which is why the subtitle says it. The subtitle also gives the number of songs, so that a reader knows how much data is behind the picture. If you ever see a histogram with no count, ask for it.
+
+### How many songs are left each week?
+
+```default
+In the working chunk, make a small table showing how many rankings are missing and how many are present for weeks 1, 4, 10, 20, 40, and 76.
+```
+
+```{r}
+#| label: analysis-1-missing
+billboard |>
+  summarise(
+    wk1 = sum(is.na(wk1)),
+    wk4 = sum(is.na(wk4)),
+    wk10 = sum(is.na(wk10)),
+    wk20 = sum(is.na(wk20)),
+    wk40 = sum(is.na(wk40)),
+    wk76 = sum(is.na(wk76))
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "week",
+    values_to = "missing"
+  ) |>
+  mutate(present = nrow(billboard) - missing)
+```
+
+The code uses a trick that you will see often. `is.na(wk1)` asks of every value, "Is this missing?" and gives back a column of `TRUE` and `FALSE`. R counts `TRUE` as 1 and `FALSE` as 0, so `sum()` of that column is the number of missing values. `summarise()` boils the table down to a single row of six counts. `pivot_longer()` then turns that wide row into six short ones, which is easier to read. `mutate()` adds a column, by subtracting from the number of songs.
+
+`wk1` has no missing rankings, because every song is on the chart in its first week. That is what "entered the chart" means. Later weeks have more, because songs drop off. By week 76, nobody is left.
+
+So a comparison of week 1 with week 20 is not a comparison of the same songs. It compares all the songs with those that survived. Of the 280 songs still charting in week 6, 251 had improved on their week-1 rank. That sounds as though songs mostly rise. But the chart is thinning out at the same time, and the ones that did badly are the ones that left. The chart is thinning out *and* the survivors are rising, and you cannot understand one without the other.
+
+### Reshaping the data
+
+To plot each song's rank over time, the week has to be a variable, something you can put on the horizontal axis. In `billboard`, it is not. The week is hidden in the column *names*: `wk1`, `wk2`, `wk3`. The data has to be turned on its side, so that each row is one song in one week.
+
+```default
+In the working chunk, reshape billboard so that the week columns become two columns, week (a number) and rank. Drop the missing ranks. Then plot each song's rank over time as a thin gray line, with rank 1 at the top.
+```
+
+Take the reshaping by itself first, because it is the most important idea in this chapter:
+
+```{r}
+#| label: analysis-1-reshape
+billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  select(song, week, rank)
+```
+
+Step by step:
+
+1. `str_c()` glues the artist and the track together into one name for the song. Two artists can have songs with the same title.
+2. `pivot_longer()` takes all the columns that start with `wk` and stacks them. The old column names go into a new column called `week`, and the old cell values go into a new column called `rank`. One row with 76 week cells becomes 76 rows.
+3. `week` now holds text, like `"wk1"`. `parse_number()` pulls the number out.
+4. `filter(!is.na(rank))` keeps the rows where the rank is not missing. (`!` means "not.") Most of the 24,092 rows were `NA`, and those are weeks when the song was off the chart.
+
+The result is a long, narrow table with one observation in each row. This arrangement is called **tidy** data. The wide version is easier for a person to read. The long version is easier for a computer to work with, because each variable has a column of its own, and **ggplot2** maps columns to things you see.
+
+Now add the plot:
+
+```{r}
+#| label: analysis-1-trajectories
+billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  ggplot(aes(x = week, y = rank, group = song)) +
+  geom_line(alpha = 0.18, color = "gray50") +
+  scale_y_reverse() +
+  labs(
+    title = "Billboard rankings over time",
+    subtitle = "Each line is one song after it entered the Hot 100",
+    x = "Weeks since entering the chart",
+    y = "Billboard rank",
+    caption = "Source: tidyr::billboard"
+  )
+```
+
+Three choices make this plot work. `group = song` tells **ggplot2** which points to join up. Without it, all the points become one frantic zigzag. `alpha = 0.18` makes each line mostly transparent, so that where many lines overlap, the plot gets darker. And `scale_y_reverse()` puts rank 1 at the top, where the best rank belongs.
+
+Look at the plot before reading on. What is strange about it?
+
+Most lines stop at week 20. It looks as though someone took scissors to it. The chart holds 146 of these songs in week 20 and only 65 in week 21, a cliff that none of the summaries so far gave any hint of. The table above even included week 20, and nothing in it looked odd. This is what plots are for. A summary answers the question you asked. A plot can show you something you did not think to ask.
+
+### Investigating the cliff
+
+If songs were simply losing popularity, the lines would thin out gradually. A sharp edge at a round number suggests a rule. If there is one, the songs that vanish should have something in common, so look at where they were ranked:
+
+```default
+In the working chunk, find each song's last week on the chart. Count the songs whose last week is exactly week 20, and how many of those were ranked below 50 in that week.
+```
+
+```{r}
+#| label: analysis-1-cliff
+billboard |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  group_by(artist, track) |>
+  slice_max(week, n = 1) |>
+  ungroup() |>
+  filter(week == 20) |>
+  summarise(
+    songs_ending_week_20 = n(),
+    ranked_below_50 = sum(rank > 50)
+  )
+```
+
+`group_by()` says "treat each song separately," and `slice_max(week, n = 1)` keeps the row with the largest week in each group, which is the song's last week on the chart. `filter(week == 20)` keeps the songs for which that was week 20. `n()` counts them, and `sum(rank > 50)` counts those whose rank number was above 50. "Below 50" on the chart is *more* than 50 in the data. Watch for that in code an AI writes: `rank < 50` would look right and be wrong.
+
+The two numbers are nearly the same, and that is the answer. Billboard has a *recurrent* rule: a song that has been on the Hot 100 for 20 weeks and has fallen below #50 is removed from the chart, however steadily it is still selling. The purpose is to make room for new music. That rule, not a sudden loss of popularity, is why the lines stop in a cliff at week 20 rather than tapering off.
+
+Think about what would have happened if you had not noticed. You might have reported that "songs typically last about 20 weeks," as if it were a fact about how people listen to music. It is a fact about how Billboard makes its chart. Data always records two things at once, the world and the process that measured the world, and much of the skill in this work is telling them apart.
+
+### Three stories
+
+The plot of every song is useful, but too dense to explain individual stories. Narrow it to songs that reached the top 10, and look for different kinds of hit.
+
+```default
+In the working chunk, make a summary with one row per song: its first rank, best rank, first week at its best rank, and total weeks on the chart. Then pick out three top-10 songs: the fastest to reach number one, the slowest to reach number one, and the one with the longest chart run.
+```
+
+```{r}
+#| label: analysis-1-stories
+billboard_song_summary <- billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  group_by(artist, track, song) |>
+  summarise(
+    first_rank = rank[week == min(week)][1],
+    best_rank = min(rank),
+    first_best_week = min(week[rank == best_rank]),
+    weeks_on_chart = n(),
+    .groups = "drop"
+  )
+
+bind_rows(
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_min(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Fastest to #1"),
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_max(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Slowest to #1"),
+  billboard_song_summary |>
+    filter(best_rank <= 10) |>
+    slice_max(weeks_on_chart, n = 1, with_ties = FALSE) |>
+    mutate(story = "Longest top-10 run")
+) |>
+  select(story, artist, track, first_rank, best_rank, first_best_week, weeks_on_chart)
+```
+
+This is the longest code so far, but it has only two parts. The first makes one row per song. Square brackets mean "the values for which this is true," so `min(week[rank == best_rank])` is "among the weeks when the song was at its best rank, the earliest one." A song's best rank is its `min()`, because small is good.
+
+The second part asks three questions of that table and stacks the three answers with `bind_rows()`. Each answer has the same shape: keep the songs that qualify, take the one at the extreme, and label it. `with_ties = FALSE` insists on exactly one song even if two are tied. That is convenient, and it also hides something from you. If you wanted to claim in print that a song was *the* fastest, you would first check whether another was just as fast.
+
+Madonna's "Music" entered at #41 and hit #1 in its sixth week, while Lonestar's "Amazed" entered at #81 and needed 40 weeks to get there. Creed's "Higher" never rose above #7 but stayed on the chart for 57 weeks, the longest run of any top-10 song.
+
+### The finished plot
+
+Now put the two ideas together: everything for context, and three songs for the story.
+
+```default
+In the working chunk, plot only the songs that reached the top 10. Draw all of them in gray, then draw the three notable songs in color on top, with a legend showing their names. Mark the week when each one first hit its best rank, and label it with its story.
+```
+
+```{r}
+#| label: analysis-1-final-plot
+billboard_longer <- billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week))
+
+billboard_song_summary <- billboard_longer |>
+  filter(!is.na(rank)) |>
+  group_by(artist, track, song) |>
+  summarise(
+    best_rank = min(rank),
+    first_best_week = min(week[rank == best_rank]),
+    weeks_on_chart = n(),
+    .groups = "drop"
+  )
+
+billboard_top10_stories <- bind_rows(
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_min(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Fastest to #1"),
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_max(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Slowest to #1"),
+  billboard_song_summary |>
+    filter(best_rank <= 10) |>
+    slice_max(weeks_on_chart, n = 1, with_ties = FALSE) |>
+    mutate(story = "Longest top-10 run")
+)
+
+billboard_top10_longer <- billboard_longer |>
+  semi_join(
+    billboard_song_summary |> filter(best_rank <= 10),
+    by = c("artist", "track", "song")
+  )
+
+billboard_top10_longer |>
+  filter(!is.na(rank)) |>
+  ggplot(aes(x = week, y = rank, group = song)) +
+  geom_line(color = "gray75", alpha = 0.35) +
+  geom_line(
+    data = billboard_top10_longer |>
+      semi_join(billboard_top10_stories, by = c("artist", "track", "song")) |>
+      filter(!is.na(rank)),
+    aes(color = song),
+    linewidth = 1
+  ) +
+  geom_point(
+    data = billboard_top10_stories,
+    aes(x = first_best_week, y = best_rank, color = song),
+    size = 2
+  ) +
+  geom_text(
+    data = billboard_top10_stories,
+    aes(
+      x = first_best_week,
+      y = best_rank,
+      label = story,
+      color = song
+    ),
+    hjust = -0.05,
+    vjust = -0.5,
+    size = 2.8,
+    show.legend = FALSE
+  ) +
+  scale_y_reverse() +
+  labs(
+    title = "Top-10 hits follow different chart paths",
+    subtitle = "Each line is one song that reached the top 10 of the Billboard Hot 100",
+    x = "Weeks since entering the chart",
+    y = "Billboard rank",
+    color = "Song",
+    caption = "Source: tidyr::billboard"
+  )
+```
+
+You would not want to type that, and you do not have to. You do want to be able to read it. The first half prepares four tables: the long data, one row per song, the three stories, and the long data for top-10 songs only. `semi_join()` is the one new function. It keeps the rows of one table that have a match in another, which is how "only the songs that reached the top 10" is said in code.
+
+The second half stacks four layers, from back to front: gray lines for every top-10 song, colored lines for three of them, a dot where each one first reached its best rank, and a label on each dot. **ggplot2** draws layers in the order you write them. If the colored lines came first, the gray ones would be painted over them. Each layer can have its own `data`, which is what makes this possible.
+
+Drawing the whole population in gray and a few named songs in color is a standard layering move. The gray lines give context, and the colored lines carry the story. Without the gray, a reader could not tell whether Lonestar's 40 weeks was unusual. Without the color, there is no story, only a tangle.
+
+Look closely at the green and red lines. Each has a long, perfectly straight stretch after week 20. No song moves that smoothly. The two songs left the chart at week 20, by the rule you just met, and came back about ten weeks later. **ggplot2** joined the last point before the gap to the first point after it. This is why `weeks_on_chart` is 57 for "Higher" even though its line runs all the way to week 65: `n()` counted only the weeks when the song was really there. A straight line in a plot of real data is often a sign that nothing was measured in between.
+
+Is there anything the plot does not tell you? Ranks are **ordinal**, not interval: they give an order and nothing else. The gap between #1 and #2 is not the same as the gap between #50 and #51. The plot shows each song's *position* over time but not the *size* of its popularity. Two songs that sat at rank 50 in different weeks could have had very different sales and airplay. So do not say that a song that went from 40 to 20 "doubled its popularity." The data cannot support it.
+
+### Committing the work
+
+Commit and push with the message `Add Billboard chart analysis`, and check:
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+a1b2c3d (HEAD -> main, origin/main) Add Billboard chart analysis
+e4f5a6b Add work.qmd and .gitignore
+```
+
+`HEAD -> main` and `origin/main` are together on the top line, so the work is on GitHub.
+
+---
+
+## Summary
+
+This chapter used AI to analyze a year of Billboard Hot 100 rankings. You downloaded and parsed a CSV file, cached the parse so that it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.
+
+### Finishing the page
+
+Render one last time and look at the page as a reader would. It should be attractive, with a clean version of your plot and nothing left over from earlier attempts. Commit and push. The source is now on GitHub, at an address like this:
+
+```{.output}
+https://github.com/your-username/analysis-1/blob/main/work.qmd
+```
+
+Your page tells one story: how top-10 hits move through the chart, with three paths called out by name. Madonna's "Music" was the fastest to #1, Lonestar's "Amazed" was the slowest, and Creed's "Higher" had the longest run.
+
+### Publishing
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+```{.output}
+? Publish site to https://your-username.github.io/analysis-1/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+...
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-1.git
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-1/
+```
+
+The address on the last line is your page. It shows only the 53 songs that reached the top 10, about one in six of the 317 in `billboard.csv`. Of those, 17 went all the way to #1.
+
+The repo shows how the published page was made. `data/billboard.csv` belongs in it, but `work_cache/` does not. The CSV is the input that someone else needs, and the cache is something their own render rebuilds.
+
+### What to take away
+
+- Get an empty document rendering before you add anything to it.
+- Look at what `read_csv()` guessed, and at the period the data covers, before you plot.
+- When the information you need is in the column names, reshape the data so that it is in a column.
+- When a plot shows a sharp edge, look for a rule behind it.
+- Gray for context, color for the story.
+
+The next chapter, "Analysis 2," uses the same routine on a file that is larger, and much less trustworthy.

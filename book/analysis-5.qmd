@@ -1,0 +1,518 @@
+# Analysis 5
+
+```{r}
+#| label: analysis-5-setup
+#| include: false
+# The tutorial's data file is downloaded rather than stored in this repo. The
+# chapter's code then runs from the analysis-5 directory, as a student's does.
+data_file <- "analysis-5/data/seda_2025.duckdb"
+if (!file.exists(data_file)) {
+  dir.create(dirname(data_file), recursive = TRUE, showWarnings = FALSE)
+  options(timeout = 600)
+  download.file(
+    paste0("https://raw.githubusercontent.com/PPBDS/techne.tutorials/main/inst/tutorials/", data_file),
+    data_file,
+    mode = "wb"
+  )
+}
+knitr::opts_knit$set(root.dir = "analysis-5")
+```
+
+## Introduction
+
+So far, every analysis has started the same way: read the whole file into R, and then work on it. That stops being possible when the data is large enough. A company's sales records might fill a thousand times more space than your computer has memory. Such data lives in a **database**, and you do not read a database. You ask it questions.
+
+This chapter is practice with the basic tools (Quarto documents, the Terminal, Git, and an AI agent) in the course of a small data analysis. The R ideas involved are databases, logical vectors, and numbers. All three have chapters of their own in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
+
+You will use the [**DBI**](https://dbi.r-dbi.org/), [**duckdb**](https://duckdb.org/docs/api/r), and [**dbplyr**](https://dbplyr.tidyverse.org/) packages to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*. It holds reading scores from about 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years. The question is one that many parents have been asking: are American children reading worse than they used to?
+
+Use AI however you like.
+
+### Setting up the project
+
+Create and connect to a repo named `analysis-5`:
+
+```{.bash filename="bash Terminal"}
+connect-repo analysis-5
+```
+
+Create `work.qmd` with the title `"Analyzing School District Reading Scores"` and your name as the author. This time, load four packages:
+
+````{.markdown filename="work.qmd"}
+---
+title: "Analyzing School District Reading Scores"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| message: false
+library(tidyverse)
+library(DBI)
+library(duckdb)
+library(dbplyr)
+```
+````
+
+Create a `.gitignore` with `work_files` followed by a blank line, and commit and push. Then render in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+quarto render work.qmd
+```
+
+Open `work.html` with Live Server (right-click it in the Explorer, then **Open with Live Server**), and keep the tab open. From here on, "Render" means to do both.
+
+Then make a `data` directory at the top level of the repo:
+
+```{.output}
+analysis-5 $ ls
+AGENTS.md  data  work_files  work.html  work.qmd
+analysis-5 $
+```
+
+### What a database is
+
+At the simplest level, a database is a collection of data frames, which are called **tables**. Like a data frame, a table is a set of named columns, and every value in a column has the same type. If you can picture a tibble, you can picture a database table.
+
+There are two differences that matter:
+
+1. **A data frame lives in memory. A database table lives on disk**, and so it can be far larger than your computer's memory.
+2. **A database table almost always has indexes**, and a data frame does not. An index works like the one at the back of a book. It lets the database find the rows it needs without reading all the others.
+
+The software that looks after the tables and answers questions about them is called a *database management system*. There are dozens. Most organizations run one of the **client-server** kind: a big, shared program on a central computer, to which everyone connects over the network. **DuckDB**, which we use, is of a different kind, called **in-process**. It runs inside your own R session, and the whole database is one ordinary file. There is no server to install or look after, which makes it ideal for data analysis, and for learning.
+
+R talks to all of them in the same way. **DBI** is the common interface, and each database has a *driver* package that plugs into it. **duckdb** is one such driver. Others are [**RSQLite**](https://rsqlite.r-dbi.org/), for the other common in-process database; [**RPostgres**](https://rpostgres.r-dbi.org/) and [**RMariaDB**](https://rmariadb.r-dbi.org/), for two popular client-server ones; and [**odbc**](https://odbc.r-dbi.org/), a generic fallback for nearly anything else. The point is that what you learn here with a file will still hold when you meet a company's real database. Only the line that connects will be different.
+
+---
+
+## US education
+
+Every state gives its own reading test, and the raw scores cannot be compared. If 70% of children pass in one state and 50% in another, perhaps the first state has better readers. Or perhaps it has an easier test. The [Stanford Education Data Archive (SEDA)](https://edopportunity.org/) solves that problem. A sample of students in every state also takes one and the same national test, the National Assessment of Educational Progress. SEDA uses it as an anchor to put every state's results on a common scale. That is what makes a district in Mississippi comparable to one in Vermont.
+
+In May of 2026, the *New York Times* [reported on this data](https://www.nytimes.com/2026/05/13/upshot/test-scores-school-districts-us.html). This was one of its charts:
+
+![The *New York Times* chart of state reading scores, 2015 to 2025](analysis-5/images/us-ed-state-reading-change-nyt.png){width=90%}
+
+Each arrow is a state. It starts at the state's reading score in 2015 and points to its score in 2025. Nearly all the arrows are orange and point left, which means that scores fell. A few short green ones point right: Hawaii, Mississippi, Louisiana, and the District of Columbia. By the end of this chapter you will have made a chart very much like it.
+
+### Getting the file into the Codespace
+
+The database is one file, `seda_2025.duckdb`. Until now, a command has fetched each data file straight into the Codespace. This time, do it by hand. Open this address in your browser, and the file lands in the Downloads folder of your own computer:
+
+```default
+https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-5/data/seda_2025.duckdb
+```
+
+Now move it into the Codespace. Put your Downloads folder next to the browser window, and drag `seda_2025.duckdb` onto the `data` folder in the VS Code Explorer. Copy and paste works too: copy the file in your Downloads folder, click the `data` folder in the Explorer, and paste. The upload takes a moment, because the file is 27 MB.
+
+```{.bash filename="bash Terminal"}
+ls -lh data
+```
+
+```{.output}
+total 27M
+-rw-r--r-- 1 rstudio rstudio 27M Nov  1 14:02 seda_2025.duckdb
+```
+
+The `-l` asks for a long listing, with details, and the `-h` asks for sizes that humans can read (`27M` rather than a long number of bytes). Check that size. If it is much smaller, the upload was not finished or went wrong.
+
+Why bother doing it by hand, when a command is faster? Because it shows something that is easy to forget. Your Codespace is a different computer from the one in front of you. The address put the file on your laptop, where your R code cannot see it. The drag sent a *copy* across the network into `/workspaces/analysis-5/data`, which is the only place where your code can. For a file with a public address, `download.file()` is simpler. For a file that you already have, or that someone sent you by email, this is how it gets in.
+
+### Too big to commit
+
+27 MB is far too big to commit. Add a line to `.gitignore`:
+
+```{.default filename=".gitignore"}
+work_files
+data/*.duckdb
+```
+
+The star matches any name, so the line means "every file in `data` that ends in `.duckdb`."
+
+In the earlier analyses, you did commit the data, because the files were small and someone else would need them to rebuild your page. Why not now? Git keeps every version of every file it has ever tracked. A 27 MB database that is committed once travels with every clone of the repo forever, even if you delete it the next day. (GitHub also refuses any file over 100 MB.) Do this *before* your next commit. Keeping a file out of the history is easy, and getting it out afterwards is not.
+
+### Connecting
+
+```default
+In a new chunk in work.qmd, connect to the DuckDB database in data/seda_2025.duckdb, read-only, and list the tables it contains.
+```
+
+```{r}
+#| label: analysis-5-connect
+#| message: false
+library(tidyverse)
+library(DBI)
+library(duckdb)
+library(dbplyr)
+
+con_seda <- dbConnect(duckdb::duckdb(),
+                      dbdir = "data/seda_2025.duckdb",
+                      read_only = TRUE)
+
+dbListTables(con_seda)
+```
+
+`dbConnect()` opens a connection. Think of it as a telephone line. `con_seda` is not data. It is your end of the line, and everything that follows goes through it. `read_only = TRUE` promises that you will only ask questions and never change anything. This protects the file from you and from your AI. It also matters because a DuckDB file that is open for writing can be opened by only one program at a time. If your R Terminal had it open for writing, your render would fail with an error about a lock.
+
+There are three tables:
+
+- `district_scores`, with one row per district per year
+- `district_demographics`, with the same districts broken out by race, gender, and income
+- `state_scores`, with one row per state per year
+
+When you connect, **duckdb** may also print a note about keeping its extensions and secrets in a temporary directory. Ignore it. It does not affect your work. To keep it out of your document, add `#| message: false` as the first line of the chunk.
+
+### A lazy reference
+
+```default
+In that chunk, create a reference to the district_scores table, assign it to dbplyr_dist, and print it.
+```
+
+```{r}
+#| label: analysis-5-tbl
+dbplyr_dist <- tbl(con_seda, "district_scores")
+
+dbplyr_dist
+```
+
+It looks like a tibble, but look at the lines at the top. The number of rows is given as `??`. R does not know how many there are, because it has not looked. The next line names the database that the rows come from.
+
+`dbplyr_dist` is a **lazy reference**. It points to a table, and it holds no data. R fetched just enough rows to show you what the table looks like. This is deliberate. If the table had a billion rows, you would not want R to load it because you typed its name. Everything you do with a lazy reference is only noted down, until you say `collect()`. That is the moment when the database does the work and sends the result to R.
+
+`rla_score` is the reading score. (RLA stands for "reading and language arts," and `mth_score` is math.) What are its units? This takes some care, and it is worth the trouble. A score of 0 is about the national average. For the size of one unit, look at SEDA's own documentation. SEDA publishes its data on several scales, and the one in this file is called the YS scale, on which 1 is one *standard deviation* of students' scores across the country in 2019. That is a very large difference, worth about three grade levels. SEDA has a separate scale, GYS, on which 1 is one grade level.
+
+The tutorial and the notes that come with the file call these numbers "grade-equivalents," which would be the GYS scale. You can see for yourself that they are not. In the *New York Times* chart, Massachusetts in 2015 is a little more than one grade level above average. In our file, its score for 2015 is 0.36. Both are right, on different scales. So in this chapter, read a change of −0.2 as something like half a grade level or a bit more, not as a fifth of one. The comparisons between places and years are the same on either scale.
+
+### Counting rows by year
+
+```default
+Count the rows in dbplyr_dist for each year. Collect the result and arrange it by year.
+```
+
+```{r}
+#| label: analysis-5-count
+dbplyr_dist |>
+  count(year) |>
+  collect() |>
+  arrange(year)
+```
+
+This is ordinary **dplyr** code, the same as for a tibble. The database counted 191,547 rows and sent 15 back.
+
+Look down the list of years. There is no 2020 and no 2021. Most states suspended testing during the COVID-19 pandemic. If you drew a line through these years without thinking, it would run straight across the gap, as if nothing had happened there.
+
+The other years are not all alike either. 2014 has 10,855 districts, against 14,322 the year before. Ten states, California and Ohio among them, have no rows for that year. So if the national average moves between 2013 and 2014, part of the reason may be that different places are being averaged. Always count before you average.
+
+### Averages by year
+
+```default
+Compute the mean rla_score for each year, for districts whose score is not missing. Arrange by year, and collect.
+```
+
+```{r}
+#| label: analysis-5-means
+dbplyr_dist |>
+  filter(!is.na(rla_score)) |>
+  group_by(year) |>
+  summarize(mean_rla = mean(rla_score, na.rm = TRUE)) |>
+  arrange(year) |>
+  collect()
+```
+
+From 2012 through 2018, scores sit slightly above zero, with a peak of 0.064 in 2014. (Remember what we just learned about 2014.) They turn negative in 2019, *before* the pandemic. The four years after it are far worse, and they get worse every year: −0.069 in 2022, −0.099 in 2023, −0.122 in 2024, and −0.124 in 2025. There has been no recovery.
+
+One caution. This is an average of *districts*, not of students. A one-room district in Montana counts exactly as much as Los Angeles Unified, with its hundreds of thousands of children. The average for students could be different. The file has no column with the number of students, so it cannot tell us.
+
+### What the database is really told
+
+Databases do not run R. They have a language of their own, called **SQL**, which is about fifty years old and used nearly everywhere. (People say either "S-Q-L" or "sequel.") So who wrote the SQL?
+
+```default
+Instead of the result, show me the SQL query that the database runs for that last computation.
+```
+
+```{r}
+#| label: analysis-5-sql
+#| message: false
+dbplyr_dist |>
+  filter(!is.na(rla_score)) |>
+  group_by(year) |>
+  summarize(mean_rla = mean(rla_score, na.rm = TRUE)) |>
+  arrange(year) |>
+  show_query()
+```
+
+**dbplyr** did. It turned your pipeline into a query, a piece of text, and handed that text to the database. The parts match up neatly:
+
+| In R | In SQL |
+|---|---|
+| `filter(!is.na(rla_score))` | `WHERE (NOT((rla_score IS NULL)))` |
+| `group_by(year)` | `GROUP BY "year"` |
+| `mean(rla_score)` | `AVG(rla_score)` |
+| `arrange(year)` | `ORDER BY "year"` |
+
+SQL has its own word for a missing value, `NULL`. You never wrote any SQL, but SQL is what ran. This is also a good way to learn some: write what you know in R, and look at the translation.
+
+### Change from 2015 to 2023
+
+Now for the real question. For each district, compare its score in 2015 with its score in 2023.
+
+```default
+For each district, compute the change in rla_score from 2015 to 2023, so that a positive number means improvement. Keep only districts with scores in both years. Assign the result to score_change. Then build state_change in the same way from the state_scores table, and print it.
+```
+
+```{r}
+#| label: analysis-5-change
+score_change <- dbplyr_dist |>
+  filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
+  select(district_id, district_name, state, year, rla_score) |>
+  collect() |>
+  pivot_wider(names_from = year, values_from = rla_score, names_prefix = "rla_") |>
+  filter(!is.na(rla_2015), !is.na(rla_2023)) |>
+  mutate(rla_change = rla_2023 - rla_2015)
+
+state_change <- tbl(con_seda, "state_scores") |>
+  filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
+  select(stateabb, state_name, year, rla_score) |>
+  collect() |>
+  pivot_wider(names_from = year, values_from = rla_score, names_prefix = "rla_") |>
+  filter(!is.na(rla_2015), !is.na(rla_2023)) |>
+  mutate(rla_change = rla_2023 - rla_2015)
+
+state_change
+```
+
+Look at where `collect()` sits. Everything above it, the choice of two years and a few columns, happens in the database. Everything below it happens in R. Only the rows that survived the filter ever cross over.
+
+The step after it is the reverse of what you did in "Analysis 1." There, `pivot_longer()` turned many columns into many rows. Here, each district has two rows, one for 2015 and one for 2023, and to subtract one from the other they need to be side by side. `pivot_wider()` puts them in two columns, `rla_2015` and `rla_2023`. The last `filter()` keeps the districts that have both.
+
+Compare the two tables. In 2015, the district scores ran from −1.69 to +1.76, with a standard deviation of 0.36. The state scores ran only from −0.27 to +0.36, with a standard deviation of 0.14. When you average hundreds of districts, the very high and the very low cancel out. This is why a chart of states looks calm even when the districts inside them do not. It is also a reason to be careful with sentences like "Massachusetts reads well." The gaps *within* a state are larger than the gaps between states.
+
+### Splitting the chunk
+
+It is time to clean up. In the earlier analyses, there was one data chunk, with a cache. Here you need two, and the reason is instructive.
+
+`score_change` and `state_change` are ordinary tibbles. Once computed, they can be saved to disk and loaded again. A database connection cannot. It is a live handle to a running database, what R calls an *external pointer*. You can write down a telephone number, but you cannot write down a telephone call. If you cached the chunk with `dbConnect()`, the next render would load back a dead line, and the first question you asked would fail with a confusing error.
+
+So put the connection in its own chunk, without a cache:
+
+````{.markdown filename="work.qmd (connection chunk)"}
+```{{r}}
+#| message: false
+con_seda <- dbConnect(duckdb::duckdb(),
+                      dbdir = "data/seda_2025.duckdb",
+                      read_only = TRUE)
+dbplyr_dist <- tbl(con_seda, "district_scores")
+```
+````
+
+And put the two computations in a second chunk, with one:
+
+````{.markdown filename="work.qmd (data chunk)"}
+```{{r}}
+#| cache: true
+#| cache.extra: !expr file.mtime("data/seda_2025.duckdb")
+score_change <- dbplyr_dist |>
+  filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
+  select(district_id, district_name, state, year, rla_score) |>
+  collect() |>
+  pivot_wider(names_from = year, values_from = rla_score, names_prefix = "rla_") |>
+  filter(!is.na(rla_2015), !is.na(rla_2023)) |>
+  mutate(rla_change = rla_2023 - rla_2015)
+
+state_change <- tbl(con_seda, "state_scores") |>
+  filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
+  select(stateabb, state_name, year, rla_score) |>
+  collect() |>
+  pivot_wider(names_from = year, values_from = rla_score, names_prefix = "rla_") |>
+  filter(!is.na(rla_2015), !is.na(rla_2023)) |>
+  mutate(rla_change = rla_2023 - rla_2015)
+```
+````
+
+Delete everything exploratory: the counts, the averages, and the SQL.
+
+The second line in the data chunk is new. A cached chunk runs again when its *code* changes. It has no idea whether a *file* has changed. If you put a newer `seda_2025.duckdb` into `data/`, your page would go on showing the old numbers, and nothing would warn you. `cache.extra` adds something else to watch. `file.mtime()` gives the time when a file was last modified, and `!expr` tells Quarto to run that as R code rather than to read it as text. Now a new database file makes the cache expire.
+
+Render:
+
+```{.output}
+analysis-5 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-5 $
+```
+
+And add `work_cache` to `.gitignore`:
+
+```{.default filename=".gitignore"}
+work_files
+data/*.duckdb
+work_cache
+```
+
+The two tibbles in the cache are small: 9,644 rows for districts, and 51 for states. That is the central discipline of working with a database. *Push the work to the database, and `collect()` only what you need.* With 191,547 rows you could have been careless and got away with it. With two billion, you could not.
+
+### How many districts lost ground?
+
+```default
+In a new chunk, make a histogram of rla_change from score_change, with different colors for positive and negative changes and a dashed vertical line at 0. Put the number of districts in the subtitle, along with the share that scored lower. Add a title and a caption.
+```
+
+```{r}
+#| label: analysis-5-histogram
+ggplot(score_change, aes(x = rla_change)) +
+  geom_histogram(bins = 60, aes(fill = rla_change < 0), show.legend = FALSE) +
+  scale_fill_manual(values = c("TRUE" = "tomato", "FALSE" = "steelblue")) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
+  labs(
+    title = "Change in District Reading Scores, 2015 to 2023",
+    subtitle = paste0("n = ", nrow(score_change), " districts; about 79% scored lower in 2023 than in 2015"),
+    x = "Score change (national standard deviations)",
+    y = "Number of districts",
+    caption = "Source: Reardon et al. (2026). Stanford Education Data Archive (SEDA 2025.1)."
+  ) +
+  theme_minimal()
+```
+
+`rla_change < 0` is a question with a yes-or-no answer for each district, and using it as the fill gives two colors. `paste0()` glues pieces of text together, so the number of districts in the subtitle comes from the data itself and cannot be wrong. The 79% was typed in by hand. It can be wrong, and it would be if the data changed, so check it:
+
+```{r}
+#| label: analysis-5-share-lower
+score_change |>
+  summarize(share_lower = mean(rla_change < 0))
+```
+
+79% of the 9,644 districts are to the left of the dashed line. This is not a story about a few failing schools. The whole hump has moved to the left.
+
+The *New York Times* made the same chart, with a longer window, 2015 to 2025, and with math as well:
+
+![The *New York Times* version, for districts, in reading and math](analysis-5/images/us-ed-district-score-change-nyt.png){width=90%}
+
+They found that 83% lost ground in reading. The figures are close, and there are good reasons why they are not the same. The years differ. So do the rows. Their caption limits the chart to "traditional public school districts," while SEDA's file has everything, as ordinary rows. Look at the lowest scores for 2023:
+
+```{r}
+#| label: analysis-5-lowest
+dbplyr_dist |>
+  filter(year == 2023, !is.na(rla_score)) |>
+  select(district_name, state, rla_score) |>
+  arrange(rla_score) |>
+  head(4) |>
+  collect()
+```
+
+The first is Missouri's schools for the severely disabled, and the second is a special-education district in St. Louis County. A low average there says nothing about how well those schools do their work. These two do not appear in our histogram, since the file has no 2015 score for either of them. Others like them, and many charter schools, do. Which rows belong in the analysis is a decision. The *Times* made it one way and told its readers. You should tell yours.
+
+Now look back at their chart. There is a tall bar at the far left. The newspaper put every district that lost more than about two and a half grades into that one bar, so that a few extreme cases would not stretch the whole chart. That is a common solution, and a reader who does not know about it will wonder what happened to all those places.
+
+### The arrow chart
+
+Finally, the chart from the beginning of the section:
+
+![The original again](analysis-5/images/us-ed-state-reading-change-nyt.png){width=90%}
+
+```default
+Make a chart from state_change with one row per state, sorted by the 2023 reading score. For each state, draw an arrow from its 2015 score to its 2023 score, colored by whether it went up or down, with a gray dot at the 2015 score. Add a title, a subtitle with the main finding, and a caption. No y-axis label. Make the figure tall enough that the state names do not overlap.
+```
+
+```{r}
+#| label: analysis-5-arrows
+#| fig-height: 10
+state_change |>
+  arrange(rla_2023) |>
+  mutate(state_name = fct_inorder(state_name)) |>
+  ggplot(aes(y = state_name)) +
+  geom_segment(
+    aes(x = rla_2015, xend = rla_2023, yend = state_name,
+        color = rla_change > 0),
+    arrow = arrow(length = unit(0.15, "cm"), type = "closed"),
+    linewidth = 0.7,
+    show.legend = FALSE
+  ) +
+  geom_point(aes(x = rla_2015), color = "gray60", size = 1) +
+  scale_color_manual(values = c("TRUE" = "steelblue", "FALSE" = "tomato")) +
+  labs(
+    title = "State Reading Score Changes, 2015 to 2023",
+    subtitle = "49 of 51 arrows point left (decline); only Mississippi and Hawaii gained",
+    x = "Reading score (national standard deviations)",
+    y = NULL,
+    caption = "Source: Reardon et al. (2026). Stanford Education Data Archive (SEDA 2025.1)."
+  ) +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 9))
+```
+
+`geom_segment()` draws a line from one point to another, and `arrow()` puts a head on it. `fct_inorder()` does something you have met before. Without it, the states would be in alphabetical order. It makes `state_name` a factor whose levels are in the order of the rows, which `arrange()` has just sorted. `fig-height: 10` makes the picture tall enough for 51 names.
+
+There are 51 rows, because SEDA reports the District of Columbia along with the 50 states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones. Everyone else lost ground. Massachusetts is still at the top in 2023, and it reads less well than it did. Vermont fell furthest of all, from third place to the middle.
+
+In the newspaper's version, which ends in 2025, Louisiana and the District of Columbia also point right. In ours, both have very short arrows to the left. With two more years, they crossed over.
+
+Mississippi has drawn a lot of attention. In 2013, its Literacy-Based Promotion Act required reading to be taught with phonics, put literacy coaches in low-performing schools, and held back third graders who failed a reading test. Is that why its scores rose?
+
+Perhaps. But be careful. A decline this broad has exactly two exceptions in our chart. One has a famous reading law behind it, and the other does not. That is not enough evidence to credit laws for the pattern. The chart raises the question. It cannot answer it.
+
+### Committing the work
+
+Commit and push `work.qmd` with the message `Add SEDA district reading analysis`. Use your AI agent, the Source Control view, or the bash Terminal, whichever you like.
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+abc1234 (HEAD -> main, origin/main) Add SEDA district reading analysis
+def5678 Add .gitignore
+```
+
+---
+
+## Summary
+
+This chapter used **DBI**, **duckdb**, and **dbplyr** to query the Stanford Education Data Archive, and produced a state-level arrow chart of changes in reading scores, a reconstruction of one featured in the *New York Times*.
+
+### Finishing and publishing
+
+Render one last time. The page should show your arrow chart and nothing else, so delete the histogram chunk if you still have it. Your document now has four chunks: one that loads packages, one that connects, one that computes, and one that draws. Only the third is cached. Commit and push. Your source is at an address like this:
+
+```{.output}
+https://github.com/your-username/analysis-5/blob/main/work.qmd
+```
+
+Then publish:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+```{.output}
+? Publish site to https://your-username.github.io/analysis-5/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+...
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-5.git
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-5/
+```
+
+Neither the cache nor the database file went to GitHub. A reader of your page gets the chart without needing 27 MB of DuckDB. And the chart itself was made without ever loading a full SEDA table into R. The database did the filtering, and `collect()` brought back 9,644 district rows and 51 state rows.
+
+SEDA is maintained by Stanford's Educational Opportunity Project, which issues a new version regularly. This is why the cache watches the file's modification time as well as the code. Put next year's file into `data/`, render, and the numbers update themselves.
+
+### What to take away
+
+- A database table is like a data frame that stays on disk. You ask it questions rather than load it.
+- Nothing happens until `collect()`. Filter first, and collect what is left.
+- A connection cannot be cached. The results that came through it can.
+- Keep large files out of Git from the start.
+- Find out what the units are from the people who made the data.
+- Count the rows in each group before you compare averages.
+
+This is the last of the five analyses. The rest of the book is about the machinery underneath them, beginning with "GitHub 2," which looks at what `connect-repo`, the Source Control buttons, and `quarto publish` have been doing for you all along.

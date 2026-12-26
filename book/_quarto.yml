@@ -16,15 +16,23 @@ book:
     - getting-started.qmd
     - orientation.qmd
     - workflow.qmd
+    - files.qmd
     - code.qmd
     - quarto.qmd
+    - publishing.qmd
     - antigravity.qmd
+    - analysis-1.qmd
+    - analysis-2.qmd
+    - analysis-3.qmd
     - terminal-1.qmd
+    - analysis-4.qmd
     - terminal-2.qmd
     - terminal-3.qmd
     - github-1.qmd
+    - analysis-5.qmd
     - github-2.qmd
     - dotfiles.qmd
+    - github-3.qmd
     - websites-1.qmd
     - websites-2.qmd
     - devcontainers.qmd
