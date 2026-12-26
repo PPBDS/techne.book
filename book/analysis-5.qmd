@@ -183,7 +183,7 @@ It looks like a tibble, but look at the lines at the top. The number of rows is 
 
 `rla_score` is the reading score. (RLA stands for "reading and language arts," and `mth_score` is math.) What are its units? This takes some care, and it is worth the trouble. A score of 0 is about the national average. For the size of one unit, look at SEDA's own documentation. SEDA publishes its data on several scales, and the one in this file is called the YS scale, on which 1 is one *standard deviation* of students' scores across the country in 2019. That is a very large difference, worth about three grade levels. SEDA has a separate scale, GYS, on which 1 is one grade level.
 
-The tutorial and the notes that come with the file call these numbers "grade-equivalents," which would be the GYS scale. You can see for yourself that they are not. In the *New York Times* chart, Massachusetts in 2015 is a little more than one grade level above average. In our file, its score for 2015 is 0.36. Both are right, on different scales. So in this chapter, read a change of −0.2 as something like half a grade level or a bit more, not as a fifth of one. The comparisons between places and years are the same on either scale.
+You can see the difference for yourself. In the *New York Times* chart, Massachusetts in 2015 is a little more than one grade level above average. In our file, its score for 2015 is 0.36. Both are right, on different scales. So in this chapter, read a change of −0.2 as something like half a grade level or a bit more, not as a fifth of one. The comparisons between places and years are the same on either scale.
 
 ### Counting rows by year
 
@@ -402,7 +402,7 @@ dbplyr_dist |>
   collect()
 ```
 
-The first is Missouri's schools for the severely disabled, and the second is a special-education district in St. Louis County. A low average there says nothing about how well those schools do their work. These two do not appear in our histogram, since the file has no 2015 score for either of them. Others like them, and many charter schools, do. Which rows belong in the analysis is a decision. The *Times* made it one way and told its readers. You should tell yours.
+The first is Missouri's schools for the severely disabled, and the second is a special-education district in St. Louis County. A low average there says nothing about how well those schools do their work. These two do not appear in our histogram, since the file has no 2015 score for either of them. A few others like them do. But the far left tail is mostly charter schools and very small districts, whose averages can move a long way in either direction. The largest drop, −1.91, belongs to `Friendship Academy of the Arts`, a charter school in Minnesota. Which rows belong in the analysis is a decision. The *Times* made it one way and told its readers. You should tell yours.
 
 Now look back at their chart. There is a tall bar at the far left. The newspaper put every district that lost more than about two and a half grades into that one bar, so that a few extreme cases would not stretch the whole chart. That is a common solution, and a reader who does not know about it will wonder what happened to all those places.
 
