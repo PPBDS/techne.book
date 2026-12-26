@@ -2,9 +2,9 @@
 
 ## Introduction
 
-In the Quarto chapter, you learned how to turn a single `.qmd` file into a self-contained HTML report and publish that one page to the internet. A single page works well for a short memo or homework write-up, but real-world data science projects quickly outgrow a single scrolling document. Research companions, personal portfolios, course sites, and multi-part data investigations need a navigation bar, an "About" page explaining the author and data sources, search across pages, and shared visual styling.
+You have published single documents many times. In "Publishing," you turned one `.qmd` file into a web page, and since then you have done the same with every `work.qmd`. A single page works well for a short memo or a homework write-up, but real projects quickly outgrow it. A website is a *project*: several pages which share a title, a navigation bar, and a settings file. Research companions, personal portfolios, course sites, and multi-part data investigations need a navigation bar, an "About" page explaining the author and data sources, search across pages, and shared visual styling.
 
-This chapter introduces the process of creating, organizing, previewing, and publishing multi-page [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command-line interface) and four core commands: `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`. Some material is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This chapter introduces the process of creating, organizing, previewing, and publishing multi-page [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command-line interface) and four core commands: `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`. If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
 
 Under the hood, a **static website** is simpler than most beginners expect. There is no database server dynamically assembling pages when a visitor arrives. Instead, a static website is just an ordinary folder of pre-built `.html`, `.css`, `.js`, and image files sitting on a web server. Quarto's job is to take your human-friendly source files — a small YAML configuration file named `_quarto.yml` alongside one `.qmd` file per page — execute any R code inside them via [**knitr**](https://yihui.org/knitr/), wrap every page in a shared navigation bar and theme via Pandoc, and output a ready-to-host folder of HTML files.
 
@@ -27,7 +27,7 @@ and then click `File -> Open Folder...` in VS Code and open `/workspaces/website
 Once VS Code opens `/workspaces/websites-1`, your repository already has a permanent home on GitHub at a URL matching your username:
 
 ```{.output}
-https://github.com/ppbds-student/websites-1
+https://github.com/your-username/websites-1
 ```
 
 And your **bash Terminal** prompt should confirm that you are standing inside `websites-1`:
@@ -70,11 +70,12 @@ Why did we include the `--no-open` flag at the end of the command? By default, w
 
 ::: {.callout-tip}
 ## Creating a Quarto website from the VS Code menu
-Prefer to see how the graphical interface performs the same step? You can also create a Quarto website using VS Code's Application Menu. Start by clicking the hamburger icon (`☰`, the three horizontal bars) at the top of the Activity Bar, choose `View -> Command Palette...` (or `Quarto: Create Project`), select **Website Project**, choose the directory, and supply the title:
+VS Code can also create a Quarto website from its menus, though you do not need that here. The route starts with the hamburger icon (`☰`, the three horizontal bars) in the Activity Bar:
 
-![](websites-1/images/make-quarto-website.gif){width=90%}
+![The start of the menu route: the hamburger icon, then File, then New File...](websites-1/images/quarto-project-menu.png){width=90%}
 
-Under the hood, that menu sequence invokes `quarto create project website` for you. Running the CLI command directly in the **bash Terminal** is faster, easier to reproduce, and avoids accidentally nesting a new folder inside `/workspaces/websites-1`.
+From there, the route is **File**, **New File...**, **Quarto Project**, and then **Website Project**. The menu then asks for a folder name, and puts the site in a *new* folder. The command above puts it in the current one, which is what we want, because the current folder is already connected to GitHub.
+
 :::
 
 ### Visible files vs. hidden dot entries
@@ -144,7 +145,9 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - brand
     css: styles.css
     toc: true
 ```
@@ -205,20 +208,22 @@ Lines 4–10 supply site-wide metadata and define the website's navigation struc
 In R, extra spaces rarely change what code means (`4+5` and `4 + 5` are identical). In YAML, **indentation *is* the grammar**: two spaces of indentation tell Quarto that `navbar:` belongs inside `website:`, four spaces tell it `left:` belongs inside `navbar:`, and six spaces place `- href: index.qmd` inside `left:`. Always indent YAML with **spaces** (two spaces per level is standard), never the `Tab` character, and double-check vertical alignment whenever you add new pages to `_quarto.yml`.
 :::
 
-#### Block 3: The `format` section (lines 12–16)
+#### Block 3: The `format` section (lines 12–18)
 
 ```yaml
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - brand
     css: styles.css
     toc: true
 ```
 
-Lines 12–16 define the default HTML formatting inherited by **every page** on the website:
+Lines 12–18 define the default HTML formatting inherited by **every page** on the website:
 
 - Because `format: html:` is declared once here in `_quarto.yml`, individual `.qmd` files in your website do not need `format: html` in their own YAML headers — every page automatically renders to HTML with a consistent appearance.
-- `theme: cosmo` applies **Cosmo**, one of Quarto's 25 built-in [Bootswatch themes](https://quarto.org/docs/output-formats/html-themes.html) (others include `flatly`, `litera`, `minty`, `sandstone`, and `zephyr`), setting clean typography, colors, and responsive mobile layouts out of the box.
+- `theme:` is a list of two. `cosmo` applies **Cosmo**, one of Quarto's 25 built-in [Bootswatch themes](https://quarto.org/docs/output-formats/html-themes.html) (others include `flatly`, `litera`, `minty`, `sandstone`, and `zephyr`), setting clean typography, colors, and responsive mobile layouts out of the box. `brand` stands for your own colors and logo, which you can describe in a file named `_brand.yml`. There is no such file here, so for now it does nothing.
 - `css: styles.css` instructs Quarto to load custom CSS rules from `styles.css` (located in the same directory) on top of the Cosmo theme whenever you want fine-grained visual tweaks. (Right now `styles.css` contains only a placeholder comment, `/* css styles */`.)
 - `toc: true` places an automatic **"On this page"** Table of Contents along the right margin of any page that contains section headings (`##`, `###`).
 
@@ -240,7 +245,7 @@ This is a Quarto website.
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
 ```
 
-Why is this file named `index.qmd` rather than `home.qmd`? By a universal convention across every web server on the internet, whenever a browser visits a folder address ending in a slash — such as `https://ppbds-student.github.io/websites-1/` — without naming a specific `.html` file, the server automatically looks for a file named **`index.html`** and displays it. Because Quarto renders `index.qmd` into `index.html`, **`index.qmd` is always the home page of a Quarto website.**
+Why is this file named `index.qmd` rather than `home.qmd`? By a universal convention across every web server on the internet, whenever a browser visits a folder address ending in a slash — such as `https://your-username.github.io/websites-1/` — without naming a specific `.html` file, the server automatically looks for a file named **`index.html`** and displays it. Because Quarto renders `index.qmd` into `index.html`, **`index.qmd` is always the home page of a Quarto website.**
 
 Pay close attention to a subtle point that trips up many people the first time they edit a site: **the `title` (`"A New Website"`) in `_quarto.yml` is completely independent of the `title` (`"A New Website"`) in `index.qmd`!**
 
@@ -279,7 +284,7 @@ Both lines were written automatically by `quarto create project` to keep Quarto'
 1. **`/.quarto/`** — Notice the leading forward slash (`/`). In `.gitignore` syntax, a leading `/` anchors the pattern to the **top-level root** of the repository (`/workspaces/websites-1/.quarto/`), ensuring that only that root `.quarto` directory is ignored rather than any folder named `.quarto` that might ever sit deeper inside a subfolder. Even more interesting, if you ran `ls -a` a moment ago, `.quarto` **does not exist yet**! `quarto create` added `/.quarto/` preemptively so that the instant Quarto creates `.quarto/` during your first render or preview, Git ignores it automatically.
 2. **`**/*.quarto_ipynb`** — In `.gitignore` glob patterns, `**` matches zero or more directories at any depth. Quarto occasionally creates temporary `.quarto_ipynb` Jupyter notebook files internally while executing code cells; those transient intermediates never belong on GitHub.
 
-Sometimes tools write `.gitignore` entries on our behalf, as `quarto create` just did; other times we add lines ourselves by hand, as we will do shortly for `_site`.
+You have often added lines to `.gitignore` by hand, and you will soon do so for `_site`. Other times a program writes the lines for you, as `quarto create` did here.
 
 ### Recording the initial commit
 
@@ -299,15 +304,15 @@ git log -n 1
 
 ```{.output}
 websites-1 $ git log -n 1
-commit 658eedd63f2c3e2734484a2397935e854f5008f7 (HEAD -> main, origin/main, origin/HEAD)
-Author: ppbds-student <ppbds-student@users.noreply.github.com>
+commit 658eedd63f2c3e2734484a2397935e854f5008f7 (HEAD -> main, origin/main)
+Author: your-username <your-username@users.noreply.github.com>
 Date:   Sat Mar 15 22:41:22 2025 -0400
 
     initial version
 websites-1 $
 ```
 
-Notice `(HEAD -> main, origin/main, origin/HEAD)` beside your commit hash: your local `main` branch and GitHub's `origin/main` branch are completely synchronized. For a deeper dive into how Git, GitHub, and R projects fit together, [*Happy Git and GitHub for the useR*](https://happygitwithr.com/existing-github-last.html) is a classic reference.
+Notice `(HEAD -> main, origin/main)` beside your commit hash: your local `main` branch and GitHub's `origin/main` branch are completely synchronized. For a deeper dive into how Git, GitHub, and R projects fit together, [*Happy Git and GitHub for the useR*](https://happygitwithr.com/existing-github-last.html) is a classic reference.
 
 ---
 
@@ -355,7 +360,7 @@ ls _site
 
 ```{.output}
 websites-1 $ ls _site
-about.html      index.html      search.json     site_libs       styles.css
+about.html  index.html  search.json  site_libs  styles.css
 websites-1 $
 ```
 
@@ -392,11 +397,13 @@ cat .gitignore
 _site
 ```
 
+`cat` does not show the newline at the end as a separate line, but it is why your prompt appears below `_site` and not right after it. The next name you add will start on its own line.
+
 Notice in Source Control that all of those noisy files inside `_site/` immediately vanish from your untracked changes list, leaving only `.gitignore` itself marked as modified (`M`).
 
 ### Live local server and port forwarding with quarto preview
 
-`quarto render` builds HTML files on disk, but opening raw `.html` files directly from the filesystem does not accurately mimic a real web server (features like site search and relative root paths expect HTTP). That is what **`quarto preview`** is for.
+`quarto render` builds HTML files on disk, but opening raw `.html` files directly from the filesystem does not accurately mimic a real web server (features like site search and relative root paths expect HTTP). That is what **`quarto preview`** is for. It is the command that `Cmd/Ctrl + Shift + K` runs for a single document. Without a file name, it shows you the entire website, with working links between the pages.
 
 In the **bash Terminal**, run `quarto preview`:
 
@@ -448,7 +455,7 @@ Every click in your browser is an HTTP **`GET` request** sent back to the runnin
 Click **Home** in the navbar to return to the front page. On screen, the browser displays:
 
 ```{.output}
-A New Website
+A New Website    Home    About
 
 A New Website
 This is a Quarto website.
@@ -456,20 +463,22 @@ This is a Quarto website.
 To learn more about Quarto websites visit https://quarto.org/docs/websites.
 ```
 
+Start from the top. A bar across the page shows the title of the site, with links to Home and About. Below it is the title of the page, and then two short sentences, one with a link to the Quarto documentation. The bar belongs to the whole site, and everything below it belongs to this one page.
+
 Now you can visually see the two independent titles we spotted earlier in the source files: the upper-left navigation bar displays **`A New Website`** from `_quarto.yml`, while the main page body below the navbar displays **`A New Website`** from `index.qmd`.
 
 ### Instant re-rendering on save and stopping the server
 
 The biggest day-to-day advantage of leaving `quarto preview` running while you work is **live reload**: every time you edit and save a `.qmd`, `.yml`, or `.css` file, Quarto detects the save, re-renders *only* what changed, and refreshes your open browser tab automatically without you touching the terminal.
 
-Let's see live reload in action. Leave `quarto preview` running in the **bash Terminal**, open `about.qmd` in the VS Code Editor, replace the line `About this site` with your own name (for example, `David Kane`), and save the file (`Cmd/Ctrl + S`):
+Let's see live reload in action. Leave `quarto preview` running in the **bash Terminal**, open `about.qmd` in the VS Code Editor, replace the line `About this site` with your own name , and save the file (`Cmd/Ctrl + S`):
 
 ```{.markdown filename="about.qmd"}
 ---
 title: "About"
 ---
 
-David Kane
+Your Name
 ```
 
 Switch your eyes to the **bash Terminal** right after saving. Quarto prints the exact Pandoc translation metadata it just ran:
@@ -503,10 +512,10 @@ GET: /about.html
 That terminal log is an X-ray view of Quarto's architecture! Notice how Quarto merged project-level settings from `_quarto.yml` (`title-prefix: A New Website`, `css: - styles.css`, `toc: true`, `theme: cosmo`) with page-level metadata from `about.qmd` (`output-file: about.html`, `title: About`), compiled the updated `about.html`, and triggered your browser to fetch `GET: /about.html`. Look at the About page in your browser and your name is already on screen:
 
 ```{.output}
-A New Website
+A New Website    Home    About
 
 About
-David Kane
+Your Name
 ```
 
 Once you finish inspecting the preview, click inside the **bash Terminal** and press **`Ctrl + c`** (even on a Mac, use `Control + c`, not `Command + c`) to stop `quarto preview`. Remember that `Ctrl + c` sends an interrupt signal canceling any foreground command in a terminal and returning you to the `websites-1 $` prompt.
@@ -531,7 +540,7 @@ Before publishing, take a quick look at your repository's GitHub Pages configura
 3. Click **Pages** in the left-hand sidebar menu, bringing you to:
 
 ```{.output}
-https://github.com/ppbds-student/websites-1/settings/pages
+https://github.com/your-username/websites-1/settings/pages
 ```
 
 Before your first publish, the GitHub Pages settings screen looks like this — set to **Deploy from a branch**, with **Branch: None** selected because nothing has been published yet:
@@ -542,7 +551,18 @@ Before your first publish, the GitHub Pages settings screen looks like this — 
 
 ### First deployment with quarto publish gh-pages
 
-Publishing an entire multi-page Quarto website works with the exact same command you used to publish a single Quarto document. In the **bash Terminal**, run:
+Always commit and push before you publish, so that what is on the web matches what is in the history. Commit your changes with the message `Edit About page`, push, and check:
+
+```{.output}
+websites-1 $ git log --oneline -2
+f2479c6 (HEAD -> main, origin/main) Edit About page
+658eedd initial version
+websites-1 $
+```
+
+This commit holds only two files, `.gitignore` and `about.qmd`. The many files in `_site` are not in it, because you told Git to ignore them.
+
+You have published single documents with commands like `quarto publish gh-pages work.qmd`. For a website, leave off the file name, and Quarto publishes the whole project. In the **bash Terminal**, run:
 
 ```{.bash filename="bash Terminal"}
 quarto publish gh-pages
@@ -556,15 +576,14 @@ The first lines of output show Quarto initializing a brand-new Git branch named 
 
 ```{.output}
 websites-1 $ quarto publish gh-pages
-? Publish site to https://ppbds-student.github.io/websites-1/ using gh-pages? (Y/n) › Yes
-Saved working directory and index state WIP on main: 658eedd initial version
+? Publish site to https://your-username.github.io/websites-1/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 [gh-pages (root-commit) c05d288] Initializing gh-pages branch
 remote:
 remote: Create a pull request for 'gh-pages' on GitHub by visiting:
-remote:      https://github.com/ppbds-student/websites-1/pull/new/gh-pages
+remote:      https://github.com/your-username/websites-1/pull/new/gh-pages
 remote:
-To https://github.com/ppbds-student/websites-1.git
+To https://github.com/your-username/websites-1.git
  * [new branch]      HEAD -> gh-pages
  ...
 ```
@@ -576,10 +595,14 @@ To https://github.com/ppbds-student/websites-1.git
 Next in the output, look for the **`Rendering for publish:`** block:
 
 ```{.output}
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+...
 Rendering for publish:
 
 [1/2] index.qmd
 [2/2] about.qmd
+...
 ```
 
 Just like `quarto render` and `quarto preview`, **`quarto publish` renders every `.qmd` file in the entire project from scratch.** With two tiny text pages, rendering takes less than two seconds. Imagine, however, a ten-page data science website where three pages download large datasets or fit statistical models that take twenty minutes to run: re-running every computation from scratch each time you fix a typo in `about.qmd` and publish would be painful! When your projects grow larger (starting right in the next chapter, "Websites 2"), you will solve this by running slow R analyses in standalone `.R` scripts that save lightweight `.rds` and `.png` outputs, keeping your `.qmd` pages instantaneous to render on publish.
@@ -589,11 +612,17 @@ Just like `quarto render` and `quarto preview`, **`quarto publish` renders every
 Finally, Quarto commits the freshly rendered HTML to `gh-pages`, pushes that branch to GitHub, triggers GitHub's deployment workflow, and prints your live URL (this final deployment step typically takes one to two minutes):
 
 ```{.output}
-To https://github.com/ppbds-student/websites-1.git
+[gh-pages 0396c20] Built site for gh-pages
+ 22 files changed, 6244 insertions(+)
+ create mode 100644 .nojekyll
+ create mode 100644 about.html
+ create mode 100644 index.html
+...
+To https://github.com/your-username/websites-1.git
    c05d288..0396c20  HEAD -> gh-pages
 
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://ppbds-student.github.io/websites-1/
+[✓] Published to https://your-username.github.io/websites-1/
 
 websites-1 $
 ```
@@ -603,7 +632,7 @@ websites-1 $
 Open your published site in a browser tab (or let Quarto open it automatically). Its public address follows GitHub Pages' universal naming formula:
 
 ```{.output}
-https://ppbds-student.github.io/websites-1/
+https://your-username.github.io/websites-1/
 ```
 
 Every GitHub Pages project site always lives at **`https://<username>.github.io/<repository-name>/`**. Because the repository name becomes part of the permanent URL you put on a résumé or email to colleagues, always choose clean, descriptive, lowercase hyphenated names for your GitHub repositories (`election-forecast`, `housing-analysis`) rather than throwaway names like `project1-final-v2`.
@@ -660,7 +689,7 @@ Now the entire mystery of `quarto publish gh-pages` snaps into focus. Behind tha
 Let's verify step 4 on GitHub right now. Return to your repository on GitHub and click **Settings -> Pages** (`https://github.com/<your-username>/websites-1/settings/pages`). Where **Branch** previously said `None`, the deployment source now points to `gh-pages` (`/ (root)`), and a confirmation banner sits across the top of the page:
 
 ```{.output}
-Your site is live at https://ppbds-student.github.io/websites-1/
+Your site is live at https://your-username.github.io/websites-1/
 ```
 
 Remember this settings screen! Whenever a website deployment goes sideways — whether triggered by you or by an AI agent — **Settings -> Pages** is the first diagnostic stop to check which branch and directory GitHub Pages is actually serving.
@@ -679,7 +708,13 @@ websites-1 $
 
 Quarto uses `.quarto` (`idx`, `preview`, `xref`) to store internal document indexes, preview server state, and cross-reference tables so incremental previews stay fast. Treat `.quarto` just like `.git`: never open or edit anything inside it.
 
-### Updating a live website: source, _site, and gh-pages
+---
+
+## Changing the site
+
+A website is never finished. You will go around the same loop again and again: edit, preview, commit and push, publish.
+
+### Three copies of one title
 
 Once a website is published, beginners frequently edit a file in VS Code, reload their public `github.io` URL, and wonder why nothing changed on the web. Walking through one deliberate edit makes the lifecycle crystal clear.
 
@@ -707,10 +742,8 @@ quarto preview
 When the preview opens in your browser, `_site/` has been regenerated, so the top-left navbar inside your Codespace preview now reads **`A New Website, second edition`** while the page heading from `index.qmd` stays **`A New Website`**:
 
 ```{.output}
-A New Website, second edition
+A New Website, second edition    Home    About
 
-Home
-About
 A New Website
 This is a Quarto website.
 
@@ -719,39 +752,68 @@ To learn more about Quarto websites visit https://quarto.org/docs/websites.
 
 Check your public `https://<username>.github.io/websites-1/` tab right now, however, and it *still* says **`A New Website`** — because updating `_site/` inside your Codespace does not touch the `gh-pages` branch on GitHub!
 
-To push the update to Location 3 (the live public web), return to the **bash Terminal**, stop `quarto preview` with **`Ctrl + c`**, and run `quarto publish`:
+### Committing, and publishing again
+
+Before publishing, return to the **bash Terminal**, stop `quarto preview` with **`Ctrl + c`**, and save your source files to GitHub:
+
+```{.bash filename="bash Terminal"}
+git add -A
+git commit -m "Change site title"
+git push
+git log -n 2
+```
+
+```{.output}
+websites-1 $ git log -n 2
+commit a39f71a590e9d35e8f0644c0d0205f02cb8915e0 (HEAD -> main, origin/main)
+Author: your-username <your-username@users.noreply.github.com>
+Date:   Sat Mar 15 23:36:10 2025 -0400
+
+    Change site title
+
+commit f2479c63dcec46f83b2f953e1b5f749fa58446b4
+Author: your-username <your-username@users.noreply.github.com>
+Date:   Sat Mar 15 23:12:47 2025 -0400
+
+    Edit About page
+websites-1 $
+```
+
+The `-n 2` option causes Git to show only the last two commits. Even if your Codespace were deleted right now, you could recreate everything from the files on GitHub.
+
+Then update Location 3, the live public site:
 
 ```{.bash filename="bash Terminal"}
 quarto publish
 ```
 
-Notice that you do not even need to type `gh-pages` the second time! During your first publish, Quarto saved your target URL in `_publish.yml`, so `quarto publish` remembers your GitHub Pages destination and simply asks you to press `Enter` to confirm:
+You need `gh-pages` only the first time you publish a site. After that, Quarto finds the site you already published, offers its address, and waits for you to press `Enter`:
 
 ```{.output}
 websites-1 $ quarto publish
-? Publish update to: › https://ppbds-student.github.io/websites-1/ (GitHub Pages)
-From https://github.com/ppbds-student/websites-1
+? Publish update to: › https://your-username.github.io/websites-1/ (GitHub Pages)
+From https://github.com/your-username/websites-1
  * branch            gh-pages   -> FETCH_HEAD
 Rendering for publish:
 
 [1/2] index.qmd
 [2/2] about.qmd
 
-Preparing worktree (resetting branch 'gh-pages'; was at 2576ffd)
+Preparing worktree (resetting branch 'gh-pages'; was at 0396c20)
 branch 'gh-pages' set up to track 'origin/gh-pages'.
-HEAD is now at 2576ffd Built site for gh-pages
+HEAD is now at 0396c20 Built site for gh-pages
 [gh-pages f262006] Built site for gh-pages
  3 files changed, 5 insertions(+), 5 deletions(-)
-origin  https://github.com/ppbds-student/websites-1 (fetch)
-origin  https://github.com/ppbds-student/websites-1 (push)
-To https://github.com/ppbds-student/websites-1
-   2576ffd..f262006  HEAD -> gh-pages
+origin  https://github.com/your-username/websites-1 (fetch)
+origin  https://github.com/your-username/websites-1 (push)
+To https://github.com/your-username/websites-1
+   0396c20..f262006  HEAD -> gh-pages
 
 NOTE: GitHub Pages sites use caching so you might need to click the refresh
 button within your web browser to see changes after deployment.
 
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://ppbds-student.github.io/websites-1/
+[✓] Published to https://your-username.github.io/websites-1/
 
 websites-1 $
 ```
@@ -760,37 +822,7 @@ This second publish log is shorter and even easier to read because `gh-pages` al
 
 Pay attention to Quarto's **`NOTE:`** near the bottom of that output: both GitHub Pages' content delivery network and your own web browser **cache** static pages so repeat visits load quickly. Once deployment completes, click the **Refresh** button in your browser (or force a hard refresh with `Cmd + Shift + R` on Mac / `Ctrl + Shift + R` on Windows and Linux) to see **`A New Website, second edition`** live on your public URL!
 
-One final step remains! Remember our table above: `quarto publish` updated the `gh-pages` branch on GitHub, **not** your source files (`.gitignore`, `about.qmd`, `_quarto.yml`, and `_publish.yml`) on `main`. Always finish a session by committing and pushing your source changes on `main`:
-
-```{.bash filename="bash Terminal"}
-git add -A
-git commit -m "update site title and about page"
-git push
-```
-
-Verify that both commits are recorded by running `git log -n 2` in the **bash Terminal** (where `-n 2` prints only the last two commits):
-
-```{.bash filename="bash Terminal"}
-git log -n 2
-```
-
-```{.output}
-websites-1 $ git log -n 2
-commit a4c91e72b8d10e4a92381c74d5f83e190b77c312 (HEAD -> main, origin/main, origin/HEAD)
-Author: ppbds-student <ppbds-student@users.noreply.github.com>
-Date:   Sat Mar 15 23:05:44 2025 -0400
-
-    update site title and about page
-
-commit 658eedd63f2c3e2734484a2397935e854f5008f7
-Author: ppbds-student <ppbds-student@users.noreply.github.com>
-Date:   Sat Mar 15 22:41:22 2025 -0400
-
-    initial version
-websites-1 $
-```
-
-Look at what you have accomplished: even if your cloud Codespace were deleted right this second, your live website would keep serving visitors around the clock from `gh-pages`, and every single source file needed to rebuild or expand it is safely backed up on `main` on GitHub.
+That is the whole loop: edit, preview, commit and push, publish. The live site is served from `gh-pages`, around the clock, whether or not any Codespace is running. The source files needed to rebuild or expand it are on `main`.
 
 ### Looking ahead: building data-driven website pages with AI
 
@@ -869,12 +901,13 @@ Read how each piece of that `.qmd` page works:
 
 ## Summary
 
-This chapter introduced the end-to-end workflow for building and deploying [Quarto websites](https://quarto.org/docs/websites/) with the [Quarto CLI](https://quarto.org/docs/get-started/), drawing on [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund (and complemented by Sam Csik's [guide to creating Quarto websites](https://ucsb-meds.github.io/creating-quarto-websites/)):
+This chapter built a [Quarto website](https://quarto.org/docs/websites/) and published it to the web. (Sam Csik's [guide to creating Quarto websites](https://ucsb-meds.github.io/creating-quarto-websites/) covers the same ground from another angle.) The steps:
 
-- **Project scaffolding (`quarto create project website . --no-open`):** Initializes `_quarto.yml`, `index.qmd` (always rendered to `index.html`, the web's default home page), `about.qmd`, `styles.css`, and `.gitignore` inside the current directory (`.`) without opening a duplicate Codespace browser tab (`--no-open`).
-- **Site configuration (`_quarto.yml`):** Declares `project: type: website`, sets site-wide `website:` metadata and `navbar:` links (independent of any individual page's `title:`), and applies shared `format: html:` styling (`theme: cosmo`, `css: styles.css`, `toc: true`) across all pages. Indentation with spaces is syntactically significant in YAML.
-- **Separating source, cache, local output, and live deployment:**
-  - `.quarto/` holds Quarto's internal cache and index (`/.quarto/` in `.gitignore` — never edit dot directories like `.quarto` or `.git`).
-  - `quarto render` compiles `.qmd` inputs into a self-contained static website inside `_site/` (`index.html`, `about.html`, `search.json`, `site_libs/`, `styles.css`), which we add to `.gitignore` so generated output does not clutter `main`.
-  - `quarto preview` runs a live local web server inside your Codespace (forwarded privately via `*.app.github.dev`) that automatically re-renders edited files on save until stopped with `Ctrl + c`.
-  - `quarto publish gh-pages` (and subsequent `quarto publish` runs) renders all pages into a temporary worktree, commits the HTML output plus `.nojekyll` to the `gh-pages` branch, pushes it to GitHub, and publishes your site publicly at `https://<username>.github.io/<repository-name>/` — leaving `main` dedicated cleanly to your source files.
+1. Create the project with `quarto create project website . --no-open`, which makes `_quarto.yml`, `index.qmd`, `about.qmd`, `styles.css`, and `.gitignore`.
+2. Set the title, navigation bar, and format of the whole site in `_quarto.yml`. Indentation matters there.
+3. Build every page into `_site` with `quarto render`, and list `_site` in `.gitignore`.
+4. Look at the site while you edit it with `quarto preview`, and stop it with `Ctrl + c`.
+5. Commit and push your source files to `main`.
+6. Publish with `quarto publish gh-pages` the first time, and with `quarto publish` after that. The rendered pages go on the `gh-pages` branch.
+
+The next chapter, "Websites 2," adds a graphic, new pages, and a drop-down menu to a website, and moves the analysis code into scripts.
