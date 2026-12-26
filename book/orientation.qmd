@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This chapter tours your Visual Studio Code (VS Code) workspace: the **bash Terminal**, the **R Terminal**, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant, concluding with the five ways to run R code and how R sessions stay separate from one another. You will normally work inside a [GitHub Codespace](https://github.com/features/codespaces), launched from `PPBDS/codespace-starter` as set up in [Getting Started](https://ppbds.github.io/primer/getting-started.html).
+This chapter tours your Visual Studio Code (VS Code) workspace: the **bash Terminal**, the **R Terminal**, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. It ends with your first R script, run two ways: with a button, and by an AI. You will normally work inside a [GitHub Codespace](https://github.com/features/codespaces), launched from `PPBDS/codespace-starter` as set up in [Getting Started](https://ppbds.github.io/primer/getting-started.html).
 
 Why work inside a cloud Codespace instead of installing R and VS Code directly on your laptop? First, laptops fail, get lost, or run out of disk space — professionals keep their data science work in the cloud so the machine itself is disposable while the work stays safe. Second, every student's Codespace boots from the exact same pre-configured Linux container image, with R, Python, Quarto, Git, and AI tools already installed and tested together. Instead of spending the first week debugging operating-system quirks, you open a browser tab and have a complete workstation ready in seconds.
 
@@ -10,7 +10,7 @@ When you launch a tutorial inside your Codespace, your workspace looks like this
 
 ![](orientation/images/gs-1.png){width=90%}
 
-Even if VS Code looks busy at first glance, the window divides cleanly into four main regions:
+In this picture, the R Tutorials list is open on the left, and the Panel at the bottom shows the terminal named **R Tutorial**, where the interactive Orientation tutorial runs. Even if VS Code looks busy at first glance, the window divides cleanly into four main regions:
 
 - **Activity Bar (far left edge):** The vertical strip of icons for switching between your file **Explorer**, Source Control (Git), Extensions, and **R Tutorials**.
 - **Side Bar (left or right column):** Opens detailed panels such as the file tree, the list of tutorials, or **Copilot Chat** (often docked on the right).
@@ -27,15 +27,14 @@ Throughout this book, keyboard shortcuts written with `Cmd/Ctrl` mean: press `Co
 
 Most everyday software uses a *graphical user interface* (GUI): you click folders, drag files, and press buttons. A **bash Terminal** is a *command-line interface*: a text-based window where you type a short command, press `Enter` (labeled `return` on a Mac and `enter` on Windows or Linux — "running" and "executing" a command mean the exact same thing), and read whatever response the computer prints back. Text commands may look old-fashioned, but they have two superpowers that menus cannot match: commands can be copied, shared, and re-run identically every time, and AI coding agents do almost all of their work by running terminal commands on your behalf. Understanding what happens in the bash Terminal lets you read and supervise everything an AI assistant does.
 
-Look at the **Panel** at the bottom of VS Code. It already shows an open bash Terminal, listed as **bash** on the right side. In the picture below, a second terminal named **R Tutorial**, which runs the interactive tutorial, is selected; clicking the **bash** tab brings the bash Terminal to the front:
+Look at the **Panel** at the bottom of VS Code. It already shows an open bash Terminal, listed as **bash** on the right side. Below it in the list is a second terminal named **R Tutorial**, which runs the interactive tutorial. In the picture below, **bash** is selected, and the red arrow points to the plus button:
 
 ![](orientation/images/gs-2.png){width=90%}
 
-Notice three details before typing anything:
+Notice two details before typing anything:
 
-1. **The small `⚠` icon on the terminal tab:** On the right side of the Panel, the **bash** tab often carries a tiny warning triangle ("extensions want to relaunch the terminal") because that initial terminal opened a split second before the R extension finished loading. The icon is completely harmless — ignore it.
-2. **The `READY` banner and `connect-repo`:** The welcome message printed in the bash Terminal announces that your Codespace is `READY` and suggests running `connect-repo` to create your own GitHub repository. Do **not** run `connect-repo` during Orientation. Right now we are simply exploring the shared `codespace-starter` workspace; the next chapter, "Workflow," walks through `connect-repo` step by step to create a repository that belongs to you.
-3. **The `+` button on the right side of the Panel:** Clicking `+` opens an additional bash Terminal whenever you want one.
+1. **The `READY` banner and `connect-repo`:** The welcome message printed in the bash Terminal announces that your Codespace is `READY` and suggests running `connect-repo` to create your own GitHub repository. Do **not** run `connect-repo` during Orientation. Right now we are simply exploring the shared `codespace-starter` workspace; the next chapter, "Workflow," walks through `connect-repo` step by step to create a repository that belongs to you.
+2. **The plus button (`+`) on the right side of the Panel:** Clicking `+` opens an additional bash Terminal whenever you want one.
 
 At the bottom of the welcome text sits the **prompt**:
 
@@ -173,11 +172,17 @@ Remember the core idea: a terminal is just a text window connected to a program.
 
 ### Opening an R terminal
 
-To open a new R Terminal, click the small down-arrow (`⌄`) right next to the `+` button in the upper-right toolbar of the Panel and select **R Terminal**:
+To open a new R Terminal, click the small down-arrow (`⌄`) right next to the `+` button in the upper-right toolbar of the Panel and select **R Terminal**. The two red arrows below mark the down-arrow and the menu item:
 
-![](orientation/images/gs-4.png){width=90%}
+![](orientation/images/gs-4.png){width=60%}
 
-One minor VS Code naming quirk is worth noting: although the menu item is labeled **R Terminal**, the tab that appears in the terminal list on the right side of the Panel is labeled **R Interactive** (powered in our Codespace by `arf`, an interactive R console that displays the R version right in the prompt, such as `R 4.6.1>` or `R 4.6.2>`). If the Panel does not switch to it automatically, click the **R Interactive** tab at the bottom of the terminal list on the right side of the Panel to bring it to the front.
+One minor VS Code naming quirk is worth noting: although the menu item is labeled **R Terminal**, the tab that appears in the terminal list on the right side of the Panel is labeled **R Interactive** (powered in our Codespace by `arf`, an interactive R console that displays the R version right in the prompt, such as `R 4.6.1>` or `R 4.6.2>`). If the Panel does not switch to it automatically, click the **R Interactive** tab at the bottom of the terminal list on the right side of the Panel to bring it to the front. It is outlined in red here:
+
+![](orientation/images/r-interactive-tab.png){width=90%}
+
+The lines above the prompt are `arf` introducing itself. The prompt, `R 4.6.2>`, is where you type.
+
+Notice the two small icons at the right end of the **R Interactive** row. They appear when you hover over any terminal's tab. The trash can ends that terminal. This sounds alarming and is not: a terminal is only a window onto a running program, so none of your files are lost, and a new terminal is one click on the plus button away. Ending a terminal is a normal way to get unstuck, or to restart R with an empty memory. The split icon beside the trash can puts two terminals side by side, which you do not need. The one terminal to leave alone is **R Tutorial**, because it is the program serving the tutorial in your browser. Trash it, and the tutorial page stops responding.
 
 ### Expressions, functions, and objects
 
@@ -195,7 +200,7 @@ R 4.6.1>
 
 R evaluates `4 + 5` and prints `9`. Why is there a `[1]` in square brackets before `9`? In R, even a single number is stored as a **vector** (an ordered sequence of values) of length one. When R prints a long vector that wraps across several lines, it stamps the position of the first number on each line in brackets (`[1]` on the first line, `[16]` on the next line, and so on) so you never lose count. Because `9` has only one element, `[1]` simply marks element number one.
 
-Beyond arithmetic operators like `+`, almost everything you do in R happens by calling **functions**. A function is a named, reusable recipe that takes inputs, performs a calculation or action, and returns a result. You **call** a function by writing its name followed by parentheses `()`, placing any inputs — called **arguments** — inside the parentheses. For example, `sqrt()` computes the square root of its argument:
+Beyond arithmetic operators like `+`, almost everything you do in R happens by calling **functions**. A function is a named, reusable recipe that takes inputs, performs a calculation or action, and returns a result. You **call** a function by writing its name followed by parentheses `()`, placing any inputs — called **arguments** — inside the parentheses. For example, `sqrt(16)` calls the function `sqrt()`, which computes a square root, on the argument `16`:
 
 ```{.r filename="R Terminal"}
 sqrt(16)
@@ -265,9 +270,16 @@ Whenever you encounter an unfamiliar R function, you can read its built-in docum
 
 When you complete the companion Orientation tutorial (and every tutorial after it), **learnr2** runs right inside a browser tab and asks you to record brief evidence as you complete each step. Knowing a few mechanics upfront removes all the guesswork:
 
-- **Command transcripts vs. prose:** Many tutorial prompts end with "CP/CR" — short for *copy and paste the command and its response* from the bash Terminal or R Terminal into the answer box. Other prompts ask you to copy specific text or write one or two sentences of prose.
+- **Command transcripts vs. prose:** Many tutorial prompts end with "CP/CR" — short for *copy and paste the command and its response* from the bash Terminal or R Terminal into the answer box. Other prompts ask you to copy specific text or write one or two sentences of prose. Orientation has you practice on a fixed passage, copied from the tutorial page rather than from a terminal:
+
+  ```default
+  A Codespace is a complete computer that runs in the cloud. You can close your laptop and your saved work will still be there when you come back.
+  ```
+
+  The exercise is about copying exactly what is asked for, all of it and nothing else, which is what a CP/CR answer needs too.
 - **Locked submissions and gated sections:** Clicking **Submit Answer** locks that box and reveals the tutorial's reference output below it, and a section's **Continue** button unlocks only after every question above it has been submitted. Tutorials are typically graded pass/fail on honest effort; if you ever get genuinely stuck on a step, typing `"I skipped this question"` lets you move forward without penalty.
 - **Browser auto-save and recovery:** Your submitted answers are stored automatically in your browser's local storage. They survive reloading the page and even stopping or restarting your Codespace, provided you use the same browser. Do **not** click the **Start Over** button in the tutorial sidebar unless you intentionally want to erase all your saved answers. If a tutorial tab ever greys out or stops responding, reload the browser tab first; if it still misbehaves, close that browser tab, click the trash-can icon next to the old **R Tutorial** terminal tab in the Panel, and launch the tutorial fresh from **R Tutorials** — your saved answers will still be waiting for you.
+- **Spoken answers:** Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**. You can listen to it, and click **Record again** if you want another try, before you submit. The first time, your browser asks for permission to use the microphone; click to allow it. Recording works in Chrome and Edge, so use one of those for the tutorials. These questions always ask you to describe what is on your screen, not to recite a definition. A good answer is one to three sentences. For an R Terminal, you might say that it shows the commands you ran, `4 + 5`, `getwd()`, and `R.version.string`, each next to the `R 4.6.1>` prompt with its result just below, and that the last line is an empty prompt, which means that R is ready for the next command. Naming what you see, out loud, is a quick test of whether you know what you are looking at.
 - **Taking and pasting screenshots:** Whenever a tutorial needs to check something visual — such as a web page you published or a browser screen like [the **learnr2** homepage](https://ppbds.github.io/learnr2/) (whose opening paragraph begins *"learnr2 creates interactive R tutorials that run entirely in the reader's web browser"*) — it provides an image-only answer box instead of a text box. Copy a region of your screen to the clipboard and paste it directly into the box:
   - **Mac:** Press `Cmd + Ctrl + Shift + 4`, drag to select the region, click inside the answer box, and press `Cmd + V`. *(Watch out for the `Ctrl` key: the more familiar `Cmd + Shift + 4` without `Ctrl` saves a PNG file onto your Desktop instead of copying the image to your clipboard, so `Cmd + V` will have nothing to paste unless you include `Ctrl` or choose clipboard output in Screenshot options.)*
   - **Windows:** Press `Win + Shift + S`, drag to select the region, click inside the answer box, and press `Ctrl + V`.
@@ -281,7 +293,7 @@ When you complete the companion Orientation tutorial (and every tutorial after i
 
 Your Codespace includes **GitHub Copilot**, an AI coding assistant built directly into VS Code that can answer questions, explain errors, write and edit files, and run terminal commands for you.
 
-Copilot Chat usually opens on the right side of your workspace automatically when a Codespace starts. If you do not see it, click the menu icon (`☰`) in the top-left corner of VS Code, hover over **View**, and select **Chat** — or press the keyboard shortcut `Ctrl + Cmd + I` on a Mac or `Ctrl + Alt + I` on Windows:
+Copilot Chat usually opens on the right side of your workspace automatically when a Codespace starts. If you do not see it, click the menu button (`☰`) in the top-left corner of VS Code, select **View**, and click **Chat**. Red arrows mark the button and the menu item in the picture below. Or press the keyboard shortcut `Ctrl + Cmd + I` on a Mac or `Ctrl + Alt + I` on Windows.
 
 ![](orientation/images/cs-open-copilot-chat.png){width=90%}
 
@@ -374,17 +386,15 @@ learnr2::show_file("script.R")
 
 Notice an important distinction: **creating or opening `script.R` does not run it.** Right now `script.R` is just text sitting passively on disk — R has not calculated `4` yet. Running the script means instructing an R process to read that file and execute the code inside.
 
-### Five ways to run R code
+### Running the script with the Run Source button
 
-VS Code and the command line give you **five distinct ways** to execute R code stored in `script.R`. Walking through all five reveals not just convenient shortcuts, but a crucial truth about how R processes work under the hood.
-
-#### 1. The Run Source button
-
-Click `script.R` in the Explorer to open it in the Editor, then click the triangular **Run Source** button in the upper-right corner of the Editor toolbar (marked with a red arrow below):
+Click `script.R` in the Explorer to open it in the Editor. Then click the triangular **Run Source** button in the upper-right corner of the Editor, marked with a red arrow below:
 
 ![](orientation/images/gs-6-b.png){width=90%}
 
-Look down at your open **R Terminal** to see what clicking that button actually did:
+If VS Code asks you to choose where to run the code, it did not find an open R Terminal. Select **Create R terminal**, and it opens one for you.
+
+Look down at your **R Terminal** to see what clicking that button actually did:
 
 ```{.output}
 R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
@@ -394,125 +404,27 @@ R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", ec
 R 4.6.1>
 ```
 
-Clicking **Run Source** isn't magic — VS Code simply saves `script.R` and types an R `source()` command into your active R Terminal on your behalf, passing the full file path (`"/workspaces/codespace-starter/script.R"`). Because it passes `echo = TRUE`, R prints each instruction from the file (`> 2 + 2`) right before printing its output (`[1] 4`).
+The button is not magic. VS Code saves `script.R` and then types an R command into your R Terminal on your behalf. The command is a call to the function `source()`, which reads a file and executes the R code inside it. Its three arguments are worth a glance:
 
-#### 2. `Cmd/Ctrl + Enter` (run current line)
+- The first is the full path to your script, `"/workspaces/codespace-starter/script.R"`. VS Code uses the full path so that the command works no matter which directory R is in.
+- `encoding = "UTF-8"` says how the characters in the file are stored, so that accented letters and symbols are read correctly.
+- `echo = TRUE` makes R display each instruction (`> 2 + 2`) before its result (`[1] 4`). Without it, you would not see the code.
 
-With `script.R` open and your cursor blinking anywhere on the line `2 + 2` in the Editor, pressing `Cmd/Ctrl + Enter` sends **only that single line** (or whatever lines you have highlighted) straight to your open R Terminal:
+You could have typed that `source()` command yourself and gotten the same answer.
 
-```{.output}
-R 4.6.1> 2 + 2
-[1] 4
-R 4.6.1>
-```
+### Asking Copilot to run the script
 
-Notice there is no `source(...)` wrapper this time — VS Code copied just the current line into the R Terminal and ran it. Note also that **the Editor must have focus** (your cursor must be clicked inside `script.R`) when you press `Cmd/Ctrl + Enter`, so VS Code knows which line to send. When exploring data interactively line by line, `Cmd/Ctrl + Enter` is the shortcut you will use dozens of times an hour.
-
-#### 3. `Cmd/Ctrl + Shift + S` (source entire file)
-
-Keeping your cursor inside the `script.R` Editor and pressing `Cmd/Ctrl + Shift + S` triggers the exact same action as clicking the **Run Source** button — saving the file and running `source(..., echo = TRUE)` across the entire script in your open R Terminal:
-
-```{.output}
-R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
-
-> 2 + 2
-[1] 4
-R 4.6.1>
-```
-
-All three methods so far — the **Run Source** button, `Cmd/Ctrl + Enter`, and `Cmd/Ctrl + Shift + S` — execute code **inside your already-open R Terminal**.
-
-#### 4. `Rscript` in a bash Terminal
-
-Now let's run `script.R` completely *outside* that open R Terminal. If you click `+` on the right side of the Panel to open a **bash Terminal** and run `Rscript script.R`:
-
-```{.bash filename="bash Terminal"}
-Rscript script.R
-```
-
-```{.output}
-codespace-starter $ Rscript script.R
-[1] 4
-codespace-starter $
-```
-
-`Rscript` is a command-line program invoked from bash. When you run `Rscript script.R`, the operating system launches a **brand-new, temporary R process** in the background, runs `script.R` from top to bottom, prints `[1] 4` to your bash Terminal, and **immediately shuts that R process down**. Your open R Terminal in the other tab was never touched!
-
-#### 5. Asking GitHub Copilot to run the script
-
-Finally, you can ask your AI agent to run the file for you in Copilot Chat:
+AI can also run files for you. In Copilot Chat, send:
 
 ```default
 Run script.R
 ```
 
-When you send that request (approving permission to run a terminal command if Copilot asks), Copilot does not compute `2 + 2` in its head — it opens a bash shell tool, runs a command like `Rscript script.R`, reads `[1] 4` from the terminal output, and reports the result (`4`) back to you in the Chat panel. Delegating to an AI agent still uses the exact same command-line tools on your Codespace underneath.
+If Copilot asks for permission to run a command, provide it. The end of the conversation then shows your message, "Run script.R," followed by a reply that reports the result, `4`.
 
-### Objects and why R sessions stay separate
+Copilot does not work out `2 + 2` in its head. It usually chooses a bash command such as `Rscript script.R`, which starts R, has it execute the file, and prints what comes back. Copilot reads that output and tells you about it in a sentence. Asking an AI delegates the work, but the work is still done by commands on the computer, the same ones you could type. That is why the answer matches the one in the R Terminal: the same script ran both times.
 
-Why does it matter whether `script.R` ran inside your open R Terminal (Methods 1–3) versus inside a temporary `Rscript` process (Methods 4–5)? With `2 + 2`, both printed `4`, so the difference looked invisible. As soon as your script **stores an object**, the difference becomes critical.
-
-In R, an **object** is a named container in memory that holds a value (a number, a table of data, a fitted statistical model, or a plot) so later lines of code can use it. You create an object with R's **assignment arrow**, `<-` (a less-than sign followed immediately by a hyphen):
-
-```r
-x <- 2 + 2
-```
-
-Read `x <- 2 + 2` as *"compute `2 + 2` and store the result (`4`) inside an object named `x`."* Crucial rule: **an object exists only in the memory of the specific R session that created it.**
-
-Watch what happens when we ask Copilot to replace `script.R` with `x <- 2 + 2` and run it via `Rscript`:
-
-```default
-Edit script.R so its only line is x <- 2 + 2. Then run it with Rscript.
-```
-
-Copilot updates `script.R` to contain `x <- 2 + 2` and executes `Rscript script.R` in a background bash shell. That temporary `Rscript` process starts up, creates `x` equal to `4` in its own private memory, reaches the end of the one-line file, and **immediately terminates** — taking its memory (and `x`) with it!
-
-If you then switch to your open **R Terminal** and ask whether an object named `"x"` exists there using `exists()`:
-
-```{.r filename="R Terminal"}
-exists("x")
-```
-
-```{.output}
-R 4.6.1> exists("x")
-[1] FALSE
-R 4.6.1>
-```
-
-Your open R Terminal truthfully answers `FALSE`! It has no idea that another R process briefly came to life, created `x`, and exited two seconds ago.
-
-Now compare what happens when you click inside `script.R` (which now reads `x <- 2 + 2`) in the Editor and press `Cmd/Ctrl + Shift + S` to source it in your open R Terminal, then type `x`:
-
-```{.r filename="R Terminal"}
-x
-```
-
-```{.output}
-R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
-
-> x <- 2 + 2
-R 4.6.1> x
-[1] 4
-R 4.6.1>
-```
-
-Notice two things in that transcript:
-
-1. When `source()` executed `> x <- 2 + 2`, nothing was printed right underneath it — assignment stores `4` silently into `x` rather than printing it.
-2. When we then typed `x` at the `R 4.6.1>` prompt, R found `x` in our open R session's memory and printed `[1] 4`!
-
-Keep this mental map handy — it explains both interactive R scripts today and Quarto document rendering in later chapters:
-
-| Method | R session used | Do objects remain in your open R Terminal? |
-|---|---|---|
-| Click **Run Source** button | Your open R Terminal | Yes |
-| `Cmd/Ctrl + Enter` | Your open R Terminal (current line only) | Yes |
-| `Cmd/Ctrl + Shift + S` | Your open R Terminal (entire file) | Yes |
-| `Rscript script.R` in bash Terminal | A new R process that closes afterward | No |
-| Ask Copilot to run with `Rscript` | A new R process that closes afterward | No |
-
-Isolation between R processes is actually a *feature*, not a flaw: running a script from scratch in a clean `Rscript` process proves that your script works on its own without secretly relying on leftover variables you typed into your R Terminal an hour ago. At the same time, sourcing into your open R Terminal lets you inspect objects interactively while you work. Knowing *which* R session ran your code keeps you in complete control of both worlds.
+You have now run one script in two ways. There are several others, including keyboard shortcuts and running `Rscript` yourself. They do not all use the same R session, which matters once scripts start to store things in R's memory. "Code," three chapters from now, goes through all of them.
 
 ---
 
@@ -522,7 +434,8 @@ You now have the full map of your Codespace workspace:
 
 - The **bash Terminal** talks to the Linux shell (`/bin/bash`) using commands like `whoami`, `echo $0`, `pwd`, `ls`, `ls -a`, and `sleep`, with `Ctrl + C` ready whenever you need to interrupt a running command.
 - The **R Terminal** talks to R for interactive calculation, function calls (`sqrt()`, `getwd()`), built-in objects (`R.version.string`), and package functions called with double-colon notation (`learnr2::show_file()`).
-- **GitHub Copilot** in **Agent** mode can create, edit, and run files in your workspace — and the five ways to run an R script divide cleanly between those that run inside your open R Terminal (**Run Source**, `Cmd/Ctrl + Enter`, `Cmd/Ctrl + Shift + S`) and those that launch a separate, self-contained R process (`Rscript` in bash or via Copilot).
+- **GitHub Copilot** in **Agent** mode can create, edit, and run files in your workspace. You ran `script.R` with the **Run Source** button, which sends a `source()` command to your R Terminal, and by asking Copilot, which runs a command of its own.
+- Tutorials take answers as text, as a screenshot, or as a recording of your voice.
 
 In the next chapter, "Workflow," you will leave the shared `codespace-starter` directory behind, run `connect-repo` to create your own GitHub repository, build R plots with AI, and save your work permanently to GitHub.
 

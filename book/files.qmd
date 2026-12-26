@@ -1,0 +1,561 @@
+# Files
+
+## Introduction
+
+Every project is a directory full of files: data, scripts, plots, documents. This chapter covers the handful of bash commands you need to move around those directories and keep the files in order. It assumes that you have read "Orientation" and "Workflow."
+
+You could do all of this by clicking in the Explorer. There are three reasons to learn the commands anyway. First, R code refers to files by name and location, in text, so you must be able to write a location down. Second, AI assistants do nearly all their work by running commands like these, and you cannot check work you cannot read. Third, when something goes wrong, the message you get is about a path, not about a picture of a folder.
+
+By the end of this chapter, you will know how to:
+
+- Find out where you are and what is there, with `pwd` and `ls`.
+- Make directories with `mkdir` and move between them with `cd`.
+- Visit the other repos in your Codespace, and open a file from one of them.
+- Look at a file with `cat`, copy it with `cp`, move or rename it with `mv`, and delete it with `rm`.
+- Upload a file from your computer to your Codespace, and download one back.
+- Commit your work and push it to GitHub.
+
+"Folder" and "directory" mean the same thing. This book uses both words, and so does everyone else. If there is a difference, it is one of habit: people who click tend to say "folder," and people who type tend to say "directory."
+
+As in every tutorial, some exercises in the Files tutorial ask for a spoken description of your screen, so open it in Chrome or Edge.
+
+### Connecting to the files repository
+
+The work in this chapter belongs in a repo named `files`. In the bash Terminal, run `pwd`:
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+If the answer is `/workspaces/files`, you are already there. If it is anything else, run:
+
+```{.bash filename="bash Terminal"}
+connect-repo files
+```
+
+This works just as it did in the Workflow chapter. If you are asked to sign in, press `Enter`, copy the one-time code, and paste it into the GitHub page. If you did "Workflow" in this same Codespace, you are signed in already, and that step is skipped. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. If the Explorer still says `CODESPACE-STARTER` afterward, use `File -> Open Folder...` to open `/workspaces/files`.
+
+Then check:
+
+```{.output}
+files $ pwd
+/workspaces/files
+files $
+```
+
+`pwd` **p**rints the **w**orking **d**irectory, the directory you are in right now. The prompt gives you the short version: `files $` means that you are in a directory called `files`. The short version leaves something out. There could be two directories named `files` in different places, and the prompt would look the same in both. `pwd` tells you which one.
+
+---
+
+## Where am I?
+
+Two questions come up all day long: Where am I? What is here? `pwd` answers the first. `ls` answers the second.
+
+Every program that is running on a computer has a working directory, including the bash shell in your terminal. It is simply a note that bash keeps to itself, saying "when I am given a file name with no location, look here." That is why the two questions matter so much. The command `cat notes.txt` succeeds or fails depending on where you are when you run it, and nothing in the command itself tells you that.
+
+### Listing a directory
+
+In the bash Terminal, run `ls`:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+files $ ls
+AGENTS.md
+files $
+```
+
+`connect-repo` put `AGENTS.md` in your new repo, as it did in the Workflow chapter. It holds instructions for AI tools.
+
+Now click the Explorer icon in the Activity Bar. The Explorer shows `AGENTS.md` too. The Explorer and `ls` are two views of the same directory: one you click, one you type. Neither of them *is* the directory. Both ask the computer's disk what is there and show you the answer. So a change made in either place shows up in the other. If you make a file by clicking, `ls` lists it. If a command deletes a file, it vanishes from the Explorer.
+
+### Seeing the hidden items
+
+Plain `ls` leaves out every name that begins with a dot. To see everything, add `-a`:
+
+```{.bash filename="bash Terminal"}
+ls -a
+```
+
+```{.output}
+files $ ls -a
+.  ..  .git  AGENTS.md
+files $
+```
+
+`-a` is an **option**. An option starts with a dash and changes what a command does. Here it tells `ls` to list **a**ll the items, including the hidden ones. The space between `ls` and `-a` matters. bash splits what you type at the spaces: the first piece is the command, and the rest are handed to it. Without the space, bash looks for a command called `ls-a`, and there isn't one.
+
+There are four items in the listing: dot, dot-dot, `.git`, and `AGENTS.md`. Three of the four names begin with a dot, and only `AGENTS.md` does not. So `AGENTS.md` is the only ordinary file here, and the rest are items that plain `ls` hides:
+
+- `.` is this directory itself.
+- `..` is the directory one level up, which here is `/workspaces`. You will use it in a moment.
+- `.git` is where Git keeps the history of the repo. Leave it alone.
+
+---
+
+## Directories
+
+A project with three files needs no organizing. A project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called `data`. Nothing enforces that name. It is a convention, and its value is that anyone who opens your project, including you next year, knows where to look.
+
+### Making a directory
+
+`mkdir` **m**a**k**es a **dir**ectory:
+
+```{.bash filename="bash Terminal"}
+mkdir data
+ls
+```
+
+```{.output}
+files $ mkdir data
+files $ ls
+AGENTS.md  data
+files $
+```
+
+`mkdir` prints nothing when it works. Most bash commands are like that: silence means success. They were designed so that the output of one could be fed to another, and a cheerful "Done!" would get in the way. When something fails, you do hear about it. Run `mkdir data` a second time and you get a complaint that the file exists.
+
+Give directories short, lowercase names without spaces. A space is legal in a name, but because bash splits your command at spaces, `mkdir my data` makes *two* directories, `my` and `data`.
+
+### Bringing back a command
+
+bash remembers the commands you run. Press the up-arrow key to bring back the last one, and press it again for the one before that. The down-arrow goes the other way. This is handy when a long command has one typo: bring it back, fix the typo, and press `Enter`. You can move the cursor through the line with the left and right arrows. It is also handy for commands you run over and over, like `ls`.
+
+### Moving between directories
+
+`cd` **c**hanges the working **d**irectory. Two dots, `..`, stand for the directory one level up. Here are four commands, run one at a time:
+
+```{.bash filename="bash Terminal"}
+cd data
+pwd
+cd ..
+pwd
+```
+
+```{.output}
+files $ cd data
+data $ pwd
+/workspaces/files/data
+data $ cd ..
+files $ pwd
+/workspaces/files
+files $
+```
+
+`cd data` goes down one level, into the directory you just made. `cd ..` comes back up. The prompt changed each time because you moved: `files $`, then `data $`, then `files $` again. Glance at the prompt before you run a command. It tells you where that command will act.
+
+This is the most common source of confusion for beginners. A command that worked a minute ago now says `No such file or directory`, and the file is plainly there in the Explorer. Nearly always, the file is fine and the terminal has moved. Look at the prompt, or run `pwd`.
+
+### Getting lost, and finding your way back
+
+What does `cd` do with nothing after it?
+
+```{.bash filename="bash Terminal"}
+cd
+pwd
+cd /workspaces/files
+```
+
+```{.output}
+files $ cd
+~ $ pwd
+/home/rstudio
+~ $ cd /workspaces/files
+files $
+```
+
+`cd` by itself takes you to your **home directory**, which the prompt writes as `~`. The symbol is called a tilde. Every user on a Linux computer has a home directory. Yours is `/home/rstudio`, because `rstudio` is the account you use in a Codespace. Programs keep your personal settings there; the sign-in you made in the Workflow chapter, for instance, is saved in a file under `/home/rstudio`.
+
+Your work is *not* kept there, so you rarely go on purpose. Many people go by accident, by pressing `Enter` too soon after typing `cd`. The way back is the last command: `cd /workspaces/files`.
+
+### Absolute and relative paths
+
+`/workspaces/files` and `data` are both **paths**: directions to a file or directory.
+
+- `/workspaces/files` starts with a slash, so it is an **absolute path**. It gives the whole route from the top of the filesystem, and it works from anywhere, like a street address with the city and country on it.
+- `data` does not start with a slash, so it is a **relative path**. It starts from wherever you are, like "two doors down on the left." The directions are good, but only if you are standing in the right place.
+
+That is the whole rule. The first character decides. The path `/data` and the path `data` differ by one keystroke and mean quite different things: the first is a directory at the very top of the filesystem, and the second is one inside the directory you are in.
+
+Both kinds are useful. If you are ever lost, run `cd` with an absolute path, which does not care where you are. In the code you write for a project, use relative paths, such as `data/mountains.csv`. They keep working when the project is copied to another computer, where the absolute path would be different.
+
+---
+
+## One Codespace, many repos
+
+Each time you run `connect-repo`, it makes a new folder under `/workspaces` and moves you into it. The older folders stay where they were. One Codespace can hold a dozen repos, and that is fine. You do not need a new Codespace for a new project.
+
+### Listing a directory from a distance
+
+You can list any directory without going there. Give `ls` its path:
+
+```{.bash filename="bash Terminal"}
+ls /workspaces
+```
+
+```{.output}
+files $ ls /workspaces
+codespace-starter  files
+files $
+```
+
+Yours may list more. If you did the Workflow tutorial in this same Codespace, `workflow` is there too. A new Codespace begins with only `codespace-starter`, and each `connect-repo` adds one folder. If you start a new Codespace, the repos you made in the old one are not in it. They are safe on GitHub, as long as you pushed them. Running `connect-repo` with the name of a repo you already have brings it back, by downloading a copy instead of creating a new one.
+
+Here is a picture of the filesystem in your Codespace, with only the parts that matter to you:
+
+```{.output}
+/
+├── home
+│   └── rstudio            your home directory (~)
+└── workspaces
+    ├── codespace-starter  the folder every Codespace starts with
+    ├── workflow           the repo from the last tutorial
+    └── files              the repo for this tutorial
+        ├── AGENTS.md
+        └── data
+```
+
+Everything hangs from the single slash at the top, which is called the **root** directory. (If you have used Windows, there is no `C:` here. Linux has just one tree.) An absolute path, such as `/workspaces/files/data`, is the route from that slash down to the thing you want. Read it against the picture: start at `/`, go to `workspaces`, then `files`, then `data`. The first slash is the root itself, and the other slashes only separate the names.
+
+The picture also explains `..`. From `data`, one level up is `files`. From `files`, one level up is `workspaces`. You can string them together, so from `data`, the path `../..` is `/workspaces`.
+
+### Visiting the folder next door
+
+Take a trip to `codespace-starter`:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces/codespace-starter
+ls -a
+```
+
+```{.output}
+files $ cd /workspaces/codespace-starter
+codespace-starter $ ls -a
+.  ..  .devcontainer  .git  .github
+codespace-starter $
+```
+
+If this is the Codespace you used for "Orientation," you will also see the files you made there, such as `script.R`. The rest are the starter's own files. All of their names begin with a dot, so plain `ls` would not show them. The `.devcontainer` folder holds the instructions GitHub used to build your Codespace. "Devcontainers," much later in the book, explains how.
+
+### The Explorer does not follow you
+
+Your prompt now says `codespace-starter $`. Look at the Explorer. It still shows your `files` repo, with one directory, `data`, and one file, `AGENTS.md`. Nothing from `codespace-starter` is listed.
+
+So the bash Terminal and the Explorer can be in different places. The bash Terminal can go anywhere. The Explorer shows only the one folder that is open. `cd` moves the bash Terminal and leaves the Explorer alone. To change the folder in the Explorer, use `File -> Open Folder...`.
+
+It is worth being clear about why, because the mismatch causes real trouble. The folder that is open is a setting of the VS Code window as a whole. The Explorer, the Source Control view, and Copilot all use it. The working directory is private to one bash session. If you open three bash Terminals, each has its own, and moving in one does not move the others. If your prompt and your Explorer disagree, ask which one you mean to work in, and bring the other to it. `cd` moves the terminal. `File -> Open Folder...` moves the window.
+
+### Opening a file from anywhere
+
+`code` opens a file in the Editor, and the file can be anywhere. Go back to your repo, and then open a file from `codespace-starter`:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces/files
+code /workspaces/codespace-starter/.devcontainer/devcontainer.json
+pwd
+```
+
+```{.output}
+codespace-starter $ cd /workspaces/files
+files $ code /workspaces/codespace-starter/.devcontainer/devcontainer.json
+files $ pwd
+/workspaces/files
+files $
+```
+
+A tab named `devcontainer.json` opens in the Editor. Look, but do not change anything, and then close the tab. If you type a character by mistake, undo it with `Cmd/Ctrl + Z` before you close, because this Codespace saves files automatically.
+
+You opened a file from another repo without leaving `files`, as `pwd` confirms. The Explorer could not have shown you that file, because its folder is not the one that is open. If you know the path to a file, `code` will open it. For a file in the current directory, the name is enough, as in `code AGENTS.md`. (The command has nothing to do with the next chapter, "Code." It is named for the program: VS **Code**.)
+
+---
+
+## Files
+
+You will now make one small file and then copy, rename, delete, and move it.
+
+### Making a file by hand
+
+Click the menu button, the three horizontal bars at the top left of the VS Code window, and choose `File -> New File...`:
+
+![](files/images/create-new-file.png){width=90%}
+
+When VS Code asks what kind of file to make, choose **Text File**. An empty tab opens. Type these three lines, and press `Enter` after the last one, so that the file ends with a blank line:
+
+```default
+Lagos
+Lima
+Tokyo
+```
+
+Why the blank line? A text file is a series of lines, and each line is supposed to end with an invisible "newline" character, which is what `Enter` types. Without the last one, the final line is unfinished. Some programs warn about it, and when you print the file, your prompt appears on the same line as `Tokyo`.
+
+So far the file exists only in the Editor. Press `Cmd/Ctrl + S` to save it. VS Code suggests a name. Replace it, so that the full path in the box is `/workspaces/files/cities.txt`, and press **OK**:
+
+![](files/images/save-as-cities.png){width=90%}
+
+The box holds an absolute path, and the list under it shows what is in that directory now: `.git`, `data`, and `AGENTS.md`. That list is a useful check that you are about to save in the right place. (**Show Local** switches to saving on your own computer. You do not want that here.)
+
+Check from the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+files $ ls
+AGENTS.md  cities.txt  data
+files $
+```
+
+You made the file in the Editor, and `ls` sees it at once. If `cities.txt` is missing from your list, it was probably saved in a different directory. Save it again with `File -> Save As...`.
+
+The `.txt` at the end is the file's **extension**. The computer does not much care about it, since the contents are what they are. People and programs use it as a hint: `.txt` for plain text, `.R` for an R script, `.csv` for data.
+
+### Printing a file, with help from `Tab`
+
+`cat` prints the contents of a file. Rather than typing the whole command, type `cat ci` and then press the `Tab` key. bash finishes the file name for you. Then press `Enter`:
+
+```{.output}
+files $ cat cities.txt
+Lagos
+Lima
+Tokyo
+files $
+```
+
+This is **tab completion**. When you press `Tab`, bash looks in the current directory for names that start with what you have typed. If there is exactly one, bash fills in the rest. Use it constantly. It saves typing and prevents spelling mistakes, since bash can only complete a name that exists.
+
+If you press `Tab` and nothing happens, either no name starts that way or more than one does. Press `Tab` a second time. If there are several matches, bash lists them, and you can type another letter or two to choose. If there are none, nothing appears, and that is information too: the file is not here, or it is not called what you think. Tab completion works on longer paths as well, one directory at a time.
+
+### Copying and renaming
+
+`cp` **c**o**p**ies a file. `mv` renames one. Give each command the name of the file you have and then the name you want:
+
+```{.bash filename="bash Terminal"}
+cp cities.txt backup.txt
+mv backup.txt extra.txt
+ls
+```
+
+```{.output}
+files $ cp cities.txt backup.txt
+files $ mv backup.txt extra.txt
+files $ ls
+AGENTS.md  cities.txt  data  extra.txt
+files $
+```
+
+`cp` made a second, separate file, so changing one does not change the other. After `cp`, there were two files. `mv` then gave the copy a new name, which is why `backup.txt` is gone. After `mv`, there were still two files.
+
+The order is always *from*, then *to*. It is the same for both commands, and for many others.
+
+Be careful with both: if a file with the new name already exists, they replace it without asking. Had there been an important `extra.txt` in this directory, it would now hold three city names, and the old contents would be lost. Run `ls` first if you are not sure what is there.
+
+### Deleting
+
+`rm` **r**e**m**oves a file:
+
+```{.bash filename="bash Terminal"}
+rm extra.txt
+ls
+```
+
+```{.output}
+files $ rm extra.txt
+files $ ls
+AGENTS.md  cities.txt  data
+files $
+```
+
+This is permanent. The bash Terminal has no trash can, and there is no undo. `rm` did not ask whether you were sure, and it did not tell you that it had finished. It just did it. Read the file name once more before you press `Enter`. When an AI asks permission to run `rm`, read the name even more carefully. The AI can be wrong about which file is in the way, and you are the one who loses it.
+
+There is one kind of safety net. A file that you have committed can be brought back from Git's history. That is a good reason to commit often. A file you never committed, like `extra.txt`, cannot.
+
+Plain `rm` refuses to remove a directory. `rm -r`, followed by the name of a directory, removes that directory and everything inside it, just as fast and just as permanently. The `r` stands for "recursive": it goes into the directory, removes what it finds, goes into any directories there, and so on down. Treat it with respect.
+
+### Moving
+
+`mv` is short for **m**o**v**e. You have seen it rename a file. When the second name is a directory, `mv` moves the file into it instead:
+
+```{.bash filename="bash Terminal"}
+mv cities.txt data
+ls data
+```
+
+```{.output}
+files $ mv cities.txt data
+files $ ls data
+cities.txt
+files $
+```
+
+How can one command do both jobs? Because they are really the same job. A file's full name is its path. Renaming changes the last part of the path, from `/workspaces/files/backup.txt` to `/workspaces/files/extra.txt`. Moving changes the middle, from `/workspaces/files/cities.txt` to `/workspaces/files/data/cities.txt`. Either way, the file is now found at a different address.
+
+This also means that `mv` depends on `data` being there. If you had not made the directory first, `mv cities.txt data` would have *renamed* your file to `data`, without complaint.
+
+`ls data` lists the contents of `data` without going there. You are still in `files`, as the prompt shows. From here, the relative path to your file is `data/cities.txt`. You will write paths like that whenever you read data from a `data` directory. In R, for example, `read_csv("data/mountains.csv")` reads a file that is one level down from the directory where R is running.
+
+---
+
+## Files in and out
+
+Your Codespace is a different computer from the one in front of you. It looks like a page in your browser, but the files it shows are on a disk in a data center. Files on your computer are not in your Codespace until you **upload** them. Files in your Codespace are not on your computer until you **download** them. "Up" and "down" are from your point of view: up to the cloud, down to your desk.
+
+### Getting a file onto your computer
+
+Start with a file that is on neither computer. In your browser, go to:
+
+```default
+https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv
+```
+
+This is GitHub's page *about* a file: it shows the contents as a tidy table, with buttons around it. What you want is the file itself. Click the "Download raw file" symbol, the down-arrow icon to the right of the **Raw** button, outlined in red below:
+
+![](files/images/download-file.png){width=90%}
+
+"Raw" means the file as it really is, with none of the page around it. Your browser saves `mountains.csv` to your computer's `Downloads` folder. A common mistake is to save the web page instead, with the browser's own `Save As...`. That gives you a file full of HTML with a misleading name.
+
+### Uploading it to the Codespace
+
+Back in your Codespace, right-click the `data` directory in the Explorer. In the menu that appears, below **Cut**, **Copy**, and **Paste**, is the entry **Upload...**. (In most browsers, **Download...** sits just above it.)
+
+![](files/images/explorer-upload-menu.png){width=45%}
+
+Select **Upload...**, and then pick `mountains.csv` from the file selection window that opens. That window shows the files on *your* computer. It matters that you right-clicked `data` and not something else, because the file goes into whatever directory you clicked.
+
+There is a second way to upload: drag the file from your computer and drop it onto the `data` directory in the Explorer.
+
+Confirm that it arrived, and look inside:
+
+```{.bash filename="bash Terminal"}
+ls data
+cat data/mountains.csv
+```
+
+```{.output}
+files $ ls data
+cities.txt  mountains.csv
+files $ cat data/mountains.csv
+name,country,height_m
+Everest,Nepal,8849
+K2,Pakistan,8611
+Denali,United States,6190
+Kilimanjaro,Tanzania,5895
+Mont Blanc,France,4806
+files $
+```
+
+The file made a round trip: from GitHub to your computer's `Downloads` folder, then up into the Codespace. For a file that is already on the web, that is the long way around. In later chapters you download straight into the Codespace with one command. Uploading is for files that begin on your computer: a spreadsheet someone emailed you, a photo, a data set from a colleague.
+
+### What is in a CSV file
+
+`mountains.csv` is a **CSV** file, which stands for **c**omma-**s**eparated **v**alues. The first line names the columns. Each line after that is one mountain. The commas mark where one column stops and the next begins.
+
+GitHub's page showed you a table with lines and cells. `cat` shows you the truth, which is that the file is plain text and the table was GitHub's doing. That is the appeal of the format. Any program can read it, on any computer, now or in fifty years. Most of the data you meet in this course will arrive in files like this one.
+
+### Downloading a file
+
+Files also need to come *out*. In the Explorer, click `data` to expand it, right-click `cities.txt`, and select **Download...**. Your browser saves the file to your computer's `Downloads` folder, or asks you where to put it. Open the downloaded copy on your computer, and its first line is the first line you typed:
+
+```{.output}
+Lagos
+```
+
+**Download...** makes a copy, so `cities.txt` is still in your Codespace. The two copies now have nothing to do with each other. If you edit the one on your computer, the one in the Codespace does not change.
+
+A Codespace is not forever. Anything you care about should be either pushed to GitHub or downloaded. Pushing is better for work in progress, because it keeps the whole history. Downloading suits a finished thing that you want to attach to an email or open in another program.
+
+---
+
+## Save your work
+
+The repo is tidy: one file from `connect-repo` and one directory with two data files. The last job is to send it to GitHub, as you did in the Workflow chapter.
+
+### What Git sees
+
+Before a commit, ask Git what it sees:
+
+```{.bash filename="bash Terminal"}
+git status
+```
+
+```{.output}
+files $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AGENTS.md
+	data/
+
+nothing added to commit but untracked files present (use "git add" to track)
+files $
+```
+
+The report says that you are on the `main` branch, that there are no commits yet, and that two items are untracked: `AGENTS.md` and the `data` directory. Everything in the repo is on the untracked list. Git can see your work but has not saved any of it.
+
+The slash at the end of `data/` marks it as a directory. Git lists the directory once, rather than listing each file inside, because nothing in it is tracked yet. The two files are still there, and both will be committed.
+
+What about an empty directory? Git keeps track of files, not directories. Had you run `git status` right after `mkdir data`, the directory would not have been listed at all. It appears now because it has something in it.
+
+### Commit and push
+
+Open the Source Control view, type the message `Add data directory`, press **Commit**, and then press **Publish Branch**. Then check from the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+git log -1
+```
+
+```{.output}
+files $ git log -1
+commit 3f9c1e7a5b2d48060c7e91fa4d83b652e0a71c94 (HEAD -> main, origin/main)
+Author: Your Name <your-username@users.noreply.github.com>
+Date:   Mon Dec 28 15:12:40 2026 +0000
+
+    Add data directory
+files $
+```
+
+Your commit code, name, and date will differ. `main` and `origin/main` on the same line mean that your Codespace and GitHub agree, so the push worked. If you see only `HEAD -> main`, the commit was made but not pushed. Press **Publish Branch** and look again.
+
+Your repository is now at an address like this one:
+
+```default
+https://github.com/your-username/files
+```
+
+Open that page and you will see `AGENTS.md` and `data`. Click `data` to find `cities.txt` and `mountains.csv`. GitHub keeps the same directories you made in the bash Terminal.
+
+---
+
+## Summary
+
+You can now find your way around a project from the bash Terminal:
+
+| Command | What it does |
+|---|---|
+| `pwd` | Print the working directory |
+| `ls`, `ls -a`, `ls data` | List what is here, everything that is here, or what is in `data` |
+| `mkdir data` | Make a directory |
+| `cd data`, `cd ..`, `cd` | Go into a directory, up one level, or home |
+| `cd /workspaces/files` | Go to this repo, from anywhere |
+| `code`, followed by a path | Open a file in the Editor, wherever it is |
+| `cat cities.txt` | Print a file |
+| `cp`, `mv` | Copy a file; move or rename it |
+| `rm`, `rm -r` | Remove a file or a directory, permanently |
+
+Press `Tab` to finish a name and the up-arrow to bring back a command.
+
+Three more things to remember:
+
+- One Codespace holds many repos, side by side under `/workspaces`.
+- The bash Terminal can visit all of them, while the Explorer shows only the folder that is open.
+- Your Codespace is a different computer from yours, so use **Upload...** and **Download...** in the Explorer to move files between the two.
+
+And one habit: when a command says `No such file or directory`, look at your prompt before you look for the file.
+
+This is all you need for now. Three later chapters, "Terminal 1," "Terminal 2," and "Terminal 3," return to all of this in depth. The next chapter, "Code," is about writing and running R scripts.

@@ -51,7 +51,7 @@ Then click `File -> Open Folder...` in VS Code and open `/workspaces/your-starte
 Once VS Code reloads in `/workspaces/your-starter`, your repository lives on GitHub at a URL matching your account:
 
 ```{.output}
-https://github.com/ppbds-student/your-starter
+https://github.com/your-username/your-starter
 ```
 
 And your **bash Terminal** prompt confirms you are standing at the top level of `your-starter`:
@@ -89,7 +89,7 @@ If you committed `.devcontainer/devcontainer.json` pointing to `ghcr.io/<your-us
 
 Start at the bottom of the stack with `Dockerfile`. At the top level of `/workspaces/your-starter`, create a file named **`Dockerfile`** — capital `D`, lowercase `ockerfile`, and **no file extension** (never `Dockerfile.txt` or `Dockerfile.dockerfile`).
 
-You can create `Dockerfile` in the VS Code Editor (`File -> New File...`) or write it cleanly from the **bash Terminal** with this exact content:
+Use `File -> New File...` in the Editor, and save the file with exactly this content:
 
 ```{.dockerfile filename="Dockerfile"}
 FROM ghcr.io/rocker-org/devcontainer/tidyverse:4.5
@@ -143,7 +143,13 @@ A `Dockerfile` sitting in a repository is inert text until a builder turns it in
 Container registries such as `ghcr.io` enforce a strict rule: **image repository names must be completely lowercase.** Even if your GitHub profile displays capital letters (for example, `JaneDoe`), you **must** write `ghcr.io/janedoe/your-starter` in lowercase inside both `.github/workflows/build.yml` and `.devcontainer/devcontainer.json`. An uppercase letter in `images:` will cause the workflow to fail with `invalid reference format: repository name must be lowercase`. (If you ever want to verify your exact lowercase handle in the **bash Terminal**, run `gh api user --jq '.login | ascii_downcase'`.)
 :::
 
-Create the folder `.github/workflows` (`mkdir -p .github/workflows` in the **bash Terminal**) and save `.github/workflows/build.yml` with the following YAML, **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
+In the **bash Terminal**, at the top level of your repo, create the folders it lives in. The `-p` option makes both at once:
+
+```{.bash filename="bash Terminal"}
+mkdir -p .github/workflows
+```
+
+Then, in the Editor, use `File -> New File...`, and save the file as `/workspaces/your-starter/.github/workflows/build.yml` with this content, **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
 
 ```{.yaml filename=".github/workflows/build.yml"}
 name: build-and-push
@@ -213,7 +219,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/ppbds-student/your-starter
+          images: ghcr.io/your-username/your-starter
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
@@ -247,27 +253,29 @@ gh run list --limit 1
 
 ```{.output}
 your-starter $ gh run list --limit 1
-*  Add Dockerfile and build workflow  build-and-push  main  push  31812345678  1m2s  1m
+STATUS  TITLE       WORKFLOW     BRANCH  EVENT  ID           ELAPSED  AGE
+*       Add Doc...  build-an...  main    push   31812345678  42s      less than a...
 ```
 
-Read that one-line summary from left to right:
+Read the second line from left to right. (`gh` shortens long names to fit the width of your terminal.)
 
-- **`*` (leading status symbol):** The asterisk means the workflow run is currently **in progress** (queued or actively executing on an `ubuntu-latest` runner).
-- **`Add Dockerfile and build workflow`:** The commit message that triggered the run.
-- **`build-and-push`:** The `name:` declared at the top of `.github/workflows/build.yml`.
+- **`*`, under `STATUS`:** The asterisk means the workflow run is currently **in progress** (queued or actively executing on an `ubuntu-latest` runner).
+- **`Add Doc...`:** The commit message that triggered the run.
+- **`build-an...`:** The `name:` declared at the top of `.github/workflows/build.yml`.
 - **`main` and `push`:** Which branch and event fired the trigger.
 - **`31812345678`:** The unique numeric run ID on GitHub Actions, followed by elapsed duration and how long ago it started.
 
-Be patient on this first build — **it typically takes around five minutes.** Installing **praise** itself takes barely two seconds; almost all of those five minutes are spent by the fresh GitHub Actions runner downloading and unpacking the ~4 GB `ghcr.io/rocker-org/devcontainer/tidyverse:4.5` base image before adding your layer and pushing the result back to `ghcr.io`.
+The build takes a minute or more. Installing **praise** itself takes barely two seconds. Almost all of the time goes to downloading and unpacking the large `ghcr.io/rocker-org/devcontainer/tidyverse:4.5` base image, on a runner that starts with nothing, before your one layer is added and the result is pushed to `ghcr.io`.
 
-Re-run `gh run list --limit 1` in the **bash Terminal** every minute or so until the leading `*` turns into a checkmark (`✓`):
+Re-run `gh run list --limit 1` in the **bash Terminal** every so often until the symbol under `STATUS` turns from `*` into a checkmark (`✓`):
 
 ```{.output}
 your-starter $ gh run list --limit 1
-✓  Add Dockerfile and build workflow  build-and-push  main  push  31812345678  4m48s  5m
+STATUS  TITLE       WORKFLOW     BRANCH  EVENT  ID           ELAPSED  AGE
+✓       Add Doc...  build-an...  main    push   31812345678  1m24s    about 2 min...
 ```
 
-*(Tip: if the leading symbol ever turns into `X` instead of `✓`, open your `your-starter` repository on `github.com` and click the **Actions** tab — or run `gh run view --log-failed` in the **bash Terminal**. The log highlights the exact step that failed, and on a first build the culprit is almost always a YAML indentation typo in `build.yml`, an uppercase letter in `ghcr.io/YOUR_USERNAME/your-starter`, or misnaming `Dockerfile`.)*
+*(Tip: if the symbol ever turns into `X` instead of `✓`, open your `your-starter` repository on `github.com` and click the **Actions** tab — or run `gh run view --log-failed` in the **bash Terminal**. The log highlights the exact step that failed, and on a first build the culprit is almost always a YAML indentation typo in `build.yml`, an uppercase letter in `ghcr.io/YOUR_USERNAME/your-starter`, or misnaming `Dockerfile`.)*
 
 ### Publishing a versioned image (`1.0.0`) with a release
 
@@ -281,7 +289,7 @@ gh release create v1.0.0 --title "v1.0.0" --notes "First image."
 
 ```{.output}
 your-starter $ gh release create v1.0.0 --title "v1.0.0" --notes "First image."
-https://github.com/ppbds-student/your-starter/releases/tag/v1.0.0
+https://github.com/your-username/your-starter/releases/tag/v1.0.0
 ```
 
 Look at what that single command set in motion:
@@ -298,38 +306,40 @@ gh run list --limit 2
 
 ```{.output}
 your-starter $ gh run list --limit 2
-*  v1.0.0                             build-and-push  v1.0.0  push  31812399999  0m42s  0m
-✓  Add Dockerfile and build workflow  build-and-push  main    push  31812345678  4m48s  6m
+STATUS  TITLE       WORKFLOW     BRANCH  EVENT  ID           ELAPSED  AGE
+*       v1.0.0      build-an...  v1.0.0  push   31812399999  12s      less than a...
+✓       Add Doc...  build-an...  main    push   31812345678  1m24s    about 3 min...
 ```
 
 Wait and re-run `gh run list --limit 2` until that second `v1.0.0` build also finishes with a `✓` before continuing to the next step.
 
-### Making your published image public on GHCR
+### Checking that your image is public
 
-Before writing `devcontainer.json`, there is one crucial permission setting on GitHub that catches almost every first-time image author off guard: **container images pushed to `ghcr.io` by a workflow start out Private by default.**
+A Codespace pulls its image before you are signed in to anything. When GitHub starts a cloud machine for a repository, the machine fetches the `"image"` named in `devcontainer.json` first, and only then is there a container for you to sign in to. So a private image would fail, and every project made from your starter would fail with it.
 
-Why is a private container image fatal here? When GitHub Codespaces spins up a cloud machine for a repository, its outer container host pulls the `"image"` named in `devcontainer.json` *before* you are signed in to anything inside the container. If `ghcr.io/<your-username>/your-starter:1.0.0` is private, an unauthenticated pull gets rejected, and any project created from your template will fail to boot!
+Yours should already be public, because a public repo's workflow built it. Check. On `github.com`, open your profile, click **Packages**, and open `your-starter`:
 
-Switch your container package's visibility to **Public** on `github.com`:
+![The page for your image. The label beside its name says Public](your-starter/images/package-settings.png){width=90%}
 
-1. Open your GitHub profile page (`https://github.com/<your-username>`).
-2. Click the **Packages** tab near the top of your profile.
-3. Click **`your-starter`** to open the container package page.
-4. On the right side of the page, click **Package settings**.
-5. Scroll all the way down to the red **Danger Zone** section.
-6. Click **Change visibility**, choose **Public**, type `your-starter` to confirm, and submit.
+The label beside the name should say **Public**. If it says **Private**, click **Package settings** on the right side, scroll to the **Danger Zone**, and use **Change visibility** to make it public.
 
-Once you return to the package overview page, its URL follows this pattern:
+The address of the page follows this pattern:
 
 ```{.output}
-https://github.com/ppbds-student/your-starter/pkgs/container/your-starter
+https://github.com/your-username/your-starter/pkgs/container/your-starter
 ```
 
-Glance at the **Tagged versions** list on that package page before leaving: you will see both **`latest`** (published by your `main` push build) and **`1.0.0`** (published by your `v1.0.0` release build), now publicly pullable from anywhere.
+Look at the list of **Recent tagged image versions** before you leave. It has both **`latest`**, published by your push to `main`, and **`1.0.0`**, published by your release. Anyone can now pull either one.
 
 ### Writing devcontainer.json and committing the third layer
 
-Now that `ghcr.io/<your-username>/your-starter:1.0.0` exists and is public, create the file that ties everything together: `.devcontainer/devcontainer.json`. Make the directory `.devcontainer` (`mkdir -p .devcontainer` in the **bash Terminal**) and create `.devcontainer/devcontainer.json`, once again **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
+Now that `ghcr.io/<your-username>/your-starter:1.0.0` exists and is public, create the file that ties everything together: `.devcontainer/devcontainer.json`. In the **bash Terminal**, at the top level of your repo, create its folder:
+
+```{.bash filename="bash Terminal"}
+mkdir -p .devcontainer
+```
+
+Then, in the Editor, use `File -> New File...`, and save the file as `/workspaces/your-starter/.devcontainer/devcontainer.json`, once again **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
 
 ```{.json filename=".devcontainer/devcontainer.json"}
 {
@@ -361,7 +371,7 @@ cat .devcontainer/devcontainer.json
 your-starter $ cat .devcontainer/devcontainer.json
 {
   "name": "your-starter",
-  "image": "ghcr.io/ppbds-student/your-starter:1.0.0",
+  "image": "ghcr.io/your-username/your-starter:1.0.0",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -398,7 +408,7 @@ git log --oneline -n 3
 
 ```{.output}
 your-starter $ git log --oneline -n 3
-a1b2c3d Add devcontainer.json
+a1b2c3d (HEAD -> main, origin/main) Add devcontainer.json
 e4f5a6b Add Dockerfile and build workflow
 0f1e2d3 Initial commit
 ```
@@ -468,7 +478,9 @@ Right now `your-starter` is an ordinary repository. Turning it into a **GitHub t
 
 1. On `github.com`, open your `your-starter` repository (`https://github.com/<your-username>/your-starter`).
 2. Click **Settings** in the repository's top navigation bar.
-3. Near the very top of the **General** settings page, check the box labeled **Template repository**.
+3. Near the very top of the **General** settings page, check the box labeled **Template repository**. A green check mark appears beside it when GitHub has saved the change:
+
+![The Template repository box, just below the repository's name](your-starter/images/template-repository.png){width=90%}
 
 Confirm in the **bash Terminal** of your original Codespace that GitHub registered the change by querying the repository's `isTemplate` field:
 
@@ -549,7 +561,7 @@ Before wrapping up, remember that the **test Codespace** you launched on `your-s
 Across four chapters, you read every layer of a real cloud data science environment and then built the entire chain yourself:
 
 - **The `Dockerfile`** starts from a pinned Rocker base (`ghcr.io/rocker-org/devcontainer/tidyverse:4.5`), installs an R package of your own (**praise**), and verifies the installation at build time with `stopifnot(requireNamespace("praise"))`.
-- **The GitHub Actions workflow** (`.github/workflows/build.yml`) builds and pushes your image to `ghcr.io` automatically on every push to `main` and every `v*` release tag, authenticating with a temporary `GITHUB_TOKEN` that no human ever handles, while making the GHCR package **Public** allows Codespaces to pull it cleanly before login.
+- **The GitHub Actions workflow** (`.github/workflows/build.yml`) builds and pushes your image to `ghcr.io` automatically on every push to `main` and every `v*` release tag, authenticating with a temporary `GITHUB_TOKEN` that no human ever handles, and because the repo is public, so is the image, which is what lets a Codespace pull it before anyone is signed in.
 - **The `devcontainer.json` file** (`.devcontainer/devcontainer.json`) pins your published image at exact version `1.0.0`, pins `reditorsupport.r@2.8.8`, configures **httpgd** plotting, autosave, and word wrap, and prints `your-starter is ready` via `postAttachCommand`.
 - **Turning `your-starter` into a GitHub template repository** makes it your own personal `codespace-starter` for every project after this course and retires `connect-repo` for good. Whenever you want to upgrade your environment, you run the exact same loop PPBDS runs for every version you have used in this course: edit `Dockerfile`, push, release `v1.0.1`, wait for the green build, and repin `devcontainer.json`.
 

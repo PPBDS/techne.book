@@ -2,11 +2,11 @@
 
 ## Introduction
 
-This chapter builds directly on "Terminal 1," where you learned the core command-line verbs for navigating and organizing folders — `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` — along with file paths (`.`, `..`, `~`, `/`) and output redirection (`>` and `>>`). Knowing how to move around directories and create or delete files gives you your footing, but day-to-day data science at the command line involves much more than shuffling folders. Here we cover the rest of a working data scientist's everyday toolkit in the **bash Terminal**:
+This chapter builds directly on "Terminal 1," where you practiced the core command-line verbs for navigating and organizing folders — `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` — along with file paths (`.`, `..`, `~`, `/`) and output redirection (`>` and `>>`). Knowing how to move around directories and create or delete files gives you your footing, but day-to-day data science at the command line involves much more than shuffling folders. Here we cover the rest of a working data scientist's everyday toolkit in the **bash Terminal**:
 
 - **Command options and environment variables** — modifying how commands behave with flags like `-l` and `-a`, reading shell variables like `$HOME` and `$PATH`, creating your own variables with `export`, and understanding why a variable set in one terminal disappears in the next.
 - **Looking inside files** — downloading files from the web with `curl` and inspecting them safely from the command line with `head`, `tail`, `cat`, the `less` pager, and `diff` without ever opening an editor tab.
-- **Moving files in and out of a Codespace** — bridging your local laptop and your cloud machine with **Upload...**, drag-and-drop, **Download...**, `curl -o`, and `find`.
+- **Getting and finding files** — fetching a file from the web straight into the folder where it belongs with `curl -o`, and finding files again with `find`.
 - **Running programs** — executing R scripts (`Rscript` and `Rscript -e`), Python scripts (`python` and `python -c`), Quarto diagnostics (`quarto check`), and your own shell scripts (`chmod +x`), while peeking under the hood at how our Codespaces configure R alongside a `uv`-managed Python virtual environment.
 
 Why invest time in these mechanics during the age of AI? Because in modern workflows, **you will *read* far more shell commands than you type by hand.** AI coding agents like GitHub Copilot and Antigravity do nearly all of their behind-the-scenes detective work by running bash commands — checking environment variables, peeking at headers with `head`, locating files with `find`, testing snippets with `Rscript -e` or `python -c`, and comparing edits with `diff`. Whenever an agent pauses to ask your permission before running a command (or whenever you audit its transcript afterward), your job is to understand exactly what that command inspects, modifies, or executes.
@@ -30,7 +30,7 @@ command [options] [arguments]
 
 - The **command** is the program you want to run (`ls`, `rm`, `curl`, `tail`).
 - **Arguments** tell the program *what* to act on — usually one or more file paths, directory names, or URLs.
-- **Options** (also called **flags** or **switches**) modify *how* the program behaves. You already met two options in "Terminal 1": `-a` told `ls` to include hidden entries, and `-r` told `rm` to work recursively inside directories.
+- **Options** (also called **flags** or **switches**) modify *how* the program behaves. You already met two options in "Files" and "Terminal 1": `-a` told `ls` to include hidden entries, and `-r` told `rm` to work recursively inside directories.
 
 By convention, single-letter options start with a single hyphen (`-a`, `-l`, `-n`), while full-word options start with two hyphens (`--version`, `--help`). Single-letter flags that take no extra input can even be combined behind one hyphen: `ls -l -a` and `ls -la` mean the exact same thing. And keep an eye on capitalization — in Linux, `-O` and `-o` are completely different options!
 
@@ -268,7 +268,7 @@ Checking `head` and `tail` back to back is an effortless habit: `head` shows you
 
 ### Printing whole files and line numbers (`cat -n`)
 
-When a file is short enough to read in full, `cat` prints its entire contents from first line to last. (`cat` is short for con**cat**enate — if you pass it two or more filenames, it glues their contents together end-to-end; given a single file, it simply streams that file to your screen.) Adding the `-n` option stamps a line number in front of every line. Run `cat -n AUTHORS` in the bash Terminal:
+As in "Files," when a file is short enough to read in full, `cat` prints its entire contents from first line to last. (`cat` is short for con**cat**enate — if you pass it two or more filenames, it glues their contents together end-to-end; given a single file, it simply streams that file to your screen.) Adding the `-n` option stamps a line number in front of every line. Run `cat -n AUTHORS` in the bash Terminal:
 
 ```{.bash filename="bash Terminal"}
 cat -n AUTHORS
@@ -360,7 +360,7 @@ Every character of `diff`'s terse output carries exact meaning:
 - **`> Preceptor also helped.`** — A leading right-angle bracket (`>`) marks a line that exists **only in the second (right-hand) file**. Conversely, any line existing **only in the first (left-hand) file** is marked with a left-angle bracket (`<`).
 - **What if two files are completely identical?** Following the Unix philosophy that silence means "nothing unusual to report," `diff` on two identical files prints **nothing at all** and returns straight to the prompt.
 
-`diff` only ever prints what changed, ignoring thousands of identical lines. In "GitHub Introduction" and "GitHub Advanced," you will meet `git diff`, which applies this exact idea across your entire repository so you can audit every line added or removed before committing work to GitHub.
+`diff` only ever prints what changed, ignoring thousands of identical lines. In "GitHub 3," you will meet `git diff`, which applies this exact idea across your entire repository so you can audit every line added or removed before committing work to GitHub.
 
 Before moving on, delete the temporary copy so `options/` stays tidy:
 
@@ -370,82 +370,13 @@ rm AUTHORS-edited
 
 ---
 
-## Files in and out
+## Getting and finding files
 
-### Bridging two separate computers
+In "Files," you moved files between your computer and the Codespace by hand, with **Upload...**, **Download...**, and drag and drop. The idea behind that is worth keeping in mind here: *your laptop and your Codespace are two separate computers.* A file in your laptop's `Downloads` folder does not exist in `/workspaces/terminal-2` until you send it across.
 
-One mental model clears up almost every file-transfer mystery in a cloud workspace: **your laptop and your GitHub Codespace are two separate computers separated by the internet.**
-
-When you click a download link in Chrome, Safari, or Edge, your browser saves that file onto *your laptop's* hard drive (typically inside your local `Downloads` folder). Meanwhile, your bash Terminal, R Terminal, and VS Code Explorer inside the Codespace are looking at the hard drive of a *Linux virtual machine in a GitHub data center*. A CSV dataset or screenshot sitting in your laptop's `Downloads` folder does not exist inside `/workspaces/terminal-2` until you explicitly move it across the bridge between browser and Codespace — and likewise, a file created inside your Codespace is not on your laptop until you download it out.
-
-### Uploading a file with the Explorer menu
-
-Sometimes a dataset sits behind a website button you have to click by hand in your browser, or you snap a screenshot on your laptop that you want an AI agent inside your Codespace to examine. Let's practice the complete round trip: downloading a file from the web onto your laptop, and then uploading it into `/workspaces/terminal-2/options`.
-
-First, run `pwd` in the bash Terminal to confirm you are still inside `/workspaces/terminal-2/options` (and run `cd /workspaces/terminal-2/options` if not). Next, open a browser tab and visit this file in the `PPBDS/techne.tutorials` repository on GitHub:
-
-```default
-https://github.com/PPBDS/techne.tutorials/blob/main/TODO.txt
-```
-
-At the top right of the file preview box on GitHub, click the **"Download raw file"** icon — the downward-pointing arrow just to the right of the **Raw** button — to save `TODO.txt` into your computer's local `Downloads` folder:
-
-![](terminal-2/images/download-file.png){width=90%}
-
-Now switch back to your Codespace browser tab. Open the **Explorer** in VS Code's left Side Bar and **right-click** the `options` folder. Near the bottom of the pop-up context menu you will see two transfer commands, **Download...** and **Upload...** (the screenshot below was captured in another repository, `github-introduction`, but these two entries appear in the menu in every Codespace):
-
-![](terminal-2/images/explorer-upload-menu.png){width=45%}
-
-Click **Upload...**, select `TODO.txt` from your computer's `Downloads` folder in the file picker dialog that opens, and then run `ls` in the bash Terminal to verify that `TODO.txt` arrived inside `options/`:
-
-```{.bash filename="bash Terminal"}
-ls
-```
-
-```{.output}
-options $ ls
-AUTHORS  TODO.txt
-options $
-```
-
-`TODO.txt` traveled down from GitHub onto your laptop's `Downloads` folder, and then up through your browser into `/workspaces/terminal-2/options` on the cloud Linux machine!
-
-::: {.callout-note}
-### Why desktop VS Code has no Upload... or Download... menu
-Notice *why* **Upload...** and **Download...** exist on that right-click menu: VS Code is running inside a web browser while connected to a remote cloud container, so it provides a bridge between your local machine and the remote filesystem. If you later install desktop VS Code directly on your Mac or Windows laptop and open a local folder, **Upload...** and **Download...** disappear completely — because the files are already sitting on the computer in front of you!
-:::
-
-### Uploading a file with drag and drop
-
-There is an even faster way to upload files from your laptop into a Codespace: **drag and drop**.
-
-Let's test it by deleting `TODO.txt` from `options/` first, verifying with `ls` that it is gone, and then dragging it back in from your laptop's file manager (**Finder** on Mac, **File Explorer** on Windows, or **Files** on Chromebook). Run `rm TODO.txt` and `ls` in the bash Terminal:
-
-```{.bash filename="bash Terminal"}
-rm TODO.txt
-ls
-```
-
-Next, drag `TODO.txt` from your computer's `Downloads` window and drop it directly onto the `options` directory in VS Code's Explorer. Run `ls` one more time in the bash Terminal to confirm it landed in `options/`:
-
-```{.bash filename="bash Terminal"}
-ls
-```
-
-```{.output}
-options $ rm TODO.txt
-options $ ls
-AUTHORS
-options $ ls
-AUTHORS  TODO.txt
-options $
-```
-
-Drag-and-drop and right-clicking **Upload...** accomplish the exact same transfer. Whenever you download a CSV by hand or want an AI agent to replicate the style of an image on your laptop, either method puts that file straight into your Codespace directory in two seconds.
+`curl` skips the detour. It runs *in the Codespace*, so whatever it fetches from the web lands in the Codespace, with no stop on your own computer.
 
 ### Fetching data directly into `data/` with `curl -o`
-
-When a dataset lives at a direct public URL, you do not need to bounce it through your laptop's `Downloads` folder at all — your Codespace can pull the file straight from the internet into a clean `data/` folder!
 
 Earlier we used `curl -O` (capital `O`), which saved `AUTHORS` into the current directory under its original filename. Lowercase `curl -o` is more flexible: it takes a target file path right after `-o`, letting you choose *both* the destination directory and the saved filename in a single command.
 
@@ -497,23 +428,6 @@ Read `find . -name AUTHORS` piece by piece:
 
 Watch an AI agent's terminal transcript the next time you hand it an unfamiliar project: `find` is almost always one of the very first commands the agent executes, because `find` maps out *"what files exist here and where do they live?"* in a single sweep.
 
-### Downloading files out of a Codespace
-
-Files also need to travel in the opposite direction — *out* of your cloud Codespace and onto your personal computer (for example, to submit an HTML report on Canvas or email a finished PDF chart).
-
-In VS Code's Explorer, expand the `options` folder, **right-click `AUTHORS`**, and select **Download...**. Your web browser immediately saves a copy of `AUTHORS` onto your computer's local `Downloads` folder (or prompts you to pick a save location). If you open that downloaded `AUTHORS` file on your laptop, its opening line reads right back:
-
-```{.output}
-Authors of R.
-```
-
-**Download...** works on individual files and on entire folders alike — if you right-click a folder such as `options` or `data` and click **Download...**, VS Code automatically bundles the entire folder into a single `.zip` archive and downloads it to your laptop.
-
-::: {.callout-warning}
-### A Codespace is temporary — GitHub and downloads are permanent
-Never treat a Codespace like a permanent filing cabinet! Unused Codespaces eventually time out and get deleted automatically by GitHub to save cloud storage. Anything you care about keeping must either be committed and pushed to a GitHub repository (our primary habit) or explicitly downloaded to your computer.
-:::
-
 ---
 
 ## Running programs
@@ -522,7 +436,7 @@ Every command you have run so far — `ls`, `curl`, `diff`, `find` — is simply
 
 ### Running R scripts and one-liners (`Rscript` and `Rscript -e`)
 
-Let's start on familiar ground from "Orientation." Make sure you are at the root of `/workspaces/terminal-2` (`cd /workspaces/terminal-2` if needed). In the bash Terminal, create a one-line R script called `add.R` using single quotes around `'print(2 + 2)'`, and execute it with `Rscript`:
+Let's start on familiar ground from "Code." Make sure you are at the root of `/workspaces/terminal-2` (`cd /workspaces/terminal-2` if needed). In the bash Terminal, create a one-line R script called `add.R` using single quotes around `'print(2 + 2)'`, and execute it with `Rscript`:
 
 ```{.bash filename="bash Terminal"}
 echo 'print(2 + 2)' > add.R
@@ -536,7 +450,7 @@ terminal-2 $ Rscript add.R
 terminal-2 $
 ```
 
-Just as you saw in "Orientation," `Rscript add.R` launches a brand-new, non-interactive R process, executes `add.R` from top to bottom, prints `[1] 4` to your bash Terminal, and shuts that R process down completely — leaving no background session running and keeping zero variables in memory afterward. (Wrapping the code in single quotes `'...'` tells bash to pass the text literally into `add.R` without trying to interpret parentheses or `$` signs itself.)
+Just as you saw in "Code," `Rscript add.R` launches a brand-new, non-interactive R process, executes `add.R` from top to bottom, prints `[1] 4` to your bash Terminal, and shuts that R process down completely — leaving no background session running and keeping zero variables in memory afterward. (Wrapping the code in single quotes `'...'` tells bash to pass the text literally into `add.R` without trying to interpret parentheses or `$` signs itself.)
 
 Often, though, neither you nor an AI agent wants to clutter a repository with a throwaway `.R` file just to test a single expression. Passing the `-e` option (**e**valuate) to `Rscript` lets you run an R expression inline right on the bash command line, with no script file at all:
 
@@ -623,17 +537,17 @@ echo $PATH
 
 ```{.output}
 terminal-2 $ echo $PATH
-/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.cargo/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/rstudio/.local/bin
+/home/rstudio/.local/bin:/opt/quarto/bin:/vscode/bin/linux-x64/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/bin/remote-cli:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.cargo/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/rstudio/.local/bin
 terminal-2 $
 ```
 
-`$PATH` is one long string of directory paths separated by **colons (`:`)**. (Do not worry if `/home/rstudio/.local/bin` repeats several times on your screen — several startup scripts prepend it without checking whether it is already listed, and duplicates are completely harmless.) What matters is the **left-to-right order**:
+`$PATH` is one long string of directory paths separated by **colons (`:`)**. (Do not worry if `/home/rstudio/.local/bin` repeats several times on your screen — several startup scripts prepend it without checking whether it is already listed, and duplicates are completely harmless. VS Code also adds a few long entries of its own, such as the one starting with `/vscode`, which change from version to version.) What matters is the **left-to-right order**:
 
 Whenever you type a command name like `ls`, `connect-repo`, `Rscript`, or `python`, bash splits `$PATH` at each colon and walks the directories strictly **from left to right**, running the **first matching executable file** it encounters:
 
 1. **`/home/rstudio/.local/bin`** comes first — that is where custom helper scripts like `connect-repo` live, and it contains no `python`.
-2. **`/home/rstudio/.cargo/bin`** comes next — a small directory for Rust-based tools, also with no `python`.
-3. **`/opt/venv/bin`** comes third — and **it contains `python`!** Bash stops searching right there and runs `/opt/venv/bin/python`.
+2. **`/opt/quarto/bin`** holds Quarto, and **`/home/rstudio/.cargo/bin`** is another small tool directory. Neither has a `python`.
+3. **`/opt/venv/bin`** comes next, and **it contains `python`!** Bash stops searching right there and runs `/opt/venv/bin/python`.
 4. **`/usr/local/bin`** (where `Rscript` sits) and **`/usr/bin`** (where Ubuntu Linux's bare-bones system Python sits) come *later* in the list, so `/opt/venv/bin/python` cleanly shadows the system Python.
 
 Because our Codespace image deliberately placed `/opt/venv/bin` ahead of `/usr/bin` on `$PATH`, typing plain `python` *always* runs the fully stocked virtual environment — with zero manual setup or "venv activation" required! (You will see the exact lines that configure this when we inspect container recipes in "The Devcontainer Dockerfile.")
@@ -648,7 +562,7 @@ uv --version
 
 ```{.output}
 terminal-2 $ uv --version
-uv 0.13.0 (x86_64-unknown-linux-musl)
+uv 0.14.0 (x86_64-unknown-linux-musl)
 terminal-2 $
 ```
 
@@ -696,7 +610,7 @@ Quarto 1.10.19
 [✓] Checking Quarto installation......OK
 ```
 
-(Only the opening lines are shown above, and exact version numbers will vary over time; in your terminal, `quarto check` continues down through checks of `knitr`/R and Jupyter/Python.) Whenever a `.qmd` document refuses to render for mysterious reasons, `quarto check` is the very first diagnostic command you — or your AI agent — should run to confirm that Pandoc, R, and Python are all healthy. Later, in "Websites 1" and "Websites 2," you will drive `quarto` directly from the bash Terminal using commands like `quarto create`, `quarto preview`, and `quarto publish`.
+(Only the opening lines are shown above, and exact version numbers will vary over time; in your terminal, `quarto check` continues down through checks of `knitr`/R and Jupyter/Python.) Whenever a `.qmd` document refuses to render for mysterious reasons, `quarto check` is the very first diagnostic command you — or your AI agent — should run to confirm that Pandoc, R, and Python are all healthy. You already drove `quarto` directly in "Publishing," with `quarto render` and `quarto publish`. "Websites 1" and "Websites 2" will add `quarto create` and `quarto preview`.
 
 ### File permissions, `chmod +x`, and `./`
 
@@ -727,11 +641,14 @@ Every detail of that four-command experiment teaches a core rule of Unix systems
 2. **What `chmod +x hello.sh` changed:** `chmod` (**ch**ange **mod**e) modifies a file's permissions, and `+x` turns on the **executable bit** — the `x` we saw earlier in the first column of `ls -l` (`-rwxr-xr-x`). Once marked `+x`, Linux allows `./hello.sh` to run directly as a program. A helper script that exists on disk right where it should be, yet fails silently because nobody ran `chmod +x` on it, is one of the classic bugs you will encounter when inspecting custom automation or devcontainer scripts.
 3. **Why `./hello.sh` needed `./` in front of its name:** Why couldn't we just type bare `hello.sh`? Remember how bash resolves bare command names: it searches **only the directories listed in `$PATH`**! Your current working directory (`.`) is **deliberately omitted from `$PATH`** as a vital security safeguard. Imagine what would happen if `.` were on `$PATH` and you ran `cd` into a downloaded folder where an attacker had planted a malicious program named `ls`: typing `ls` would run their trap instead of `/bin/ls`! Because `.` is never on `$PATH`, running a script in your current directory requires `./hello.sh` — explicitly telling bash *"look right here in `.` for `hello.sh`."*
 
-Clean up your test script before finishing:
+Clean up before finishing. Remove the script, and then the whole `options` directory with the practice files in it:
 
 ```{.bash filename="bash Terminal"}
 rm hello.sh
+rm -r options
 ```
+
+Keep `data`, which holds a real data file.
 
 ---
 
@@ -743,7 +660,7 @@ This chapter expanded your bash Terminal fluency across four everyday areas of d
 |---|---|---|
 | **Options & variables** | `ls -a`, `ls -l`, `ls -la`, `echo $HOME`, `export VAR=val` | Modify command behavior with flags; read and set environment variables inside the current shell process |
 | **Looking inside files** | `curl -O`, `head`, `tail -n`, `cat -n`, `less` (`q` to quit), `diff` | Download text files, inspect tops/bottoms/line numbers, page through long output safely, and pinpoint line-by-line edits |
-| **Files in and out** | Explorer **Upload...** / drag-and-drop / **Download...**, `curl -o`, `find . -name` | Transfer files between your laptop and cloud Codespace, pull datasets directly into `data/`, and locate files across subdirectories |
+| **Getting and finding files** | `curl -o`, `find . -name` | Pull datasets from the web directly into `data/`, and locate files across subdirectories |
 | **Running programs** | `Rscript`, `Rscript -e`, `python`, `python -c`, `which`, `echo $PATH`, `uv --version`, `quarto check`, `chmod +x`, `./script.sh` | Run R, Python, Quarto, and shell scripts; trace how `$PATH` selects `/opt/venv/bin/python` ahead of system Python; mark scripts executable |
 
 You will type many of these commands yourself — especially `head`, `ls -la`, `curl -o`, and `quarto check` — and you will *read* all of them every single day in the transcripts of AI coding agents working on your behalf. In the next chapter, "Terminal 3," we complete our command-line trilogy with **wildcards** (`*`), searching inside files with **`grep`**, and chaining programs together with **pipes** (`|`).

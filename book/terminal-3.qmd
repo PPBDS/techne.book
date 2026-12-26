@@ -10,8 +10,6 @@ This chapter completes the command-line trilogy begun in "Terminal 1" and "Termi
 
 Why do these three topics matter so much when AI coding assistants can write shell commands for you? Because wildcards, `grep`, and pipes are the **grammar of compound shell commands**. Whenever an AI agent explores an unfamiliar codebase, filters model lists, inspects help pages, or reorganizes files, it expresses its plan using wildcard patterns, `grep -rn`, `&&`, and `|`. Before you click "Approve" on a command an agent proposes to run on your behalf, you need to be able to read that grammar fluently — spotting immediately whether a command is harmlessly counting lines or dangerously wiping files.
 
-Some material in this chapter is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
-
 ::: {.callout-note}
 ### Setting up the `terminal-3` repository
 Throughout this chapter (and its companion tutorial), all work takes place inside a dedicated GitHub repository named `terminal-3` located at `/workspaces/terminal-3`. If you have not created and connected to it yet, run `connect-repo terminal-3` in your bash Terminal before following along.
@@ -84,7 +82,7 @@ wildcards $
 
 Unpack the two pieces of syntax working together on that line:
 
-- **`echo "" > filename`:** `echo ""` outputs a single empty line (just a newline character), and the output redirection operator `>` routes that line into a file instead of printing it to your screen, creating the file automatically if it does not yet exist.
+- **`echo "" > filename`:** `echo ""` outputs a single empty line (just a newline character), and the output redirection operator `>` routes that line into a file instead of printing it to your screen, creating the file automatically if it does not yet exist. As in "Terminal 1," each file therefore holds one newline character, and not nothing at all.
 - **Semicolons (`;`):** Separating commands with `;` lets you write several independent commands on one line; bash runs the first command to completion, then runs the second, then runs the third, exactly as if you had pressed `Enter` after each one.
 
 Running `ls` confirms that `ate.txt`, `cat.txt`, and `hat.txt` now exist in alphabetical order. (If you ever make a typo while creating a file — say `hta.txt` — simply delete the misnamed file with `rm hta.txt` and run the command again.)
@@ -162,7 +160,7 @@ Why was `ate.txt` left out? Because in `ate.txt`, the letter `e` sits between `t
 
 ### Command history and redirecting wildcard output
 
-Suppose we want to save our list of `a`-containing filenames (`ls *a*`) into a new file named `afiles.txt`. Instead of retyping `ls *a*` from scratch, use your shell's **command history**: press the **Up** arrow key repeatedly in the bash Terminal to step backward through your previous commands (and the **Down** arrow key if you overshoot) until `ls *a*` reappears at the prompt. Then type ` > afiles.txt` at the end of the line, press `Enter`, and run `ls` to inspect the directory:
+Suppose we want to save our list of `a`-containing filenames (`ls *a*`) into a new file named `afiles.txt`. Instead of retyping `ls *a*` from scratch, use your shell's **command history**, as you did in "Files": press the **Up** arrow key repeatedly in the bash Terminal to step backward through your previous commands (and the **Down** arrow key if you overshoot) until `ls *a*` reappears at the prompt. Then type ` > afiles.txt` at the end of the line, press `Enter`, and run `ls` to inspect the directory:
 
 ```{.bash filename="bash Terminal"}
 ls *a* > afiles.txt
@@ -204,18 +202,18 @@ ls -l
 
 ```{.output}
 wildcards $ ls -l
-total 16
--rw-rw-rw- 1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 ate.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 cat.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 hat.txt
-drwxrwxrwx 2 rstudio rstudio 4096 Oct 12 12:00 seuss
+total 20
+-rw-rw-rw-  1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 ate.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 cat.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 hat.txt
+drwxrwxrwx+ 2 rstudio rstudio 4096 Oct 12 12:00 seuss
 wildcards $
 ```
 
 Every column in `ls -l` tells part of the story:
 
-- **Leading character (`-` vs. `d`):** The four `.txt` entries start with `-` (ordinary files), whereas `seuss` starts with `d` (**d**irectory).
+- **Leading character (`-` vs. `d`):** The four `.txt` entries start with `-` (ordinary files), whereas `seuss` starts with `d` (**d**irectory). The `+` at the end of its permissions means that the Codespace has set extra access rules on the directory. You can ignore it.
 - **Byte sizes (`24`, `1`, `4096`):** `ate.txt`, `cat.txt`, and `hat.txt` each occupy `1` byte (the single newline character written by `echo ""`), `afiles.txt` occupies `24` bytes (the three filenames `ate.txt`, `cat.txt`, and `hat.txt`, each 7 characters plus a newline: $3 \times 8 = 24$), and `4096` is the standard 4 KB filesystem block allocated for directory metadata on Linux.
 - **Timestamp:** Shows the date and time each item was last modified.
 
@@ -259,14 +257,15 @@ ls -R
 
 ```{.output}
 wildcards $ ls -R
-afiles.txt      ate.txt         seuss
+.:
+afiles.txt  ate.txt  seuss
 
 ./seuss:
-cat.txt hat.txt
+cat.txt  hat.txt
 wildcards $
 ```
 
-With `-R`, `ls` displays the contents of the current directory (`afiles.txt`, `ate.txt`, and `seuss`) and then descends into every subdirectory (`./seuss:`) to display its contents (`cat.txt` and `hat.txt`) as well.
+With `-R`, `ls` displays the contents of the current directory (`.:`, holding `afiles.txt`, `ate.txt`, and `seuss`) and then descends into every subdirectory (`./seuss:`) to display its contents (`cat.txt` and `hat.txt`) as well.
 
 ### Cleaning up temporary directories (`cd ..` and `rm -r`)
 
@@ -387,11 +386,11 @@ If `grep a` matches `a` *anywhere* on a line, how do you restrict `grep` to line
 Test `^a` on `files.txt` in the bash Terminal:
 
 ```{.bash filename="bash Terminal"}
-grep ^a files.txt
+grep '^a' files.txt
 ```
 
 ```{.output}
-grepping $ grep ^a files.txt
+grepping $ grep '^a' files.txt
 ate.txt
 grepping $
 ```
@@ -457,7 +456,7 @@ wc grepping.txt
 ```{.output}
 terminal-3 $ cd grepping
 grepping $ wc grepping.txt
-       7       7      38 grepping.txt
+ 7  7 38 grepping.txt
 grepping $
 ```
 
@@ -502,14 +501,14 @@ Notice both what *is* included and what *is not*:
 - `aRe` **is** included because unanchored `R` matches an uppercase `R` anywhere on the line — first letter, middle letter, or last letter.
 - `rabbit` is **not** included because `grep`, like bash wildcards, is **case-sensitive** by default (`R` does not match lowercase `r`; passing `-i` for **i**gnore-case, `grep -i r grepping.txt`, would match all four).
 
-Next, anchor `R` to the **start** of the line with `^` by running `grep ^R grepping.txt` in the bash Terminal:
+Next, anchor `R` to the **start** of the line with `^` by running `grep '^R' grepping.txt` in the bash Terminal:
 
 ```{.bash filename="bash Terminal"}
-grep ^R grepping.txt
+grep '^R' grepping.txt
 ```
 
 ```{.output}
-grepping $ grep ^R grepping.txt
+grepping $ grep '^R' grepping.txt
 R
 Robert
 grepping $
@@ -521,17 +520,17 @@ Characters like `^` and `$` that carry special pattern-matching meaning instead 
 
 ::: {.callout-tip}
 ### Wrap regular expressions with metacharacters in quotes
-In simple interactive examples like `grep ^R grepping.txt` and `grep e$ grepping.txt`, bash happens to pass `^R` and `e$` through untouched. In general, however, **always put quotes (especially single quotes, `'...'`) around regular expressions containing metacharacters** — for example, `grep '^R' grepping.txt` or `grep 'e$' grepping.txt`. Why? Because bash itself assigns special meaning to characters like `$` (environment variables!), `*` (filename wildcards!), `|`, `(`, and spaces. Wrapping the regex in single quotes tells bash *"hands off — pass every character inside these quotes verbatim to `grep`!"*
+We write `grep '^R' grepping.txt`, with the pattern in quotes, although `grep ^R grepping.txt` would happen to work too. Make the quotes a habit whenever a regular expression contains metacharacters. The reason is that bash reads your command first, and bash gives its own meaning to `$` (environment variables), `*` (wildcards), `|`, `(`, and spaces. Single quotes tell bash to keep its hands off and pass everything inside along as it is. The quotes are for the shell. `grep` never sees them. A plain letter, as in `grep a files.txt`, does not need them.
 :::
 
 Now test the end-of-line anchor `$` to find every line in `grepping.txt` that **ends** with lowercase `e`:
 
 ```{.bash filename="bash Terminal"}
-grep e$ grepping.txt
+grep 'e$' grepping.txt
 ```
 
 ```{.output}
-grepping $ grep e$ grepping.txt
+grepping $ grep 'e$' grepping.txt
 whose
 these
 aRe
@@ -540,7 +539,7 @@ grepping $
 
 Out of the seven lines (`R`, `Robert`, `rabbit`, `whose`, `woods`, `these`, `aRe`), `whose`, `these`, and `aRe` are the exact three whose final character before the newline is `e`.
 
-Basic `grep` supports core metacharacters like `^`, `$`, `.` (any single character), and `*` (zero or more repetitions of the preceding item). When you see AI agents run **`grep -E`**, the `-E` flag switches on **extended regular expressions**, unlocking convenient extra metacharacters such as `+` (one or more), `?` (optional), `()` (grouping), and `|` for "OR" alternation (for instance, `grep -E 'Robert|rabbit' grepping.txt`).
+Basic `grep` supports core metacharacters like `^`, `$`, `.` (any single character), and `*` (zero or more repetitions of the preceding item). When you see AI agents run **`grep -E`**, the `-E` flag switches on **extended regular expressions**, unlocking convenient extra metacharacters such as `+` (one or more), `?` (optional), `()` (grouping), and `|` for "OR" alternation (for instance, `grep -E '^R|e$' grepping.txt` finds lines that begin with `R` or end with `e`).
 
 ### Searching an entire project at once (`grep -rn`)
 
@@ -614,33 +613,33 @@ Could you get the same count without a pipe by running `wc -l files.txt`? Yes (`
 
 ### Filtering and counting (`grep` into `wc -l`)
 
-Pipes really shine when the first program *transforms or filters* data before the second program summarizes it. Suppose you want to know **how many** entries in `files.txt` end with `t.txt` without cluttering your screen with every matching line (imagine `files.txt` had ten thousand entries instead of four!). Run `grep t.txt$ files.txt | wc -l` in the bash Terminal:
+Pipes really shine when the first program *transforms or filters* data before the second program summarizes it. Suppose you want to know **how many** entries in `files.txt` end with `t.txt` without cluttering your screen with every matching line (imagine `files.txt` had ten thousand entries instead of four!). Run `grep 't.txt$' files.txt | wc -l` in the bash Terminal:
 
 ```{.bash filename="bash Terminal"}
-grep t.txt$ files.txt | wc -l
+grep 't.txt$' files.txt | wc -l
 ```
 
 ```{.output}
-grepping $ grep t.txt$ files.txt | wc -l
+grepping $ grep 't.txt$' files.txt | wc -l
 2
 grepping $
 ```
 
 Trace the pipeline left to right, one program at a time:
 
-1. **Filter (`grep t.txt$ files.txt`):** Scans `files.txt` and keeps only the lines ending in `t.txt` — namely `hat.txt` and `cat.txt` (`ate.txt` ends in `e.txt`, and line 4 is blank, so both are discarded). *(Note for eagle-eyed readers: inside a regular expression, `.` technically matches any single character, which of course includes a literal period; to insist on a strictly literal period in regex, you can escape it with a backslash as `'t\.txt$'`, which likewise yields `2`.)*
+1. **Filter (`grep 't.txt$' files.txt`):** Scans `files.txt` and keeps only the lines ending in `t.txt` — namely `hat.txt` and `cat.txt` (`ate.txt` ends in `e.txt`, and line 4 is blank, so both are discarded). *(Note for eagle-eyed readers: inside a regular expression, `.` technically matches any single character, which of course includes a literal period; to insist on a strictly literal period in regex, you can escape it with a backslash as `'t\.txt$'`, which likewise yields `2`.)*
 2. **Count (`wc -l`):** Receives the two surviving lines over the pipe and outputs `2`.
 
 ### Multi-stage pipelines and comparing `|`, `&&`, and `;`
 
-Pipelines are not limited to two programs — you can chain three, four, or ten stages in sequence, reading left to right as data narrows down at each step. Run `cat files.txt | grep ^a | wc -l` in the bash Terminal:
+Pipelines are not limited to two programs — you can chain three, four, or ten stages in sequence, reading left to right as data narrows down at each step. Run `cat files.txt | grep '^a' | wc -l` in the bash Terminal:
 
 ```{.bash filename="bash Terminal"}
-cat files.txt | grep ^a | wc -l
+cat files.txt | grep '^a' | wc -l
 ```
 
 ```{.output}
-grepping $ cat files.txt | grep ^a | wc -l
+grepping $ cat files.txt | grep '^a' | wc -l
 1
 grepping $
 ```
@@ -648,13 +647,13 @@ grepping $
 Follow the stream stage by stage:
 
 1. `cat files.txt` outputs all 4 lines of `files.txt`.
-2. `grep ^a` reads from the pipe (notice no filename argument is needed!) and keeps only lines beginning with `a` (`ate.txt`).
+2. `grep '^a'` reads from the pipe (notice no filename argument is needed!) and keeps only lines beginning with `a` (`ate.txt`).
 3. `wc -l` counts that single surviving line and prints `1`.
 
 You will see this exact filter pattern throughout later chapters. For instance, in the "OpenRouter" chapter, running `aider --list-models openrouter/` by itself dumps hundreds of AI model names across your screen — whereas piping it through `grep`,
 
 ```bash
-aider --list-models openrouter/ | grep ':free'
+aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
 ```
 
 instantly filters that firehose down to just the free models!
@@ -734,10 +733,10 @@ Across "Terminal 1," "Terminal 2," and this chapter, you have learned the essent
 | Tool / concept | Examples | What happens under the hood |
 |---|---|---|
 | **Wildcards (shell globs)** | `ls a*`, `ls *a*`, `ls *t.*`, `mv *t.* seuss` | The **shell** expands `*` (zero or more characters) into matching filenames *before* launching the command |
-| **`grep` & regular expressions** | `grep a files.txt`, `grep ^R grepping.txt`, `grep e$ grepping.txt`, `grep -rn Robert .`, `grep -w force` | **`grep`** scans text *inside* files (or recursively across `.` with `-rn`) using metacharacters like `^` (start of line) and `$` (end of line) |
-| **Pipes & command connectors** | `cat files.txt | wc -l`, `grep t.txt$ files.txt | wc -l`, `cmd1 && cmd2`, `cmd1 ; cmd2` | `|` streams `stdout` from one program directly into the next program's `stdin`; `&&` chains commands sequentially only when each step succeeds |
+| **`grep` & regular expressions** | `grep a files.txt`, `grep '^R' grepping.txt`, `grep 'e$' grepping.txt`, `grep -rn Robert .`, `grep -w force` | **`grep`** scans text *inside* files (or recursively across `.` with `-rn`) using metacharacters like `^` (start of line) and `$` (end of line) |
+| **Pipes & command connectors** | `cat files.txt | wc -l`, `grep 't.txt$' files.txt | wc -l`, `cmd1 && cmd2`, `cmd1 ; cmd2` | `|` streams `stdout` from one program directly into the next program's `stdin`; `&&` chains commands sequentially only when each step succeeds |
 | **Supporting utilities** | `curl -o path/file URL`, `wc`, `wc -l`, `ls -R`, `rm -r` | Download raw files to a chosen path, count lines/words/bytes, inspect subdirectories recursively, and clean up scratch directories |
 
 Notice the two distinct pattern languages you met side by side: **wildcard patterns**, which `/bin/bash` expands into file names, and **regular expressions**, which `grep` matches against lines of text — both constructed from compact metacharacters like `*`, `^`, and `$`. In the age of AI coding agents, you may rarely need to compose elaborate regular expressions or five-stage pipelines from memory, **but you will read them constantly** in the commands agents propose to run on your behalf. Knowing how to read wildcards, `grep` flags, redirections, and pipes is how you audit an AI assistant's work confidently before approving it.
 
-Some material in this chapter is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. To explore the Unix command line in even greater depth, read [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.
+To explore the Unix command line in even greater depth, read [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.

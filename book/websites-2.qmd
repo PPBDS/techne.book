@@ -2,41 +2,45 @@
 
 ## Introduction
 
-This chapter practices creating, organizing, and refactoring [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command-line interface). Building on "Websites 1," you will practice four core skills that turn a toy web page into a real data science publication:
+In this chapter, we build a second [Quarto website](https://quarto.org/docs/websites/). The steps you know from "Websites 1" go by quickly this time. The new skills are:
 
-1. **Adding a data visualization** built with AI assistance to your website's home page.
-2. **Formatting Markdown prose and hyperlinks** across supporting pages.
-3. **Expanding site navigation** with new pages and hierarchical drop-down menus in `_quarto.yml`.
-4. **Refactoring slow analysis code into modular R scripts** that save cleaned datasets as **RDS** files and finished graphics as **PNG** files — decoupling heavy computation from instant website rendering.
+1. **Adding a visualization** to a site's home page, with the help of AI.
+2. **Creating new pages**, and formatting them.
+3. **Building a drop-down menu** in the navigation bar.
+4. **Organizing a site like a real project**, with the analysis code split into scripts that save their results as RDS and PNG files.
 
-Some material is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+The last one is the most important. It is the difference between a site that takes a second to render and one that takes an hour, and it is how professionals arrange their work.
 
-### Connecting to the websites-2 repository
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
 
-All work for this chapter belongs in a dedicated GitHub repository named `websites-2`, cloned locally at `/workspaces/websites-2`. Why give every single website its own repository instead of putting several sites inside subfolders of one giant project? Keeping one website per repository gives each site an independent commit history, separate collaborators and permissions, and its own isolated GitHub Pages deployment branch (`gh-pages`) and URL (`https://<your-username>.github.io/websites-2/`). Just as importantly, if you later archive or delete an old practice site, nothing else in your GitHub account is touched.
-
-If your VS Code Explorer is not already open to `/workspaces/websites-2`, create the repository and open it now. The simplest way is to run `connect-repo websites-2` in the **bash Terminal**, which creates the repository, clones it, and points VS Code at `/workspaces/websites-2`. As in "Websites 1," it also copies `AGENTS.md`, its short file of instructions for AI tools, into the new repo; the file listings in this chapter assume it is there. Because you configured GitHub authentication and dotfiles in "Dotfiles," you could instead create and clone `websites-2` by hand in the **bash Terminal** with `gh` (a repo made this way has no `AGENTS.md`):
+All the work happens in a repo named `websites-2`. Create one, and connect to it. `connect-repo websites-2` does both. After "Dotfiles," so do these commands, followed by `File -> Open Folder...` on `/workspaces/websites-2`:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
 gh repo create websites-2 --public --clone
 ```
 
-and then open `/workspaces/websites-2` in VS Code via `File -> Open Folder...`. Once your window reloads, verify in the **bash Terminal** that your prompt reads `websites-2 $` and that your remote repository exists on GitHub at a URL matching your username:
-
-```{.output}
-https://github.com/ppbds-student/websites-2
-```
+A repo made the second way has no `AGENTS.md`. The file listings in this chapter assume that it is there.
 
 ---
 
-## The website
+## A new site
 
-Our goal is to build and publish a multi-page website showcasing a polished visualization of the `billboard` dataset from the [**tidyr**](https://tidyr.tidyverse.org/) package — first prototyping the chart directly inside `index.qmd`, adding supporting pages and a drop-down menu, and finally refactoring our data pipeline into standalone `.R` scripts.
+We are going to build a website with a beautiful plot of the data in the `billboard` tibble from the [**tidyr**](https://tidyr.tidyverse.org/) package.
 
-### Initializing the website project and Git ignore rules
+### One site, one repo
 
-Inside `/workspaces/websites-2`, scaffold a new Quarto website in the **bash Terminal** using `quarto create project website . --no-open`, entering `Websites 2` when Quarto asks for a project title:
+The repo has its own page on GitHub:
+
+```{.output}
+https://github.com/your-username/websites-2
+```
+
+Each website gets its own GitHub repo. This keeps projects independent: separate commit histories, separate collaborators, and separate deployment settings. It also means you can delete or archive a project without affecting anything else. There is a practical reason, too. GitHub Pages serves one site per repo, at an address made from the repo's name.
+
+### Creating the project
+
+Start the site as in "Websites 1," and use `Websites 2` as the title:
 
 ```{.bash filename="bash Terminal"}
 quarto create project website . --no-open
@@ -51,64 +55,61 @@ Creating project at /workspaces/websites-2:
   - Created index.qmd
   - Created about.qmd
   - Created styles.css
-websites-2 $ 
+websites-2 $
 ```
 
-Every piece of that command does specific work:
+The `.` puts the files in the current directory, and `--no-open` stops Quarto from opening a second browser tab on the same Codespace. As a reminder, here is what the five files are for:
 
-- `quarto create project website` selects Quarto's multi-page website template rather than a standalone document or book.
-- `.` tells Quarto to write the starter files directly into the **current working directory** (`/workspaces/websites-2`) rather than creating an extra nested subdirectory.
-- `--no-open` prevents Quarto from asking VS Code to open a new workspace window when scaffolding finishes. Recall from "Websites 1" why this matters inside a cloud Codespace: without `--no-open`, VS Code opens a duplicate browser tab pointing to the exact same Codespace you are already working in. Your Codespace environment may append `--no-open` automatically if you forget it, but never rely on magic — type the flag explicitly so you stay in command of what runs.
-
-Look closely at the five files Quarto just created:
-
-| File | Role in the website project |
+| File | What it does |
 |---|---|
-| `_quarto.yml` | Master project configuration: defines site title, navigation bar, HTML theme, and shared options inherited by every page. |
-| `.gitignore` | Tells Git which machine-generated folders and scratch files should *never* be committed to version control on `main`. |
-| `index.qmd` | Source file for the website's landing page (`index.html`), served automatically when a visitor opens your root URL. |
-| `about.qmd` | Source file for a secondary "About" page (`about.html`). |
-| `styles.css` | Custom Cascading Style Sheets (CSS) rules for overriding fonts, colors, or spacing across the site. |
+| `_quarto.yml` | Settings for the whole site: title, navigation bar, theme |
+| `.gitignore` | Names of files that Git should not track |
+| `index.qmd` | The source of the home page, `index.html` |
+| `about.qmd` | The source of the About page, `about.html` |
+| `styles.css` | Your own colors and fonts, empty for now |
 
-Before rendering a single page, open `.gitignore`, add `_site` on a new line at the bottom, and save the file. Inspect `.gitignore` in the **bash Terminal** with `cat`:
+Add `_site` to `.gitignore`, on a line of its own at the bottom, and save. The rendered pages will go there, and they are built from the source files, so there is no reason to keep their history. Then commit all the files with the message `initial version`, and push. Look at what went into the commit:
 
 ```{.bash filename="bash Terminal"}
-cat .gitignore
+git show --name-status HEAD
 ```
 
 ```{.output}
-websites-2 $ cat .gitignore
-/.quarto/
-**/*.quarto_ipynb
-_site
-websites-2 $ 
+websites-2 $ git show --name-status HEAD
+commit 7b701fb8ef7aceebd249871e427dff52fe4f3457 (HEAD -> main, origin/main)
+Author: your-username <your-username@users.noreply.github.com>
+Date:   Mon Mar 17 15:20:41 2025 -0400
+
+    initial version
+
+A       .gitignore
+A       AGENTS.md
+A       _quarto.yml
+A       about.qmd
+A       index.qmd
+A       styles.css
+websites-2 $
 ```
 
-Why add `_site` right away? Whenever you preview or render a Quarto website, Quarto compiles every `.qmd` source file into finished HTML, JavaScript, CSS, and image files inside the `_site/` directory (while storing internal caching metadata inside `/.quarto/`). Those files inside `_site/` are **derived build outputs**, not human-written source code. If `_site` were tracked on your `main` branch, every tiny wording fix in `index.qmd` would clutter `git status` and `git diff` with hundreds of lines of machine-generated HTML. Keeping track of all the different files in a directory — and cleanly separating human-edited *source* files from machine-built *output* files — is one of the central habits of working on larger projects.
+`git show` displays one commit, here `HEAD`, the newest. `--name-status` lists its files instead of their contents. The `A` means "added."
 
-### Configuring the home page and live preview
+Keeping track of all the different files, and understanding how they work together, is the central skill in creating larger projects.
 
-Open `index.qmd`, delete all the placeholder text below the YAML header, and change the `title:` field to `"Billboard Graphic"`. Check the file in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-cat index.qmd
-```
-
-```{.output}
-websites-2 $ cat index.qmd 
 ---
-title: "Billboard Graphic"
----
-websites-2 $ 
-```
 
-Notice something subtle about those three lines: unlike standalone Quarto documents from the "Quarto" chapter, `index.qmd` does **not** need `format: html` in its YAML header. Because `index.qmd` lives inside a Quarto website project (`project: type: website` in `_quarto.yml`), Quarto merges project-level settings from `_quarto.yml` with each page's own YAML frontmatter when rendering. Every `.qmd` file in the project automatically inherits `format: html` (along with the site's theme, CSS file, and navigation bar) unless a specific page overrides an option locally.
+## The home page
 
-Next, add an R setup chunk below the YAML header in `index.qmd` that loads the [**tidyverse**](https://www.tidyverse.org/) package with `#| message: false`, and save the file:
+The home page of a site is `index.qmd`. We give it one job: showing a graphic.
+
+### Clearing the page
+
+In `index.qmd`, delete everything outside the YAML header. In the header, change the title, and turn off the display of code. Below it, add a chunk that loads the [**tidyverse**](https://www.tidyverse.org/) package:
 
 ````{.markdown filename="index.qmd"}
 ---
 title: "Billboard Graphic"
+execute:
+  echo: false
 ---
 
 ```{{r}}
@@ -117,62 +118,35 @@ library(tidyverse)
 ```
 ````
 
-Why include `#| message: false` right away? Loading **tidyverse** prints a multi-line startup banner listing attached core packages ([**dplyr**](https://dplyr.tidyverse.org/), **tidyr**, [**ggplot2**](https://ggplot2.tidyverse.org/), [**readr**](https://readr.tidyverse.org/), and friends) alongside function conflict notices (`dplyr::filter() masks stats::filter()`). In an interactive **R Terminal**, that banner is helpful diagnostics; plastered across the top of a public website's home page, it looks like an accidental error log. Chunk options like `#| message: false` keep startup chatter off your finished web pages.
+(To see a file from the R Terminal, `show_file("index.qmd")` prints it, once you have run `library(learnr2)`.)
 
-Let's see what the home page looks like so far by launching Quarto's live preview server in the **bash Terminal**:
+Two settings keep the page clean, and they do different jobs. `echo: false` hides the *code*. It is in the header, so it applies to every chunk on the page. `#| message: false` hides what loading the tidyverse *says*: the list of attached packages, and the conflicts. In the R Terminal those messages are useful. At the top of a public web page, they look like an error.
 
-```{.bash filename="bash Terminal"}
-quarto preview
-```
+The header does not mention `format: html`. In a website project, every QMD file gets its format from `_quarto.yml`.
 
-When the preview opens, the body of your home page displays:
+### Knowing the data
 
-```{.output}
-Websites 2
+Before asking an AI to plot anything, look at what you have. `billboard` has one row for each of 317 songs that entered the Billboard Hot 100 chart in the year 2000 or shortly before:
 
-Billboard Graphic
-library(tidyverse)
-```
+- `artist` and `track` are the name of the artist and the title of the song.
+- `date.entered` is the date on which the song entered the chart.
+- `wk1` through `wk76` give its position in its first week on the chart, its second week, and so on. **Lower is better**: 1 is the most popular song in the country. `NA` means that the song was no longer on the chart.
 
-The startup messages are gone thanks to `#| message: false`, yet the literal line of R code `library(tidyverse)` is still printed right underneath the heading! Why? Because `#| message: false` only silences diagnostic *messages* emitted while code runs; by default, Quarto still **echoes** (`echo: true`) the source code of every chunk onto the page. On a polished website aimed at general readers, visitors want to see your charts and prose, not `library(tidyverse)` or fifty lines of `ggplot()` plumbing.
+There is a trap in those last 76 columns. `wk1` is not the first week of January. It is each song's *own* first week. For a song that entered the chart on January 1, the beginning of July is about `wk26`. For one that entered in May, it is about `wk8`. To compare songs across the calendar, somebody has to line up those clocks. If you do not know that, you cannot tell whether an AI did it.
 
-Rather than repeating `#| echo: false` inside every single code chunk, turn off code echoing across the entire page by adding an `execute:` block to `index.qmd`'s YAML header:
+### Asking for a plot
 
-```yaml
----
-title: "Billboard Graphic"
-execute:
-  echo: false
----
-```
+In the bash Terminal, run `quarto preview`, and leave it running. To open the site in your browser, accept the pop-up notification if VS Code shows one, or `Cmd/Ctrl + Click` the "Browse at" link in the bash Terminal.
 
-Save `index.qmd` (`Cmd/Ctrl + S`). Because `quarto preview` is still running in your **bash Terminal** and watching the project directory for file changes, saving `index.qmd` triggers an automatic re-render of `index.html` and refreshes the preview tab in your browser immediately — `library(tidyverse)` vanishes from the page without you typing another command.
-
-### Designing the Billboard visualization with AI
-
-Now let's build the centerpiece graphic on `index.qmd` using the `billboard` tibble bundled inside the **tidyr** package (already loaded by `library(tidyverse)`).
-
-Before asking an AI assistant to write plotting code, take thirty seconds to understand the shape of `billboard`. Every row represents one song that entered the Billboard Hot 100 chart in the year 2000, recorded across 79 columns:
-
-- `artist`: Name of the recording artist or group.
-- `track`: Title of the song.
-- `date.entered`: The calendar date the song first appeared on the Billboard Hot 100.
-- `wk1` through `wk76`: The song's weekly chart ranking (`1` to `100`, or `NA` once it dropped off the chart) in its 1st, 2nd, ..., 76th week **after `date.entered`**. Crucially, **lower numbers mean better rankings** — `#1` is the most popular song in the country, whereas `#100` is clinging to the very bottom of the chart.
-
-Notice the data-wrangling puzzle hidden in `wk1` through `wk76`: "`wk1`" does *not* mean the first week of January! For a song that entered the chart in January, `wk26` falls around July 1; for a song that debuted in May, `wk8` falls around July 1; and for a song that entered back in autumn 1999, July 1, 2000 might be `wk35` or `wk40`. To track how the biggest summer hits of July 2000 rose and fell across the calendar year 2000, we have to align each song's `date.entered` against January 1, 2000.
-
-You can collaborate with AI to design and refine this visualization in whichever workflow you prefer:
-
-1. **Chat window workflow:** Open an AI chat in your browser or sidebar (Grok, ChatGPT, Claude, or GitHub Copilot Chat), describe the plot you want, paste the code into a second `{r}` chunk in `index.qmd`, press `Cmd/Ctrl + Shift + K` to render, and iterate back and forth until warnings disappear and the visual design is crisp.
-2. **Command-line agent workflow:** Launch an agentic CLI tool such as Antigravity (`agy --dangerously-skip-permissions`, or `agyd` for short after "Dotfiles") in a separate **bash Terminal** and ask it to inspect `tidyr::billboard`, edit `index.qmd` directly, and refine the plot.
-
-Here is a representative prompt stating our analytical and visual goal clearly:
+Then work with an AI to make the graphic. There are two ways to do it. You can copy and paste code from an AI in a chat window, such as Grok, ChatGPT, or Claude, into a second code chunk in `index.qmd`. Or you can let Antigravity edit `index.qmd` for you. Open a second bash Terminal, and run `agyd`, the short command you made in "Dotfiles." Either way, a prompt along these lines works:
 
 ```default
-In index.qmd, add a second R code chunk using tidyr's `billboard` dataset and ggplot2. Find the top 5 highest-ranked songs on the Billboard Top 100 around July 1, 2000 (accounting for each song's `date.entered` offset relative to January 1, 2000). Reshape `wk1` through `wk76` into long format, convert week numbers to calendar weeks in 2000 (weeks 0 to 52), and plot their weekly chart trajectories across 2000. Reverse the y-axis from 100 to 1 so #1 is at the top, label the x-axis by month (Jan through Dec), format the legend as "Song (Artist)" in two rows at the bottom, and style the chart cleanly with a custom five-color palette and minimal theme.
+In index.qmd, add a second code chunk which plots data from tidyr's billboard tibble with ggplot2. Find the five highest-ranked songs around July 1, 2000. The columns wk1 to wk76 count weeks from each song's own date.entered, so convert them to weeks of the calendar year. Show each song's chart position from January to December 2000 as a line with points. Put position 1 at the top, label the x-axis with months, and put the legend, "Song (Artist)", at the bottom.
 ```
 
-In practice, great visualizations rarely emerge on the very first prompt — the version below came from [about twenty minutes of back-and-forth conversation with Grok](https://grok.com/chat/4cc49023-df73-4d2c-ad16-49cb52be7559), fixing axis direction, legend wrapping, and calendar alignment along the way. Let's inspect the complete resulting R code and see the exact plot it produces:
+Each time you save `index.qmd`, the page in your browser updates. The first version will not be the best one. Say what you do not like ("the legend is squeezing the plot," "number 1 is at the bottom"), paste in any error or warning, and go around again until the plot is good and nothing else appears on the page.
+
+Here is the code that came out of our conversation, and the plot it makes. Yours will differ:
 
 ```{r}
 #| label: websites-2-billboard-plot
@@ -279,348 +253,165 @@ ggplot(top_songs, aes(x = week_num, y = rank, color = song_artist)) +
   guides(color = guide_legend(nrow = 2))
 ```
 
-::: {.callout-important}
-## You do not have to write the code, but you must be able to read it
-Using AI to write complex **ggplot2** and **tidyr** code is standard professional practice. Publishing a graphic you cannot explain, however, is a recipe for embarrassment when a subtle bug slips through. Whenever an AI hands you unfamiliar R code, read through it block by block — and ask the AI to explain any line you do not recognize — until you can verify what every step does to your data.
-:::
+### Reading the code
 
-Let's trace the four steps of that script so every transformation is crystal clear:
+You don't have to *write* the code, but you should be able to *read* it, perhaps after asking the AI for help. A graphic you cannot explain is one you cannot defend. This one has four steps:
 
-1. **Step 1 — Aligning entry dates to find July's top 5 songs:** `difftime(date.entered, as.Date("2000-01-01"), units = "weeks")` computes `week_offset`: how many weeks into the year 2000 each song debuted (negative if the song debuted in 1999, positive if it debuted in 2000). Because July 1 is roughly week `26` of the year (`jul_week <- 26`), subtracting `week_offset` from `26` yields `wk_idx` — the exact `wk1`..`wk76` column holding that song's rank at the start of July. The `for` loop looks up `billboard_jul[[paste0("wk", wk_idx)]][i]` for each song, and `arrange(jul_rank) |> slice(1:5) |> pull(track)` extracts the five top-ranked tracks in early July 2000 (*"Be With You"*, *"Try Again"*, *"Everything You Want"*, *"The Real Slim Shady"*, and *"Breathe"*).
-2. **Step 2 — Filtering to the five summer hits:** `filter(track %in% top_5_songs)` narrows the 317-row `billboard` table down to just those five songs.
-3. **Step 3 — Pivoting from wide to long format:** **ggplot2** expects *tidy* (long) data where every weekly observation is its own row rather than spread across 76 separate columns. `pivot_longer(cols = starts_with("wk"), names_to = "week_num", values_to = "rank")` stacks `wk1` through `wk76` into two columns, `gsub("wk", "", week_num)` strips the `"wk"` prefix so week numbers become numeric, and adding `week_offset` converts relative chart weeks into **calendar weeks of 2000** (`0` to `52`). Dropping `NA` ranks removes weeks before a song debuted or after it left the Top 100, and `paste0(track, " (", artist, ")")` builds human-friendly legend labels.
-4. **Step 4 — Building and styling the graphic:** `geom_line()` and `geom_point()` trace each song's weekly trajectory. Notice `scale_y_reverse(limits = c(100, 1))`: without reversing the vertical axis, `#1` would sit at the bottom next to zero and rising hits would slope *downward*! Placing `legend.position = "bottom"` with `guides(color = guide_legend(nrow = 2))` prevents long `"Song (Artist)"` labels from squishing the plot horizontally.
+1. **Find the top five songs in early July.** `difftime()` counts the weeks from January 1 to the date each song entered the chart, and stores the result as `week_offset`. Early July is week 26 of the year, so `26 - week_offset` is the song's own week at that time. The loop goes through the songs, builds the name of the right column, such as `wk14`, and picks out the position. Sorting by that position and keeping five rows gives the names of the five songs.
+2. **Keep only those five songs.** `track %in% top_5_songs` is true for a song on the list.
+3. **Reshape.** `pivot_longer()` stacks the 76 week columns into two: which week, and what position. `gsub()` turns the text `"wk14"` into the number 14, and adding `week_offset` turns a song's own week into a week of the year. Then the weeks outside 2000 go, and so do the missing values. The last line makes the labels for the legend.
+4. **Plot.** `geom_line()` and `geom_point()` draw one line for each song. `scale_y_reverse()` puts first place at the top, where a reader expects it. `guide_legend(nrow = 2)` stacks the long labels in two rows, so that they do not squeeze the plot.
 
-Press `Cmd/Ctrl + Shift + K` on `index.qmd` to verify that the home page renders cleanly with zero stray warnings or messages.
+(The loop is not how an experienced R user would do it. If you reshape first, the July position is a simple `filter()`. But it is correct, it is readable, and it is typical of what an AI writes. When code works, whether to polish it is a matter of taste.)
 
-### Two modes of rendering and the three versions of your website
+What does the graphic show? Five hit songs, and their positions on the chart during 2000, with one line for each song and first place at the top. Every line climbs quickly, stays near the top for some weeks, and then falls away. A hit song spends only part of the year among the most popular songs.
 
-When working on multi-file Quarto projects, you switch between two distinct rendering modes depending on what you are testing:
+### Publishing it
 
-- **Single-file mode (`Cmd/Ctrl + Shift + K` or saving while `quarto preview` runs):** Re-renders *only* the one `.qmd` file you are actively editing (`index.qmd`). Because Quarto skips rebuilding untouched pages, this mode gives the fastest feedback loop and is how you spend 95% of your authoring time.
-- **Whole-project mode (`quarto render` or `quarto publish`):** Renders **every** `.qmd` file in the project from scratch and refreshes shared navigation menus across all pages in `_site/`. Always make sure the entire project renders cleanly before publishing.
-
-Open the **Source Control** view in VS Code, stage your changes, write a clear commit message such as `"Added plot to home page"`, and commit and push to GitHub. Then publish the live site to GitHub Pages from the **bash Terminal**:
+Stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Add plot to home page`, and push. Then publish, and press `Enter` when Quarto asks you to confirm:
 
 ```{.bash filename="bash Terminal"}
 quarto publish gh-pages
 ```
 
-Press `Enter` when Quarto asks you to confirm publishing to GitHub Pages. Within a minute or two, your site is live at:
+Your site is live, with your username in the address:
 
 ```{.output}
-https://ppbds-student.github.io/websites-2/
+https://your-username.github.io/websites-2/
 ```
 
-(with your own GitHub username in place of `ppbds-student`).
+There are now three versions of the website. Keep them apart in your mind:
 
-At this point, **three distinct versions** of your website exist simultaneously. Keeping them straight prevents almost every beginner publishing headache:
+| Version | Where it is | What changes it |
+|---|---|---|
+| The source | The QMD files, and `_quarto.yml`, in the project directory | You do. Always make changes here |
+| What you preview | The HTML files in `_site` | `quarto render` or `quarto preview`. Never edit them directly |
+| What the world sees | The `gh-pages` branch on GitHub | `quarto publish`, and nothing else |
 
-| Version | Where it lives | How it updates | Rule of thumb |
-|---|---|---|---|
-| **1. Source files** | `*.qmd`, `_quarto.yml`, `styles.css` in `/workspaces/websites-2` (and pushed to `main` on GitHub) | Whenever you edit and save files (and `git push`) | **Always make edits here.** These plain-text files are your single source of truth. |
-| **2. Local preview** | Rendered HTML files inside `_site/` (viewed via `localhost` in your browser) | Automatically on `Cmd/Ctrl + Shift + K`, `quarto preview`, or `quarto render` | **Never edit `_site/*.html` by hand** — the very next render overwrites everything in `_site/`. |
-| **3. Public website** | Commit history on the `gh-pages` branch, served at `https://<username>.github.io/websites-2/` | **Only** when you run `quarto publish` | Editing or pushing `main` alone does *not* change what the public sees until you publish! |
+If the render inside `quarto publish` fails, the problem is in a QMD or in the R code it runs, not in Git. Run `quarto render` by itself first. It shows the same error without the publishing steps, so you can fix it and then publish.
 
-### Markdown formatting, headers, and hyperlinks on the About page
+---
 
-Now let's customize `about.qmd` and practice the core [Quarto Markdown formatting syntax](https://quarto.org/docs/authoring/markdown-basics.html) you will use on almost every web page you write.
+## More pages
 
-Open `about.qmd`, delete all starter text below the YAML header, make sure `title` is `"About"`, and add `## About Me` as a section heading:
+The site has a home page, and an About page that Quarto wrote. Now we fill in the About page, and add two pages of our own.
+
+### The About page
+
+Run `quarto preview` again, and leave it running. Open `about.qmd`, and replace the text below the YAML header with one sentence about yourself. Put your name in bold and your school in italics, and include a link. For example:
 
 ```{.markdown filename="about.qmd"}
 ---
 title: "About"
 ---
 
-## About Me
+My name is **Your Name**, I graduated from *Your College*, and I am learning data science with [techne.tutorials](https://github.com/PPBDS/techne.tutorials).
 ```
 
-Render `about.qmd` (`Cmd/Ctrl + Shift + K`) and verify its contents in the **bash Terminal** with `cat about.qmd`:
+On the page, that sentence appears without its punctuation marks:
 
-```{.output}
----
-title: "About"
----
+> My name is **Your Name**, I graduated from *Your College*, and I am learning data science with [techne.tutorials](https://github.com/PPBDS/techne.tutorials).
 
-## About Me
-```
+Two asterisks on each side make text bold, and one makes it italic. A link has its text in square brackets, followed at once by the address in parentheses. With a space between `]` and `(`, there is no link, and the reader sees the brackets.
 
-Why start body headings with two hash signs (`##`) rather than one (`#`)? In Markdown, hash signs (`#`) at the start of a line create structural headings: **fewer hash signs produce a higher-level heading with larger text, while more hash signs (`###`, `####`) produce deeper subheadings with smaller text**. Because Quarto already renders the YAML `title: "About"` as the page's top-level `#` banner (`<h1>` in HTML), starting body sections at `##` (`<h2>`) creates a clean document hierarchy (and automatically populates the right-hand table of contents when `toc: true` is active in `_quarto.yml`).
-
-Below `## About Me` (separated by a blank line), write a single-sentence introduction naming yourself and the school you attend or graduated from. Type continuously without pressing `Enter` mid-sentence to wrap lines manually — code editors and web browsers wrap paragraphs automatically to fit whatever phone, tablet, or monitor width a reader uses:
-
-```default
-My name is David Kane, and I graduated from Williams College.
-```
-
- *(Side note on YAML headers: technically, a Quarto document can have an empty YAML header — or none at all — and Quarto will still render it using defaults from `_quarto.yml`. Giving every page in a project a consistent `title:` header, however, ensures clean browser tab titles and uniform page banners across the site.)*
-
-Next, add inline visual emphasis to your sentence: surround your name on both sides with **two asterisks** (`**`) for bold text, and surround your school's name on both sides with a **single asterisk** (`*`) for italics:
+Most pages on most websites are like this one: a small text file with a title and some Markdown. You only need a few [formatting tricks](https://quarto.org/docs/authoring/markdown-basics.html), but you will use them repeatedly. Here are the ones to know next:
 
 ```markdown
-My name is **David Kane**, and I graduated from *Williams College*.
+## A section heading
+
+~~strikeout~~, `code`, superscript^2^, and subscript~2~
+
+- A list
+- of items
 ```
 
-Press `Cmd/Ctrl + Shift + K` to save and re-render, and inspect the file with `cat about.qmd` in the **bash Terminal**:
+Start with two hash signs, because the page's title already has the top level to itself. More hash signs make a smaller heading. On a page with headings, the `toc: true` line in `_quarto.yml` puts a table of contents at the side.
+
+### Two new pages
+
+Stop `quarto preview` with `Ctrl + c`, and make two new Quarto documents. For each one, go to `File -> New File...` and select `Quarto Document`. Give the first the title `"Source 1"`, and save it as `source-1.qmd`. Give the second the title `"Source 2"`, and save it as `source-2.qmd`. Then look at both at once:
 
 ```{.output}
----
-title: "About"
----
-
-## About Me
-
-My name is **David Kane**, and I graduated from *Williams College*.
-```
-
-Quarto builds on Pandoc Markdown, giving you concise plain-text punctuation for rich typographic formatting without ever reaching for mouse menus. Compare the raw Markdown you type with how Quarto renders it in HTML:
-
-```markdown
-**bold** *italic* ~~strikeout~~ `code`
-
-superscript^2^ subscript~2~
-
-[underline]{.underline} [small caps]{.smallcaps}
-```
-
-When rendered on a web page, those three lines appear as:
-
-> **bold** *italic* ~~strikeout~~ `code`
->
-> superscript^2^ subscript~2~
->
-> [underline]{.underline} [small caps]{.smallcaps}
-
-Notice the bracketed span syntax `[text]{.class}` in `[underline]{.underline}` and `[small caps]{.smallcaps}`: whenever standard Markdown lacks a dedicated symbol for a typographic style, Quarto lets you wrap words in square brackets `[...]` and attach a CSS class `{.classname}` right beside them.
-
-Finally, add a clickable hyperlink at the bottom of `about.qmd` (separated by a blank line). In Markdown, a hyperlink has two parts written side by side **with no space between them**:
-
-1. Square brackets `[...]` enclosing the visible clickable text: `[Kane's Free Data Science Bootcamp]`
-2. Parentheses `(...)` enclosing the destination URL: `(https://bootcamp.davidkane.info)`
-
-```markdown
-[Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info)
-```
-
-::: {.callout-tip}
-## Watch out for the space between `]` and `(`
-Accidentally typing `[Link Text] (https://example.com)` with a space between the closing bracket and opening parenthesis is one of the classic Markdown typos. With a space in between, Markdown treats them as ordinary punctuation and prints the raw brackets and URL right onto the web page instead of creating a link.
-:::
-
-Your finished `about.qmd` now looks like this:
-
-```{.markdown filename="about.qmd"}
----
-title: "About"
----
-
-## About Me
-
-My name is **David Kane**, and I graduated from *Williams College*.
-
-[Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info)
-```
-
-Press `Cmd/Ctrl + Shift + K` (remember that rendering in VS Code automatically saves your file first!) and verify in the preview tab that "Kane's Free Data Science Bootcamp" appears at the bottom of the About page as a clean blue hyperlink, with neither the square brackets nor the raw `https://` address showing.
-
-Commit and push your changes to `main` on GitHub, then re-publish the updated website from the **bash Terminal** (pressing `Enter` to confirm):
-
-```{.bash filename="bash Terminal"}
-quarto publish gh-pages
-```
-
-```{.output}
-websites-2 $ quarto publish gh-pages
-? Publish site to https://ppbds-student.github.io/websites-2/ using gh-pages? (Y/n) › Yes
-Rendering for publish:
-
-...
-
-[gh-pages 7c2e1a9] Built site for gh-pages
-To https://github.com/ppbds-student/websites-2.git
-   3f9c2a1..7c2e1a9  gh-pages -> gh-pages
-
-[✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://ppbds-student.github.io/websites-2/
-```
-
-Look closely at what `quarto publish gh-pages` printed — it reveals exactly what happens under the hood:
-
-1. **`Rendering for publish:`** Quarto runs a full, clean `quarto render` of every page in the project. *(Troubleshooting tip: if `quarto publish` ever aborts with an error during this phase, the bug is inside one of your `.qmd` files or its R code — **never** in Git or GitHub! Run `quarto render` by itself in the **bash Terminal** first to reproduce the exact error message without any publishing steps, fix the broken `.qmd`, and then run `quarto publish` again.)*
-2. **`[gh-pages 7c2e1a9] Built site for gh-pages`:** Quarto checks out a temporary Git worktree connected to your repository's `gh-pages` branch, copies the freshly rendered static HTML/CSS/JS files into it, creates a new commit titled `"Built site for gh-pages"`, and pushes `gh-pages -> gh-pages` to GitHub. You can inspect that deployment log anytime in the **bash Terminal** by running `git log --oneline gh-pages` — every single publish adds one clean snapshot commit to `gh-pages`.
-
-### Multi-page navigation bars and drop-down menus
-
-A real project website needs more than a home page and an About page — readers often want pages documenting data sources, methodology, or supplementary charts. Let's first add a single top-level `"Sources"` page to the navigation bar, see how Quarto links and removes pages, and then upgrade that section into a multi-page **drop-down menu**.
-
-#### Adding a single page to the navigation bar
-
-In VS Code, choose `File -> New File...`, select `Quarto Document`, change its `title` to `"Sources"`, and save it as `sources.qmd` inside `/workspaces/websites-2`. Check all Quarto source files in the directory by running `ls *qmd` in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-ls *qmd
-```
-
-```{.output}
-websites-2 $ ls *qmd
-about.qmd       index.qmd       sources.qmd
-websites-2 $ 
-```
-
-Here `*` is a shell **wildcard** (glob pattern): `*qmd` expands to every filename in the current working directory ending with the letters `qmd`, hiding `.css`, `.yml`, and `.R` files from the listing. (If `sources.qmd` does not show up, check `pwd` to make sure you saved it inside `/workspaces/websites-2`.)
-
-Below the YAML header in `sources.qmd`, add an introductory sentence (`An overview of sources used in my project.`), render with `Cmd/Ctrl + Shift + K`, and then add a second paragraph below it:
-
-```default
-These are my sources. Here are some challenges. Quarto websites are awesome.
-```
-
-Inspect `sources.qmd` in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-cat sources.qmd
-```
-
-```{.output}
----
-title: "Sources"
-format: html
----
-
-An overview of sources used in my project.
-
-These are my sources. Here are some challenges. Quarto websites are awesome.
-```
-
-Notice two crucial details when you render `sources.qmd` with `Cmd/Ctrl + Shift + K`:
-
-1. **Localhost vs. GitHub Pages:** If your browser has two tabs open for your site, only the local preview tab (`localhost`) shows the new "Sources" page; the public `github.io` tab remains unchanged until your next `quarto publish`.
-2. **Orphaned pages cannot be reached from the menu:** Even in your `localhost` preview, look at the navigation bar across the top of the page — it still lists only **Home** and **About**! Creating `sources.qmd` tells Quarto a page exists, *not* where (or whether) it belongs in the site's menu bar.
-
-To wire `sources.qmd` into the top navigation bar, open `_quarto.yml`. Right now, the `website:` section looks like this:
-
-```yaml
-website:
-  title: "Websites 2"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
-```
-
-Update `navbar: left:` in `_quarto.yml` to add an entry for `sources.qmd`, and check the entire file in the **bash Terminal** with `cat _quarto.yml`:
-
-```{.bash filename="bash Terminal"}
-cat _quarto.yml
-```
-
-```{.output}
-project:
-  type: website
-
-website:
-  title: "Websites 2"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
-      - href: sources.qmd
-        text: Sources
-
-format:
-  html:
-    theme: cosmo
-    css: styles.css
-    toc: true
-```
-
-Every line of `_quarto.yml` carries clear meaning:
-
-- **`href: sources.qmd` and `text: Sources`:** `href` (*hypertext reference*) tells Quarto to render `sources.qmd` into `sources.html` and point the menu link at it; `text` specifies the exact label printed in the **nav**igation tool**bar** (just as `index.qmd` is labeled `Home` rather than `"Billboard Graphic"`).
-- **Why `- about.qmd` needs neither `href:` nor `text:`:** When you provide a bare filename as a list item, Quarto uses that file as `href` *and* automatically pulls the document's YAML `title:` (`"About"`) as the link text. Use the explicit `href:` / `text:` pair whenever you want a shorter menu label than the page's full title.
-- **`left:` vs. `right:` and YAML indentation:** `left:` docks those links along the left side of the top bar (changing `left:` to `right:` moves them to the right side, or you can include both!). Remember that **indentation with spaces is syntax in YAML** — never mix in Tab characters, and make sure every `-` item under `left:` lines up in the exact same column.
-- **`format: html:` defaults:** `theme: cosmo` selects one of Quarto's built-in Bootswatch visual themes, `css: styles.css` attaches custom stylesheet overrides, and `toc: true` generates a floating "On this page" table of contents from `##` and `###` headings on every page.
-
-If another command is running in your **bash Terminal**, press `Ctrl + C` to stop it, then launch `quarto preview` (pressing `Enter` if prompted). Click **Sources** in the navigation bar to see your new page! Now inspect the compiled HTML files sitting inside `_site/` by running `ls _site/*html` in a **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-ls _site/*html
-```
-
-```{.output}
-websites-2 $ ls _site/*html
-_site/about.html        _site/sources.html
-_site/index.html
-websites-2 $ 
-```
-
-Like virtually all modern static site generators, Quarto compiles every source document into self-contained static HTML files inside one output directory (`_site/`), ready to copy straight onto any static web host such as GitHub Pages, Netlify, or Cloudflare Pages.
-
-#### Removing a page cleanly and building a drop-down menu
-
-What if one flat `"Sources"` page isn't enough because your project draws on two distinct datasets that each deserve their own dedicated write-up (`"Source 1"` and `"Source 2"`)? First, let's remove `sources.qmd` cleanly.
-
-Removing a page from a Quarto website **always takes two steps**:
-
-1. **Delete its link from `_quarto.yml`** (remove the `- href: sources.qmd` and `text: Sources` lines).
-2. **Delete the `.qmd` file itself.** Stop `quarto preview` in the **bash Terminal** with `Ctrl + C`, remove `sources.qmd` with `rm`, and verify with `ls *qmd`:
-
-```{.bash filename="bash Terminal"}
-rm sources.qmd
-ls *qmd
-```
-
-```{.output}
-websites-2 $ ls *qmd
-about.qmd  index.qmd
-websites-2 $
-```
-
-Why are both steps mandatory? If you delete `sources.qmd` from disk without removing `href: sources.qmd` from `_quarto.yml`, Quarto's navbar points to a file that no longer exists and `quarto render` fails trying to resolve the broken target.
-
-Now create two new Quarto documents via `File -> New File...` -> `Quarto Document`:
-
-- Title the first `"Source 1"` and save it as `source-1.qmd`.
-- Title the second `"Source 2"` and save it as `source-2.qmd` (make sure both are saved to disk rather than sitting in editor tabs as `Untitled-1` and `Untitled-2`!).
-
-You can inspect the top lines of both files in a single command by passing both filenames to `head` in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-head source-1.qmd source-2.qmd
-```
-
-```{.output}
-websites-2 $ head source-1.qmd source-2.qmd 
+websites-2 $ head source-1.qmd source-2.qmd
 ==> source-1.qmd <==
 ---
 title: "Source 1"
 format: html
 ---
 
-
 ==> source-2.qmd <==
 ---
 title: "Source 2"
 format: html
 ---
-
-websites-2 $ 
+websites-2 $
 ```
 
-Many Unix utilities (`head`, `tail`, `cat`, `ls`, `rm`) accept multiple file arguments at once and apply the operation to each file in turn, printing `==> filename <==` headers so you can tell which lines came from where.
+Many bash commands accept more than one file. Here `head` is applied to `source-1.qmd` and then to `source-2.qmd`, and it labels each one. (The `format: html` line is what VS Code puts in every new document. In a website it repeats what `_quarto.yml` says already, and it does no harm.)
 
-Instead of crowding the top bar with separate links for Source 1, Source 2, Source 3, and so on, let's group them under a **drop-down menu** labeled `"Sources"`. Quarto's [website navigation documentation](https://quarto.org/docs/websites/website-navigation.html) details dozens of navbar, sidebar, and hybrid layouts; to turn any top-bar item into a drop-down, give it a `text:` label followed by an indented `menu:` list rather than a direct `href:`.
+### Saying where the data come from
 
-Edit `_quarto.yml` so `navbar:` places the `Sources` drop-down menu right between `Home` and `About`, then inspect `_quarto.yml` in the **bash Terminal**:
+These pages have a job. A reader who doubts a graphic wants to know where its numbers came from, and a page of sources, with links, answers that question. Below the YAML header of `source-1.qmd`, add:
 
-```{.bash filename="bash Terminal"}
-cat _quarto.yml
+```markdown
+The data are in the `billboard` tibble from the [tidyr package](https://tidyr.tidyverse.org/reference/billboard.html).
 ```
+
+And below the YAML header of `source-2.qmd`:
+
+```markdown
+The song rankings were collected by the [Whitburn Project](https://waxy.org/2008/05/the_whitburn_project/).
+```
+
+Save both files, and check their last lines:
 
 ```{.output}
+websites-2 $ tail -n 1 source-1.qmd source-2.qmd
+==> source-1.qmd <==
+The data are in the `billboard` tibble from the [tidyr package](https://tidyr.tidyverse.org/reference/billboard.html).
+
+==> source-2.qmd <==
+The song rankings were collected by the [Whitburn Project](https://waxy.org/2008/05/the_whitburn_project/).
+websites-2 $
+```
+
+If one of the sentences is missing, that file has an extra blank line at the end. That does no harm either.
+
+### Pages nobody can reach
+
+Render the whole site, and see what is there:
+
+```{.output}
+websites-2 $ quarto render
+...
+websites-2 $ ls _site/*html
+_site/about.html  _site/index.html  _site/source-1.html  _site/source-2.html
+websites-2 $
+```
+
+Quarto rendered your two new pages without being told about them. It renders every QMD file in the project.
+
+The pages exist, but a reader cannot reach them. Nothing on the site links to `source-1.html`. The next section fixes that.
+
+---
+
+## Navigation
+
+The navigation bar is described in `_quarto.yml`. Each entry in the list below `left` is one item on the bar. The Quarto documentation provides an [excellent overview](https://quarto.org/docs/websites/website-navigation.html) of approaches to website navigation.
+
+### A drop-down menu
+
+We could add each new page to the bar as an item of its own:
+
+```yaml
+      - href: source-1.qmd
+        text: Source 1
+```
+
+With two sources that would be fine. With ten it would not fit. So we create a drop-down menu called "Sources" that leads to both. In `_quarto.yml`, change the `navbar` section, and then look at the whole file:
+
+```{.output}
+websites-2 $ cat _quarto.yml
 project:
   type: website
 
@@ -635,73 +426,74 @@ website:
           - href: source-1.qmd
             text: Source 1
           - href: source-2.qmd
-            text: Source 2 
+            text: Source 2
       - about.qmd
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - brand
     css: styles.css
     toc: true
+websites-2 $
 ```
 
-Run `quarto preview` to test the updated navigation bar: clicking **Sources ▾** opens a clean drop-down menu offering **Source 1** and **Source 2**, while **Home** sits to its left and **About** to its right, matching the top-to-bottom order under `left:` in `_quarto.yml`.
+The `href` line names the page an item leads to, and the `text` line is its label on the bar. Since `about.qmd` has neither, Quarto uses the title of the page, "About," as the label. A `menu:` line turns an item into a drop-down, and each entry below it becomes one choice. "Sources" has no `href`, because clicking on it opens the menu rather than a page.
 
-Stage, commit, and push these additions via the **Source Control** view with a descriptive commit message such as `"Added source pages"`. Verify your latest commit in the **bash Terminal** with `git log -n 1`:
+(`left:` puts the items at the left end of the bar. A second list, `right:`, puts items at the other end.)
 
-```{.bash filename="bash Terminal"}
-git log -n 1
-```
+### Trying it
+
+Run `quarto preview`, and click on "Sources" in the navigation bar. A menu opens below it, with two choices, "Source 1" and "Source 2."
+
+If the site does not appear, the usual reason is indentation. In a YAML file, `menu:` must line up with the `text:` above it, and the entries below `menu:` must be indented further. Use spaces, never tabs.
+
+The bar runs across the top of the page and shows the site title, "Websites 2," followed by Home, Sources, and About. Sources has a small arrow beside it. The bar is the same on every page, so a reader can get from any page to any other.
+
+### Publishing again
+
+Click through every page of the site to check the links. Then stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Add source pages`, push, and run `quarto publish`, pressing `Enter` to confirm the address. Here is ours, with some lines replaced by `...`:
 
 ```{.output}
-websites-2 $ git log -n 1
-commit f0973447485da8bb8e8e36f65e39b5640519dccc (HEAD -> main, origin/main, origin/HEAD)
-Author: David Kane <dave.kane@gmail.com>
-Date:   Mon Mar 17 18:03:23 2025 -0400
-
-    Added source pages
-websites-2 $ 
+websites-2 $ quarto publish
+? Publish update to: › https://your-username.github.io/websites-2/ (GitHub Pages)
+...
+Rendering for publish:
+...
+[gh-pages 7c2e1a9] Built site for gh-pages
+...
+To https://github.com/your-username/websites-2.git
+   3f9c2a1..7c2e1a9  HEAD -> gh-pages
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/websites-2/
+websites-2 $
 ```
 
-Now publish your new drop-down navigation by typing bare `quarto publish` in the **bash Terminal** and hitting `Enter`:
+You can leave off `gh-pages`, because Quarto finds the site you already published and offers its address.
 
-```{.bash filename="bash Terminal"}
-quarto publish
+Removing a page also takes two steps: delete the QMD file, and delete its entry in `_quarto.yml`. Otherwise the navigation bar would link to a page that no longer exists.
+
+---
+
+## Scripts and saved results
+
+Every time you render the site, *all* of the code in `index.qmd` runs again: the cleaning of the billboard data, and the drawing of the plot. It happens when you preview, and it happens again when you publish, even if all you did was fix a comma on the About page. That is wasteful. For our 317 songs it costs a second or two. For a download of half a million records, or a model that takes ten minutes to fit, it is unbearable.
+
+In this section, we move that work into two scripts. Each one ends by saving its result in a file, and the next step starts by reading that file:
+
+```{.output}
+process_data.R   cleans the data        ->  clean_data.rds
+make_plot.R      reads clean_data.rds   ->  billboard.png
+index.qmd        shows billboard.png
 ```
 
-Notice that you did **not** need to type `gh-pages` after `quarto publish` this time! The first time you ran `quarto publish gh-pages`, Quarto recorded your deployment target and site URL inside `_publish.yml`, so from now on `quarto publish` remembers automatically that this project deploys to GitHub Pages.
+Then `index.qmd` only has to display the finished image.
 
-### Refactoring slow analyses into R scripts and RDS files
+### The first script: cleaning the data
 
-Pause and think about what happens under the hood every single time you run `quarto render` or `quarto publish` right now. Even if you only fixed a comma on `about.qmd` or renamed a menu label in `_quarto.yml`, [**knitr**](https://yihui.org/knitr/) launches R for `index.qmd` and re-runs *every single line* of the Billboard analysis from scratch: parsing dates, running the `for` loop across hundreds of rows, pivoting 76 columns, joining offsets, and redrawing the entire `ggplot()` graphic.
-
-For a 317-row dataset like `billboard`, re-running everything takes a second or two. In a real research project — downloading 500,000 Census records, cleaning messy survey files, or fitting a statistical model that takes ten minutes — stuffing all of your data wrangling and plotting inside `.qmd` files makes iterating on your website agonizingly slow. Worse yet, mixing heavy data cleaning, plotting code, and public prose inside one file makes bugs much harder to isolate.
-
-Professional data scientists solve this by splitting a project into a **pipeline of small, focused scripts** that save their results to disk:
-
-```default
-tidyr::billboard (raw data)
-   └──► process_data.R ──► clean_data.rds (saved R tibble on disk)
-                              └──► make_plot.R ──► billboard.png (saved image on disk)
-                                                      └──► index.qmd (displays image instantly!)
-```
-
-#### Why RDS instead of CSV?
-
-To pass cleaned data from `process_data.R` to `make_plot.R`, we use R's native **RDS** (*R Data Serialization*) format via [`write_rds()`](https://readr.tidyverse.org/reference/read_rds.html) and `read_rds()` from the **readr** package (part of **tidyverse**). Why save intermediate R datasets as `.rds` files rather than `.csv` spreadsheets?
-
-- **Exact R fidelity:** A `.csv` file is plain text, so saving a tibble to CSV strips away R-specific types and metadata — ordered factor levels revert to alphabetical strings, custom date-time zones can shift, and list-columns cannot be stored at all. An `.rds` file serializes the exact in-memory R object (whether it is a tibble, a list, or a fitted regression model) so `read_rds()` restores it bit-for-bit identically.
-- **Speed and compactness:** Reading an `.rds` file skips text parsing and column-type guessing completely, loading large datasets in a fraction of the time.
-
-#### Extracting `process_data.R` and testing in a fresh R session
-
-Let's build the first stage of our pipeline. Close any open **R Terminal** (click the trash-can icon beside its tab in the Panel) and open a brand-new **R Terminal** so your R environment starts completely empty.
-
-Choose `File -> New File...`, create a new file saved as `process_data.R`, and add `library(tidyverse)` followed by a blank line and all of the Billboard data-wrangling code from `index.qmd` — **everything except the final `ggplot()` plotting step** — ending with the assignment to `top_songs`. Save `process_data.R` and check its contents in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-cat process_data.R
-```
+Use `File -> New File...` to create a new file, and save it as `process_data.R`. In it, put `library(tidyverse)`, and then, after a blank line, the code from `index.qmd` that prepares the billboard data. That is everything *except* the final `ggplot()` pipe. The script should end by assigning the result to an object named `top_songs`. (If your code uses another name, change it. If your plot used `billboard` directly, assign `top_songs <- billboard`.)
 
 ```{.output}
 websites-2 $ cat process_data.R
@@ -750,76 +542,53 @@ top_songs <- billboard_filtered |>
 websites-2 $
 ```
 
-Notice two differences between an `.R` script and a `.qmd` document:
+Because this is a script, not a Quarto document, there are no code chunks and no chunk options like `#| message: false`. We put `library(tidyverse)` at the top so that the script runs correctly even in a new R Terminal. A script that works only because of something you typed earlier will fail the next time.
 
-1. **Pure R code, no fences or YAML:** Because `process_data.R` is an R script rather than a Quarto document, there are no ```` ```{r} ```` chunk markers and no need for `#| message: false` or `suppressPackageStartupMessages()` — visitors to your website never see console output from `process_data.R`.
-2. **Self-contained from line 1:** Putting `library(tidyverse)` at the very top guarantees `process_data.R` can run cleanly from scratch in a freshly started R session without relying on packages you happened to load manually earlier.
+### Running it
 
-Now **source** the entire script with echo by clicking the small dropdown arrow beside the Run button (`▷`) in the upper-right corner of the editor and selecting **Source R Script with Echo** (which sends `source("/workspaces/websites-2/process_data.R", echo = TRUE)` to your **R Terminal**):
+With `process_data.R` open in the Editor, source it with `Cmd/Ctrl + Shift + S`. Here is what appears in the R Terminal, with the middle replaced by `...`:
 
 ```{.output}
-> source("/workspaces/websites-2/process_data.R", echo = TRUE)
+R 4.6.1> source("/workspaces/websites-2/process_data.R", encoding = "UTF-8", echo = TRUE)
 
 > library(tidyverse)
-── Attaching core tidyverse packages ──────────────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.1.4     ✔ readr     2.1.5
-✔ forcats   1.0.0     ✔ stringr   1.5.1
-✔ ggplot2   3.5.1     ✔ tibble    3.2.1
-✔ lubridate 1.9.4     ✔ tidyr     1.3.1
-✔ purrr     1.0.4
-── Conflicts ────────────────────────────────────────────────── tidyverse_conflicts() ──
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
 ✖ dplyr::filter() masks stats::filter()
 ✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package to force all conflicts to become errors
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
 
-> billboard <- billboard |>
-+   mutate(date.entered = as.Date(date.entered), .... [TRUNCATED]
->
+...
+
+> billboard_filtered <- billboard |>
++   filter(track %in% top_5_songs)
+
+> top_songs <- billboard_filtered |>
++   select(artist, track, wk1:wk76) |>
++   pivot_longer(cols = starts_with("wk"),
++                names_to = "week_num",
+ .... [TRUNCATED] 
+R 4.6.1>
 ```
 
-Why didn't any data table print at the bottom of that output? Because the final expression in `process_data.R` **assigns** its result (`top_songs <- ...`) rather than printing it — and in R, assignment is silent.
+R shortens long commands on the screen with `[TRUNCATED]`, but it runs all of them. The final line of the script assigns its result to `top_songs` rather than printing it, so no tibble appears.
 
-To verify what objects `process_data.R` created in R's memory, run `ls()` in the **R Terminal** (remember the parentheses `()`: `ls` in bash lists files on disk, whereas `ls()` in R lists objects currently sitting in R's in-memory workspace!):
+`top_songs` now exists, but only in this R session. It would be gone if you opened a new R Terminal. We want a copy that lasts.
 
-```{.r filename="R Terminal"}
-ls()
-```
+### Saving the result
 
-```{.output}
-> ls()
-[1] "billboard"          "billboard_filtered" "billboard_jul"
-[4] "col_name"           "i"                  "jul_week"
-[7] "top_5_songs"        "top_songs"          "wk_idx"
-```
+An **RDS** file holds one R object. At the bottom of `process_data.R`, after a blank line, add:
 
-Out of those nine objects cluttering memory, eight (`billboard_jul`, loop counter `i`, `col_name`, `wk_idx`, and so on) are just temporary scaffolding used along the way; `top_songs` is the sole clean result we actually want downstream.
-
-Watch what happens when you restart R by closing the **R Terminal** and opening a fresh **R Terminal**, then running `ls()` again:
-
-```{.r filename="R Terminal"}
-ls()
-```
-
-```{.output}
-> ls()
-character(0)
-```
-
-`character(0)` is R's way of printing a character vector of length zero — **every single object vanished** the instant the R process closed! That is a feature, not a problem: *your `.R` script is the source of truth, and objects in RAM are disposable.* Still, we need a way for `process_data.R` to hand `top_songs` across to other scripts and Quarto documents without re-running the wrangling every time.
-
-#### Saving and reading `clean_data.rds`
-
-Click the Run button (`▷`) on `process_data.R` to recreate `top_songs` in your **R Terminal**, and then save `top_songs` to disk as an RDS file using `write_rds()`:
-
-```{.r filename="R Terminal"}
+```r
 write_rds(top_songs, file = "clean_data.rds")
 ```
 
-Like assignment in R and Unix commands in bash, `write_rds()` produces no console output when it succeeds. Switch to the **bash Terminal** and check for files starting with `clean` using the wildcard pattern `clean*`:
-
-```{.bash filename="bash Terminal"}
-ls clean*
-```
+Save the file, source it again, and look for the result:
 
 ```{.output}
 websites-2 $ ls clean*
@@ -827,29 +596,19 @@ clean_data.rds
 websites-2 $
 ```
 
-Pause and appreciate the three distinct things now associated with our cleaned dataset:
+[`write_rds()`](https://readr.tidyverse.org/reference/read_rds.html) comes from the [**readr**](https://readr.tidyverse.org/) package. It prints nothing. There are now three things associated with our data:
 
-1. **`process_data.R` (code on disk):** The human-readable recipe that transforms raw `billboard` into clean data.
-2. **`top_songs` (object in RAM):** The temporary tibble inside a live R process, erased whenever R restarts.
-3. **`clean_data.rds` (serialized data on disk):** The persistent file storing that tibble on disk so other scripts can load it immediately even after R restarts.
+- the script `process_data.R`, which creates it,
+- the object `top_songs`, which disappears when R restarts, and
+- the file `clean_data.rds`, which stays.
 
-Of course, running `write_rds()` manually in the **R Terminal** once is fragile — if you later edit `process_data.R`, you want the script itself to overwrite `clean_data.rds` automatically. Open `process_data.R`, add a blank line at the very bottom followed by `write_rds(top_songs, file = "clean_data.rds")`, save the file, and verify the last three lines in the **bash Terminal** with `tail -n 3`:
+Why not a CSV file, which any program can open? Because a CSV is only text. When you read one, R has to guess again what each column is, and anything special about a column, such as the order of a factor's levels, is lost. An RDS file gives you back exactly the object you saved. Only R can read it, which does not matter here, because only R will.
 
-```{.bash filename="bash Terminal"}
-tail -n 3 process_data.R
-```
+This is a common pattern in larger projects: each script ends by saving an object that later scripts read in.
 
-```{.output}
-websites-2 $ tail -n 3 process_data.R
-  mutate(song_artist = paste0(track, " (", artist, ")"))
+### Proving that it lasts
 
-write_rds(top_songs, file = "clean_data.rds")
-websites-2 $
-```
-
-This is a foundational pattern in multi-script R projects: **each pipeline script ends by writing an output file that downstream scripts begin by reading.**
-
-Let's prove that `clean_data.rds` stands on its own. Close your **R Terminal**, open a brand-new **R Terminal** (so `ls()` is empty), load **tidyverse**, and call `read_rds("clean_data.rds")`:
+Close your R Terminal, and open a new one, so that nothing is left over. Load the tidyverse, and read the file:
 
 ```{.r filename="R Terminal"}
 library(tidyverse)
@@ -862,17 +621,18 @@ read_rds("clean_data.rds")
 top_songs
 ```
 
-Without running a single line of date arithmetic, loops, or `pivot_longer()`, `read_rds("clean_data.rds")` returns the exact `158 × 6` tibble ready for plotting.
+`read_rds()` returns whatever object was saved. Here that is the `top_songs` tibble, ready to plot. We never had to re-run the code that cleaned it.
 
-### Pre-rendering graphics to PNG and decoupling index.qmd
+The tibble has 158 rows and 6 columns, with one row for each week that a song was on the chart. In the first ten rows, "Try Again" by Aaliyah climbs from 59th place to 10th. These are the numbers behind the lines in the plot.
 
-Now let's apply the exact same modular pattern to our visualization by creating a second script, `make_plot.R`, whose sole job is reading `clean_data.rds`, building the `ggplot()` object, and saving a finished image file (`billboard.png`) with `ggsave()`.
+### The second script: making the plot
 
-Choose `File -> New File...`, create `make_plot.R`, save it, and inspect its contents in the **bash Terminal**:
+Now do the same thing for the plot. Create `make_plot.R`. The script should do four things:
 
-```{.bash filename="bash Terminal"}
-cat make_plot.R
-```
+1. Load the tidyverse.
+2. Read the saved tibble with `x <- read_rds("clean_data.rds")`.
+3. Build the plot, using the `ggplot()` pipe from `index.qmd` and starting from `x`, and assign it to an object named `billboard_plot`.
+4. Save the plot with `ggsave("billboard.png", billboard_plot)`.
 
 ```{.output}
 websites-2 $ cat make_plot.R
@@ -903,21 +663,9 @@ ggsave("billboard.png", billboard_plot)
 websites-2 $
 ```
 
-Look closely at line 3 of `make_plot.R`:
+The fact that the tibble was called `top_songs` in `process_data.R` is irrelevant. `write_rds()` saves the object, not its name, so we are free to call it `x` here.
 
-```r
-x <- read_rds("clean_data.rds")
-```
-
-In `process_data.R`, that tibble was named `top_songs`. Why can `make_plot.R` call it `x` without any trouble? Because **`write_rds()` saves the object itself, not its variable name!** (By contrast, base R's older `save()` and `load()` functions stored variable names inside `.RData` files and silently injected or overwrote variables in your workspace upon loading — a notorious source of hard-to-spot bugs. Because `read_rds()` simply *returns* the deserialized value like any ordinary function, you assign it explicitly to whatever local name — `x`, `df`, or `songs` — reads cleanest in the current script.)
-
-At the bottom of `make_plot.R`, `ggsave("billboard.png", billboard_plot)` (from **ggplot2**) renders `billboard_plot` directly to a PNG image file on disk, inferring the PNG image format automatically from the `.png` filename extension.
-
-Source `make_plot.R` by clicking the Run button (`▷`) in VS Code, and check the generated PNG file in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-ls *.png
-```
+Source `make_plot.R` with `Cmd/Ctrl + Shift + S`, and check:
 
 ```{.output}
 websites-2 $ ls *.png
@@ -925,7 +673,11 @@ billboard.png
 websites-2 $
 ```
 
-Just as `clean_data.rds` froze our cleaned tibble on disk, `billboard.png` freezes our finished graphic on disk. Now `index.qmd` no longer needs **any** data wrangling or `ggplot()` code at all! Open `index.qmd`, load the **knitr** package in the setup chunk, and replace the entire sixty-line second chunk with a single call to `include_graphics("billboard.png")`:
+An RDS file saves a tibble, and a PNG file saves a graphic. `ggsave()` knew to make a PNG from the end of the file name. Click `billboard.png` in the Explorer to look at it. If the text is cramped, ask AI to adjust the `width` and `height` arguments of `ggsave()`, and source the script again.
+
+### A home page with one job
+
+Now make `index.qmd` simply display the finished image. In its first code chunk, add `library(knitr)`. In the second, delete all of the code, and replace it with one line:
 
 ````{.markdown filename="index.qmd"}
 ---
@@ -935,7 +687,8 @@ execute:
 ---
 
 ```{{r}}
-suppressPackageStartupMessages(library(tidyverse))
+#| message: false
+library(tidyverse)
 library(knitr)
 ```
 
@@ -944,29 +697,56 @@ include_graphics("billboard.png")
 ```
 ````
 
-Notice two clean touches in this refactored `index.qmd`:
+`include_graphics()` comes from [**knitr**](https://yihui.org/knitr/), the package that runs the R code in a Quarto document. It puts an existing image on the page.
 
-- `suppressPackageStartupMessages(library(tidyverse))` wraps `library(tidyverse)` in an R function that muffles startup messages directly inside R (achieving the same clean page output as the chunk option `#| message: false`).
-- `include_graphics("billboard.png")` from **knitr** embeds the pre-rendered PNG file straight into Quarto's figure output pipeline. Nothing was *wrong* with the plotting code when it lived inside `index.qmd` — the problem was that Quarto re-executed it on every single render. Now `index.qmd` renders almost instantaneously, no matter how many millions of rows `process_data.R` eventually crunches behind the scenes.
+The plotting code in `index.qmd` was not wrong. The trouble was that it re-ran on every render. With the work in scripts and only the saved image displayed, the site renders quickly, no matter how slow the original analysis was.
 
-### Publishing the decoupled project and inspecting branches
+### The price of saved results
 
-Let's publish the refactored website and commit our complete pipeline to GitHub. First, update the live site from the **bash Terminal** (hitting `Enter` to confirm):
+Change the plot without touching `index.qmd`. In `make_plot.R`, inside `labs()`, add the line:
 
-```{.bash filename="bash Terminal"}
-quarto publish gh-pages
+```r
+caption = "Source: The Whitburn Project",
 ```
 
-Next, stage all new and modified files in the **Source Control** view, commit them with a descriptive message such as `"Use saved plot on home page"`, and push to GitHub. You can inspect the exact list of files touched by your latest commit in the **bash Terminal** using `git show --name-status HEAD`:
+Save the script, source it, and run `quarto preview`. The home page shows the plot, now with the source in small text below it, on the right:
 
-```{.bash filename="bash Terminal"}
-git show --name-status HEAD
+```{r}
+#| label: websites-2-plot-with-caption
+#| echo: false
+#| message: false
+#| warning: false
+ggplot(top_songs, aes(x = week_num, y = rank, color = song_artist)) +
+  geom_line(linewidth = 1.2, alpha = 0.8) +
+  geom_point(size = 2) +
+  scale_y_reverse(limits = c(100, 1)) +
+  scale_x_continuous(breaks = month_breaks, labels = month_labels) +
+  scale_color_manual(
+    values = c("#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEEAD")
+  ) +
+  labs(
+    title = "Billboard Top 100: Top 5 Songs in Jul 2000",
+    subtitle = "Tracking rank changes from Jan to Dec 2000",
+    caption = "Source: The Whitburn Project",
+    x = "Month",
+    y = "Chart Position",
+    color = "Song (Artist)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom") +
+  guides(color = guide_legend(nrow = 2))
 ```
+
+The step that is easy to forget is the sourcing. This is the price of saved results: they do not update themselves. If you had edited `make_plot.R` and not sourced it, the page would still show the old image. If you change `process_data.R`, you must source both scripts, in order. So when a page shows something out of date, ask which file in the chain is old.
+
+### Committing everything
+
+Stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Use saved plot on home page`, push, and run `quarto publish`, pressing `Enter` to confirm. Then look at the commit:
 
 ```{.output}
 websites-2 $ git show --name-status HEAD
-commit 5ff52befc37ba1a3ac87dac781f48d6c6251c225 (HEAD -> main, origin/main, origin/HEAD)
-Author: David Kane <dave.kane@gmail.com>
+commit 5ff52befc37ba1a3ac87dac781f48d6c6251c225 (HEAD -> main, origin/main)
+Author: your-username <your-username@users.noreply.github.com>
 Date:   Mon Mar 17 20:08:52 2025 -0400
 
     Use saved plot on home page
@@ -979,41 +759,45 @@ A       process_data.R
 websites-2 $
 ```
 
-In `git show --name-status HEAD`, `HEAD` refers to the most recent commit on your current branch, `A` marks newly **Added** files (`process_data.R`, `clean_data.rds`, `make_plot.R`, and `billboard.png`), and `M` marks **Modified** files (`index.qmd`, now stripped down to `include_graphics("billboard.png")`).
+Four files were added, and one, `index.qmd`, was **M**odified.
 
-Step back and notice the **two-stage development rhythm** we followed across this chapter — it is the exact workflow experienced analysts use on real projects:
+The order in which we did this is worth copying. First, get something working, all in one place. Second, split the slow parts into scripts. Doing it the other way around means designing a structure for an analysis you do not yet understand. In a larger project, these files often live in separate `code/`, `data/`, and `images/` directories.
 
-1. **Stage 1 — Get something working in one place:** Prototype interactively inside a single `.qmd` (or scratch script) with AI assistance until you understand the data and like how the plot looks. Do not over-engineer folder structures before you even have a working chart!
-2. **Stage 2 — Split slow steps into scripts:** Once the analysis works, extract data wrangling into `process_data.R` (`-> clean_data.rds`) and figure generation into `make_plot.R` (`-> billboard.png`) so `.qmd` pages simply assemble prose and pre-computed outputs. *(As projects grow even larger, you will typically organize these files into dedicated subdirectories such as `code/`, `data/`, and `images/` rather than keeping everything in the top-level project folder.)*
+### The finished repo
 
-If you visit `https://github.com/<your-username>/websites-2` in your browser, your repository file listing on the `main` branch now shows all twelve project files cleanly tracked together. (One of them, `AGENTS.md`, is the short file of instructions for AI tools that `connect-repo` copied into the new repo; it went in with your first commit.)
+On GitHub, the list of files in `websites-2` looks something like this:
 
 ```{.output}
-.gitignore      initial version           2 days ago
-AGENTS.md       initial version           2 days ago
-_quarto.yml    Added source pages        2 hours ago
-about.qmd       Added plot to home page   3 hours ago
-billboard.png   Use saved plot on home... 1 hour ago
-clean_data.rds  Use saved plot on home... 1 hour ago
-index.qmd       Use saved plot on home... 1 hour ago
-make_plot.R     Use saved plot on home... 1 hour ago
-process_data.R  Use saved plot on home... 1 hour ago
-source-1.qmd    Added source pages        2 hours ago
-source-2.qmd    Added source pages        2 hours ago
-styles.css      initial version           2 days ago
+.gitignore      initial version               5 hours ago
+AGENTS.md       initial version               5 hours ago
+_quarto.yml     Add source pages              2 hours ago
+about.qmd       Add source pages              2 hours ago
+billboard.png   Use saved plot on home page   1 minute ago
+clean_data.rds  Use saved plot on home page   1 minute ago
+index.qmd       Use saved plot on home page   1 minute ago
+make_plot.R     Use saved plot on home page   1 minute ago
+process_data.R  Use saved plot on home page   1 minute ago
+source-1.qmd    Add source pages              2 hours ago
+source-2.qmd    Add source pages              2 hours ago
+styles.css      initial version               5 hours ago
 ```
 
-Look once more at that listing: **`_site` is nowhere to be seen on `main`**, yet your website is live on the internet! Click the branch dropdown menu near the top left of your GitHub repository page and you will see two branches: `main` and `gh-pages`. Every time you ran `quarto publish`, Quarto pushed the compiled HTML contents of `_site` onto `gh-pages`, where GitHub Pages serves them to the world, while your `main` branch stays completely clean — holding only your human-readable scripts, Quarto Markdown sources, and saved pipeline artifacts.
+There is no `_site` in the list. The rendered pages are on GitHub too, but on the `gh-pages` branch.
 
-Once you have confirmed all your files are safely pushed on GitHub (and, if you are completing the interactive tutorial, after downloading your tutorial answers!), you can delete your scratch Codespace if you no longer need it: on the repository's GitHub page, click the green **Code** button, switch to the **Codespaces** tab, click **`...`** beside your Codespace, and choose **Delete**.
+Your work is safe on GitHub, so the Codespace is no longer needed. If you did the tutorial in it, though, do not delete it yet. Your answers are saved in the browser under that Codespace's address, so download them first, and check that the file is on your own computer. Then go to your `websites-2` repo on GitHub, click the green **Code** button, go to the **Codespaces** tab, click **...** next to your Codespace, and select **Delete**.
 
 ---
 
 ## Summary
 
-This chapter walked through building, organizing, and refactoring multi-page [Quarto websites](https://quarto.org/docs/websites/) with the [Quarto CLI](https://quarto.org/docs/get-started/), drawing on workflow principles from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund:
+You have seen how to build a second [Quarto website](https://quarto.org/docs/websites/), and organize it like a real project:
 
-- **Project structure and version control:** Scaffolding a site in its own repository with `quarto create project website . --no-open`, adding `_site` to `.gitignore`, and keeping the three versions of your website straight — `.qmd` source files on `main`, local HTML previews inside `_site/`, and deployed static pages on the `gh-pages` branch via `quarto publish`.
-- **Markdown authoring and site navigation:** Formatting headings (`##`), emphasis (`**bold**`, `*italic*`), and hyperlinks (`[text](url)`), and configuring `_quarto.yml` to wire `.qmd` pages into top-level navbar links and grouped drop-down `menu:` lists (while remembering that removing a page requires removing both the `.qmd` file and its `_quarto.yml` entry).
-- **AI-assisted visualization with human verification:** Collaborating with an AI assistant to wrangle **tidyr**'s `billboard` dataset and plot weekly Top 100 rank trajectories with `ggplot()` and `scale_y_reverse()`, while reading every step of the code closely enough to explain how calendar offsets and `pivot_longer()` work.
-- **Modular data pipelines with RDS and PNG files:** Refactoring slow inline computation out of `index.qmd` into standalone scripts — `process_data.R` saving cleaned tibbles via `write_rds("clean_data.rds")` and `make_plot.R` reading them back with `read_rds()` and saving finished graphics via `ggsave("billboard.png")` — so `index.qmd` can embed `knitr::include_graphics("billboard.png")` and render in an instant.
+- A graphic went on the home page, and an About page got its text.
+- Two more pages came next, and a drop-down `menu:` in `_quarto.yml` that leads to them.
+- The data cleaning moved into `process_data.R`, which saves its result with `write_rds()`.
+- The plotting moved into `make_plot.R`, which reads that result with `read_rds()` and saves the plot with `ggsave()`.
+- That left `index.qmd` with one job, showing the saved image, so the site renders quickly.
+
+Each time, the source files were committed and pushed to `main`, and then the site was published: with `quarto publish gh-pages` the first time, and with `quarto publish` after that.
+
+The next chapter, "Devcontainers," looks underneath all of this, at the file that tells GitHub how to build your Codespace.

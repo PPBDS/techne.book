@@ -1,0 +1,521 @@
+# Analysis 3
+
+```{r}
+#| label: analysis-3-setup
+#| include: false
+# The tutorial's data file is downloaded rather than stored in this repo. The
+# chapter's code then runs from the analysis-3 directory, as a student's does.
+data_file <- "analysis-3/data/us_births_1994_2014.xlsx"
+if (!file.exists(data_file)) {
+  dir.create(dirname(data_file), recursive = TRUE, showWarnings = FALSE)
+  download.file(
+    paste0("https://raw.githubusercontent.com/PPBDS/techne.tutorials/main/inst/tutorials/", data_file),
+    data_file,
+    mode = "wb"
+  )
+}
+knitr::opts_knit$set(root.dir = "analysis-3")
+```
+
+## Introduction
+
+How many babies are born on Christmas Day? Fewer than on other days, you might guess, since doctors and parents would both rather be at home. This chapter finds out how many fewer. The question sounds simple. Answering it properly takes four attempts, and each attempt fixes a problem that the one before it made visible.
+
+The chapter is practice with the basic tools (Quarto documents, the Terminal, Git, and an AI agent) in the course of a small data analysis. The R ideas involved, which are reading spreadsheets, layering plots, exploratory data analysis, and communication, are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
+
+You will work with tabular data from an Excel file, using [**readxl**](https://readxl.tidyverse.org/) and [**ggplot2**](https://ggplot2.tidyverse.org/). The key techniques are calendar heatmaps with `geom_tile()`, ordered factors for the correct order on an axis, grouped summaries as the raw material for plots, and a linear model whose leftovers isolate the effect of a holiday.
+
+Use AI however you like. None of this code needs to come from your own fingers. You do need to know what to ask for, and to recognize when the answer is not good enough.
+
+### Setting up the project
+
+Create and connect to a repo named `analysis-3`:
+
+```{.bash filename="bash Terminal"}
+connect-repo analysis-3
+```
+
+Create `work.qmd` with the title `"Analyzing US Births"` and your name as the author, and render it in the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+quarto render work.qmd
+```
+
+Open `work.html` with Live Server (right-click it in the Explorer, then **Open with Live Server**), and keep the tab open. It refreshes on every render. From here on, "Render" means to do both.
+
+Create a `.gitignore` with `work_files` followed by a blank line, and commit and push. In the R Terminal, `show_file(".gitignore")` shows what you have, once you have run `library(learnr2)`:
+
+```{.output}
+work_files
+```
+
+### Loading readxl
+
+The data arrives as an `.xlsx` file, an Excel workbook, and reading one takes a package of its own. **readxl** is *installed* together with the [**tidyverse**](https://www.tidyverse.org/), but `library(tidyverse)` does not *load* it. The tidyverse is a large family, and `library(tidyverse)` loads only the members that nearly every analysis needs. For the others you ask by name:
+
+````{.markdown filename="work.qmd"}
+---
+title: "Analyzing US Births"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| message: false
+library(tidyverse)
+library(readxl)
+```
+````
+
+As always, `#| message: false` hides the messages from this one chunk, and `echo: false` in the YAML header hides the code from all of them. Render, and only the title and author appear.
+
+### A place for the data
+
+Make a `data` directory at the top level of the repo, with `mkdir data` in the bash Terminal or `dir.create("data")` in the R Terminal:
+
+```{.output}
+analysis-3 $ ls
+AGENTS.md  data  work_files  work.html  work.qmd
+analysis-3 $
+```
+
+Keeping raw data in its own directory is a convention worth keeping, and with spreadsheets it matters more than ever. The great temptation of an Excel file is to open it in Excel and fix something: rename a column, delete a stray row, correct a typo. An Excel workbook edited by hand carries no record of what was edited. A month later, neither you nor anyone else can tell what the original said. If instead the spreadsheet you download stays untouched, and every change you make to it lives in code, then your QMD *is* the record.
+
+---
+
+## Births
+
+In 2016, FiveThirtyEight published ["Some People Are Too Superstitious to Have a Baby on Friday the 13th"](https://fivethirtyeight.com/features/some-people-are-too-superstitious-to-have-a-baby-on-friday-the-13th/). The article came with this graphic:
+
+![FiveThirtyEight's chart of US births on each day of the year, compared with an adjusted average](analysis-3/images/us-births-heatmap.png){width=90%}
+
+It shows US births relative to average, across the full calendar year. Read the subtitle with care: "adjusted for time, seasonality and day of week." The line is not the number of births. It is how far each date is from what you would *expect*, given the year, the time of year, and the weekday. Zero, marked `AVG`, means "about as many as expected."
+
+New Year's Day and Christmas show the deepest dips, with July 4 close behind. Smaller dips sit at Memorial Day, Labor Day, Halloween, and Thanksgiving. Even the 13th of each month, marked with black dots, is slightly lower than the days around it.
+
+You will investigate the same data and produce a version of this chart. When you get there, you will know exactly what "adjusted" means, because you will have done it.
+
+### Downloading a binary file
+
+Ask your AI to fetch the file, or do it yourself in the R Terminal:
+
+```{.r filename="R Terminal"}
+download.file(
+  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-3/data/us_births_1994_2014.xlsx",
+  "data/us_births_1994_2014.xlsx",
+  mode = "wb"
+)
+```
+
+```{.output}
+analysis-3 $ ls data
+us_births_1994_2014.xlsx
+analysis-3 $
+```
+
+The new part is `mode = "wb"`, for "write binary." A CSV is plain text. An `.xlsx` file is **binary**: a compressed package of several files, which only makes sense to a program that knows the format. On some computers, chiefly Windows ones, `download.file()` tidies up what it takes to be line endings as it saves. In a text file that is harmless. In a binary file it changes bytes that were never line endings, and the file is ruined. In a Codespace, which runs Linux, you would get away without it. Include it anyway, because your code may run somewhere else one day.
+
+You can see the difference by opening the file. A CSV opens in the Editor as readable text. Click on the `.xlsx`, and VS Code tells you that it cannot show it as text.
+
+FiveThirtyEight published this data under a CC-BY license alongside the article. CC-BY means that anyone may reuse it, as long as they give credit. It combines two overlapping government sources: a file from the Centers for Disease Control and Prevention (CDC) that covers 1994 to 2003, and one from the Social Security Administration (SSA) for 2000 to 2014. Our spreadsheet takes 1994 to 1999 from the first and everything from 2000 on from the second, to avoid counting the overlap twice.
+
+### Looking at the structure
+
+```default
+In a new chunk in work.qmd, read data/us_births_1994_2014.xlsx with readxl and show its column names, their types, and a few example values.
+```
+
+```{r}
+#| label: analysis-3-glimpse-raw
+#| message: false
+library(tidyverse)
+library(readxl)
+
+glimpse(read_excel("data/us_births_1994_2014.xlsx"))
+```
+
+`read_excel()` does for a workbook what `read_csv()` does for a CSV. It needs to guess less, because Excel does store whether a cell is a number, text, or a date. If a workbook has several sheets, it reads the first one unless you name another with `sheet =`.
+
+There are 7,670 rows and five columns. Is that the right number of rows? You can work it out. The data claims to have one row for each day of 21 years. 21 × 365 is 7,665, and there were 5 leap days in that time (1996, 2000, 2004, 2008, and 2012). That makes 7,670 exactly, so no days are missing. This is a check that takes ten seconds, and few people think of making it.
+
+Daily counts run from 5,728, on Sunday, December 25, 2011, up to 16,081, on Wednesday, September 9, 2009. That is 09/09/09, incidentally. Your question already has a hint of an answer: the lowest day in 21 years is a Christmas.
+
+`day_of_week` arrives as `<chr>`, plain text, in the abbreviations that FiveThirtyEight uses: "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun". That is a problem in waiting.
+
+### Factors with an order
+
+Text has only one natural order, which is alphabetical. If you put `day_of_week` on an axis as it is, the week will run Fri, Mon, Sat, Sun, Thurs, Tues, Wed. **ggplot2** cannot know better. Spreadsheets often store categories as plain text like this, and before those columns display in the right order they need to be converted to **ordered factors**. A factor is R's type for a category with a fixed list of possible values, called its levels. An *ordered* factor also knows which level comes after which.
+
+```default
+Change that chunk so that it builds a tibble named births_tibble from the spreadsheet, with day_of_week as an ordered factor that runs Sun, Mon, Tues, Wed, Thurs, Fri, Sat. Then glimpse it.
+```
+
+```{r}
+#| label: analysis-3-read
+births_tibble <- read_excel("data/us_births_1994_2014.xlsx") |>
+  mutate(
+    day_of_week = factor(
+      day_of_week,
+      levels = c("Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"),
+      ordered = TRUE
+    )
+  )
+
+glimpse(births_tibble)
+```
+
+`day_of_week` is now `<ord>`. The values look the same, and the order travels with the column from here on. Every plot and every table will use it, with no further instructions.
+
+There is a trap in `factor()`. The levels have to match the text in the data *exactly*. If the AI writes `"Tue"` where the data says `"Tues"`, every Tuesday becomes `NA`, and there is no warning. That is a reason to look at the data before asking for this step, and to give the AI the actual labels. It is also a reason to look at the result: the `glimpse()` above shows real day names and no `NA`.
+
+### One chunk, one job, and a cache
+
+`births_tibble` is worth keeping around, so the chunk that builds it should do nothing else. Delete the `glimpse()` line, and add `#| cache: true` at the top:
+
+````{.markdown filename="work.qmd (data chunk)"}
+```{{r}}
+#| cache: true
+births_tibble <- read_excel("data/us_births_1994_2014.xlsx") |>
+  mutate(
+    day_of_week = factor(
+      day_of_week,
+      levels = c("Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"),
+      ordered = TRUE
+    )
+  )
+```
+````
+
+A chunk that both builds an object and prints something about it has to run again whenever you want a different printout. Kept apart, the building happens once.
+
+Render, and `work_cache/` appears next to `work.qmd`. It holds the parsed result, so later renders reload it rather than parsing the Excel file again:
+
+```{.output}
+analysis-3 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-3 $
+```
+
+The change count on Source Control has jumped, because everything inside `work_cache/` now looks to Git like untracked work. Cached files should never go to GitHub. They are specific to one machine, and every render can rebuild them. Add a line to `.gitignore`:
+
+```{.default filename=".gitignore"}
+work_files
+work_cache
+```
+
+### Averaging over the years
+
+One Christmas tells you about one Christmas. To see the pattern of a typical year, average each date over all 21 years.
+
+```default
+In a new chunk, compute the average number of births for each combination of month and date_of_month, averaged across all the years.
+```
+
+```{r}
+#| label: analysis-3-calendar-means
+births_tibble |>
+  group_by(month, date_of_month) |>
+  summarize(mean_births = mean(births), .groups = "drop")
+```
+
+`group_by()` sorts the rows into piles, one for each combination of month and day. `summarize()` then reduces each pile to a single row, here its mean. `.groups = "drop"` puts the piles away afterwards, so that later steps treat the result as one ordinary table. The help pages use both `summarize()` and `summarise()`. They are the same function, spelled for Americans and for everyone else.
+
+The summary turns 7,670 daily observations into 366 rows, one for each date on the calendar. All but one of them are averages of 21 numbers. The exception is February 29, which came around only five times. An average of five numbers is a shakier thing than an average of 21, and nothing in the table marks it as different.
+
+### A calendar heatmap
+
+Nobody can read 366 numbers. A picture can hold them all:
+
+```default
+Turn that summary into a calendar heatmap: one colored tile per date, with the day of the month running across the bottom, the months running down the side starting with January at the top, and the color showing mean births. Add a title, a subtitle with the main takeaway, and a caption with the source.
+```
+
+```{r}
+#| label: analysis-3-heatmap
+births_tibble |>
+  group_by(month, date_of_month) |>
+  summarize(mean_births = mean(births), .groups = "drop") |>
+  ggplot(aes(x = date_of_month, y = month, fill = mean_births)) +
+  geom_tile(color = "white", linewidth = 0.1) +
+  scale_y_reverse(breaks = 1:12, labels = month.abb) +
+  scale_fill_gradient(low = "#fff7ec", high = "#7f0000",
+                      labels = scales::comma,
+                      name = "Mean births") +
+  labs(
+    title = "Mean US Births by Calendar Day (1994–2014)",
+    subtitle = "September peaks; holidays show deep dips",
+    x = "Day of month",
+    y = NULL,
+    caption = "Source: FiveThirtyEight/SSA (1994–2014)"
+  ) +
+  theme_minimal()
+```
+
+`geom_tile()` draws a small rectangle at each position. `scale_y_reverse()` puts January at the top, where a reader expects it, since a `y` axis normally counts upward. `month.abb` is a list of the twelve abbreviations that comes with R. `scale_fill_gradient()` sets the two ends of the color range.
+
+A calendar heatmap lays the year out as a grid, day across and month down, and uses color as a third dimension. September is the darkest band. Count back nine months, and you arrive at the winter holidays. The holidays are the palest tiles: December 25 and 24, January 1, and July 4.
+
+Look also at the last weeks of November. There is a pale smudge rather than a sharp mark. That is Thanksgiving, which falls on a different date each year. Averaging by *date* smears it over a week. A summary can only show clearly what it was organized to show.
+
+### First attempt: Christmas as a share of nearby days
+
+Now for the question itself. How low is Christmas? "Compared to what?" is always the next thing to ask. A sensible comparison is with the days around it, in the same year:
+
+```default
+For each year, compute the number of births on December 25 and the average number of births on the surrounding days, December 20 to 24 and 27 to 30. Then express December 25 as a share of that baseline. Also keep the weekday that December 25 fell on. Call the result christmas_data and show it.
+```
+
+```{r}
+#| label: analysis-3-christmas
+christmas_data <- births_tibble |>
+  filter(month == 12) |>
+  group_by(year) |>
+  summarize(
+    christmas_births = births[date_of_month == 25],
+    baseline         = mean(births[date_of_month %in% c(20:24, 27:30)]),
+    weekday          = as.character(day_of_week[date_of_month == 25]),
+    .groups          = "drop"
+  ) |>
+  mutate(
+    pct_of_baseline = christmas_births / baseline,
+    weekday = factor(weekday,
+                     levels = c("Sun", "Mon", "Tues", "Wed",
+                                "Thurs", "Fri", "Sat"))
+  )
+
+christmas_data |>
+  mutate(pct_of_baseline = round(pct_of_baseline, 3)) |>
+  select(year, christmas_births, baseline, pct_of_baseline, weekday) |>
+  print(n = 21)
+```
+
+Square brackets pick out some of a column's values. `births[date_of_month == 25]` is "the births, on the row where the date is 25." `%in%` means "is one of." `20:24` is short for the numbers 20 to 24.
+
+December 26 is left out of the baseline, because it is half a holiday itself. (December 24 is too, and you might decide to leave it out as well. Choices like these are yours, not the AI's, and a careful reader will want to know what you chose.)
+
+`pct_of_baseline` runs from 48.1% to 70.8%, with a median of 60.7%. So the first answer is that a typical Christmas has about 60% as many births as the days around it. But the range is wide, 23 percentage points from lowest to highest, and that is too much to be noise alone. Why would one Christmas be so different from another?
+
+The `weekday` column holds a clue. Christmas fell on a Sunday in 1994, a Monday in 1995, and, because 1996 was a leap year, a Wednesday in 1996. But a table like this cannot tell you how much of the swing comes from the weekday, how much from year-to-year changes in the number of births, and how much from chance.
+
+### Second attempt: plot it by year
+
+```default
+Make a line and point chart of pct_of_baseline by year.
+```
+
+```{r}
+#| label: analysis-3-christmas-line
+christmas_data |>
+  ggplot(aes(x = year, y = pct_of_baseline)) +
+  geom_line(color = "gray60", linewidth = 0.5) +
+  geom_point(size = 2) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  labs(
+    title = "Dec 25 Births as a Share of Surrounding-Day Baseline",
+    subtitle = "Year-over-year comparison looks noisy",
+    x = "Year",
+    y = "Dec 25 births as % of baseline",
+    caption = "Source: FiveThirtyEight/SSA (1994–2014)"
+  ) +
+  theme_minimal()
+```
+
+There seems to be a general downward trend, with something swinging up and down on top of it. Two things change from year to year and might be behind it: the weekday that Christmas falls on, and the overall level of births in the country. 2007 was a near-record year, with about 12,000 births on an average day. By 2012 that had fallen by roughly 9%.
+
+Look at the swing itself. It does not look random. The line rises for a few years, falls sharply, and rises again. When something repeats every five or six years, and the calendar shifts by one weekday a year, two in leap years, the calendar is a natural suspect.
+
+### Third attempt: color by weekday
+
+```default
+Color each point in that plot by the weekday that December 25 fell on.
+```
+
+```{r}
+#| label: analysis-3-christmas-weekday
+christmas_data |>
+  ggplot(aes(x = year, y = pct_of_baseline, color = weekday)) +
+  geom_line(color = "gray70", linewidth = 0.4) +
+  geom_point(size = 3) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_color_brewer(palette = "Dark2") +
+  labs(
+    title = "Dec 25 Births as a Share of Surrounding-Day Baseline",
+    subtitle = "Color shows the weekday Christmas fell on each year",
+    x = "Year",
+    y = "Dec 25 births as % of baseline",
+    color = "Weekday",
+    caption = "Source: FiveThirtyEight/SSA (1994–2014)"
+  ) +
+  theme_minimal()
+```
+
+One more column, mapped to color, and the noise turns into a pattern. The Saturday and Sunday Christmases sit at the bottom of each swing. The ones in the middle of the week, Wednesday and Thursday among them, sit toward the top.
+
+The explanation is outside the data. Many births are scheduled. Doctors plan cesareans and induced labors for working days, so weekend days average roughly a third fewer births than weekdays, all year round. A Christmas on a Saturday is therefore low twice over, once for being Christmas and once for being a Saturday. A Christmas on a Wednesday is only low once.
+
+There is a word for this. The weekday is a **confounder**: something that moves along with the thing you are studying, and affects the outcome too, so that the two effects are tangled together. When you compare Christmas 2010 with Christmas 2008, you are also comparing a Saturday with a Thursday, whether you meant to or not.
+
+### Fourth attempt: a model
+
+How do you untangle them? The FiveThirtyEight graphic removes both confounders, weekday and year, and a third, the season, and then measures what is left over. The tool for the job is a **linear model**.
+
+You do not need to know much statistics to follow the idea. A model is a machine for making predictions. This one is told three things about a day: the year, the month, and the weekday. From those it predicts how many babies should have been born. It knows nothing about holidays. Its prediction for December 25, 2010, amounts to "2010 was a lowish year, December is an average month, and Saturdays are slow, so I expect this many."
+
+Then compare the prediction with what really happened. The gap is called the **residual**. If December 25 has thousands fewer births than the model expected, the year cannot explain that, since the model already took the year into account. Nor can the month or the weekday. Whatever is left must be something else about the day.
+
+```default
+Fit a linear model that explains each day's birth count from the year, the month, and the day of the week, treating all three as categories. Assign it to births_model and print its R-squared.
+```
+
+```{r}
+#| label: analysis-3-model
+births_model <- lm(births ~ factor(year) + factor(month) + day_of_week,
+                   data = births_tibble)
+
+summary(births_model)$r.squared
+```
+
+`lm()` fits the model. The part with the tilde, `~`, is a formula. Read it as "births, explained by year, month, and day of the week." `factor()` around `year` and `month` matters. Without it, R would treat the month as a quantity, and assume that each month adds the same number of births as the one before. September does not work like that. As a factor, each month gets its own level.
+
+R² is the share of the day-to-day variation that the model accounts for, from 0 (none) to 1 (all of it). This one is about 0.88. Year, month, and weekday together explain about 88% of the variation in US births, and that is without knowing a single holiday. The remaining 12% is where the holiday signal is, along with plain chance.
+
+### From residuals to a calendar
+
+```default
+Add a column named pct_resid to births_tibble with each day's residual from births_model, as a percentage of the overall mean number of births, and call the result births_adjusted. Then average pct_resid over the years for each month and date_of_month, leaving out February 29. Add a column calendar_date that puts each date in 2001, so that I can use a date axis. Call the result calendar_resid and show it.
+```
+
+```{r}
+#| label: analysis-3-residuals
+births_adjusted <- births_tibble |>
+  mutate(pct_resid = resid(births_model) / mean(births) * 100)
+
+calendar_resid <- births_adjusted |>
+  filter(!(month == 2 & date_of_month == 29)) |>
+  group_by(month, date_of_month) |>
+  summarize(mean_pct_resid = mean(pct_resid), .groups = "drop") |>
+  mutate(calendar_date = as.Date(paste("2001", month, date_of_month,
+                                       sep = "-")))
+
+calendar_resid
+```
+
+There are three steps here:
+
+1. `resid(births_model)` gives the residual for each of the 7,670 days. A residual of −3,000 births is hard to judge by itself, so it is divided by the average number of births in a day, about 11,175, to make a percentage.
+2. The next step is the same grouped average as before, one row per date. February 29 is dropped, leaving 365 rows.
+3. To draw a proper date axis, R needs real dates, and a real date has a year. These rows are averages over 21 years and do not belong to any one of them. So we borrow a year. 2001 will do, since it is not a leap year. The year never appears on the plot.
+
+The first row is already telling. January 1 is about 24 points below what the model expected. Which other dates are far below?
+
+```{r}
+#| label: analysis-3-lowest-dates
+calendar_resid |>
+  slice_min(mean_pct_resid, n = 8)
+```
+
+December 25 is lowest, at −39.4. Then come July 4 and Christmas Eve, both about −26, and New Year's Day, at −24. Next are the days right after a holiday, and Halloween. Thanksgiving comes just below, spread over a week in late November because its date moves. Meanwhile, typical September dates sit near zero. September is a busy month, but the model expected it to be.
+
+### The final chart
+
+```default
+Plot calendar_resid as a line chart with calendar_date on the x-axis and mean_pct_resid on the y-axis. Add a horizontal line at zero and label the dips at January 1, July 4, and December 25. Give it a title, a subtitle that says what the baseline is adjusted for, and a caption with the source.
+```
+
+```{r}
+#| label: analysis-3-final-plot
+calendar_resid |>
+  ggplot(aes(x = calendar_date, y = mean_pct_resid)) +
+  geom_hline(yintercept = 0, color = "gray60") +
+  geom_line(linewidth = 0.4) +
+  annotate("text", x = as.Date("2001-01-01"), y = -21, label = "Jan. 1",  size = 3, hjust = -0.3) +
+  annotate("text", x = as.Date("2001-07-04"), y = -28, label = "July 4",  size = 3, hjust = 0.5) +
+  annotate("text", x = as.Date("2001-12-25"), y = -36, label = "Dec. 25", size = 3, hjust = 1.2) +
+  scale_x_date(date_labels = "%b.", date_breaks = "3 months") +
+  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
+  labs(
+    title = "Fewer Babies Are Born on Holidays",
+    subtitle = "US births relative to year-, month-, and weekday-adjusted baseline (1994–2014)",
+    x = NULL,
+    y = "% vs. adjusted baseline",
+    caption = "Source: FiveThirtyEight/SSA (1994–2014)"
+  ) +
+  theme_minimal()
+```
+
+`geom_hline()` draws the horizontal reference line. Each `annotate()` puts one piece of text at one position. Those positions are found by trial and error, and it usually takes a round or two of "move the July 4 label down a little" before they look right.
+
+Put it next to the original:
+
+![The FiveThirtyEight original, for comparison](analysis-3/images/us-births-heatmap.png){width=90%}
+
+The pattern matches: deep dips at Christmas, New Year's Day, and July 4, with the rest of the year near zero. The September peak, the most striking thing in the heatmap, has disappeared. It was entirely seasonal, and the model removed it.
+
+Now compare the details. In the original, Christmas goes below −50, and New Year's Day to about −40. Ours stop at −39 and −24. Is one of them wrong? Not necessarily. Their subtitle says 2000 to 2014, and ours covers 1994 to 2014. They also used a different and more elaborate model. "Adjusted" is not one single operation, and two careful analyses can agree on the pattern without agreeing on every number.
+
+There is one more thing in both charts that is easy to miss. The days just before Christmas, and those between Christmas and New Year's Eve, are *above* the line, by 8 to 10 points in ours. Those are the babies who were not born on Christmas. The births did not vanish. They moved.
+
+Then decide which parts of the working chunks belong on your page, delete the rest, and commit and push with the message `Add births analysis`:
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+a1b2c3d (HEAD -> main, origin/main) Add births analysis
+e4f5a6b Add work.qmd and .gitignore
+```
+
+This is a textbook case of how **exploratory data analysis** goes. A simple plot reveals a pattern. A second one makes it look noisy. A third reveals the confounder that was blurring the signal. Inspect, notice, refine, and go around again. At no point would "write me the right code" have been enough of a request, because nobody knew what the right code was until the previous plot had been looked at.
+
+---
+
+## Summary
+
+This chapter worked with tabular data from an Excel file, using **readxl** and **ggplot2**. The key techniques were calendar heatmaps with `geom_tile()`, ordered factors, grouped summaries, and a linear model whose residuals isolate the effect of a holiday.
+
+### Finishing and publishing
+
+Render one last time, and look at the page in Live Server. It should be attractive and show a clean version of your plot. Commit and push. Your source is at an address like this:
+
+```{.output}
+https://github.com/your-username/analysis-3/blob/main/work.qmd
+```
+
+Then publish the page:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+```{.output}
+? Publish site to https://your-username.github.io/analysis-3/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+[1/1] work.qmd
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-3.git
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-3/
+```
+
+The published page carries one finding: births on December 25 run about 39 percentage points below the baseline, once the year, month, and weekday have been taken into account. Christmas Eve and July 4 (both about −26) and New Year's Day (−24) are the next-deepest dips.
+
+The series stops at 2014, and not because nobody has updated it. The CDC's public files no longer give the day of birth, for the sake of privacy, so the analysis cannot be extended without access to restricted data. Knowing where your data ends, and why, is part of knowing your data.
+
+### What to take away
+
+- Never edit raw data by hand. Change it in code, where there is a record.
+- Work out how many rows there should be, and check.
+- Turn categories with a natural order into ordered factors, once, when you read the data.
+- "Compared to what?" comes before any claim that something is high or low.
+- When a comparison looks noisy, look for a confounder before you blame chance.
+- A residual is what is left after everything you already know has been taken into account.
+
+After "Terminal 1," which returns to the command line, "Analysis 4" looks at another spreadsheet, and at a story that turns out to depend on how you slice it.

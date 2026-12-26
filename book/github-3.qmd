@@ -1,0 +1,815 @@
+# GitHub 3
+
+## Introduction
+
+So far, your Git history has been a straight line. You made a change, committed it, and pushed it. This chapter covers what to do when things are not so simple: when you make a mistake, when you give a repo the wrong name, when you want to try something without disturbing your good work, and when two people change the same file. It assumes that you know the material in "GitHub 1," "GitHub 2," and "Dotfiles."
+
+In this chapter you will see how to:
+
+- See exactly what changed, with `git diff`.
+- Undo a change, with `git restore` and `git revert`.
+- Rename a repo, from the command line and on the GitHub website.
+- Work on a branch, and merge it into `main`.
+- Resolve a merge conflict.
+- Open a pull request on GitHub, and merge it.
+
+These are the parts of Git with the worst reputation, and the reputation comes mostly from meeting them for the first time in a panic, in the middle of real work. So we do almost all of it to one small text file, where every change is easy to see and nothing can be lost that matters. The renaming happens in a scratch repo, which is deleted at the end.
+
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
+### The repo
+
+Create this chapter's repo by hand, as in "GitHub 2":
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo create github-3 --public --clone
+cd github-3
+```
+
+Then use `File -> Open Folder...` to open `/workspaces/github-3`. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. Check where you are:
+
+```{.output}
+github-3 $ pwd
+/workspaces/github-3
+github-3 $
+```
+
+`gh` did not ask you to sign in, because the `GH_TOKEN` secret from "Dotfiles" already did. (Running `connect-repo github-3` also works. It makes the same repo and adds an `AGENTS.md` file.)
+
+### The file
+
+In the Editor, create a file called `notes.md`, with these lines:
+
+```{.markdown filename="notes.md"}
+# Travel notes
+
+Lagos is warm.
+Lima is foggy.
+Tokyo is crowded.
+```
+
+Press `Enter` after the last line, so that the file ends with a blank line, and save. The reason is that Git works with whole lines, and a last line without an ending looks like a changed line when you later add something after it. Then commit and push:
+
+```{.bash filename="bash Terminal"}
+git add notes.md
+git commit -m "Add travel notes"
+git push -u origin main
+```
+
+```{.output}
+github-3 $ git add notes.md
+github-3 $ git commit -m "Add travel notes"
+[main (root-commit) 1cac71e] Add travel notes
+ 1 file changed, 5 insertions(+)
+ create mode 100644 notes.md
+github-3 $ git push -u origin main
+...
+To https://github.com/your-username/github-3.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+github-3 $
+```
+
+The three dots stand for a few lines about counting and writing objects. Your commit codes, here and in the rest of the chapter, will differ from ours.
+
+---
+
+## What changed?
+
+`git status` tells you which files changed. `git diff` tells you what changed inside them. You will use it to check your own work, and even more to check an AI's.
+
+### Reading a diff
+
+In the Editor, change the line `Lima is foggy.` in `notes.md` to:
+
+```default
+Lima is cool and foggy.
+```
+
+Save, and then ask both questions:
+
+```{.bash filename="bash Terminal"}
+git status
+git diff
+```
+
+```{.output}
+github-3 $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   notes.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+github-3 $ git diff
+diff --git a/notes.md b/notes.md
+index e827406..4858ea0 100644
+--- a/notes.md
++++ b/notes.md
+@@ -1,5 +1,5 @@
+ # Travel notes
+ 
+ Lagos is warm.
+-Lima is foggy.
++Lima is cool and foggy.
+ Tokyo is crowded.
+github-3 $
+```
+
+`git status` reports that `notes.md` is modified, but not which line. `git diff` shows the line. Skip its first five lines, which say which file this is and where in the file you are. Then:
+
+- A line that starts with `-` was removed.
+- A line that starts with `+` was added.
+- The rest have not changed, and are there to help you find your place.
+
+So the output shows one change to one file. "Lima is foggy." was removed, and "Lima is cool and foggy." was added in the same place, while the lines around it stayed the same. One line was edited, and nothing else was touched.
+
+Git thinks in whole lines. You added two words, and Git shows the old line removed and a new line added. This is worth remembering when an AI "just fixes a typo" in a long paragraph that is all one line. The diff shows the whole paragraph as replaced.
+
+When the output is long, `git diff` and `git log` open it in a pager, as you saw in "Terminal 2." If the bash Terminal seems stuck, press `q` to quit.
+
+### The same thing in color
+
+To see the same diff in color, with the old version beside the new one, click `notes.md` under **Changes** in the Source Control view. Use whichever you like. The habit is what matters: look at the diff before every commit, above all when an AI made the change. An AI's summary tells you what it meant to do. The diff tells you what it did.
+
+---
+
+## Undo
+
+There are two common mistakes. You changed a file and wish you had not. Or you committed something wrong. Git has a way to undo each one, and the ways are different, because in the second case there is something in the history and in the first case there is not.
+
+### Before a commit: git restore
+
+You decide that the old line about Lima was better. `git restore` puts a file back the way it was at the last commit:
+
+```{.bash filename="bash Terminal"}
+git restore notes.md
+cat notes.md
+```
+
+```{.output}
+github-3 $ git restore notes.md
+github-3 $ cat notes.md
+# Travel notes
+
+Lagos is warm.
+Lima is foggy.
+Tokyo is crowded.
+github-3 $
+```
+
+The words "cool and" are gone, from the file and from the Editor. This is what the **Discard Changes** button does.
+
+Be careful. `git restore` is permanent, like `rm`. You never committed the new line, so Git has no copy of it. Here is the general rule, and it is the best argument for committing often: **work that you have committed is safe, and work that you have not is easy to lose.**
+
+### A mistake that gets committed
+
+Now for the other kind. Add this line at the end of `notes.md`, press `Enter` after it, and save:
+
+```default
+Cairo is dusty.
+```
+
+Commit and push it:
+
+```{.bash filename="bash Terminal"}
+git add notes.md
+git commit -m "Add Cairo"
+git push
+git log --oneline
+```
+
+```{.output}
+github-3 $ git add notes.md
+github-3 $ git commit -m "Add Cairo"
+[main c4cab95] Add Cairo
+ 1 file changed, 1 insertion(+)
+github-3 $ git push
+...
+To https://github.com/your-username/github-3.git
+   1cac71e..c4cab95  main -> main
+github-3 $ git log --oneline
+c4cab95 (HEAD -> main, origin/main) Add Cairo
+1cac71e Add travel notes
+github-3 $
+```
+
+The history has two commits, and GitHub has both of them. `HEAD` is Git's name for the commit you are on now, which is usually the newest one.
+
+(There is a stage in between, too. If you ever stage a file too early, `git restore --staged notes.md` unstages it. With `--staged`, `git restore` changes only what goes into the next commit. Your edits stay in the file.)
+
+### After a commit: git revert
+
+Suppose that the line about Cairo was a mistake. It is already on GitHub, so `git restore` cannot help. To Git, the line is not a change any more. It is the current version. `git revert` can help:
+
+```{.bash filename="bash Terminal"}
+git revert --no-edit HEAD
+cat notes.md
+git push
+git log --oneline
+```
+
+```{.output}
+github-3 $ git revert --no-edit HEAD
+[main 9e82b2c] Revert "Add Cairo"
+ Date: Fri Dec 25 16:58:09 2026 +0000
+ 1 file changed, 1 deletion(-)
+github-3 $ cat notes.md
+# Travel notes
+
+Lagos is warm.
+Lima is foggy.
+Tokyo is crowded.
+github-3 $ git push
+...
+To https://github.com/your-username/github-3.git
+   c4cab95..9e82b2c  main -> main
+github-3 $ git log --oneline
+9e82b2c (HEAD -> main, origin/main) Revert "Add Cairo"
+c4cab95 Add Cairo
+1cac71e Add travel notes
+github-3 $
+```
+
+`git revert` makes a new commit that does the opposite of an old one. "Add Cairo" added a line, so its revert deletes that line. `HEAD` says which commit to reverse. A commit code from `git log --oneline` works too, so you can reverse something you did last week.
+
+Every commit needs a message. Without `--no-edit`, Git opens an editor and waits for you to write one. With it, Git uses the standard message, `Revert "Add Cairo"`.
+
+The mistake is still in the history, and so is its correction. That can feel untidy. Would it not be nicer to make the mistake vanish? Not once it has been pushed. Someone else, or another of your machines, may already have that commit. Because nothing was erased, they can pull your fix like any other commit.
+
+::: {.callout-warning}
+## Two commands to be wary of
+`git reset --hard` and `git push --force` rewrite history instead of adding to it, and they can destroy work. You do not need them here. If an AI wants to run one, stop and ask it why.
+:::
+
+---
+
+## Renaming a repo
+
+Sooner or later you will give a repo the wrong name: a capital letter, a missing dash, a typo. The name matters, because the folder, the prompt, and every URL in a tutorial are built from it. Our rule is lowercase words with dashes between them, as in `github-3`. Here we break the rule on purpose, in a scratch repo, and then rename that repo twice: once with a command, and once on the website.
+
+### A repo with a bad name
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo create Github-Three-Scratch --public --clone
+cd Github-Three-Scratch
+echo "# Scratch" > README.md
+git add README.md
+git commit -m "Add README"
+git push -u origin main
+```
+
+```{.output}
+github-3 $ cd /workspaces
+workspaces $ gh repo create Github-Three-Scratch --public --clone
+✓ Created repository your-username/Github-Three-Scratch on github.com
+  https://github.com/your-username/Github-Three-Scratch
+workspaces $ cd Github-Three-Scratch
+Github-Three-Scratch $ echo "# Scratch" > README.md
+Github-Three-Scratch $ git add README.md
+Github-Three-Scratch $ git commit -m "Add README"
+[main (root-commit) b36a801] Add README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+Github-Three-Scratch $ git push -u origin main
+...
+To https://github.com/your-username/Github-Three-Scratch.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+Github-Three-Scratch $
+```
+
+Always commit and push everything **before** you rename a repo. Then GitHub has a full copy of your work, whatever happens to the folder.
+
+### Renaming with a command
+
+`gh repo rename` renames the repo you are in, and `--yes` skips the "are you sure?" question:
+
+```{.bash filename="bash Terminal"}
+gh repo rename scratch-renamed --yes
+git remote -v
+```
+
+```{.output}
+Github-Three-Scratch $ gh repo rename scratch-renamed --yes
+✓ Renamed repository your-username/scratch-renamed
+✓ Updated the "origin" remote
+Github-Three-Scratch $ git remote -v
+origin  https://github.com/your-username/scratch-renamed.git (fetch)
+origin  https://github.com/your-username/scratch-renamed.git (push)
+Github-Three-Scratch $
+```
+
+`gh` did two jobs. It changed the name on GitHub, and it changed the address that your folder uses for `origin`. Look at the prompt, though. It still shows the old name.
+
+### Renaming the folder
+
+The folder is yours to fix. Step out of it, rename it with `mv`, and step back in:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+mv Github-Three-Scratch scratch-renamed
+cd scratch-renamed
+pwd
+git status
+```
+
+```{.output}
+Github-Three-Scratch $ cd /workspaces
+workspaces $ mv Github-Three-Scratch scratch-renamed
+workspaces $ cd scratch-renamed
+scratch-renamed $ pwd
+/workspaces/scratch-renamed
+scratch-renamed $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+scratch-renamed $
+```
+
+Git does not care what the folder is called. Everything it knows is in the hidden `.git` directory, which moved along with the rest.
+
+Your Explorer is still open on `github-3`, so nothing changed there. When you rename the folder that the Explorer *is* open on, use `File -> Open Folder...` to open it again under its new name.
+
+### Renaming on the website
+
+Now rename the repo by hand. In your browser, go to `https://github.com/your-username/scratch-renamed`, with your own username, and click **Settings** in the top menu. The **Repository name** box is at the top of the page. Change the name to `scratch-final`, and click **Rename**:
+
+![The Repository name box, at the top of a repo's Settings page](github-3/images/settings-rename.png){width=90%}
+
+Click the **Code** tab. The page now says `scratch-final` at the top, with `README.md` in the file list, and the address in your browser has the new name too.
+
+If you had published a website from this repo, its address would change as well, because `https://your-username.github.io/scratch-final/` contains the repo's name. The old address stops working. After you rename a published repo, publish it again, and use the new address.
+
+### Catching up by hand
+
+The website cannot reach into your Codespace, so this time both `origin` and the folder are out of date. Fix them, with your own username in the second command:
+
+```{.bash filename="bash Terminal"}
+git remote -v
+git remote set-url origin https://github.com/your-username/scratch-final.git
+git remote -v
+cd /workspaces
+mv scratch-renamed scratch-final
+cd scratch-final
+```
+
+```{.output}
+scratch-renamed $ git remote -v
+origin  https://github.com/your-username/scratch-renamed.git (fetch)
+origin  https://github.com/your-username/scratch-renamed.git (push)
+scratch-renamed $ git remote set-url origin https://github.com/your-username/scratch-final.git
+scratch-renamed $ git remote -v
+origin  https://github.com/your-username/scratch-final.git (fetch)
+origin  https://github.com/your-username/scratch-final.git (push)
+scratch-renamed $ cd /workspaces
+workspaces $ mv scratch-renamed scratch-final
+workspaces $ cd scratch-final
+scratch-final $
+```
+
+A repo's name lives in three places:
+
+| Where the name is | `gh repo rename` | The website |
+|---|---|---|
+| On GitHub | fixes it | fixes it |
+| In the address of `origin` | fixes it | you run `git remote set-url` |
+| On the folder | you run `mv` | you run `mv` |
+
+Pushing to the old address would still have worked, because GitHub forwards it to the new one. Do not rely on that. If you ever make another repo with the old name, the forwarding stops, and your pushes go to the wrong repo.
+
+### Cleaning up
+
+Delete `scratch-final` on the website, as in "GitHub 1." On the repo's page, click **Settings**, scroll down to the **Danger Zone**, click **Delete this repository**, and follow the prompts. Read the name carefully before you confirm. Then delete the folder, and go back to work:
+
+```{.bash filename="bash Terminal"}
+cd /workspaces
+gh repo view scratch-final
+rm -rf scratch-final
+cd github-3
+pwd
+```
+
+```{.output}
+scratch-final $ cd /workspaces
+workspaces $ gh repo view scratch-final
+GraphQL: Could not resolve to a Repository with the name 'your-username/scratch-final'. (repository)
+workspaces $ rm -rf scratch-final
+workspaces $ cd github-3
+github-3 $ pwd
+/workspaces/github-3
+github-3 $
+```
+
+The error is good news. It means that the repo is gone.
+
+When a tutorial's repo has the wrong name and you have barely started, there is an easier way: run `connect-repo` with the right name. You get a new repo and a new folder, both named correctly. The old folder under `/workspaces` does no harm, and you can delete it once you are sure that nothing in it matters.
+
+---
+
+## Branches
+
+A branch is a separate line of commits. You have seen one already: `gh-pages`, which `quarto publish` makes for you. Now you make your own. A branch lets you try something while `main` stays exactly as it was. If the experiment works, you bring it into `main`. If not, you delete the branch, and `main` never knew.
+
+A branch sounds like a copy of the whole project, but it is much lighter than that. It is only a name that points to a commit. When you commit while you are on a branch, its name moves forward to the new commit. The other names stay where they are.
+
+### Making one
+
+`git switch` moves you to another branch. The `-c` option **c**reates the branch first:
+
+```{.bash filename="bash Terminal"}
+git switch -c add-cities
+```
+
+In the Editor, add this line at the end of `notes.md`, press `Enter` after it, and save:
+
+```default
+Oslo is quiet.
+```
+
+Then commit, and look at the branches:
+
+```{.bash filename="bash Terminal"}
+git add notes.md
+git commit -m "Add Oslo"
+git branch
+git log --oneline --all --graph
+```
+
+```{.output}
+github-3 $ git switch -c add-cities
+Switched to a new branch 'add-cities'
+github-3 $ git add notes.md
+github-3 $ git commit -m "Add Oslo"
+[add-cities c122eb8] Add Oslo
+ 1 file changed, 1 insertion(+)
+github-3 $ git branch
+* add-cities
+  main
+github-3 $ git log --oneline --all --graph
+* c122eb8 (HEAD -> add-cities) Add Oslo
+* 9e82b2c (origin/main, main) Revert "Add Cairo"
+* c4cab95 Add Cairo
+* 1cac71e Add travel notes
+github-3 $
+```
+
+`git branch` lists your branches, and the star marks the one you are on. VS Code shows the same name at the bottom left of the window. In the log, `--all` includes every branch, and `--graph` draws the lines between commits. The new commit is on `add-cities`. `main` has stayed one commit behind.
+
+### Moving between branches
+
+Keep `notes.md` open in the Editor, where you can see it, and go back to `main`:
+
+```{.output}
+github-3 $ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+github-3 $ cat notes.md
+# Travel notes
+
+Lagos is warm.
+Lima is foggy.
+Tokyo is crowded.
+github-3 $
+```
+
+The line about Oslo disappeared, and from the Editor too, in front of your eyes. It is not lost. It is committed on `add-cities`, and `git switch add-cities` would bring it back. Switching branches changes the files in your directory to match the branch. There is one folder, and Git swaps what is in it.
+
+### Merging
+
+You like the new line, so bring it into `main`. `git merge` brings the commits from another branch into the branch you are on. After that, the other branch has done its job, so delete it:
+
+```{.bash filename="bash Terminal"}
+git merge add-cities
+git branch -d add-cities
+git log --oneline
+```
+
+```{.output}
+github-3 $ git merge add-cities
+Updating 9e82b2c..c122eb8
+Fast-forward
+ notes.md | 1 +
+ 1 file changed, 1 insertion(+)
+github-3 $ git branch -d add-cities
+Deleted branch add-cities (was c122eb8).
+github-3 $ git log --oneline
+c122eb8 (HEAD -> main) Add Oslo
+9e82b2c (origin/main) Revert "Add Cairo"
+c4cab95 Add Cairo
+1cac71e Add travel notes
+github-3 $
+```
+
+You saw "Fast-forward" when you ran `git pull` in "GitHub 2." `main` had no new commits of its own, so Git just moved it forward to the newest commit on `add-cities`. The direction of a merge trips people up. You name the branch to merge *from*, and the branch you are standing on receives it. So before you merge, check that you are on the branch that should receive the changes.
+
+Deleting a branch deletes only its name. The commit is still there, because it is part of `main` now. If a branch holds commits that you have not merged, `-d` refuses to delete it.
+
+---
+
+## A conflict
+
+Git can usually combine two branches by itself. If one changed the top of a file and the other the bottom, it takes both changes. It cannot do that when both of them change the same line in different ways. That is a **merge conflict**. It looks alarming, but it is only a question: which version do you want? We now cause one on purpose.
+
+### Two versions of one line
+
+Make a branch with `git switch -c hotter`. In the Editor, change the line `Lagos is warm.` in `notes.md` to:
+
+```default
+Lagos is hot.
+```
+
+Save, commit, and go back to `main`:
+
+```{.bash filename="bash Terminal"}
+git add notes.md
+git commit -m "Say Lagos is hot"
+git switch main
+```
+
+Now play the part of a second person, who edits the same line on `main`. The line reads `Lagos is warm.` again. Change it to:
+
+```default
+Lagos is humid.
+```
+
+Save, and commit that too:
+
+```{.bash filename="bash Terminal"}
+git add notes.md
+git commit -m "Say Lagos is humid"
+```
+
+Here is the whole exchange:
+
+```{.output}
+github-3 $ git switch -c hotter
+Switched to a new branch 'hotter'
+github-3 $ git add notes.md
+github-3 $ git commit -m "Say Lagos is hot"
+[hotter b97fb8c] Say Lagos is hot
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+github-3 $ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+github-3 $ git add notes.md
+github-3 $ git commit -m "Say Lagos is humid"
+[main c138b8d] Say Lagos is humid
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+github-3 $
+```
+
+Each commit line begins with the branch that the commit went to. The two branches now disagree about Lagos. Git does not mind, until you ask it to merge them.
+
+### Merging them anyway
+
+```{.output}
+github-3 $ git merge hotter
+Auto-merging notes.md
+CONFLICT (content): Merge conflict in notes.md
+Automatic merge failed; fix conflicts and then commit the result.
+github-3 $ cat notes.md
+# Travel notes
+
+<<<<<<< HEAD
+Lagos is humid.
+=======
+Lagos is hot.
+>>>>>>> hotter
+Lima is foggy.
+Tokyo is crowded.
+Oslo is quiet.
+github-3 $
+```
+
+Nothing is broken. The merge has paused, and Git has written both versions into the file, set off by marker lines:
+
+- The lines between `<<<<<<<` and `=======` come from the branch you are on. Here that is `main`, and "Lagos is humid."
+- The lines between `=======` and `>>>>>>>` come from the branch you are merging. Here that is `hotter`, and "Lagos is hot."
+
+The lines about Lima, Tokyo, and Oslo appear only once. The two branches disagree about one line, and agree about everything else.
+
+If you ever want to back out at this point, `git merge --abort` returns everything to the way it was before the merge. It is good to know that this exit exists. We do not take it now.
+
+### Resolving it
+
+Resolve the conflict by editing the file. Replace all five lines, from `<<<<<<< HEAD` through `>>>>>>> hotter`, with this one, and save:
+
+```default
+Lagos is hot and humid.
+```
+
+Then finish the merge:
+
+```{.bash filename="bash Terminal"}
+cat notes.md
+git add notes.md
+git commit -m "Merge hotter into main"
+```
+
+```{.output}
+github-3 $ cat notes.md
+# Travel notes
+
+Lagos is hot and humid.
+Lima is foggy.
+Tokyo is crowded.
+Oslo is quiet.
+github-3 $ git add notes.md
+github-3 $ git commit -m "Merge hotter into main"
+[main d49f1bc] Merge hotter into main
+github-3 $
+```
+
+`git add` tells Git that the conflict is settled, and `git commit` finishes the merge. As with `git revert`, the message on the command line keeps Git from opening an editor to ask for one.
+
+While the conflict lasted, there were small links above it in the Editor:
+
+![Links above a conflict in the Editor](github-3/images/conflict-links.png){width=70%}
+
+The Editor also colors the two versions, and labels them. "Current" is the branch you are on, in green here, and "Incoming" is the one you are merging, in blue. **Accept Current Change**, **Accept Incoming Change**, and **Accept Both Changes** do the editing for you, and **Compare Changes** shows the two versions side by side. The links are handy when one side is simply right. Here the best answer was a new line, so we had to write it. Either way, make sure that none of the marker lines are left. Git does not check. If you commit them, they are part of your file.
+
+### The shape of the history
+
+Clean up, push, and look at the result:
+
+```{.bash filename="bash Terminal"}
+git branch -d hotter
+git push
+git log --oneline --graph
+```
+
+```{.output}
+github-3 $ git branch -d hotter
+Deleted branch hotter (was b97fb8c).
+github-3 $ git push
+...
+To https://github.com/your-username/github-3.git
+   9e82b2c..d49f1bc  main -> main
+github-3 $ git log --oneline --graph
+*   d49f1bc (HEAD -> main, origin/main) Merge hotter into main
+|\  
+| * b97fb8c Say Lagos is hot
+* | c138b8d Say Lagos is humid
+|/  
+* c122eb8 Add Oslo
+* 9e82b2c Revert "Add Cairo"
+* c4cab95 Add Cairo
+* 1cac71e Add travel notes
+github-3 $
+```
+
+Read the graph from the bottom up. The history is one line until "Add Oslo," splits in two, and comes back together at "Merge hotter into main." That last one is a **merge commit**, a commit with two parents.
+
+Nothing about this needed two branches with names. The same thing happens when two people, or two of your own machines, each commit to `main` and one of them pushes first. The second gets the conflict on `git pull`, and resolves it in exactly this way. The best protection is the habit from "GitHub 2": pull before you work, and push when you are done.
+
+---
+
+## A pull request
+
+You merged your own branches in your own Codespace. On a team, you usually ask first. A **pull request** is a page on GitHub that says: here is a branch, here is what it changes, please merge it into `main`. Other people can read the changes and comment on them before `main` changes at all. Many AI agents hand in their work the same way.
+
+(The name puzzles everybody. You are requesting that the owners *pull* your branch into theirs.)
+
+### Pushing a branch
+
+Make a branch with `git switch -c add-nairobi`. Add this line at the end of `notes.md`, press `Enter` after it, and save:
+
+```default
+Nairobi is green.
+```
+
+Then commit, and push the branch:
+
+```{.bash filename="bash Terminal"}
+git add notes.md
+git commit -m "Add Nairobi"
+git push -u origin add-nairobi
+```
+
+```{.output}
+github-3 $ git switch -c add-nairobi
+Switched to a new branch 'add-nairobi'
+github-3 $ git add notes.md
+github-3 $ git commit -m "Add Nairobi"
+[add-nairobi 27d6b4c] Add Nairobi
+ 1 file changed, 1 insertion(+)
+github-3 $ git push -u origin add-nairobi
+...
+remote: Create a pull request for 'add-nairobi' on GitHub by visiting:
+remote:      https://github.com/your-username/github-3/pull/new/add-nairobi
+...
+To https://github.com/your-username/github-3.git
+ * [new branch]      add-nairobi -> add-nairobi
+branch 'add-nairobi' set up to track 'origin/add-nairobi'.
+github-3 $
+```
+
+A new branch exists only in your Codespace until you push it. This is its first push, so it needs `-u`, just as `main` did. GitHub even suggests the next step.
+
+### Opening it
+
+```{.output}
+github-3 $ gh pr create --fill
+Creating pull request for add-nairobi into main in your-username/github-3
+https://github.com/your-username/github-3/pull/1
+github-3 $
+```
+
+`--fill` uses your commit message as the title of the pull request. Without it, `gh` asks you for a title and a description. The last line is the address of the new page. Open it in your browser:
+
+![A new pull request](github-3/images/pull-request-open.png){width=90%}
+
+The title is **Add Nairobi**, with a green **Open** label below it, and a sentence saying that you want to merge 1 commit into `main` from `add-nairobi`. Farther down, GitHub has already tried the merge, and reports that there are no conflicts with the base branch. If there were, it would say so here, and you would resolve them as above before anyone could press the button.
+
+Click the **Files changed** tab. It shows the same kind of diff as `git diff`, with the new line in green. This is where a reviewer reads your work and leaves comments. When the pull request comes from an AI agent, the reviewer is you.
+
+### Merging it
+
+You are the reviewer here, and you approve:
+
+```{.bash filename="bash Terminal"}
+gh pr merge --merge --delete-branch
+```
+
+```{.output}
+github-3 $ gh pr merge --merge --delete-branch
+✓ Merged pull request your-username/github-3#1 (Add Nairobi)
+...
+Updating d49f1bc..59b2ba3
+Fast-forward
+ notes.md | 1 +
+ 1 file changed, 1 insertion(+)
+✓ Deleted local branch add-nairobi and switched to branch main
+✓ Deleted remote branch add-nairobi
+github-3 $
+```
+
+`--merge` asks for an ordinary merge commit. The merge happened on GitHub, not in your Codespace. The green **Merge pull request** button on the web page does the same thing. `--delete-branch` then deleted the branch in both places.
+
+### Back to an up-to-date main
+
+Make sure that your Codespace has the merged version:
+
+```{.bash filename="bash Terminal"}
+git switch main
+git pull
+git log --oneline -3
+```
+
+```{.output}
+github-3 $ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+github-3 $ git pull
+Already up to date.
+github-3 $ git log --oneline -3
+59b2ba3 (HEAD -> main, origin/main) Merge pull request #1 from your-username/add-nairobi
+27d6b4c Add Nairobi
+d49f1bc Merge hotter into main
+github-3 $
+```
+
+(`-3` limits the log to three commits. You may also see a name such as `origin/HEAD` or `origin/add-nairobi` in the parentheses. Ignore it.)
+
+`gh` had already switched you to `main` and pulled, so there was nothing left to do. When someone else merges a pull request, or when you press the button on the web page, nothing in your Codespace changes until you run these commands. Make them a habit.
+
+### Other people's repos
+
+You can also open a pull request in a repo that is not yours. You cannot push to it, so you first make a **fork**, which is your own copy of the repo on GitHub. You push a branch to your fork, and then open a pull request that asks the owners to merge it into theirs. That is how strangers contribute to open source projects, including the R packages you use every day.
+
+---
+
+## Summary
+
+You can now undo a mistake, rename a repo, work on a branch, and propose a change:
+
+| Command | What it does |
+|---|---|
+| `git diff` | Show the lines that changed since you last staged or committed |
+| `git restore notes.md` | Throw away changes to a file, permanently |
+| `git restore --staged notes.md` | Unstage a file, but keep its changes |
+| `git revert --no-edit HEAD` | Make a new commit that reverses the last one |
+| `gh repo rename new-name --yes` | Rename the repo you are in, on GitHub and in `origin` |
+| `git remote set-url origin <url>` | Give `origin` a new address, after a rename on the website |
+| `mv old-name new-name` | Rename the folder, from `/workspaces` |
+| `git branch`, `git branch -d hotter` | List the branches; delete one |
+| `git switch main`, `git switch -c hotter` | Move to a branch; create one and move to it |
+| `git merge hotter` | Bring another branch into the one you are on |
+| `git log --oneline --all --graph` | Draw the history of every branch |
+| `git push -u origin add-nairobi` | Push a new branch for the first time |
+| `gh pr create --fill` | Open a pull request |
+| `gh pr merge --merge --delete-branch` | Merge a pull request and delete its branch |
+
+When a merge stops with a conflict, edit the file until it says what you want, and then run `git add` and `git commit`.
+
+Your repo is at `https://github.com/your-username/github-3`. Click the commit count at the top right of the file list to see your whole history on GitHub, including the mistake, its correction, and both merges.
+
+This is the last of the three GitHub chapters. The next chapter, "Websites 1," builds a website with several pages.

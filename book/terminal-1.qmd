@@ -2,17 +2,15 @@
 
 ## Introduction
 
-This chapter introduces the structure and everyday uses of the **bash Terminal** inside Visual Studio Code (VS Code) running on GitHub Codespaces. When programmers and data scientists casually say "the terminal," they are usually referring to something like the bash Terminal — an interactive text session running a shell program that lets you talk directly to the computer's operating system.
+You have used the bash Terminal since "Orientation," and in "Files" you met the commands that do most of the daily work: `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm`. This chapter covers the same ground again, more thoroughly. That is deliberate. These commands stick only with practice, and the second time around there is room to ask *why* they behave as they do. Then the chapter goes further: more on paths, the symbols `.`, `..`, and `~`, and **redirection**, which sends a command's output into a file.
 
-The older, more general name for the terminal is the **command line** (or *command-line interface*, CLI). Every modern operating system — Linux, macOS, and Windows — provides a command line underneath its graphical windows and icons. Experienced developers use commands like `pwd`, `ls`, `echo`, `mkdir`, `cp`, `mv`, `rm`, and `cd` to inspect, organize, and automate work across thousands of files in seconds. Even more importantly today, AI coding assistants such as GitHub Copilot do much of their real work by running bash commands on your behalf. When you understand the command line, nothing an AI agent proposes in your workspace looks mysterious: you can read the exact command before approving it, predict what files it will touch, and catch mistakes before they happen.
+People often call all of this working at the **command line** (or *command-line interface*, CLI), an older and more general term for the terminal. Every modern operating system, whether Linux, macOS, or Windows, has a command line underneath its windows and icons. With it, experienced developers inspect, organize, and automate work across thousands of files in seconds. It matters even more now that AI coding assistants such as GitHub Copilot do much of their real work by running bash commands on your behalf. When you understand the command line, nothing an AI agent proposes looks mysterious: you can read the exact command before approving it, predict which files it will touch, and catch mistakes before they happen.
 
 This is the first of three chapters on the bash Terminal:
 
 - **Terminal 1** (this chapter) covers the terminal and shell model, core directory and file commands, relative and absolute paths, the path shorthands `.`, `..`, and `~`, and output redirection with `>` and `>>`.
 - **Terminal 2** covers inspecting and editing files, environment variables, and running programs.
 - **Terminal 3** covers wildcards, searching text with `grep`, and chaining programs together with pipes (`|`).
-
-Some material in these chapters is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
 
 ### Connecting to the `terminal-1` repository
 
@@ -32,28 +30,26 @@ Once connected, your VS Code workspace reopens inside `/workspaces/terminal-1`, 
 
 ### Panel views, terminals, and the bash shell
 
-Look at the lower portion of the VS Code window. That entire bottom region is called the **Panel**, and across its top bar sit several **views** whose labels appear in capital letters: **PROBLEMS**, **OUTPUT**, **PORTS**, and **TERMINAL** (depending on extensions, you may also see **DEBUG CONSOLE**).
+A brief reminder from "Orientation": the bottom region of the VS Code window is the **Panel**, and across its top sit the labels of several **views**: Problems, Output, Debug Console, Terminal, Ports, and any that extensions have added. **The Terminal** is the view you use most. Inside it, you can run several *terminals* at the same time, each with its own **tab** on the right side of the Panel.
 
-**The Terminal** — the Terminal view inside the Panel — is by far the view you will use most often. Inside it, you can run several *terminals* at the same time, each listed as its own selectable **tab** along the right-hand side of the Panel.
-
-To understand how everything fits together, it helps to separate two pieces of software that work as a pair:
+A terminal is a window for typing text to a program and reading the program's replies. So there are always two pieces of software at work, and it helps to keep them apart:
 
 1. **The terminal (or *terminal emulator*):** Historically, a "terminal" was a physical keyboard-and-screen machine wired to a shared mainframe computer down the hall. Today, a terminal inside VS Code is simply a window whose only job is to send your keystrokes to a running program and display whatever characters that program prints back.
 2. **The shell:** The program running *inside* that terminal window whose job is to read your commands, interpret paths and symbols, launch utility programs, and wait for your next instruction. On Linux (including GitHub Codespaces), the standard shell is **bash** (*Bourne-Again SHell*, located at `/bin/bash`).
 
 When a terminal window hosts the bash shell, we call that combination a **bash Terminal**. Because the terminal itself is just a text window, however, it can host other interactive programs instead: an **R Terminal** is the exact same kind of window running R rather than bash.
 
-Look at the small toolbar icons in the upper-right corner of the Panel, just above the list of terminal tabs (when only one terminal is open, there is no list, and its name appears beside the icons instead):
+A few icons manage terminals:
 
-- **`+` (plus icon):** Opens a brand-new bash Terminal. Clicking the small drop-down arrow (`⌄`) right beside `+` lets you open other kinds of terminals, such as an **R Terminal**.
-- **Split icon (a rectangle divided vertically):** Places two terminals side by side in the Panel so you can watch both at once.
-- **Trash can icon:** Closes (terminates) whichever terminal tab is currently selected.
+- **`+`**, above the tabs, opens a new bash Terminal. The small arrow beside it offers other kinds, such as **R Terminal**.
+- The **split** icon, a rectangle divided down the middle, puts two terminals side by side, so that you can watch both.
+- The **trash can** closes a terminal and ends the program running in it.
 
-You may also notice a small warning triangle (`⚠`) next to the name of the very first `bash` terminal. That icon simply means a VS Code extension finished activating right after that initial terminal started up. It is completely harmless and safe to ignore.
+Where you find the last two depends on how many terminals are open. With only one, there is no list of tabs, and the split icon and the trash can sit beside the `+`. With two or more, they appear on a tab when you point at it.
 
-![](terminal-1/images/terminal-on-open.png){width=90%}
+![Two bash Terminals, with the mouse over the second tab](terminal-1/images/terminal-on-open.png){width=90%}
 
-The screenshot above shows a brand-new Codespace *before* any project repository has been connected: the Panel holds a single `bash` terminal displaying the `"YOUR CODESPACE IS READY"` banner and, underneath it, the prompt `codespace-starter $`. Once you connect to your `terminal-1` repository, your prompt reads `terminal-1 $` instead.
+In this picture, two bash Terminals are open in the `terminal-1` repo. Both have the name `bash`, on the right. The mouse is over the second one, and so its split icon and trash can are showing. On the left, the Explorer shows the one file in the new repo, `AGENTS.md`. The prompt at the bottom of the window, `terminal-1 $`, is waiting for you.
 
 ### Prompts and printing the working directory (`pwd`)
 
@@ -75,7 +71,7 @@ That repeating string — `terminal-1 $` — is the **prompt**. Pressing `Enter`
 
 Read the pieces of that exchange carefully:
 
-- **`terminal-1`** in the prompt is the name of the directory your shell is currently standing inside.
+- **`terminal-1`** in the prompt is the short name of the directory your shell is currently standing inside, as you saw in "Files."
 - **`$`** marks the end of the prompt (by Unix tradition, `$` indicates a normal user session). You always type your commands *after* the space following `$` — never type `terminal-1 $` yourself!
 - **`pwd`** (**p**rint **w**orking **d**irectory) prints the full path from the root of the computer's filesystem to your current directory: `/workspaces/terminal-1`.
 
@@ -106,14 +102,14 @@ example $
 
 Notice four things happening in those four commands:
 
-1. **`mkdir example` prints nothing.** As you saw in "Orientation," most Unix commands stay silent when they succeed — returning directly to the prompt is bash's way of saying *"done."*
+1. **`mkdir example` prints nothing.** As you saw in "Files," most Unix commands stay silent when they succeed — returning directly to the prompt is bash's way of saying *"done."* (`mkdir` can also make several directories at once: `mkdir one two` would make both `one` and `two`.)
 2. **`ls` shows two items: `AGENTS.md` and `example`.** `example` is the empty directory you just created. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you. Apart from that file, your repository starts out with nothing visible in it (it also contains the hidden `.git` directory, which plain `ls` does not show). `ls` lists `AGENTS.md` first because it sorts names with capital letters ahead of lowercase ones.
 3. **`cd example` moves your shell one level deeper** into the filesystem hierarchy, from `/workspaces/terminal-1` down into `/workspaces/terminal-1/example`.
 4. **The prompt immediately changes from `terminal-1 $` to `example $`.** Because the prompt always shows the name of your current working directory, a single glance at `example $` tells you where your shell is standing even before `pwd` prints `/workspaces/terminal-1/example`.
 
 ### Creating and copying files (`echo`, `>`, `cp`)
 
-Now that our shell is standing inside `example`, let's create an empty text file named `my.txt` and check with `ls` that it appears:
+Now that our shell is standing inside `example`, let's create a small text file named `my.txt` and check with `ls` that it appears:
 
 ```{.bash filename="bash Terminal"}
 echo "" > my.txt
@@ -130,7 +126,9 @@ example $
 How did `echo "" > my.txt` create a file?
 
 - `echo` simply repeats whatever argument follows it. Here we gave it `""` — a pair of double quotes with nothing between them (an empty string).
-- `>` **redirects** whatever output came before it into the filename written after it, creating `my.txt` inside the current working directory (`example`). We will explore `echo` and redirection in full detail at the end of this chapter.
+- `>` **redirects** whatever output came before it into the filename written after it, creating `my.txt` inside the current working directory (`example`).
+
+Is the file empty? It looks empty if you open it, but not quite. `echo` prints its argument and then ends the line. So `my.txt` holds one blank line, which is a single *newline* character, one byte long. That will explain a `1` that turns up in a listing later. We will explore `echo` and redirection in full detail at the end of this chapter.
 
 Once `my.txt` exists, we can duplicate it using the `cp` (**c**o**p**y) command. `cp` takes **two arguments** separated by a space: first the existing file you want to copy, and second the name you want to give the new copy:
 
@@ -147,6 +145,8 @@ example $
 ```
 
 `cp` leaves the original `my.txt` completely untouched and creates an independent duplicate named `my_2.txt`. Notice why spaces matter on the command line: bash uses spaces to tell where the command (`cp`) ends, where the first argument (`my.txt`) ends, and where the second argument (`my_2.txt`) begins. That is why data scientists avoid spaces inside filenames and directory names, using underscores (`my_2.txt`) or hyphens (`terminal-1`) instead!
+
+To copy a directory along with everything inside it, use `cp -r`. Plain `cp` refuses to copy a directory.
 
 ### Renaming and moving files (`mv`)
 
@@ -166,7 +166,7 @@ example $
 
 Notice that `my.txt` is gone and `fake.txt` has taken its place alongside `my_2.txt`.
 
-Why does the same `mv` command handle both *renaming* a file and *moving* a file to another folder? From the computer's point of view, **renaming a file is the exact same thing as moving a file**. On a Linux filesystem, a file's actual data blocks sit on disk separately from its human-readable path. A path like `/workspaces/terminal-1/example/my.txt` is just an address label pointing to that data. When you run `mv`, the operating system does not copy and erase the file's contents — it simply updates the address label! Moving is the more general concept because updating a file's path lets you change its filename, change which directory holds it, or change both in a single instant.
+Why does the same `mv` command handle both *renaming* a file and *moving* a file to another folder? From the computer's point of view, **renaming a file is the exact same thing as moving a file**. On a Linux filesystem, a file's actual data blocks sit on disk separately from its human-readable path. A path like `/workspaces/terminal-1/example/my.txt` is just an address label pointing to that data. When you run `mv`, the operating system does not copy and erase the file's contents — it simply updates the address label! Moving is the more general concept because updating a file's path lets you change its filename, change which directory holds it, or change both in a single instant. For example, `mv my.txt ../fake.txt` would move the file one level up *and* give it a new name.
 
 ### Deleting files and directories (`rm`, `cd ..`, `rm -r`)
 
@@ -186,7 +186,7 @@ example $
 
 ::: {.callout-warning}
 ## `rm` has no Trash bin or Undo button
-Be careful whenever you run `rm` in the bash Terminal! When you delete a file in macOS Finder or Windows Explorer, the operating system merely moves it into a Trash or Recycle Bin folder so you can change your mind later. In the bash Terminal, `rm` unlinks the file from the filesystem immediately, and deletion is (usually) irreversible — unless you had previously committed that file to Git.
+Be careful whenever you run `rm` in the bash Terminal! When you delete a file in macOS Finder or Windows Explorer, the operating system merely moves it into a Trash or Recycle Bin folder so you can change your mind later. In the bash Terminal, `rm` unlinks the file from the filesystem immediately, and deletion is (usually) irreversible — unless you had previously committed that file to Git. If you want a safety check, `rm -i` asks before it removes each file.
 :::
 
 Now suppose we are finished experimenting with the `example` directory (which still contains `my_2.txt`) and want to delete `example` completely so we don't leave junk files lying around in our repository. We cannot delete `example` while our shell is still standing *inside* `example` — our terminal process is currently using `/workspaces/terminal-1/example` as its working directory, so we first need to step back out into `/workspaces/terminal-1`.
@@ -205,7 +205,7 @@ terminal-1 $ pwd
 terminal-1 $
 ```
 
-The **"dot-dot"** symbol — `..` (two periods with no space between them) — always refers to the **parent directory** one level above your current working directory, i.e., the directory that contains `example`. As soon as `cd ..` runs, your prompt switches back from `example $` to `terminal-1 $`.
+The **"dot-dot"** symbol — `..` (two periods with no space between them) — always refers to the **parent directory** one level above your current working directory, i.e., the directory that contains `example`. As soon as `cd ..` runs, your prompt switches back from `example $` to `terminal-1 $`. The only directory with nothing above it is `/`, the top of the filesystem. If you run `cd ..` there, you stay where you are.
 
 What would happen if you tried to run plain `rm example` now? By design, plain `rm` only deletes individual files and refuses to delete directories (`rm: cannot remove 'example': Is a directory`) so you cannot accidentally wipe out an entire folder full of work. To remove a directory and everything inside it, pass the `-r` **option** (also called a **flag**) to `rm`, then check with `ls`:
 
@@ -221,7 +221,9 @@ AGENTS.md
 terminal-1 $
 ```
 
-Options starting with a hyphen (`-`) modify how a command behaves. In `rm -r`, the `r` stands for **r**ecursive: to delete a directory, the operating system must first step inside it and recursively delete every file and subdirectory it contains (`my_2.txt`), and then remove the `example` directory itself. With `example` gone, `ls` now shows only `AGENTS.md`, and our repository is back to the way `connect-repo` left it.
+Options starting with a hyphen (`-`) modify how a command behaves. In `rm -r`, the `r` stands for **r**ecursive: to delete a directory, the operating system must first step inside it and recursively delete every file and subdirectory it contains (`my_2.txt`), and then remove the `example` directory itself. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`.
+
+With `example` gone, `ls` now shows only `AGENTS.md`, and our repository is back to the way `connect-repo` left it.
 
 Here is a quick summary of every command from this first tour:
 
@@ -235,6 +237,7 @@ Here is a quick summary of every command from this first tour:
 | `cp` | **C**o**p**y a file (`cp <source> <copy>`) | `cp my.txt my_2.txt` |
 | `mv` | **M**o**v**e or rename a file or directory | `mv my.txt fake.txt` |
 | `rm` | **R**e**m**ove a file permanently | `rm fake.txt` |
+| `rmdir` | Remove a directory only if it is empty | `rmdir example` |
 | `rm -r` | **R**emove a directory and its contents **r**ecursively | `rm -r example` |
 
 ---
@@ -245,7 +248,7 @@ So far, we have always `cd`-ed directly into a folder before creating, copying, 
 
 ### How your workspace starts and how the Explorer mirrors it
 
-Every bash Terminal you use in this Codespace — both the initial terminal already open and any new one you create with `+` — starts inside `/workspaces/terminal-1`, your repository. Two mechanisms work together to guarantee this: VS Code normally opens new terminals in whichever workspace folder you have open, and `connect-repo` also appended a startup line to your shell's configuration file that moves every new bash session into `/workspaces/terminal-1`, so you land in the right folder either way.
+Every bash Terminal you use in this Codespace — both the initial terminal already open and any new one you create with `+` — starts inside `/workspaces/terminal-1`, your repository. The reason is that VS Code opens terminals in whichever folder the Explorer has open, and `connect-repo` switched the Explorer to `/workspaces/terminal-1` for you.
 
 You can confirm your starting location at any time in the **bash Terminal** with `pwd`:
 
@@ -307,7 +310,7 @@ Both commands stayed right inside `paths` (notice the prompt remained `paths $` 
 - `mkdir lessons/fruits` told bash: *"starting from my current working directory (`paths`), look inside `lessons` and create a new directory named `fruits` there."*
 - `ls lessons/` (or equivalently `ls lessons`) told `ls` to list the contents of `lessons` rather than the current working directory.
 
-A path like `lessons/fruits` is called a **relative path** because it does *not* begin at the root of the computer — instead, it gives directions *relative to* your current working directory. Right now, our repository looks like this:
+As in "Files," a path like `lessons/fruits` is called a **relative path** because it does *not* begin at the root of the computer — instead, it gives directions *relative to* your current working directory. Right now, our repository looks like this:
 
 ```default
 /workspaces/terminal-1/
@@ -321,7 +324,7 @@ A path like `lessons/fruits` is called a **relative path** because it does *not*
 
 Next, let's move two levels down from `paths` straight into `fruits` with a single command: `cd lessons/fruits`.
 
-When you type paths like this in a real bash Terminal, **do not type every letter by hand**. Instead, use **Tab completion**:
+When you type paths like this in a real bash Terminal, **do not type every letter by hand**. Instead, use the **Tab completion** you met in "Files." It works on each part of a path:
 
 1. Type `cd l` and press the `Tab` key on your keyboard — bash immediately fills in `lessons/` because `lessons` is the only item in `paths` starting with `l`!
 2. Next, type just `f` (so your line reads `cd lessons/f`) and press `Tab` again — bash fills in `fruits` automatically! (On some systems, or whenever two files share the same starting letters, pressing `Tab` *twice* prints all matching candidates so you know which extra letter to type next.)
@@ -375,13 +378,13 @@ fruits $
 
 Two helpful details stand out here:
 
-- **How `&&` works:** Placing `&&` between two commands tells bash: *"run the first command, and **only if it succeeds**, immediately run the second command."* Stopping automatically when an earlier step fails makes `&&` a clean, safe way to combine related steps (`mkdir demo && cd demo`).
+- **How `&&` works:** You saw this in "Antigravity." Placing `&&` between two commands tells bash: *"run the first command, and **only if it succeeds**, immediately run the second command."* Stopping automatically when an earlier step fails makes `&&` a clean, safe way to combine related steps (`mkdir demo && cd demo`).
 - **Two ampersands, never one:** Be careful to type *both* ampersands (`&&`)! A single `&` means something completely different in bash — it launches the command before `&` asynchronously in the background while immediately starting the next command without waiting.
 - **File extensions are optional on Linux:** Notice that `does-not-belong` has no `.txt` ending, yet bash created and listed it right alongside `pear.txt` and `pineapple.txt`. File extensions like `.txt`, `.R`, and `.qmd` help humans and editors recognize what format a file uses, but to Linux a filename is simply text.
 
 ### Moving files and directories across paths (`..` and `.`)
 
-Clearly `does-not-belong` does not belong inside `fruits`! Let's step one level up from `fruits` to `lessons` using `cd ..`, verify our location with `pwd`, and create a second directory inside `lessons` named `tbd` ("to be determined"):
+Clearly `does-not-belong` does not belong inside `fruits`! Let's step one level up from `fruits` to `lessons` using `cd ..` (each `cd ..` goes up exactly one level, so this takes us to `lessons` and not all the way back to `paths`), verify our location with `pwd`, and create a second directory inside `lessons` named `tbd` ("to be determined"):
 
 ```{.bash filename="bash Terminal"}
 cd ..
@@ -478,7 +481,7 @@ In earlier decades, professional programmers spent hours memorizing long manuals
 
 ## Important symbols
 
-We have already met `.` and `..` in action. In this section we examine how they actually live on the filesystem and add a third essential path shorthand: `~`. When speaking out loud, developers pronounce these three symbols as:
+We have already met `.` and `..` in action, and you saw `~` in the prompt when you visited your home directory in "Files." In this section we examine how they actually live on the filesystem and look at all three together. When speaking out loud, developers pronounce these three symbols as:
 
 - **`.` ("dot"):** the current working directory.
 - **`..` ("dot dot"):** the parent directory one level above the current working directory.
@@ -561,7 +564,7 @@ symbols $ pwd
 symbols $
 ```
 
-Unlike relative paths (`lessons/fruits`, `..`, `../..`), the string printed by `pwd` is an **absolute path**. It tells you unambiguously where your bash session is located on the computer, starting from the very top of the entire Linux filesystem:
+Unlike relative paths (`lessons/fruits`, `..`, `../..`), the string printed by `pwd` is, as you know from "Files," an **absolute path**. It tells you unambiguously where your bash session is located on the computer, starting from the very top of the entire Linux filesystem:
 
 - **The leading `/`:** Indicates the **root** (or origin) of the filesystem. Every folder and file on a Linux machine hangs beneath `/`; there is no directory higher than `/`. *(Notice that `/` plays two distinct roles in `/workspaces/terminal-1/symbols`: the very first `/` at the start of the string names the root directory itself, whereas the later `/` characters between names are simply separators dividing one folder name from the next!)*
 - **`workspaces`:** The directory directly inside `/` where GitHub Codespaces stores workspace repositories.
@@ -646,7 +649,7 @@ terminal-1 $
 
 Two details are worth noting in `rm -rf symbols`:
 
-1. **Combining options (`-rf`):** Unix commands let you bundle single-letter options after one dash, so `-rf` combines `-r` (**r**ecursive) with `-f` (**f**orce, which tells `rm` never to stop and prompt for confirmation). Because `rm -rf` deletes whole directory trees without asking *"are you sure?"*, always pause for one beat and read the target path carefully before pressing `Enter`!
+1. **Combining options (`-rf`):** Unix commands let you bundle single-letter options after one dash, so `-rf` combines `-r` (**r**ecursive) with `-f` (**f**orce, which tells `rm` never to stop and prompt for confirmation, and to ignore files that do not exist). Plain `rm -r symbols` would have worked here too, and it is the safer habit. Because `rm -rf` deletes whole directory trees without asking *"are you sure?"*, always pause for one beat and read the target path carefully before pressing `Enter`!
 2. **Trailing slashes (`symbols` vs. `symbols/`):** If you use Tab completion to fill in `symbols`, bash often appends a trailing slash so your command reads `rm -rf symbols/`. In bash, `rm -rf symbols` and `rm -rf symbols/` have the exact same effect. Aside from rare edge cases, including or omitting a trailing `/` at the end of a directory name does not matter.
 
 ---
@@ -662,34 +665,34 @@ Whenever a command-line program runs, it sends its normal text output to a strea
 Let's see that default behavior with `echo`, giving it a quoted string (such as your first and last name) as its argument:
 
 ```{.bash filename="bash Terminal"}
-echo "David Kane"
+echo "Your Name"
 ```
 
 ```{.output}
-terminal-1 $ echo "David Kane"
-David Kane
+terminal-1 $ echo "Your Name"
+Your Name
 terminal-1 $
 ```
 
-Wrapping `"David Kane"` in quotes keeps both words together as a single string argument, and `echo` repeats that string straight to your screen.
+Wrapping `"Your Name"` in quotes keeps both words together as a single string argument, and `echo` repeats that string straight to your screen.
 
 ### Overwriting a file with `>` and reading it with `cat`
 
 The `>` operator **redirects** a command's standard output away from your screen and writes it into a file instead. Let's run the exact same `echo` command followed by `> me.txt`, and then read the contents of `me.txt` using `cat` (short for con**cat**enate, the standard command for printing a file's contents to the terminal):
 
 ```{.bash filename="bash Terminal"}
-echo "David Kane" > me.txt
+echo "Your Name" > me.txt
 cat me.txt
 ```
 
 ```{.output}
-terminal-1 $ echo "David Kane" > me.txt
+terminal-1 $ echo "Your Name" > me.txt
 terminal-1 $ cat me.txt
-David Kane
+Your Name
 terminal-1 $
 ```
 
-Look closely at what happened on the first line: `echo "David Kane" > me.txt` printed **nothing** on your screen, because `>` intercepted the text `"David Kane"` and wrote it into `me.txt` on disk. Running `cat me.txt` then opened `me.txt` and printed its contents back to your screen.
+Look closely at what happened on the first line: `echo "Your Name" > me.txt` printed **nothing** on your screen, because `>` intercepted the text `"Your Name"` and wrote it into `me.txt` on disk. Running `cat me.txt` then opened `me.txt` and printed its contents back to your screen.
 
 ::: {.callout-important}
 ## `>` overwrites existing files without warning
@@ -709,7 +712,7 @@ rm me.txt
 ```{.output}
 terminal-1 $ echo "I am learning bash." >> me.txt
 terminal-1 $ cat me.txt
-David Kane
+Your Name
 I am learning bash.
 terminal-1 $ rm me.txt
 terminal-1 $
@@ -726,11 +729,11 @@ Neither operator is limited to `echo`! *Any* command's output can be redirected 
 
 ## Summary
 
-This chapter introduced the structure and core toolkit of the **bash Terminal** inside VS Code on GitHub Codespaces:
+This chapter gave you more practice with the commands from "Files" and then went further:
 
 - **Terminal vs. shell:** Inside VS Code's bottom **Panel**, **the Terminal** view can host multiple interactive **terminal** sessions (each with its own **tab**), connecting a text window to the **bash** shell (`terminal-1 $`) or to R (**R Terminal**).
 - **Core file and directory commands:** You can check your location (`pwd`), list visible and hidden entries (`ls`, `ls -a`), create directories (`mkdir`), move between directories (`cd`), copy (`cp`), move or rename (`mv`), read file text (`cat`), delete files (`rm`) and directories (`rm -r`, `rm -rf`), chain commands safely (`&&`), and avoid typos with **Tab completion**.
 - **Paths and symbols:** **Relative paths** start from your current working directory, **absolute paths** start from the filesystem root (`/`), and the three universal path shorthands — `.` ("dot," current directory), `..` ("dot dot," parent directory), and `~` ("tilde," your `/home/rstudio` home directory) — work anywhere a path is expected.
 - **Redirection:** `>` redirects standard output to create or **overwrite** a file, while `>>` **appends** to the end of a file without erasing existing lines.
 
-Some material in this chapter is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. To explore the Unix command line even further, see [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross. In the next chapter, "Terminal 2," we will look inside files, configure environment variables, and run programs directly from the command line.
+To explore the Unix command line even further, see [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross. In the next chapter, "Terminal 2," we will look at command options and environment variables, look inside files, fetch files from the web, and run programs directly from the command line.
