@@ -469,14 +469,14 @@ pricing |>
   scale_y_continuous(labels = label_dollar(), expand = expansion(mult = c(0, 0.18))) +
   scale_fill_manual(values = c("Input (500k tokens)" = "#2b6cb0", "Output (50k tokens)" = "#ed8936")) +
   labs(
-    title = "Cost of one busy coding hour (500k input + 50k output tokens)",
+    title = "Cost of one busy coding hour",
     subtitle = "A 100-hour semester costs about $10 on the Qwen model and $375 on Opus",
     x = NULL,
     y = "Cost per busy hour (USD)",
     fill = NULL
   ) +
   theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme(legend.position = "top", plot.title.position = "plot")
 ```
 
 Look at those numbers side by side: **about ten cents (`$0.105`) versus three dollars and seventy-five cents (`$3.75`)** for the exact same hour of work. Over a semester of daily coding, say 100 busy hours, `qwen3-coder-30b` costs about **$10**, whereas running every keystroke through `claude-opus-4.8` burns **$375**.
