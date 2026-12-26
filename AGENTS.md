@@ -28,30 +28,41 @@ Current tutorial sequence from `PPBDS/techne.tutorials`:
 |---:|---|---|
 | 1 | `orientation` | Orientation |
 | 2 | `workflow` | Workflow |
-| 3 | `code` | Code |
-| 4 | `quarto` | Quarto |
-| 5 | `antigravity` | Antigravity |
-| 6 | `terminal-1` | Terminal 1 |
-| 7 | `terminal-2` | Terminal 2 |
-| 8 | `terminal-3` | Terminal 3 |
-| 9 | `github-1` | GitHub Introduction |
-| 10 | `github-2` | GitHub Advanced |
-| 11 | `dotfiles` | Dotfiles |
-| 12 | `websites-1` | Websites 1 |
-| 13 | `websites-2` | Websites 2 |
-| 14 | `devcontainers` | Devcontainers |
-| 15 | `our-codespace-starter` | Our Codespace Starter |
-| 16 | `docker` | The Devcontainer Dockerfile |
-| 17 | `your-starter` | Your Starter |
-| 18 | `openrouter` | OpenRouter |
-| 19 | `models` | Models And Money |
+| 3 | `files` | Files |
+| 4 | `code` | Code |
+| 5 | `quarto` | Quarto |
+| 6 | `publishing` | Publishing |
+| 7 | `antigravity` | Antigravity |
+| 8 | `analysis-1` | Analysis 1 |
+| 9 | `analysis-2` | Analysis 2 |
+| 10 | `analysis-3` | Analysis 3 |
+| 11 | `terminal-1` | Terminal 1 |
+| 12 | `analysis-4` | Analysis 4 |
+| 13 | `terminal-2` | Terminal 2 |
+| 14 | `terminal-3` | Terminal 3 |
+| 15 | `github-1` | GitHub 1 |
+| 16 | `analysis-5` | Analysis 5 |
+| 17 | `github-2` | GitHub 2 |
+| 18 | `dotfiles` | Dotfiles |
+| 19 | `github-3` | GitHub 3 |
+| 20 | `websites-1` | Websites 1 |
+| 21 | `websites-2` | Websites 2 |
+| 22 | `devcontainers` | Devcontainers |
+| 23 | `our-codespace-starter` | Our Codespace Starter |
+| 24 | `docker` | The Devcontainer Dockerfile |
+| 25 | `your-starter` | Your Starter |
+| 26 | `openrouter` | OpenRouter |
+| 27 | `models` | Models And Money |
+
+- **`.tutorial-sync`** at the top level of this repo holds the full hash of the `techne.tutorials` commit the book last matched. Start an update from the tutorials' diff since that commit, and write the new hash when the update is done.
+- **Analysis 1 through 5 are data analyses**, not mechanics. Their chapters build the tutorial's graphics live. They read the data from the tutorials repo when the book renders (`inst/tutorials/analysis-N/data/`), so no copy of the data is kept here. They are the only chapters that mention *R for Data Science*.
 
 ### Rule 1 — Every chapter is a strict superset of its tutorial
 
 - **Every image** in `inst/tutorials/<slug>/images/` must be copied into `book/<slug>/images/` and included in `book/<slug>.qmd`.
   - *Path note:* Because chapters live at `book/<slug>.qmd` (directly inside `book/`), image paths in a chapter are `<slug>/images/<file>` — whereas in the tutorial (`inst/tutorials/<slug>/<slug>.qmd`) they are `images/<file>`. Chapters may also include *additional* diagrams or screenshots beyond those in the tutorial.
 - **Every piece of factual and procedural information** in the tutorial — every command, shortcut, UI element, file, setting, gotcha, and knowledge drop — must appear in the chapter. Nothing taught or mentioned in the tutorial may be omitted from the chapter.
-- **Automated drift check:** `.github/scripts/check-tutorial-sync.R` checks `book/_quarto.yml` ordering and verifies that every image used in a tutorial exists in `book/<slug>/images/` and is referenced in `book/<slug>.qmd`. Run `Rscript .github/scripts/check-tutorial-sync.R` locally whenever adding or updating chapters (pass `--strict` to also flag tutorials that do not yet have chapters).
+- **Automated drift check:** `.github/scripts/check-tutorial-sync.R` checks `book/_quarto.yml` ordering and verifies that every image used in a tutorial exists in `book/<slug>/images/` and is referenced in `book/<slug>.qmd`. Run `Rscript .github/scripts/check-tutorial-sync.R` locally whenever adding or updating chapters (pass `--strict` to also flag tutorials that do not yet have chapters). The script does not notice an image whose *contents* changed under the same name, so compare the bytes of every image too.
 
 ### Rule 2 — Slower pace, deeper background, trivialized tutorial
 
@@ -64,7 +75,7 @@ Current tutorial sequence from `PPBDS/techne.tutorials`:
 - **Strip tutorial-only mechanics.** Chapters are prose Quarto documents, not `learnr2` tutorials:
   - Omit `## Information`, `## Download answers`, `learnr2::student_info()`, `learnr2::question()`, and `learnr2::download_answers_button()`.
   - Omit `### Exercise N` headings and bare `###` progressive-reveal dividers. Keep the tutorial's `##` section structure (adding descriptive `###` subheadings where helpful for readability).
-  - Never include submission instructions (`CP/CR`, `show_file()`, "paste a screenshot of…", "how many minutes did this take?"). Instead, directly show and explain the command/file/screen the student would have produced.
+  - Never include submission instructions (`CP/CR`, `show_file()`, "paste a screenshot of…", "record yourself describing…", "how many minutes did this take?"). Instead, directly show and explain the command/file/screen the student would have produced.
 - **Unfolded code (`code-fold: false`).** Unlike `PPBDS/primer`, code blocks in `techne.book` are **shown unfolded by default** because understanding what the commands, config files, and R scripts do is central to the book.
 - **AI-constructed scripts, plots, and websites.** Whenever a tutorial has the student prompt an AI assistant (GitHub Copilot, `agy`, `aider`, etc.) to write R code, build a graphic, refactor an analysis, or assemble a Quarto website:
   1. State the goal and show a representative prompt the student might give the AI (in a ```` ```default ```` block).
@@ -85,14 +96,14 @@ To keep both repos seamless for students switching between a chapter and its tut
 2. **Short bash prompt in transcripts:**
    - Example transcripts in `codespace-starter` and student work repos always use `<dir> $ ` (for example, `codespace-starter $ pwd`, `workflow $ ls`, `~ $ ` in `/home/rstudio`), never GitHub's stock `@user ➜ /workspaces/... $` prompt (except in the Devcontainers chapter when touring stock Jupyter/Blank templates).
 3. **Repo names match tutorial titles:**
-   - Starting with "Workflow," each tutorial uses a dedicated repo named after the tutorial title in lowercase kebab-case (`workflow`, `terminal-1`, `our-codespace-starter`, etc.), created via `connect-repo <name>` (or `gh repo create` after "Dotfiles"). Chapters must use the exact same repo names, paths (`/workspaces/<name>`), and prompts (`<name> $`) as their matching tutorials.
+   - Starting with "Workflow," each tutorial uses a dedicated repo named after the tutorial title in lowercase kebab-case (`workflow`, `terminal-1`, `our-codespace-starter`, etc.), created via `connect-repo <name>` (or `gh repo create` in "GitHub 2" and after "Dotfiles"). Chapters must use the exact same repo names, paths (`/workspaces/<name>`), and prompts (`<name> $`) as their matching tutorials.
 4. **Every code fence names its language:**
    - Use ```` ```bash ```` (or ```` ```{.bash filename="bash Terminal"} ````), ```` ```r ````, ```` ```yaml ````, ```` ```json ````, ```` ```dockerfile ````, ```` ```markdown ```` for code and files.
    - Use ```` ```default ```` for AI prompts, commit messages, `.gitignore` entries, and plain text to type.
    - Use ```` ```{.output} ```` for terminal transcripts, command responses, and error messages. Never leave a bare ```` ``` ```` fence.
    - Inside executable `{r}` chunks, always put options on `#| key: value` lines (`#| label:`, `#| echo:`, `#| message: false`), never inline in `{r ...}`.
 5. **Prose references and forbidden legacy names:**
-   - Refer to tutorials and chapters by **title** ("the Quarto chapter", "GitHub Introduction"), never by directory slug (`github-1`), except in file paths, URLs, or `run_tutorial()` calls.
+   - Refer to tutorials and chapters by **title** ("the Quarto chapter", "GitHub 1"), never by directory slug (`github-1`), except in file paths, URLs, or `run_tutorial()` calls.
    - Never mention `learnr` or `tutorial.helpers` anywhere in prose or examples (only **learnr2** exists for students, aside from the literal Dockerfile excerpt in "The Devcontainer Dockerfile" if present upstream).
    - Format R package names in bold (**tidyverse**, **ellmer**, **learnr2**) — linked on first mention in a chapter — and function names in code font with parentheses (`read_csv()`, `ggplot()`). Use sentence case for `##` and `###` section headings (while Chapter `#` titles match the tutorial titles).
 

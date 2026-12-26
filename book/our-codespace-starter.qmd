@@ -94,6 +94,12 @@ cd /workspaces/codespace-starter
 code .devcontainer/devcontainer.json
 ```
 
+Keep that tab open, because the next several sections all read from the same file. If you close it, this command reopens it from any directory:
+
+```{.bash filename="bash Terminal"}
+code /workspaces/codespace-starter/.devcontainer/devcontainer.json
+```
+
 ::: {.callout-note}
 ## The Explorer shows your repo, but `code` opens any file by its path
 

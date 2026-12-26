@@ -369,16 +369,14 @@ Upgrading the base image is therefore always a deliberate, auditable Git commit:
 
 Even though `ghcr.io/ppbds/devcontainer` is over two hundred lines long, a working `Dockerfile` only needs two lines: a base image (`FROM`) and something to do (`RUN` or `CMD`).
 
-At the top level of your `the-devcontainer-dockerfile` repository (`/workspaces/the-devcontainer-dockerfile`), create a plain-text file named `Dockerfile` — spelled with a capital `D` and **no file extension** (never `Dockerfile.txt`). In the **bash Terminal**, you can write it directly:
+At the top level of your `the-devcontainer-dockerfile` repository (`/workspaces/the-devcontainer-dockerfile`), create a plain-text file named `Dockerfile` — spelled with a capital `D` and **no file extension** (never `Dockerfile.txt`). In the Editor, use `File -> New File...`, type these two lines, and save the file as `Dockerfile`:
 
-```{.bash filename="bash Terminal"}
-cat << 'EOF' > Dockerfile
+```{.dockerfile filename="Dockerfile"}
 FROM alpine:3.20
 CMD ["echo", "Hello from my first Docker image!"]
-EOF
 ```
 
-Verify the file's exact name and contents in the **bash Terminal**:
+Then, in the **bash Terminal**, check the file's exact name and contents:
 
 ```{.bash filename="bash Terminal"}
 ls

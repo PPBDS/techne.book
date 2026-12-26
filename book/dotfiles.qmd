@@ -116,7 +116,7 @@ done
 unset __f
 ```
 
-Every time you open a **bash Terminal**, `~/.bashrc` loops over all readable `*.sh` files inside `~/.config/codespace-starter/bashrc.d/` in alphabetical order (`10-prompt.sh` sets the short `dotfiles $` prompt, `20-banner.sh` prints the initial `READY` welcome banner once, and `30-github-token.sh` executes `unset GITHUB_TOKEN`). Because `30-github-token.sh` clears the built-in `GITHUB_TOKEN` before your prompt even appears, `gh` falls back to `hosts.yml`. In "GitHub Introduction," you wrote `30-github-token.sh` by hand; here `connect-repo` wrote it for you — again, on *this* machine only.
+Every time you open a **bash Terminal**, `~/.bashrc` loops over all readable `*.sh` files inside `~/.config/codespace-starter/bashrc.d/` in alphabetical order (`10-prompt.sh` sets the short `dotfiles $` prompt, `20-banner.sh` prints the initial `READY` welcome banner once, and `30-github-token.sh` executes `unset GITHUB_TOKEN`). Because `30-github-token.sh` clears the built-in `GITHUB_TOKEN` before your prompt even appears, `gh` falls back to `hosts.yml`. In "GitHub 2," you wrote `30-github-token.sh` by hand; here `connect-repo` wrote it for you — again, on *this* machine only.
 
 #### 3. Git's plain-text credential store (`~/.git-credentials`)
 

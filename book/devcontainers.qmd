@@ -343,7 +343,7 @@ Immediately, a warning dialog pops up that you have *never* seen inside `codespa
 
 Why did VS Code pause and warn *"There are no staged changes to commit. Would you like to stage all your changes and commit them directly?"*?
 
-Recall from "GitHub Introduction" that Git commits happen in two steps: first you **stage** modified files into the staging area (`git add`), and then you **commit** the staged snapshot (`git commit`). By default, clicking **Commit** in VS Code when nothing has been staged triggers this confirmation prompt. In `PPBDS/codespace-starter`, we silenced that friction for you by including `"git.enableSmartCommit": true` inside `.devcontainer/devcontainer.json` — instructing VS Code to stage all modified files automatically whenever you press **Commit**. Because the Jupyter template's `devcontainer.json` omits `"git.enableSmartCommit": true`, VS Code falls back to its stock behavior and asks first!
+Recall from "Workflow" that Git commits happen in two steps: first you **stage** modified files into the staging area (`git add`), and then you **commit** the staged snapshot (`git commit`). By default, clicking **Commit** in VS Code when nothing has been staged triggers this confirmation prompt. In `PPBDS/codespace-starter`, we silenced that friction for you by including `"git.enableSmartCommit": true` inside `.devcontainer/devcontainer.json` — instructing VS Code to stage all modified files automatically whenever you press **Commit**. Because the Jupyter template's `devcontainer.json` omits `"git.enableSmartCommit": true`, VS Code falls back to its stock behavior and asks first!
 
 Click **Yes** (or **Always**) to complete the commit, then check the commit history in the **bash Terminal**:
 

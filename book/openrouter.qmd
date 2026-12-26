@@ -47,7 +47,7 @@ code /workspaces/openrouter
 Once VS Code opens `/workspaces/openrouter`, your new, almost empty repository is backed on GitHub at a URL under your username:
 
 ```{.output}
-https://github.com/ppbds-student/openrouter
+https://github.com/your-username/openrouter
 ```
 
 ### Checking `aider` and how the shell finds it
@@ -153,7 +153,7 @@ openrouter $ echo ${OPENROUTER_API_KEY:0:8}
 sk-or-v1
 ```
 
-Seeing `sk-or-v1` confirms two things at once: your key is loaded in memory, and the remaining sixty-four secret characters stayed off your screen! Printing a full API key with `echo $OPENROUTER_API_KEY` is one of the classic ways credentials leak into terminal screenshots, screen recordings, and tutorial submission files.
+Seeing `sk-or-v1` confirms two things at once: your key is loaded in memory, and the remaining sixty-four secret characters stayed off your screen! Printing a full API key with `echo $OPENROUTER_API_KEY` is one of the classic ways credentials leak into terminal screenshots, screen recordings, and tutorial submission files. The `export` line you typed does contain the whole key, so do not copy that line anywhere either.
 
 What did `export` actually do under the hood? In bash, setting a plain variable (`FOO=bar`) keeps it private inside `/bin/bash` itself. Prefixing with `export` marks `OPENROUTER_API_KEY` as an **environment variable** — part of the key-value environment table inherited automatically by every child program you launch from *this* bash Terminal. Notice the elegance of that design: when you run `aider` in a few minutes, you will never type your key on the `aider` command line. `aider` automatically checks its process environment for `OPENROUTER_API_KEY`, finds it waiting there, and authenticates silently.
 
@@ -210,7 +210,7 @@ VS Code Server (parent inside Codespace)
  └── bash Terminal tab #2  ──► fresh /bin/bash process                 (empty!)
 ```
 
-When you typed `export OPENROUTER_API_KEY=...` in Tab 1, you modified the memory of Tab 1's `/bin/bash` process. When you clicked `+`, VS Code spawned Tab 2 as a brand-new child of VS Code's server — *not* as a child of Tab 1 — so Tab 2 started with a clean slate. Close that empty second **bash Terminal** tab (click the trash-can icon next to its tab on the right side of the Panel) so you stay in your first **bash Terminal** where `OPENROUTER_API_KEY` is still set for today's work.
+When you typed `export OPENROUTER_API_KEY=...` in Tab 1, you modified the memory of Tab 1's `/bin/bash` process. When you clicked `+`, VS Code spawned Tab 2 as a brand-new child of VS Code's server — *not* as a child of Tab 1 — so Tab 2 started with a clean slate. Leave the second tab open, because you will use it later in this chapter. For now, click the tab of your first terminal on the right side of the Panel, so that you are back in the first **bash Terminal** where `OPENROUTER_API_KEY` is still set for today's work.
 
 ### Storing `OPENROUTER_API_KEY` permanently in Codespaces secrets
 
@@ -221,7 +221,7 @@ In the "Dotfiles" chapter, you learned two distinct ways to make environment var
 - For harmless personal preferences like `export COOLEST_TEACHER="Preceptor"`, you placed the `export` line inside `bashrc` in your `dotfiles` repository so `~/.bashrc` sets it whenever any bash Terminal opens.
 - For genuine credentials — your GitHub personal access token (`GH_TOKEN`) and your US Census Bureau key (`CENSUS_API_KEY`) — you stored them as encrypted **Codespaces secrets** at <https://github.com/settings/codespaces>.
 
-An OpenRouter API key belongs squarely in that second category. Open <https://github.com/settings/codespaces> in your browser and scroll to **Codespaces secrets**:
+An OpenRouter API key belongs squarely in that second category. Open <https://github.com/settings/codespaces> in your browser and find **Codespace user secrets**:
 
 1. Click **New secret**.
 2. Under **Name**, enter `OPENROUTER_API_KEY` (all caps, underscores, spelled identically to the variable we exported).
@@ -229,12 +229,12 @@ An OpenRouter API key belongs squarely in that second category. Open <https://gi
 4. Under **Repository access**, click the gear/dropdown picker and select `PPBDS/codespace-starter` (the exact same repository authorized for `GH_TOKEN` and `CENSUS_API_KEY` — and if you also launch Codespaces from a personal template like `your-starter`, you can check that repository too).
 5. Click **Add secret**.
 
-Your **Codespaces secrets** table on <https://github.com/settings/codespaces> now displays `OPENROUTER_API_KEY` alongside `GH_TOKEN` and `CENSUS_API_KEY`, showing `PPBDS/codespace-starter` under repository access while keeping the secret value itself permanently hidden (even from you!).
+Your **Codespace user secrets** list on <https://github.com/settings/codespaces> now displays `OPENROUTER_API_KEY` alongside `GH_TOKEN` and `CENSUS_API_KEY`. Each is available to "1 repository," which is `PPBDS/codespace-starter`. The list shows names only, keeping the secret value itself permanently hidden (even from you!).
 
 Pause to appreciate two subtleties of what you just configured:
 
 - **Why authorize `PPBDS/codespace-starter` instead of `openrouter`?** Because GitHub attaches secrets to the repository *from which the Codespace virtual machine was built*. Even though VS Code currently has `/workspaces/openrouter` open in the Editor, the underlying cloud container belongs to `PPBDS/codespace-starter`.
-- **Why did we still need `export` earlier today?** Recall the creation-time rule you saw with `COOLEST_TEACHER`, `GH_TOKEN`, and `CENSUS_API_KEY` in "Dotfiles": **GitHub injects Codespaces secrets into the container environment only when a Codespace is created** (or rebuilt). Because your current Codespace was already running before you saved `OPENROUTER_API_KEY`, the secret will arrive automatically on *every future Codespace* you spin up, while your manual `export` in Tab 1 covers you for the rest of today.
+- **Why did we still need `export` earlier today?** GitHub hands over secrets when a Codespace **starts**, and this one was already running when you saved `OPENROUTER_API_KEY`. The secret reaches it the next time you stop and restart it, and every new Codespace gets it from the beginning. Until then, your manual `export` covers your first bash Terminal for the rest of today.
 
 ### Protecting `.env` with `.gitignore` — and where secrets belong
 
@@ -256,7 +256,7 @@ cat .gitignore
 .env
 ```
 
-Earlier in the book, `.gitignore` kept build clutter (`_site/`, `.quarto/`, `.DS_Store`) out of version control. Here `.gitignore` is doing **security work**: across Python, Node.js, Docker, and R projects, `.env` is the standard filename for local key-value secrets, making it the single highest-priority entry in any `.gitignore`.
+Earlier in the book, `.gitignore` kept build clutter (`_site/`, `.quarto/`, `.DS_Store`) out of version control. Here `.gitignore` is doing **security work**: across Python, Node.js, Docker, and R projects, `.env` is the standard filename for local key-value secrets, making it the single highest-priority entry in any `.gitignore`. In this repo the line is only a safety net, because your key is not in the repo at all.
 
 Stepping back, you have now encountered all **three places** where developers put values like API keys. Comparing them side by side makes clear why professional teams draw such a sharp boundary between configuration and credentials:
 
@@ -264,7 +264,7 @@ Stepping back, you have now encountered all **three places** where developers pu
 |---|---|---|---|
 | **`.env` file in project repo (with `.gitignore`)** | Plaintext file sitting next to project code on disk | Must edit `.env` manually on each machine | **Fragile:** Holds only as long as nobody forgets `.gitignore`, runs `git add -f`, shares a zip folder, or lets a careless AI agent commit it. |
 | **Private `dotfiles` repository** | `export KEY=...` committed into `bashrc` and appended to `~/.bashrc` | Requires a new Git commit, and **every old key remains in `.git` history forever** | **Moderate:** Works across machines, but leaves plaintext keys on disk everywhere and exposes them to anyone ever added as a collaborator. |
-| **GitHub Codespaces secret** | Encrypted in GitHub's vault; injected straight into OS environment memory at creation | One edit at `github.com/settings/codespaces`; zero Git history to rewrite | **Gold standard:** Never written to a file on disk, never committed to Git, and revocable in seconds. |
+| **GitHub Codespaces secret** | Encrypted in GitHub's vault; placed in the environment when a Codespace starts | One edit at `github.com/settings/codespaces`; zero Git history to rewrite | **Gold standard:** Never written to a file on disk, never committed to Git, and revocable in seconds. |
 
 Carry this rule into every project you build after this course:
 
@@ -289,7 +289,7 @@ OpenRouter exposes a single **OpenAI-compatible REST endpoint** (`https://openro
 
 ```json
 {
-  "model": "openai/gpt-oss-20b:free",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "messages": [
     {"role": "system", "content": "Act as an expert software developer..."},
     {"role": "user", "content": "Create hello.R which prints..."}
@@ -304,22 +304,24 @@ OpenRouter inspects the `"model"` field, translates the request if the upstream 
 To launch `aider` at zero cost, we first need the exact identifier of a model that is free on OpenRouter **today**. `aider` includes a built-in `--list-models` flag for searching model names. Let's see what happens when we ask `aider` which OpenRouter models end in `:free`. In your **bash Terminal** inside `/workspaces/openrouter`, run:
 
 ```{.bash filename="bash Terminal"}
-aider --list-models openrouter/ | grep ':free'
+aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
 ```
 
 ```{.output}
-openrouter $ aider --list-models openrouter/ | grep ':free'
+openrouter $ aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
 - openrouter/deepseek/deepseek-chat-v3-0324:free
 - openrouter/deepseek/deepseek-chat:free
 - openrouter/deepseek/deepseek-r1:free
 - openrouter/google/gemini-2.0-flash-exp:free
 ```
 
+The two `--no-` options turn off two questions that `aider` asks when it starts: whether to add its own files to `.gitignore`, and whether it may collect usage data. With the output piped to `grep`, you would never see the questions, and the command would look frozen while it waited for your answers.
+
 `aider` instantly prints four neat model names — **and every single one of those four free endpoints is dead.**
 
 Why? Because `aider --list-models` **never contacted OpenRouter over the network.** Instead, it searched a static lookup file that was bundled inside `aider` `0.86.2` on the day that version was packaged. Those four endpoints really were free once, months ago, before their hosts retired them; if you try starting `aider` with any of those four names today, OpenRouter immediately rejects the request with an error (`404 No endpoints found`).
 
-Pause on that lesson — you will encounter it constantly in fast-moving AI tooling. A command-line program answered instantly, formatted its output cleanly, expressed zero doubt, and was 100% out of date because its internal catalog was frozen at release time.
+Pause on that lesson — you will encounter it constantly in fast-moving AI tooling. A command-line program answered instantly, formatted its output cleanly, expressed zero doubt, and was 100% out of date because its internal catalog was frozen at release time. (This describes the version of `aider` in the course image. A newer version may carry a newer list, which will go stale in its turn.)
 
 ### Querying OpenRouter's live model catalog
 
@@ -359,19 +361,19 @@ Notice also how every OpenRouter model ID is structured like `<maker>/<model-nam
 
 ### Starting `aider` with a free model and `--no-auto-commits`
 
-Pick any general-purpose or coding model from the live list you just printed (avoiding specialized classifiers like `content-safety` that only label moderation categories). In our walkthrough below, we start with `openai/gpt-oss-20b:free`; if that model has rotated off OpenRouter by the day you read this, substitute any live `:free` coding or chat model from your own `curl` output.
+Pick any general-purpose or coding model from the live list you just printed (avoiding specialized classifiers like `content-safety` that only label moderation categories). In our walkthrough below, we start with `nvidia/nemotron-3-ultra-550b-a55b:free`; if that model has rotated off OpenRouter by the day you read this, substitute any live `:free` coding or chat model from your own `curl` output.
 
 Look carefully at the **prefix** you must add when handing an OpenRouter model ID to `aider`:
 
-- OpenRouter calls the model: `openai/gpt-oss-20b:free`
-- `aider` expects: **`openrouter/`**`openai/gpt-oss-20b:free`
+- OpenRouter calls the model: `nvidia/nemotron-3-ultra-550b-a55b:free`
+- `aider` expects: **`openrouter/`**`nvidia/nemotron-3-ultra-550b-a55b:free`
 
-Because `aider` supports dozens of direct API providers (Anthropic, OpenAI, Gemini, local Ollama, OpenRouter, and more), that leading `openrouter/` prefix tells `aider`: *"send these HTTP requests to `openrouter.ai` using `$OPENROUTER_API_KEY`, and ask OpenRouter for `openai/gpt-oss-20b:free`."* Forgetting `openrouter/` on the front is the single most common typo when launching `aider`!
+Because `aider` supports dozens of direct API providers (Anthropic, OpenAI, Gemini, local Ollama, OpenRouter, and more), that leading `openrouter/` prefix tells `aider`: *"send these HTTP requests to `openrouter.ai` using `$OPENROUTER_API_KEY`, and ask OpenRouter for `nvidia/nemotron-3-ultra-550b-a55b:free`."* Forgetting `openrouter/` on the front is the single most common typo when launching `aider`!
 
-Make sure you are in the **bash Terminal** tab where `echo ${OPENROUTER_API_KEY:0:8}` printed `sk-or-v1`, and start `aider` with `--no-auto-commits`:
+Go to your first **bash Terminal**, the one where you typed the `export` line. (The second one, which you opened to see that the key was missing, still has no key.) There, start `aider` with `--no-auto-commits`:
 
 ```{.bash filename="bash Terminal"}
-aider --model openrouter/openai/gpt-oss-20b:free --no-auto-commits
+aider --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --no-auto-commits
 ```
 
 If `aider` asks `Add .aider* to .gitignore (recommended)? (Y)es/(N)o [Yes]:`, type `Yes` (or simply press `Enter` to accept the default `Yes`). `aider` prints its startup banner and stops at a `>` prompt:
@@ -379,7 +381,7 @@ If `aider` asks `Add .aider* to .gitignore (recommended)? (Y)es/(N)o [Yes]:`, ty
 ```{.output}
 Added .aider* to .gitignore
 Aider v0.86.2
-Model: openrouter/openai/gpt-oss-20b:free with whole edit format
+Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free with whole edit format
 Git repo: .git with 0 files
 Repo-map: using 4096 tokens, auto refresh
 >
@@ -401,9 +403,9 @@ At `aider`'s `>` prompt, ask the free model to write a short R script:
 Create hello.R which prints the number of rows in the diamonds data set from ggplot2.
 ```
 
-`aider` sends your request through OpenRouter to `openai/gpt-oss-20b:free`, receives the proposed file contents, asks permission to create the new file `hello.R` if needed (press `Enter` for `Yes`), and writes `hello.R` directly into `/workspaces/openrouter`.
+`aider` sends your request through OpenRouter to `nvidia/nemotron-3-ultra-550b-a55b:free`, receives the proposed file contents, asks permission to create the new file `hello.R` if needed (press `Enter` for `Yes`), and writes `hello.R` directly into `/workspaces/openrouter`.
 
-If you inspect `hello.R` from a second **bash Terminal** tab with `cat hello.R` (or run `/run cat hello.R` inside `aider`), here is the script the free model created:
+`aider` is occupying your first bash Terminal, so leave it running there. To look at the new file, switch to your second **bash Terminal** by clicking its tab on the right side of the Panel. (If you closed it, open another with the `+` button.) The second terminal has no key, but `cat` does not need one. There, print the script the free model created:
 
 ```{.bash filename="bash Terminal"}
 cat hello.R
@@ -433,11 +435,11 @@ Look closely at what `hello.R` does:
 
 Pause for perspective: a model that cost you **$0.00** and needed no credit card just understood an R task, picked the right package and functions, formatted clean output, and saved a working file to disk. A few years ago, even paid tools struggled to do that reliably.
 
-At the same time, keep realistic expectations about model size: a free 20-billion-parameter model breezes through a two-line script like `hello.R`, yet often stumbles badly if you ask it to refactor complex logic across six interconnected files at once. Developing intuition for *which job belongs on a free or ultra-cheap model and which job justifies a frontier model* is one of the highest-leverage skills in modern data science — and "Models And Money" will give you concrete numbers to guide that choice.
+At the same time, keep realistic expectations. A free model breezes through a two-line script like `hello.R`, yet many of them stumble badly if you ask them to refactor complex logic across six interconnected files at once. Developing intuition for *which job belongs on a free or ultra-cheap model and which job justifies a frontier model* is one of the highest-leverage skills in modern data science — and "Models And Money" will give you concrete numbers to guide that choice.
 
 ### Counting context and hidden overhead with `/tokens`
 
-How much text did `aider` actually send across the network to produce those two lines of R? At `aider`'s `>` prompt, run `/tokens`:
+How much text did `aider` actually send across the network to produce those two lines of R? Go back to your first **bash Terminal**, where `aider` is running. At `aider`'s `>` prompt, run `/tokens`:
 
 ```default
 /tokens
@@ -446,28 +448,28 @@ How much text did `aider` actually send across the network to produce those two 
 ```{.output}
 > /tokens
 
-Approximate context window usage for openrouter/openai/gpt-oss-20b:free, in
-tokens:
+Approximate context window usage for
+openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, in tokens:
 
 $ 0.0000      471 system messages
 $ 0.0000       24 hello.R         /drop to remove
 ==================
 $ 0.0000      495 tokens total
-          130,577 tokens remaining in context window
-          131,072 tokens max context window size
+          999,505 tokens remaining in context window
+         1,000,000 tokens max context window size
 ```
 
 That small table reveals three fundamental mechanics of how large language models work:
 
 1. **Tokens, not words, are the unit of AI computing.** Before a model reads your text, a tokenizer chops characters into common word pieces called **tokens** — roughly **three-quarters of an English word** (or ~4 characters) per token on average. Models measure input size, generation speed, and billing exclusively in tokens.
-2. **The context window is the model's working memory.** Here `131,072 tokens max context window size` (128K in binary, $128 \times 1{,}024$) is the maximum combined length of prompt + files + conversation history + reply that this model can hold in mind on a single turn.
+2. **The context window is the model's working memory.** Here `1,000,000 tokens max context window size` is the maximum combined length of prompt + files + conversation history + reply that this model can hold in mind on a single turn.
 3. **Every message re-sends the entire table from scratch.** Cloud LLM APIs are completely **stateless** — OpenRouter does not "remember" your chat session between turns! Every single time you press `Enter` at `>`, `aider` transmits all `471` tokens of hidden `system messages` (the behind-the-scenes rulebook `aider` wrote telling the LLM how to format file edits), plus every file currently attached to the chat (`hello.R`, `24` tokens), plus your cumulative chat transcript. Notice that before you typed a single character, `aider`'s system prompt (`471` tokens) was nearly twenty times larger than `hello.R` (`24` tokens)! That stateless re-transmission explains why marathon chat sessions grow noticeably slower and (on paid models) steadily more expensive with each turn — and why `aider` gives you `/clear` (to wipe old chat history while keeping your files) and `/drop` (to remove files you no longer need in context).
 
 Right now the left-hand cost column reads `$ 0.0000` on every row because `:free` endpoints cost zero dollars. When you switch to paid models in the next chapter, `aider` populates that column with live dollar-and-cent figures after every prompt.
 
 ### Hot-swapping to another company's model mid-session (`/model`)
 
-Now comes the moment that shows why a model router changes how you think about AI tools. Without quitting `aider`, without losing `hello.R`, and without signing into any new account, let's swap out OpenAI's model and plug in a Google model right in the middle of our conversation.
+Now comes the moment that shows why a model router changes how you think about AI tools. Without quitting `aider`, without losing `hello.R`, and without signing into any new account, let's swap out NVIDIA's model and plug in a Google model right in the middle of our conversation.
 
 Pick a *second* model from the live `:free` list you printed earlier (remembering to put `openrouter/` on the front — here we use `openrouter/google/gemma-4-31b-it:free`; substitute another live `:free` model from your list if needed) and run `/model` at `aider`'s `>` prompt:
 
@@ -479,18 +481,18 @@ Pick a *second* model from the live `:free` list you printed earlier (rememberin
 > /model openrouter/google/gemma-4-31b-it:free
 Aider v0.86.2
 Main model: openrouter/google/gemma-4-31b-it:free with whole edit format
-Weak model: openrouter/openai/gpt-oss-20b:free
+Weak model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 Git repo: .git with 1 files
 Repo-map: using 4096 tokens, auto refresh
 Added hello.R to the chat.
 ```
 
-One slash command, typed mid-session, and you are now talking to a completely different neural network trained by a completely different company! Because your files and conversation history live locally inside `aider` rather than locked inside one vendor's website, Google's Gemma 4 model picks up `hello.R` (`Added hello.R to the chat.`) right where OpenAI's model left off.
+One slash command, typed mid-session, and you are now talking to a completely different neural network trained by a completely different company! Because your files and conversation history live locally inside `aider` rather than locked inside one vendor's website, Google's Gemma 4 model picks up `hello.R` (`Added hello.R to the chat.`) right where NVIDIA's model left off.
 
 Look closely at two details in that updated banner:
 
-- **`Main model` vs. `Weak model`:** Notice that `aider` now lists *two* active models: your newly chosen `Main model` (`openrouter/google/gemma-4-31b-it:free`) and a `Weak model` (`openrouter/openai/gpt-oss-20b:free`, kept from startup). Why two? Coding agents perform lots of tiny housekeeping chores behind the scenes — summarizing old chat turns when history gets long, or drafting short commit messages. Routing routine background chores to a fast, cheap "weak" model while saving the "main" model for your actual coding questions is standard professional practice, and `aider` sets up that division of labor automatically.
-- **Watch out for plural `/models`:** `aider` also has a plural `/models <query>` command for searching model names interactively — and it reads the **exact same outdated built-in table** that misled us in `aider --list-models` earlier! Always pick model IDs from your live `curl https://openrouter.ai/api/v1/models` list rather than `/models`.
+- **`Main model` vs. `Weak model`:** Notice that `aider` now lists *two* active models: your newly chosen `Main model` (`openrouter/google/gemma-4-31b-it:free`) and a `Weak model` (`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`, kept from startup). Why two? Coding agents perform lots of tiny housekeeping chores behind the scenes — summarizing old chat turns when history gets long, or drafting short commit messages. Routing routine background chores to a fast, cheap "weak" model while saving the "main" model for your actual coding questions is standard professional practice, and `aider` sets up that division of labor automatically.
+- **Watch out for plural `/models`:** `aider` also has a plural `/models <query>` command for searching model names interactively — and in the version installed here it reads the **exact same outdated built-in table** that misled us in `aider --list-models` earlier! Always pick model IDs from your live `curl https://openrouter.ai/api/v1/models` list rather than `/models`.
 
 **The tool stays; the model is a part you swap.** Without a router, comparing those two models would have meant two accounts, two billing pages, and two keys. With OpenRouter, it took one line.
 
@@ -498,7 +500,7 @@ Look closely at two details in that updated banner:
 
 By default, anything you type at `aider`'s `>` prompt runs in `/code` mode, meaning the model is invited to edit your files immediately. What if you just want to understand how a script works or ask a "what if" question *without* letting the AI touch `hello.R` on disk?
 
-Prefix your message with `/ask` at `aider`'s `>` prompt:
+Prefix your message with `/ask`, still at `aider`'s `>` prompt:
 
 ```default
 /ask What would break in hello.R if ggplot2 were not installed?
@@ -513,7 +515,7 @@ so nrow(diamonds) is never reached --- diamonds ships inside ggplot2, so
 it would not exist either way.
 ```
 
-Google's model read `hello.R` (which OpenAI's model wrote two minutes ago!), diagnosed the exact R error message (`there is no package called 'ggplot2'`) and dataset dependency (`diamonds` lives inside **ggplot2**), and left `hello.R` completely untouched.
+Google's model read `hello.R` (which NVIDIA's model wrote two minutes ago!), diagnosed the exact R error message (`there is no package called 'ggplot2'`) and dataset dependency (`diamonds` lives inside **ggplot2**), and left `hello.R` completely untouched.
 
 Together, `aider` gives you **three modes** worth knowing by name:
 
@@ -527,13 +529,13 @@ Notice how `/architect` extends the exact same economic principle as `Main model
 
 ### Quitting `aider`, checking usage, and hitting `HTTP 429` rate limits
 
-Exit `aider` cleanly by typing `/quit` at the `>` prompt (or pressing `Ctrl + D`), which returns you to your familiar `openrouter $` prompt in the **bash Terminal**:
+Exit `aider` cleanly by typing `/quit` at the `>` prompt (or pressing `Ctrl + D`), which gives you back your first **bash Terminal**, the one that has the key:
 
 ```default
 /quit
 ```
 
-Let's ask OpenRouter's key API how much money our entire coding session — creating `hello.R`, counting tokens, hot-swapping from OpenAI to Google, and asking a code-review question — cost us. In the **bash Terminal**, run:
+Let's ask OpenRouter's key API how much money our entire coding session — creating `hello.R`, counting tokens, hot-swapping from NVIDIA to Google, and asking a code-review question — cost us. In that same **bash Terminal**, run:
 
 ```{.bash filename="bash Terminal"}
 curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -m json.tool | grep '"usage"'
@@ -558,7 +560,7 @@ Whenever you exceed the per-minute or daily limit (or hit a temporarily overload
 2. **Unlock the 1,000/day tier with a one-time $10 credit purchase:** Once an OpenRouter account holds (or has purchased) at least $10 in credits, OpenRouter raises your `:free` allowance twenty-fold — from **50 requests per day to 1,000 requests per day** — even while those `:free` requests still deduct `$0.00` from your $10 balance!
 3. **Switch to a low-cost paid model:** Drop `:free` and pay per token — often well under a tenth of a cent per prompt on budget models, with higher speed, no prompt-publishing requirement, and far higher rate limits.
 
-"Models And Money" takes options 2 and 3 head-on: buying that one-time $10 credit balance unlocks both the 1,000/day `:free` ceiling and every paid model on OpenRouter so you can test for yourself whether frontier models earn their hundred-fold price premium.
+"Models And Money" takes options 2 and 3 head-on: buying that one-time $10 credit balance unlocks both the 1,000/day `:free` ceiling and every paid model on OpenRouter so you can test for yourself whether frontier models earn their price premium.
 
 ### Committing and pushing your work by hand
 
@@ -580,7 +582,7 @@ a3f9c21 (HEAD -> main, origin/main) Add hello.R and .gitignore
 Notice two clean details in that finish:
 
 1. Even though `aider` wrote local session history files (`.aider.chat.history.md`, `.aider.input.history`) inside `/workspaces/openrouter`, `git status` ignored every one of them automatically because `.gitignore` now lists both `.env` and `.aider*`.
-2. `git log --oneline` shows **one** concise commit that *you* authored and named (`Add hello.R and .gitignore`). Had we left off `--no-auto-commits`, `aider` would have generated its own automatic commit (`aider: Create hello.R...`) the instant `hello.R` was written, recording the assistant's intermediate steps rather than your finished work. Real software teams disagree over which style they prefer — some love fine-grained AI auto-commits, while others squash everything into human-written commits — and knowing `--no-auto-commits` puts that choice in your hands.
+2. `git log --oneline` shows **one** concise commit that *you* authored and named (`Add hello.R and .gitignore`). `connect-repo` makes no commits of its own. Yours may show more lines if you also committed along the way. Had we left off `--no-auto-commits`, `aider` would have generated its own automatic commit (`aider: Create hello.R...`) the instant `hello.R` was written, recording the assistant's intermediate steps rather than your finished work. Real software teams disagree over which style they prefer — some love fine-grained AI auto-commits, while others squash everything into human-written commits — and knowing `--no-auto-commits` puts that choice in your hands.
 
 ---
 
@@ -595,4 +597,4 @@ You now have a working [OpenRouter](https://openrouter.ai/) account and API key 
 
 A large language model is a component with a name, a context window, a rate limit, and a price — and you get to choose which one sits behind your tools.
 
-In the next and final chapter, "Models And Money," you will peel away `aider` altogether and send HTTP requests straight to OpenRouter yourself — first from the **bash Terminal** and then from R with **ellmer** — to discover what paid models actually cost, why prices vary by a factor of a hundred, and how much of that gap reflects model capability versus open weights. Bring a real credit card to that chapter: it is the only tutorial in the course that asks for one, and its one-time $10 credit purchase is the entire budget.
+In the next and final chapter, "Models And Money," you will peel away `aider` altogether and send HTTP requests straight to OpenRouter yourself — first from the **bash Terminal** and then from R with **ellmer** — to discover what paid models actually cost, why prices vary by a factor of forty or more, and how much of that gap reflects model capability versus open weights. Bring a real credit card to that chapter: it is the only tutorial in the course that asks for one, and its one-time $10 credit purchase is the entire budget.
