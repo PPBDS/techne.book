@@ -1,96 +1,83 @@
-# GitHub Introduction
+# GitHub 1
 
 ## Introduction
 
-Every serious data science or software project faces the same fundamental problem: files change constantly, experiments fail, and machines eventually break or get replaced. Without a disciplined system, folders quickly fill up with anxious filenames like `analysis_v2.R`, `analysis_final.R`, and `analysis_REAL_final_tuesday.R` — and one accidental edit can overwrite hours of working code.
+[Git](https://git-scm.com/) is a program for keeping track of changes in your code, and [GitHub](https://github.com/) is the leading platform for storing your code in the cloud. You have used both many times by now. Each time, `connect-repo` did the setup for you, and you never had to ask what it did.
 
-This chapter introduces the two tools that solve that problem across the entire modern computing world: [Git](https://git-scm.com/), a program that tracks a complete, reversible history of changes to your files on disk, and [GitHub](https://github.com/), the leading cloud platform for storing, sharing, and publishing Git projects online. Some material in this chapter is adapted from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. For deeper questions and further reading, the two best references are [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) by Jenny Bryan and [*Pro Git*](https://git-scm.com/book/en/v2) by Scott Chacon and Ben Straub — alongside your AI coding assistant.
+This chapter opens it up. It shows what `connect-repo` does, one setting at a time, by comparing two Codespaces. In one, your usual one, `connect-repo` has run. In the other, it has not. For each setting, we look at the raw Codespace, look at the usual one, and then make the raw one match by hand.
 
-Beginners often blur Git and GitHub together because their names start the same way, so keep the distinction sharp from the start:
+Why bother, when the command works? For two reasons. The first is that one day you will sit at a computer that has no `connect-repo`: a laptop, a server at work, a colleague's machine. The second is that when something goes wrong with Git and GitHub, it is nearly always in this setup. An error such as `403` or `Permission denied` is easy to fix if you know what the pieces are, and maddening if you do not.
 
-- **Git** is free, open-source command-line software (originally created by Linus Torvalds in 2005 to manage the Linux kernel) that runs **locally** on whatever computer you are using. It stores snapshots of your project inside a hidden `.git` folder right next to your files. Git works even without an internet connection and does not belong to any company.
-- **GitHub** is a **website and cloud service** (`github.com`) that hosts copies of Git repositories on remote servers. It adds user accounts, web views of your files and commit history, permission tokens, collaboration tools, and static website hosting through GitHub Pages.
+Keep two names apart from the start, because people constantly blur them:
 
-In this chapter, you will first pull back the curtain on `connect-repo` by comparing a brand-new "raw" Codespace against your connected `github-introduction` Codespace and reproducing each of its four GitHub setup steps by hand. Then you will walk through the everyday Git workflow — creating a Quarto document, hiding generated clutter with `.gitignore`, recording snapshots with commits, and pushing them to GitHub — before publishing a polished R graphic to a live public URL with GitHub Pages.
+- **Git** is a program that runs on whatever computer you are using. It stores snapshots of your project in a hidden folder named `.git`, right beside your files. It works without an internet connection, and it belongs to no company.
+- **GitHub** is a website and a cloud service. It holds copies of Git repositories on its own servers, and adds everything around them: user accounts, web pages that show your files, permissions, and website hosting.
+
+The most useful references for Git and GitHub are [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) by Jenny Bryan and [*Pro Git*](https://git-scm.com/book/en/v2) by Scott Chacon and Ben Straub. Turn to these for questions and further learning. Or use AI. If you do the matching tutorial, open it in Chrome or Edge, because some of its exercises ask for a spoken answer.
 
 ---
 
-## Using Git
+## Two Codespaces
 
-Think of GitHub as an online drive and public portfolio for all your R code, Quarto reports, and data science projects. In the professional world, what appears on your GitHub profile is often more important than what appears on your resume: a resume merely *claims* you can analyze data and write clean code, whereas your GitHub repositories *prove* it.
+We need two Codespaces to compare: the usual one, and a new one that `connect-repo` has never touched.
 
-On Wikipedia, [Git](https://en.wikipedia.org/wiki/Git) is defined as *"software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development."* Even when you work solo — or collaborate primarily with an AI coding agent — Git protects your work at every step.
+### The filing cabinet
 
-Until now, running `connect-repo` at the start of each project handled all of your Git and GitHub setup behind the scenes. To understand what is really happening on your machine, this section compares two Codespaces side by side:
+The usual Codespace is one in which you have connected to a repo named `github-1`:
 
-1. Your **`github-introduction` Codespace**, where `connect-repo github-introduction` has already run.
-2. A **raw Codespace**, freshly created from `PPBDS/codespace-starter`, where `connect-repo` has *not* run.
-
-For each piece of setup, we will inspect the raw Codespace, compare it against `github-introduction`, and then configure the raw Codespace by hand until the two match completely.
-
-### Repositories versus Codespaces: the filing cabinet and the desk
-
-When working through the companion tutorial, you work inside a repository named `github-introduction` (created in a fresh Codespace by running `connect-repo github-introduction` in the **bash Terminal**, just as in the Workflow chapter).
-
-Once created, that repository has a permanent address on GitHub. You can find it anytime by visiting <https://github.com>, clicking your profile picture in the upper-right corner, choosing **Repositories**, and clicking `github-introduction`:
-
-```{.output}
-https://github.com/your-username/github-introduction
+```{.bash filename="bash Terminal"}
+connect-repo github-1
 ```
 
-Now look at the web address of the Codespace itself in your browser's address bar, which ends in `.github.dev`:
+That repo has a page on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `github-1`, as you did in "Workflow." The address looks like this:
 
 ```{.output}
-https://congenial-chainsaw-wv757pv4pp67cpw.github.dev/
+https://github.com/your-username/github-1
 ```
 
-Notice that GitHub randomly generates two- or three-word machine names (like `congenial-chainsaw-...`) followed by `.github.dev`. Why are there *two* completely different URLs for your project? Because a **repository** and a **Codespace** play fundamentally different roles:
+Your repo's address is where your code lives. Think of it as a filing cabinet. It exists permanently on GitHub, whether or not any Codespace is running.
 
-- **Your repository URL (`github.com/...`) is the filing cabinet.** It is the permanent home where your code and version history live on GitHub's servers, whether or not any Codespace is running.
-- **Your Codespace URL (`*.github.dev`) is the desk.** It is a temporary cloud computer spun up on demand so you can open, edit, and run files. When you finish a project, you shut down and delete the desk — and everything safely pushed to the filing cabinet remains intact forever.
+### The desk
 
-To watch how `connect-repo` wires a desk to a filing cabinet, suppose you open a **second browser tab**, go to <https://github.com/codespaces>, click **New codespace**, select repository `PPBDS/codespace-starter` and branch `main`, and launch it — **without** running `connect-repo` inside it. That second Codespace gets its own `.github.dev` address:
+Now open a **second browser tab**, and go to <https://github.com/codespaces>. Click **New codespace**, choose the repository `PPBDS/codespace-starter` and the branch `main`, and create it. Wait for it to start, and *do not run `connect-repo` in it*, whatever its welcome banner says. This second Codespace has an address of its own, which ends in `.github.dev`:
 
 ```{.output}
 https://fuzzy-space-doodle-7q9v4wpx.github.dev/
 ```
 
-Now you have two desks built from the exact same container image: the **raw Codespace** (`fuzzy-space-doodle-...`) and your **`github-introduction` Codespace** (`congenial-chainsaw-...`).
+(GitHub makes up the names at random.) A Codespace is a desk. You sit at it to open, edit, and run files. It is set up on demand and cleared away when you are done, while the filing cabinet stays.
 
-Compare what happens when you run `pwd` in the **bash Terminal** of each machine. In the **raw Codespace**:
+You now have two desks, built from the same image. We will call the new one the **raw Codespace**, and the other one your **`github-1` Codespace**. Keep both tabs open. It is easy to type a command into the wrong one, so look at the prompt before you press `Enter`.
 
-```{.bash filename="bash Terminal"}
-pwd
-```
+### Where each one starts
+
+In the raw Codespace, run `pwd` in the bash Terminal:
 
 ```{.output}
 codespace-starter $ pwd
 /workspaces/codespace-starter
 ```
 
-Every fresh Codespace opens inside the repository it was built from. Here, `codespace-starter` is merely the *launcher* that defines the container's software environment — it is not a place to store your own work, and nothing on this raw machine is connected to any repository of yours yet.
+A new Codespace opens inside the repo it was built from. `codespace-starter` is the launcher. It holds the instructions for building the machine, and it is not a place to keep your work. Nothing on this machine has anything to do with a repo of yours yet.
 
-Now compare `pwd` in the **bash Terminal** of your **`github-introduction` Codespace**:
-
-```{.bash filename="bash Terminal"}
-pwd
-```
+Then do the same in your `github-1` Codespace:
 
 ```{.output}
-github-introduction $ pwd
-/workspaces/github-introduction
+github-1 $ pwd
+/workspaces/github-1
 ```
 
-When `connect-repo github-introduction` ran, it created your `github-introduction` repository on GitHub, cloned a local copy into `/workspaces/github-introduction` right beside `/workspaces/codespace-starter`, and switched VS Code's Explorer to `/workspaces/github-introduction`. Because VS Code always opens new terminals inside whichever folder the Explorer displays, your prompt automatically changed from `codespace-starter $` to `github-introduction $`.
+`connect-repo` cloned your repo beside the launcher and switched the Explorer to it. VS Code opens new terminals in whatever folder the Explorer shows. That is why the two prompts differ, and in this chapter the prompt always tells you which Codespace a command was run in.
 
-### Git versus gh, and how GitHub authentication works
+---
 
-Before creating a repository by hand, you need to meet two distinct command-line tools that live side by side in your bash Terminal:
+## Signing in
 
-- `git` is the local version-control program. It tracks changes inside `.git` and pushes or pulls snapshots over HTTPS, knowing nothing about GitHub's website, user accounts, or repository-creation menus.
-- `gh` ([GitHub CLI](https://cli.github.com/)) is GitHub's official command-line program. It talks directly to `github.com`'s web API so you can sign in, check permissions, and create or inspect GitHub repositories without leaving the terminal.
+The first difference is *who each Codespace thinks you are*. GitHub does not ask for your password at each step. It uses a **token**, a long string of characters that stands in for a password and carries a list of what its holder may do. A hotel key card is a good comparison. It opens your room and the gym but not the other rooms, it can be canceled without changing any locks, and whoever holds it can use it.
 
-Let's inspect how `gh` is signed in on the **raw Codespace** by running `gh auth status` in its **bash Terminal**:
+### The built-in token
+
+In the raw Codespace, ask who is signed in:
 
 ```{.bash filename="bash Terminal"}
 gh auth status
@@ -105,16 +92,16 @@ github.com
   - Token: ghu_*****
 ```
 
-At first glance, `✓ Logged in to github.com` looks promising — until you read the clue in parentheses: `(GITHUB_TOKEN)`. When GitHub builds a Codespace, it automatically places an environment variable named `GITHUB_TOKEN` (starting with `ghu_`) into the container. That built-in token acts **as the Codespace itself, not as you**. For security, GitHub restricts that machine token so it can read `PPBDS/codespace-starter` and nothing else: it **cannot** create new repositories under your account or push commits to your other projects.
+`gh` is GitHub's own command-line program. Do not confuse it with `git`. `git` tracks changes, and has never heard of GitHub. `gh` talks to github.com. You need both.
 
-Compare that with `gh auth status` in the **bash Terminal** of your **`github-introduction` Codespace**:
+At first sight this looks fine. There is a check mark and your username. The catch is in the parentheses, which say where the login came from: `GITHUB_TOKEN`. That is a token that GitHub placed in the environment when it built the machine. It acts *as the Codespace*, and not as you. It can read `codespace-starter` and nothing else, and it cannot create a repo.
 
-```{.bash filename="bash Terminal"}
-gh auth status
-```
+### Your own login
+
+Compare your `github-1` Codespace:
 
 ```{.output}
-github-introduction $ gh auth status
+github-1 $ gh auth status
 github.com
   ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
   - Active account: true
@@ -123,30 +110,85 @@ github.com
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 ```
 
-Look at what changed when `connect-repo` signed you in as yourself:
+`connect-repo` signed you in as yourself. Read the output from the top:
 
-1. **Credential source:** Instead of `(GITHUB_TOKEN)`, the login now comes from `/home/rstudio/.config/gh/hosts.yml` — a configuration file stored inside this Codespace only.
-2. **Token type (`gho_...`):** The `gho_` prefix indicates a personal OAuth token issued when you authorized the login in your browser.
-3. **Token scopes:** The `Token scopes` line lists the exact actions this token is allowed to perform: `'gist'`, `'read:org'`, `'repo'`, and `'workflow'`. The essential scope is `'repo'`, which grants permission to create repositories and push commits to them.
+- You are logged in to github.com under your own username, and the login is stored in a file named `hosts.yml`. That file is inside this Codespace only. Another machine knows nothing about it.
+- The login is active, and Git talks to GitHub over `https`.
+- The token itself is hidden behind asterisks. It begins with `gho_`, where the built-in one began with `ghu_`.
+- The last line lists the **scopes**, which are what the login may do. `repo` is the one that matters: create repositories, and push to them.
 
-How do we make the **raw Codespace** match? As long as the `GITHUB_TOKEN` environment variable exists in a shell, `gh` obeys it first and ignores `hosts.yml`. So in the raw Codespace's **bash Terminal**, we run three commands one at a time:
+So `gh` in this Codespace acts as you, and it has permission to work with your repos.
+
+### Dropping the built-in token
+
+Now make the raw Codespace match, one step at a time. First, get rid of the built-in token. In the raw Codespace:
 
 ```{.bash filename="bash Terminal"}
 unset GITHUB_TOKEN
+gh auth status
+```
+
+```{.output}
+codespace-starter $ unset GITHUB_TOKEN
+codespace-starter $ gh auth status
+You are not logged into any GitHub hosts. To log in, run: gh auth login
+```
+
+`GITHUB_TOKEN` is an environment variable, like the ones in "Terminal 2." There you created one with `export`. `unset` does the opposite, and removes a variable from the current terminal.
+
+With the built-in token gone, `gh` has no login at all. That looks like a step backward, and it is exactly what we want. As long as `GITHUB_TOKEN` is there, `gh` uses it and ignores any other login, so signing in would have no effect.
+
+(Use the same bash Terminal in the raw Codespace from here to the end of the chapter.)
+
+### Making it stick
+
+`unset` works in one terminal only. The next terminal you open starts with the built-in token again. To fix that, put the command in a file that every new terminal reads:
+
+```{.bash filename="bash Terminal"}
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+ls ~/.config/codespace-starter/bashrc.d
+```
+
+```{.output}
+codespace-starter $ echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+codespace-starter $ ls ~/.config/codespace-starter/bashrc.d
+10-prompt.sh  20-banner.sh  30-github-token.sh
+```
+
+You know every piece of the first command from the Terminal chapters: `echo` prints a line, `>` sends it into a file, and `~` is your home directory.
+
+Each new bash Terminal runs every file in this `bashrc.d` folder, in order of name. That is why the names start with numbers. The first two came with the Codespace: `10-prompt.sh` gives you the short prompt, and `20-banner.sh` prints the welcome message. Yours is the third. `connect-repo` wrote a file with the same name and the same `unset` command in your `github-1` Codespace.
+
+### Signing in as yourself
+
+```{.bash filename="bash Terminal"}
 gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
 ```
 
-Here is what each of those three commands accomplishes:
+This is the sign-in you went through in "Workflow":
 
-1. `unset GITHUB_TOKEN` deletes the built-in machine token from your *current* bash session so `gh` stops using it immediately.
-2. `echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh` writes that same one-line command into `codespace-starter`'s `bashrc.d` startup directory. Every new bash Terminal reads all `.sh` files in `bashrc.d` when it starts, ensuring `GITHUB_TOKEN` stays unset in every future terminal too.
-3. `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring` walks you through an interactive browser login:
-   - First, `gh` asks `Authenticate Git with your GitHub credentials? (Y/n)`. Press `Enter` to accept `Y`.
-   - Next, `gh` prints a one-time eight-character device code and says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`, paste that one-time code into the GitHub tab that opens, click **Authorize**, and return to the bash Terminal.
-   - The last option, `--no-expiring`, asks GitHub for a token that stays valid. That matters because a later step saves this very token in a file (`~/.git-credentials`) for `git push` to use, so the saved copy needs to keep working.
+1. `gh` asks `Authenticate Git with your GitHub credentials? (Y/n)`. Press `Enter`.
+2. It shows a one-time code. Copy the code.
+3. It says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`.
+4. Paste the code into the GitHub tab that opens, authorize, and come back to the raw Codespace.
 
-Running `gh auth status` in the raw Codespace's **bash Terminal** confirms that `gh` now matches your `github-introduction` Codespace:
+The last few lines look like this:
+
+```{.output}
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+! Authentication credentials saved in plain text
+✓ Logged in as your-username
+```
+
+Why the dance with a code? The program in the terminal must prove to GitHub that it acts for you, without ever seeing your password. You are already signed in to GitHub in your browser. By typing the code there, you tell GitHub, "the program that is showing this code is mine." GitHub then hands that program a token.
+
+The long tail of options answers, in advance, questions that `gh` would otherwise ask: which site, `https` or `ssh`, and whether to sign in with the browser. The last one, `--no-expiring`, asks for a token that stays valid, because a later step saves that token in a file, and a saved copy is no use once it has expired.
+
+"Saved in plain text" is a fair warning. The token is not encrypted. Anyone who can read the files on this machine can read the token.
+
+### Checking
 
 ```{.output}
 codespace-starter $ gh auth status
@@ -158,9 +200,17 @@ github.com
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 ```
 
-Now `gh` knows who you are — **but `git` still does not!** Remember that `git` and `gh` are separate programs. Inside a Codespace, `git` comes pre-wired with GitHub's container credential helper rather than asking `gh` directly. When `git push` needs a password over HTTPS, it checks its own credential configuration, and the file that matters in our setup is `~/.git-credentials`.
+Compare this with the first `gh auth status` in the raw Codespace. The parentheses name a file instead of `GITHUB_TOKEN`, and there is a line of scopes. `gh` now acts as you and not as the Codespace. On this setting, the raw Codespace matches your usual one.
 
-Check for `~/.git-credentials` in the **raw Codespace's** bash Terminal with `ls -l` (`-l` shows long-format permissions, owner, size, and timestamp):
+---
+
+## Saving the token
+
+`gh` is signed in. **Git is a separate program**, and it needs the token too, every time you push. It does not ask `gh` for it. This section puts the token where Git looks.
+
+### The missing file
+
+In the raw Codespace, look for a hidden file in your home directory:
 
 ```{.bash filename="bash Terminal"}
 ls -l ~/.git-credentials
@@ -171,52 +221,95 @@ codespace-starter $ ls -l ~/.git-credentials
 ls: cannot access '/home/rstudio/.git-credentials': No such file or directory
 ```
 
-Without `~/.git-credentials`, any `git push` from the raw Codespace either tries to authenticate with the restricted container token (which GitHub rejects on your personal repos) or stops and prompts `Username for 'https://github.com':`.
+When `git push` needs a password, it looks in its own places, and this file is the one that matters. Without it, a push from this Codespace either goes out as the built-in token, and GitHub refuses it, or stops at `Username for 'https://github.com':` and waits. (If you ever see that question, do not type your password. GitHub has not accepted passwords there for years. Press `Ctrl + C`, and fix the setup.)
 
-Compare `ls -l ~/.git-credentials` in your **`github-introduction` Codespace's** bash Terminal:
-
-```{.bash filename="bash Terminal"}
-ls -l ~/.git-credentials
-```
+In your `github-1` Codespace, the file exists:
 
 ```{.output}
-github-introduction $ ls -l ~/.git-credentials
+github-1 $ ls -l ~/.git-credentials
 -rw------- 1 rstudio rstudio 75 Oct 23 09:12 /home/rstudio/.git-credentials
 ```
 
-`connect-repo` created `/home/rstudio/.git-credentials` and wrote your OAuth token into it. Notice the permission string `-rw-------` at the far left: the user `rstudio` can read (`r`) and write (`w`) the file, while every other user category sees dashes (`------`), meaning nobody else can read it. Every `git push` from this Codespace — whether triggered in the bash Terminal or by clicking buttons in VS Code's Source Control pane — reads that file and authenticates as you.
+`connect-repo` wrote your token into this file. The listing shows the long format you know from "Terminal 2": the permissions, the owner, `rstudio`, the size, 75 bytes, and the date the file was last changed. The permissions, `-rw-------`, have letters only in the first group. The owner may read and write the file, and nobody else may do either.
+
+Every push from this Codespace, whether from the bash Terminal or from the Source Control view, reads this file and goes out as you.
 
 ::: {.callout-warning}
-## Never print `.git-credentials` on screen
-Never run `cat ~/.git-credentials` while sharing your screen, recording a video, or pasting terminal output into a tutorial or chat window. That file contains your live OAuth token in plain text — anyone who sees it can push to or modify your GitHub repositories until the token is revoked (and because `connect-repo` asks for a non-expiring token, it will not simply time out on its own). Inspecting its permissions with `ls -l ~/.git-credentials` is completely safe because `ls -l` shows only metadata, never the file's contents.
+## Never show what is inside
+Never `cat` this file where anyone can see your screen, and never paste its contents into a chat, an email, or a tutorial. It holds your token, and whoever has the token can do what you can do. `ls -l` is safe, because it shows facts *about* the file and not what is in it.
 :::
 
-To set up `~/.git-credentials` by hand in the **raw Codespace**, run these four commands one at a time in its **bash Terminal**:
+### Telling Git where to look
+
+Make the raw Codespace match, again in small steps. First, tell Git to look for passwords in that file:
 
 ```{.bash filename="bash Terminal"}
 git config --global --replace-all credential.helper ""
 git config --global --add credential.helper store
-printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
-chmod 600 ~/.git-credentials
+git config --get credential.helper
 ```
-
-Read those four lines carefully so none of them feels mysterious:
-
-1. `git config --global --replace-all credential.helper ""` clears out any built-in password helpers that the Codespace came with.
-2. `git config --global --add credential.helper store` instructs Git to look up credentials in the plain-text store file `~/.git-credentials`.
-3. `printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials` uses command substitution `$(gh auth token)` to ask `gh` for your current OAuth token, formats it into the `https://x-access-token:<TOKEN>@github.com` URL line that Git's `store` helper expects, and redirects (`>`) the output into `~/.git-credentials`.
-4. `chmod 600 ~/.git-credentials` locks the file's Unix permissions to `600` (`-rw-------`), making it readable and writable by you alone.
-
-Checking `ls -l ~/.git-credentials` in the raw Codespace confirms the credential file is now in place:
 
 ```{.output}
-codespace-starter $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 14:30 /home/rstudio/.git-credentials
+codespace-starter $ git config --global --replace-all credential.helper ""
+codespace-starter $ git config --global --add credential.helper store
+codespace-starter $ git config --get credential.helper
+store
 ```
 
-### Creating, inspecting, and deleting a repository
+A **credential helper** is the program that Git asks when it needs a password. Every Codespace comes with one, and it hands out the built-in token. The first command, with its empty quotes, clears that helper from the list. The second names a new one, `store`, which ships with Git and does one simple thing: read `~/.git-credentials`. The third prints the helper that is now in use. `--global` means that the setting is for every repo on this machine, and not only for one.
 
-With both `gh` and `git` authenticated, we are ready for the visible heart of `connect-repo`: creating a GitHub repository and cloning it into `/workspaces`. In the **raw Codespace's** bash Terminal, run:
+### Writing the file
+
+Next, put the token in it. Copy the first command rather than typing it, because every character matters:
+
+```{.bash filename="bash Terminal"}
+printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+ls -l ~/.git-credentials
+```
+
+```{.output}
+codespace-starter $ printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+codespace-starter $ ls -l ~/.git-credentials
+-rw-r--r-- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+```
+
+The first command looks forbidding. Read it from the inside out:
+
+1. `gh auth token` prints the token you got when you signed in.
+2. `$( )` runs a command and puts its output in its place. So `printf` receives the token itself. (You saw `$HOME` stand for a value in "Terminal 2." This is the same idea, for the output of a whole command.)
+3. `printf` is a more precise `echo`. It puts the token where the `%s` is, and ends the line at `\n`.
+4. `>` sends the finished line into the file.
+
+The token never appears on your screen, which is the reason for doing it in one step. Do not run `gh auth token` by itself where anyone can see it, for the same reason that you would not say your password out loud.
+
+### Locking the file
+
+Look at the permissions again: `-rw-r--r--`. The second and third `r` mean that other users of this machine can read your token. In a Codespace there are no other people, but on a shared server there would be. Lock the file:
+
+```{.bash filename="bash Terminal"}
+chmod 600 ~/.git-credentials
+ls -l ~/.git-credentials
+```
+
+```{.output}
+codespace-starter $ chmod 600 ~/.git-credentials
+codespace-starter $ ls -l ~/.git-credentials
+-rw------- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+```
+
+You used `chmod +x` in "Terminal 2" to make a script executable. Here the permissions are given as three digits: one for you, one for your group, and one for everyone else. Each digit is a sum: 4 for reading, 2 for writing, and 1 for executing. So `6` means read and write, and `0` means nothing.
+
+The line now has the same permissions as the one in your `github-1` Codespace. A push from this machine would go out as you.
+
+---
+
+## A repo by hand
+
+The raw Codespace can now act as you. Use it to make a repo.
+
+### Creating and cloning
+
+This is the part of `connect-repo` that you can see:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
@@ -234,14 +327,13 @@ codespace-starter  scratch-repo
 workspaces $
 ```
 
-That single `gh repo create` command performed two distinct jobs:
+One command did two jobs. It created the repo on GitHub, and `--clone` made a local folder that is wired to it. Every repo you have made in this course was born this way, which is why `ls /workspaces` in your `github-1` Codespace shows `github-1` beside the launcher.
 
-1. Calling GitHub's API (`--public`) to create a brand-new public repository at `https://github.com/your-username/scratch-repo`.
-2. Cloning (`--clone`) a local folder `/workspaces/scratch-repo` wired directly to that GitHub repository.
+(Why the `cd` first? Because the folder is made wherever you are standing. Without it, `scratch-repo` would land inside `codespace-starter`, one repo inside another, which confuses both Git and people.)
 
-Every project repository you have built in this course was created this exact way — which is why `ls /workspaces` in your `github-introduction` Codespace shows `github-introduction` sitting right beside `codespace-starter`.
+### How the folder knows
 
-How does the local `/workspaces/scratch-repo` folder remember *which* GitHub repository on the internet it belongs to? Step into `scratch-repo` in the raw Codespace's **bash Terminal** and run `git remote -v` followed by `git log`:
+How does the local folder know which GitHub repo it belongs to? Ask it:
 
 ```{.bash filename="bash Terminal"}
 cd scratch-repo
@@ -259,16 +351,13 @@ fatal: your current branch 'main' does not have any commits yet
 scratch-repo $
 ```
 
-Two important Git concepts appear in that short transcript:
+`origin` is Git's nickname for the copy of your repo on GitHub. Pushes go to `origin`, and pulls come from it. When a push goes wrong, `git remote -v` is the first thing to check, because it shows where Git thinks your work is going. The address ends in `.git`. Drop that, and you have the repo's web page.
 
-- **`origin` (the remote):** `origin` is Git's conventional nickname for the copy of your repository hosted on GitHub. Pushes send commits out to `origin`, and pulls (or fetches) download commits from `origin`. Whenever a push goes wrong or lands somewhere unexpected, `git remote -v` is the very first command to run because it reveals the exact URL where Git thinks your work belongs. Notice that Git's transport URL ends in `.git` (`https://github.com/your-username/scratch-repo.git`); strip off `.git` and you have the repository's web page in a browser.
-- **Why `git log` says `fatal`:** Nothing is broken! A brand-new repository created with `gh repo create` has zero commits so far, so `git log` simply reports that the `main` branch has no commit history yet.
+`git log`, which lists the commits in a repo, refuses outright, because `main` has no commits yet. Git says "fatal" whenever a command cannot do what you asked. It does not mean that anything is broken.
 
-What actually sits inside `/workspaces/scratch-repo` right now? Run `ls -a` (remembering `-a` reveals hidden dot-entries) in the raw Codespace's **bash Terminal**:
+### Looking inside
 
-```{.bash filename="bash Terminal"}
-ls -a
-```
+An empty repo is not quite empty. The `-a` option shows hidden files, whose names start with a dot:
 
 ```{.output}
 scratch-repo $ ls -a
@@ -276,23 +365,42 @@ scratch-repo $ ls -a
 scratch-repo $
 ```
 
-Here `.` refers to the current directory (`scratch-repo`), `..` refers to its parent directory (`/workspaces`), and `.git` is the hidden database directory where Git stores every version of every file, commit metadata, and remote settings like `origin`. **Never manually edit or delete anything inside `.git`** — let `git` commands manage that folder for you. A repo made by `gh repo create` holds nothing else.
+`.` is this directory, and `..` is its parent. `.git` is the hidden directory where Git keeps every version of every file. A repo made by `gh repo create` holds nothing else. Never edit anything inside `.git`. If you delete it, the folder turns back into an ordinary folder, and its history is gone from this machine.
 
-Now compare `ls -a` in the **bash Terminal** of your **`github-introduction` Codespace**:
+You may look, though. `git remote -v` got its answer from a file in there:
 
 ```{.bash filename="bash Terminal"}
-ls -a
+cat .git/config
 ```
 
 ```{.output}
-github-introduction $ ls -a
-.  ..  .git  AGENTS.md
-github-introduction $
+scratch-repo $ cat .git/config
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[remote "origin"]
+	url = https://github.com/your-username/scratch-repo.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+scratch-repo $
 ```
 
-There is one more entry than in `scratch-repo`: `AGENTS.md`. (`ls` sorts dot-entries first and capital letters before lowercase, which is why it sits right after `.git`.) When `connect-repo` creates a repo, it copies this file in from `/workspaces/codespace-starter/.devcontainer/student-AGENTS.md`, and that copy is its fifth and last job. A repo made by hand with `gh repo create` gets no such file.
+The `[remote "origin"]` lines are the whole connection between this folder and GitHub: a nickname and an address, in a text file. There is no deeper magic. Reading the file does no harm. To change it, use `git` commands rather than the Editor.
 
-Why would a setup script drop a file into your repo? AI tools such as Copilot and Antigravity look for a file named `AGENTS.md` at the top of a project and read it before they do anything, treating it as standing instructions from you. Left to themselves, those tools tend to reach for whatever language and framework they like, generate pages of explanation, and do more than you asked, which is a lot for a beginner to untangle. This file heads that off:
+### The fifth job
+
+Now look at the same thing in your `github-1` Codespace:
+
+```{.output}
+github-1 $ ls -a
+.  ..  .git  AGENTS.md
+github-1 $
+```
+
+There are four entries. All but one of the names start with a dot. The one visible file is `AGENTS.md`, which `scratch-repo` does not have.
+
+When `connect-repo` creates a repo, it copies this file in, and that copy is its fifth and last job. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything, and treat it as standing instructions. Left to themselves, they tend to choose whatever language they like, write pages of explanation, and do more than you asked. This file tells them how to work with a beginner:
 
 ```markdown
 Unless I tell you otherwise:
@@ -304,19 +412,23 @@ Unless I tell you otherwise:
 * Do only what I ask, and keep explanations short.
 ```
 
-It is your file, like everything else in the repo: edit it or delete it whenever you like. If you want a new repo without it, run `connect-repo --clean <name>` (or `-c`), which skips the copy. Notice also that `connect-repo` adds the file but does not commit it, so Git sees it as untracked until your first commit. Every other file you see in `github-introduction` from here on is one that you create in this chapter.
+It is your file, to edit or delete. `connect-repo --clean` makes a repo without it. Apart from that file, the raw Codespace now matches yours. Here are all five jobs:
 
-Adding `AGENTS.md` was the last of `connect-repo`'s five jobs: drop the built-in token, sign in, store the credential, create the repo, add `AGENTS.md`. Apart from that file, the raw Codespace now matches yours, and you have reproduced every GitHub step that `connect-repo` automates for you! Here is the full blueprint of `connect-repo`'s five jobs in one place:
+1. Drop the built-in token.
+2. Sign in.
+3. Store the credential.
+4. Create the repo.
+5. Add `AGENTS.md`.
 
-| Step | What `connect-repo` does | Manual command(s) |
-|---:|---|---|
-| 1 | Drop the restricted container token now and in future shells | `unset GITHUB_TOKEN` and write `30-github-token.sh` in `~/.config/codespace-starter/bashrc.d/` |
-| 2 | Sign in to `gh` as yourself via browser OAuth, with a non-expiring token | `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring` |
-| 3 | Store your OAuth token securely for `git push` | Configure `credential.helper store`, write `~/.git-credentials`, and `chmod 600 ~/.git-credentials` |
-| 4 | Create the GitHub repository and clone it locally | `cd /workspaces && gh repo create <name> --public --clone` |
-| 5 | Add `AGENTS.md` to the new repo (skipped with `--clean`), uncommitted | `cp /workspaces/codespace-starter/.devcontainer/student-AGENTS.md /workspaces/<name>/AGENTS.md` |
+---
 
-Now that `scratch-repo` has served its purpose as a testbed, let's clean it up. What happens if you try to delete `scratch-repo` directly from the **bash Terminal** in the raw Codespace using `gh repo delete scratch-repo`?
+## Cleaning up
+
+`scratch-repo` and the raw Codespace were only for practice. This section deletes both, and shows along the way how separate they are.
+
+### GitHub says no
+
+Try to delete the repo from the command line, in the raw Codespace:
 
 ```{.bash filename="bash Terminal"}
 gh repo delete scratch-repo
@@ -330,603 +442,91 @@ This API operation needs the "delete_repo" scope. To request it, run:  gh auth r
 scratch-repo $
 ```
 
-![](github-1/images/gh-repo-delete.png){width=90%}
+![Typing the full name is not enough: GitHub refuses](github-1/images/gh-repo-delete.png){width=90%}
 
-Notice the sequence: `gh` first asks you to type `your-username/scratch-repo` in full, and *only after* you confirm does GitHub reject the request with `HTTP 403` (your exact wording may vary slightly). Why did GitHub refuse when you own the repository?
+`gh` first makes you type the repo's full name. Only after you confirm does GitHub refuse. (Your exact message may differ.) You own this repo. Why may you not delete it?
 
-Look back at the `Token scopes` line from `gh auth status`: `'gist', 'read:org', 'repo', 'workflow'`. The scope `delete_repo` is deliberately missing! Deleting a GitHub repository permanently destroys its entire commit history, its issues, and any website published from it. Because your everyday credentials lack `delete_repo`, neither an accidental command nor a confused AI agent running terminal tools can wipe out one of your repositories from the command line. Although the error message shows a `gh auth refresh` command that could add `delete_repo`, **do not run it**. Keep your terminal token safe by deleting repositories only through the GitHub website, which forces you to slow down and verify what you are deleting.
+Look back at the token scopes that `gh auth status` listed: `gist`, `read:org`, `repo`, and `workflow`. `delete_repo` was not among them. Your *account* may delete the repo. Your *token* may not. Deleting a repository destroys its history, its issues, and its published site, so your everyday credentials deliberately lack the power. The same protection holds for an AI agent, which works with the same token.
 
-To delete `scratch-repo` properly on the web:
+You could grant the power with the `gh auth refresh` command shown. Don't. The normal way to delete a repo is the website, which forces you to slow down.
 
-1. Open `https://github.com/your-username/scratch-repo` in your browser.
-2. Click **Settings** at the right end of the repository's top menu bar.
-3. Scroll all the way to the bottom of the Settings page to the red **Danger Zone** box.
-4. Click **Delete this repository**, step through the confirmation prompts, and type `your-username/scratch-repo` to confirm. That deliberate friction is security by design — you will delete practice repositories fairly often, and the control always lives at the bottom of **Settings**.
+### The Danger Zone
 
-Once `scratch-repo` is deleted on GitHub, did the folder `/workspaces/scratch-repo` inside the raw Codespace disappear too? Check from the raw Codespace's **bash Terminal**:
+Go to the repo's page on GitHub, `https://github.com/your-username/scratch-repo`. Click **Settings** in the top menu, and scroll to the bottom, to the **Danger Zone**:
+
+![The Danger Zone, at the bottom of a repo's Settings page](github-1/images/danger-zone.png){width=90%}
+
+Everything in this box is hard to undo, or impossible: changing who can see the repo, transferring it to someone else, archiving it, and, last of all, **Delete this repository**. Click that button and follow the prompts. GitHub makes you type the repository's full name to confirm. That friction is by design. You will delete practice repos fairly often, and the control is always in this same place.
+
+Then confirm, in the raw Codespace, that it is gone:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
 gh repo view scratch-repo
-rm -rf scratch-repo
-ls
 ```
 
 ```{.output}
 scratch-repo $ cd /workspaces
 workspaces $ gh repo view scratch-repo
 GraphQL: Could not resolve to a Repository with the name 'your-username/scratch-repo'. (repository)
+workspaces $
+```
+
+"Could not resolve" is GitHub's way of saying that there is no such repo.
+
+### The folder is still there
+
+The repo is gone from GitHub, but not from the raw Codespace:
+
+```{.bash filename="bash Terminal"}
+ls
+rm -rf scratch-repo
+ls
+```
+
+```{.output}
+workspaces $ ls
+codespace-starter  scratch-repo
 workspaces $ rm -rf scratch-repo
 workspaces $ ls
 codespace-starter
 workspaces $
 ```
 
-`gh repo view scratch-repo` confirms that the repository on GitHub (the filing cabinet) is gone (`Could not resolve to a Repository...`), yet `/workspaces/scratch-repo` remained sitting on disk in the Codespace (the desk) until we explicitly removed it with `rm -rf scratch-repo`! Remember that the two copies are completely independent filesystems:
+Deleting the repo on GitHub did not delete the local clone. The filing cabinet and the desk are separate, so you removed the folder yourself. The same is true in reverse. Deleting a local folder never touches GitHub. This is a comfort when a clone gets into a hopeless tangle: push what you care about, delete the folder, and clone it again.
 
-- Deleting a repository on GitHub **never** deletes local folders on your Codespace or laptop.
-- Running `rm -rf` on a local folder **never** deletes the repository on GitHub.
+### Deleting the Codespace
 
-Finally, the raw Codespace itself has finished its job. Going to <https://github.com/codespaces>, clicking the `...` menu next to the raw Codespace (such as `fuzzy-space-doodle-7q9v4wpx`), and choosing **Delete** destroys that temporary machine along with everything we placed inside it (`hosts.yml`, `~/.git-credentials`, and `30-github-token.sh`). Your `github-introduction` repository on GitHub and your `github-introduction` Codespace remain completely untouched. From here on, every step takes place in your **`github-introduction` Codespace**.
+The raw Codespace has done its job. Go to <https://github.com/codespaces>, find it in the list, and click the `...` at the end of its row. **Delete** is at the bottom of the menu:
 
-### Creating, rendering, and ignoring Quarto files
+![The menu for one Codespace, with Delete at the bottom](github-1/images/codespace-delete-menu.png){width=90%}
 
-Now let's put Git to work on a real Quarto document inside `/workspaces/github-introduction`.
+Be careful to choose the right row. In the picture there are two Codespaces, both created from `PPBDS/codespace-starter`, and only the made-up names, `symmetrical goggles` and `refactored fishstick`, tell them apart. The name is also the first part of a Codespace's address, so check it against the browser tab of the one you mean to delete.
 
-In VS Code, click the three horizontal bars icon (`☰`) at the top of the Activity Bar, choose `File -> New File...`, and select `Quarto Document` from the drop-down menu at the top of the window:
-
-![](github-1/images/create-analysis.png){width=90%}
-
-A fresh Quarto template opens in the Editor. Because it has never been saved to disk, its Editor tab is labeled `Untitled-1` with a solid black dot indicating unsaved content.
-
-Update `title:` to `"Analysis 1"`, add an `author:` line with your name, and press `Cmd/Ctrl + S` to save. Because the file has no filename yet, VS Code opens a Save As dialog box with a path field — verify that the path ends in `github-introduction/analysis-1.qmd` and click **OK**:
-
-![](github-1/images/save-as-dialog.png){width=90%}
-
-![](github-1/images/save-analysis.png){width=90%}
-
-Look closely at the `analysis-1.qmd` tab in the Editor right after saving: the filename turns green and displays a **`U`** badge, telling you that the file is saved on disk but currently **U**ntracked by Git. (Because our Codespace enables auto-save after a brief pause, from this point forward edits save automatically and the black unsaved-changes dot appears only momentarily while you type.)
-
-Inspecting `analysis-1.qmd` with `cat` in the **bash Terminal** shows the three-line YAML header supplied by Quarto's starter template plus your values:
-
-```{.bash filename="bash Terminal"}
-cat analysis-1.qmd
-```
-
-```{.output}
-github-introduction $ cat analysis-1.qmd 
----
-title: "Analysis 1"
-author: "PPBDS Student"
-format: html
----
-
-github-introduction $
-```
-
-Next, click the **Source Control** icon in the Activity Bar (the branching-nodes icon on the far left) to open VS Code's graphical interface for Git and GitHub:
-
-![](github-1/images/analysis-git.png){width=90%}
-
-The **Changes** section at the top of the Source Control pane lists every new or modified file in your working directory. Right now `analysis-1.qmd` carries a green **`U`** badge at the end of its line: Git has noticed it sitting in `/workspaces/github-introduction`, but the file is **U**ntracked because it has never been committed. `AGENTS.md` is listed with a `U` too: `connect-repo` added it but did not commit it. Meanwhile, the Graph area at the bottom of the Source Control pane reports that there are no "source control history items" because this repository still has zero commits.
-
-Now render `analysis-1.qmd` by pressing `Cmd/Ctrl + Shift + K`. Three things happen at once:
-
-1. A new terminal tab named **Quarto Preview** opens in the **Panel** and prints Quarto's build log. Look at its very first line to see the exact command the keyboard shortcut ran on your behalf: `quarto preview /workspaces/github-introduction/analysis-1.qmd --no-browser --no-watch-inputs`.
-2. A **Quarto Preview** pane opens in the Editor right beside `analysis-1.qmd`, displaying your rendered HTML page.
-3. VS Code pops up a small corner notification announcing that your application is running on port `NNNN` with an **Open in Browser** button (which you can safely ignore since the preview is already visible inside VS Code).
-
-The **Panel** should look something like this, with the notification overlapping the build log:
-
-![](github-1/images/analysis-preview.png){width=90%}
-
-At the bottom of the **Quarto Preview** terminal, you see output like this (with a randomly chosen port number each time):
-
-```{.output}
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  
-Output created: analysis-1.html
-
-Watching files for changes
-Browse at http://localhost:4676/
-Listening on http://127.0.0.1:4676/
-```
-
-Notice that no `$` prompt appears at the bottom of the **Quarto Preview** terminal! That is because `quarto preview` stays running continuously as a live web server, watching `analysis-1.qmd` so it can re-render automatically whenever you edit the file. To stop that background server cleanly, click the **Quarto Preview** tab on the right side of the Panel, press `Ctrl + C` (even on a Mac, use `Ctrl + C`), and close the **Quarto Preview** tab in the Editor.
-
-Switch back to the **bash Terminal** tab and list the contents of `/workspaces/github-introduction`:
-
-```{.bash filename="bash Terminal"}
-ls
-```
-
-```{.output}
-github-introduction $ ls
-AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
-github-introduction $
-```
-
-Rendering `analysis-1.qmd` produced `analysis-1.html` *and* a new directory called `analysis-1_files`. Glance at the Source Control pane now — the **Changes** count jumped dramatically:
-
-![](github-1/images/analysis-git-2.png){width=45%}
-
-Every one of those new items carries a `U` badge, and almost all of them live inside `analysis-1_files`. We can inspect the entire tree inside `analysis-1_files` from the **bash Terminal** using `ls -R`, where `-R` stands for **r**ecursive (walking into every subdirectory and listing its files too):
-
-```{.bash filename="bash Terminal"}
-ls -R analysis-1_files
-```
-
-```{.output}
-github-introduction $ ls -R analysis-1_files
-analysis-1_files:
-libs
-
-analysis-1_files/libs:
-bootstrap  clipboard  quarto-html
-
-analysis-1_files/libs/bootstrap:
-bootstrap-f65e53b6545a1399d813d8896c6052b8.min.css  bootstrap-icons.css  bootstrap-icons.woff  bootstrap.min.js
-
-analysis-1_files/libs/clipboard:
-clipboard.min.js
-
-analysis-1_files/libs/quarto-html:
-anchor.min.js  popper.min.js  quarto.js  quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css  tabsets  tippy.css  tippy.umd.min.js
-
-analysis-1_files/libs/quarto-html/tabsets:
-tabsets.js
-github-introduction $ 
-```
-
-Whenever Quarto renders `<base-name>.qmd` to HTML, it creates a companion `<base-name>_files` directory (`analysis-1_files`) holding all the third-party support assets — Bootstrap stylesheets, icon fonts, clipboard helpers, and JavaScript libraries — that `analysis-1.html` loads in a browser. Because Quarto regenerates those boilerplate files automatically whenever you render, we almost never want Git tracking them or cluttering our GitHub repository.
-
-How do you tell Git to pretend certain files or folders do not exist? You create a special plain-text configuration file named **`.gitignore`** at the root of your repository.
-
-From the three horizontal bars icon (`☰`) at the top of the Activity Bar, choose `File -> New Text File` and save it as `.gitignore` — **making sure not to forget the leading period (`.`)!** Because its name starts with a dot, `.gitignore` is a hidden file in Unix: plain `ls` skips it, while `ls -a` in the **bash Terminal** shows it alongside `.git`:
-
-```{.bash filename="bash Terminal"}
-ls -a
-```
-
-```{.output}
-github-introduction $ ls -a
-.  ..  .git  .gitignore  AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
-github-introduction $ 
-```
-
-Inside `.gitignore`, every line names a file, directory, or wildcard pattern that **Git** should **ignore**. Add a single line reading `analysis-1_files` followed by an empty line at the bottom, and save:
-
-```default
-analysis-1_files
-```
-
-Verify the file's contents in the **bash Terminal**:
-
-```{.bash filename="bash Terminal"}
-cat .gitignore
-```
-
-```{.output}
-github-introduction $ cat .gitignore
-analysis-1_files
-github-introduction $ 
-```
-
-Now look back at the Source Control pane:
-
-![](github-1/images/analysis-git-3.png){width=45%}
-
-Every single file inside `analysis-1_files` disappeared from Source Control instantly! Git now reports just **four** changes: four untracked (`U`) files that genuinely belong in our repository, `AGENTS.md`, `.gitignore`, `analysis-1.html`, and `analysis-1.qmd`. (Notice that `.gitignore` itself *is* tracked and committed into Git so that anyone else — or any future Codespace — who clones your repository inherits the exact same ignore rules.)
-
-::: {.callout-tip}
-## Ignore generated folders *before* your first commit
-`.gitignore` only suppresses **untracked** files. If you accidentally commit a folder like `analysis-1_files` first and add `analysis-1_files` to `.gitignore` afterward, Git will keep tracking the already-committed files until you explicitly untrack them (`git rm -r --cached analysis-1_files`). Setting up `.gitignore` before pressing **Commit** saves you that cleanup step.
-:::
-
-### Snapshots, commits, and pushing to GitHub
-
-Before pressing **Commit**, pause for thirty seconds to picture how Git's mental model differs from tools like Google Docs or Dropbox. In Google Docs, every keystroke streams straight to the cloud with no deliberate checkpoints. Git deliberately separates saving your work into **three distinct stages**, giving you total control over your history:
-
-1. **Saving to disk (the working tree):** Pressing `Cmd/Ctrl + S` (or letting VS Code auto-save) writes changes onto your Codespace's filesystem (`/workspaces/github-introduction`), without recording anything in `.git` yet.
-2. **Staging and committing locally (`.git`):** A **commit** takes a permanent, time-stamped snapshot of your tracked files and stores it inside `/workspaces/github-introduction/.git`, labeled with a short human-written commit message and a unique 40-character cryptographic ID (hash). Strictly speaking, Git breaks this into two sub-steps — *staging* files onto a loading dock (`git add`) and then *committing* that dock (`git commit`) — though VS Code in our Codespace conveniently stages everything for you when you click **Commit**.
-3. **Pushing to GitHub (`origin`):** Commits live **only inside your local `.git` folder** until you explicitly **push** (or **sync**) them over the network to `origin` on `github.com`.
-
-Let's walk through all three stages in order. In the message box right above the blue **Commit** button in the Source Control pane, type `initial version` and press **Commit**:
-
-```default
-initial version
-```
-
-Because our Codespace configures VS Code to auto-stage all tracked and untracked changes when nothing has been staged manually, no pop-up dialog interrupts you, and all four files vanish from the **Changes** list — meaning your working tree now matches your latest commit 100%, with zero uncommitted edits left over.
-
-Run `git log` in the **bash Terminal** to inspect your repository's commit history:
-
-```{.bash filename="bash Terminal"}
-git log
-```
-
-```{.output}
-github-introduction $ git log
-commit 81f70abb905c2c8d328a919115e18038ab3df006 (HEAD -> main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:05:06 2026 +0000
-
-    initial version
-```
-
-Compare this with `scratch-repo` earlier, where `git log` printed `fatal: your current branch 'main' does not have any commits yet`. Your `github-introduction` repository started out with zero commits in the exact same way, and this commit — capturing `AGENTS.md`, `.gitignore`, `analysis-1.html`, and `analysis-1.qmd` — is the very first entry in its history! Read each line of that `git log` entry:
-
-- **`commit 81f70abb...`:** Every Git commit receives a unique 40-character hexadecimal SHA-1 hash computed from the exact contents of every file in the snapshot, the parent commit, the timestamp, and the author. Your hash will differ from `81f70abb...`, and you can use that address anytime to inspect or revert back to how your project looked at that exact moment.
-- **`(HEAD -> main)`:** `HEAD` is Git's pointer meaning *"where you are currently standing,"* which points to your local `main` branch. Notice there is **no mention of `origin/main` yet** — this commit exists only inside your Codespace!
-- **`Author:` and `Date:`:** Your Codespace automatically configured Git with your GitHub username and your GitHub privacy email (`@users.noreply.github.com`).
-
-Now let's edit a tracked file to see how Git detects modifications. Open `analysis-1.qmd` in the Editor, add a sentence starting with your name (`PPBDS student is a data maestro!`), leave a blank line at the end of the file, and save. Checking `cat analysis-1.qmd` in the **bash Terminal** shows:
-
-```{.bash filename="bash Terminal"}
-cat analysis-1.qmd
-```
-
-```{.output}
-github-introduction $ cat analysis-1.qmd
----
-title: "Analysis 1"
-author: "PPBDS Student"
-format: html
----
-
-PPBDS student is a data maestro!
-github-introduction $ 
-```
-
-Right now, `analysis-1.qmd` on disk holds the new sentence, while commit `81f70abb...` inside `.git` still preserves the earlier three-field YAML-only version untouched. **Git stores immutable snapshots, not live files.**
-
-Hover your cursor over `analysis-1.qmd` in the Source Control pane to inspect the status badge and action buttons that appear to the right of the filename:
-
-![](github-1/images/analysis-git-4.png){width=45%}
-
-First, notice that `analysis-1.qmd` now displays an orange **`M`** instead of a green **`U`**: Git is already tracking this file from your first commit, and it has been **M**odified since that commit. Second, look at the three hover icons just to the left of `M`, from left to right:
-
-| Icon | Button tooltip | What clicking it does |
-|---|---|---|
-| Page with arrow | **Open File** | Opens `analysis-1.qmd` normally in the Editor (whereas clicking the filename row itself opens a side-by-side *diff* view comparing old and new lines). |
-| Counter-clockwise curved arrow | **Discard Changes** | **Permanently throws away** every uncommitted edit to this file since the last commit, reverting the file on disk back to its last committed snapshot. Use with caution! |
-| Plus sign (`+`) | **Stage Changes** | Moves this file's edits onto Git's staging area so you could commit a chosen subset of files separately. (In everyday Codespace work we rarely click `+` by hand because **Commit** stages everything automatically.) |
-
-Type a short commit message such as `added sentence` into the Source Control message box and press **Commit**:
-
-```default
-added sentence
-```
-
-Running `git log` in the **bash Terminal** shows your new commit sitting on top of the first one:
-
-```{.output}
-github-introduction $ git log
-commit 4c0f3f9d2b7e1a6c5d8e9f0a1b2c3d4e5f6a7b8c (HEAD -> main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:07:10 2026 +0000
-
-    added sentence
-```
-
-Notice the top line still says only `(HEAD -> main)`. You now have two commits saved safely inside `/workspaces/github-introduction/.git` on your Codespace — and **zero** commits on GitHub!
-
-Look at how the Source Control pane reflects that state:
-
-![](github-1/images/analysis-1-post-commit.png){width=45%}
-
-Hovering your cursor over the blue **Publish Branch** button reveals the pop-up tooltip **`Publish Branch "main"`**. Why does the button say **Publish Branch** instead of **Sync Changes**? Because this is the repository's very first push: GitHub's copy of `github-introduction` is still completely empty and does not have a `main` branch to sync with yet! Look down at the **Graph** view at the bottom of the Source Control pane as well: your two commits appear newest on top, marked only with the blue `main` label and **no cloud icon anywhere**, confirming nothing has reached GitHub yet.
-
-Now click **Publish Branch**. Watch how both the Source Control pane and `git log` update once the push completes:
-
-![](github-1/images/analysis-1-post-sync.png){width=45%}
-
-The **Publish Branch** button disappears, and a purple cloud icon pops up right next to `main` on your newest commit in the Source Control Graph! That cloud symbol represents **`origin/main`** — Git's remote-tracking pointer recording where the `main` branch on `origin` (GitHub) currently sits. Until you clicked **Publish Branch**, `origin/main` did not exist.
-
-Run `git log` again in the **bash Terminal** to see the exact same fact in text:
-
-```{.bash filename="bash Terminal"}
-git log
-```
-
-```{.output}
-github-introduction $ git log
-commit 4c0f3f9d2b7e1a6c5d8e9f0a1b2c3d4e5f6a7b8c (HEAD -> main, origin/main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:07:10 2026 +0000
-
-    added sentence
-
-commit 81f70abb905c2c8d328a919115e18038ab3df006
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:05:06 2026 +0000
-
-    initial version
-```
-
-Look at the top commit line now: `(HEAD -> main)` has become `(HEAD -> main, origin/main)`. Both your local Codespace (`main`) and GitHub (`origin/main`) point to commit `4c0f3f9d...`.
-
-Open your `github-introduction` repository page on GitHub (`https://github.com/your-username/github-introduction`) in your browser to see the result in the cloud:
-
-![](github-1/images/analysis-1-gh-1.png){width=90%}
-
-All four tracked files — `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` — sit safely on GitHub, while `analysis-1_files` is nowhere to be seen thanks to `.gitignore`. Even if your laptop died or your Codespace were deleted right now, you would not lose a single line of work.
-
-Clicking the **2 Commits** link near the upper-right corner of the file table opens GitHub's commit history page:
-
-![](github-1/images/analysis-1-gh-2.png){width=90%}
-
-```{.output}
-Commits
-Commits on Oct 13, 2026
-
-    added sentence
-    your-username committed 3 minutes ago
-
-    initial version
-    your-username committed 6 minutes ago
-```
-
-The two commits appear newest first, matching your local `git log` commit for commit. As AI assistants generate more and more of our R code and Quarto documents, mastering this rhythm — clean `.gitignore` rules, focused commits, and verified pushes to GitHub — becomes one of the highest-leverage habits in data science.
-
----
-
-## Publishing with GitHub Pages
-
-Right now, `analysis-1.html` is stored in your GitHub repository — yet if you click `analysis-1.html` in GitHub's normal file list, GitHub displays raw HTML source tags rather than a rendered web page! Meanwhile, the `http://localhost:4676/` preview inside VS Code lives exclusively inside your private Codespace and cannot be opened by anyone else.
-
-[GitHub Pages](https://pages.github.com/) bridges that gap: it serves static HTML, CSS, JavaScript, and image files straight from your GitHub repository onto a real public web server, giving your project a clean URL you can send to classmates, professors, or employers. (GitHub Pages is not the only static-hosting service in the R ecosystem — [Netlify](https://www.netlify.com/), [Quarto Pub](https://quartopub.com/), and [Posit Connect](https://posit.co/products/enterprise/connect/) are popular alternatives — but GitHub Pages is free, fast, and built right into the repositories you already use.)
-
-### Building a publication-ready graphic in Quarto
-
-Before publishing `analysis-1.qmd` to the world, let's replace our placeholder sentence with a polished data visualization built the way you practiced in the Quarto chapter:
-
-1. Change `title:` to `"A Beautiful Graphic"` and keep your name under `author:`.
-2. Add `execute:` with `echo: false` indented underneath using **two spaces, never a tab** (YAML parsers reject tab characters for indentation!). Setting `echo: false` in the YAML header hides R source code across *every* chunk in the document so readers see only your title, author name, and graphic.
-3. Add a setup code chunk loading [**tidyverse**](https://www.tidyverse.org/) with `#| message: false` so package startup messages do not appear on the finished web page.
-4. Add a second code chunk holding an AI-generated [**ggplot2**](https://ggplot2.tidyverse.org/) graphic built from a dataset bundled with R or **tidyverse** (such as `mpg` or `diamonds`), rendering with `Cmd/Ctrl + Shift + K` and iterating with your AI assistant until the graphic looks publication-ready.
-
-For example, you might give GitHub Copilot (or your AI agent) a prompt like this:
-
-```default
-Update analysis-1.qmd so its title is "A Beautiful Graphic", keep my name as author, and set execute: echo: false in the YAML header (using two spaces for indentation). Include a first R chunk that loads tidyverse with #| message: false, and a second R chunk that uses ggplot2 and the built-in mpg dataset to create a polished scatterplot of highway MPG (hwy) against engine displacement (displ) colored by vehicle class, with clear labels and a clean minimal theme.
-```
-
-Here is the complete `analysis-1.qmd` file resulting from that setup, using the `mpg` graphic from the companion tutorial:
-
-````{.markdown filename="analysis-1.qmd"}
----
-title: "A Beautiful Graphic"
-author: "PPBDS Student"
-format: html
-execute:
-  echo: false
----
-
-```{{r}}
-#| message: false
-library(tidyverse)
-```
-
-```{{r}}
-ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
-  geom_point(alpha = 0.7) +
-  scale_color_brewer(palette = "Set2") +
-  scale_size_continuous(range = c(2, 8)) +
-  labs(
-    title = "Highway MPG vs Engine Displacement by Vehicle Class",
-    subtitle = "Larger points indicate higher city MPG",
-    x = "Engine Displacement (L)",
-    y = "Highway MPG",
-    color = "Vehicle Class",
-    size = "City MPG"
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-    plot.subtitle = element_text(size = 12, hjust = 0.5),
-    legend.position = "right",
-    legend.box = "vertical",
-    panel.grid.major = element_line(color = "grey90"),
-    panel.grid.minor = element_blank()
-  )
-```
-````
-
-When Quarto renders `analysis-1.qmd` with `execute: echo: false`, all R code stays hidden and the page displays the graphic cleanly:
-
-```{r}
-#| label: github-1-mpg-plot
-#| echo: false
-#| message: false
-#| warning: false
-library(tidyverse)
-
-ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
-  geom_point(alpha = 0.7) +
-  scale_color_brewer(palette = "Set2") +
-  scale_size_continuous(range = c(2, 8)) +
-  labs(
-    title = "Highway MPG vs Engine Displacement by Vehicle Class",
-    subtitle = "Larger points indicate higher city MPG",
-    x = "Engine Displacement (L)",
-    y = "Highway MPG",
-    color = "Vehicle Class",
-    size = "City MPG"
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-    plot.subtitle = element_text(size = 12, hjust = 0.5),
-    legend.position = "right",
-    legend.box = "vertical",
-    panel.grid.major = element_line(color = "grey90"),
-    panel.grid.minor = element_blank()
-  )
-```
-
-Let's read through what each layer of that AI-generated `ggplot()` pipeline is doing — and notice one classic AI quirk worth catching when you iterate on your own plots:
-
-- **`ggplot(mpg, aes(x = displ, y = hwy, color = class))`:** Initializes the plot with **ggplot2**'s built-in `mpg` fuel-economy dataset, mapping engine displacement in liters (`displ`) to the horizontal axis, highway fuel efficiency (`hwy`) to the vertical axis, and vehicle category (`class`) to point color.
-- **`geom_point(alpha = 0.7)` and `scale_color_brewer(palette = "Set2")`:** Draws semi-transparent points (`alpha = 0.7`) so overlapping observations remain visible, styled with ColorBrewer's qualitative `"Set2"` palette.
-- **Why reading AI code carefully pays off (`size`):** Look closely at `scale_size_continuous(range = c(2, 8))`, `subtitle = "Larger points indicate higher city MPG"`, and `size = "City MPG"` inside `labs()`. The AI wrote a subtitle and scale claiming point size encodes city MPG (`cty`), yet forgot to include `size = cty` inside `aes(...)` — so every point stayed the exact same size! In real work, spotting mismatches like that between an AI's labels and its `aes()` mappings (and prompting the AI either to add `size = cty` to `aes()` or to update the subtitle) is exactly why human review matters.
-- **`theme_minimal()` and `theme(...)`:** Strips away the default grey background, centers the bold title and subtitle (`hjust = 0.5` with `element_text()`), softens major gridlines (`element_line(color = "grey90")`), and removes minor gridlines (`element_blank()`).
-
-### Committing and syncing changes
-
-After saving and previewing `analysis-1.qmd` (`Cmd/Ctrl + Shift + K`), clicking the Source Control icon in the Activity Bar shows two modified (`M`) files — `analysis-1.html` and `analysis-1.qmd` — while any plot image files written inside `analysis-1_files/` remain ignored automatically:
-
-![](github-1/images/analysis-1-git-post-graph.png){width=90%}
-
-Commit those two modified files with a descriptive message such as `beautiful graphic`:
-
-```default
-beautiful graphic
-```
-
-Look carefully at the Source Control pane immediately after committing — *before* pushing:
-
-![](github-1/images/analysis-1-post-commit-sync-changes.png){width=90%}
-
-Two visual details tell the whole story of where your commits live right now:
-
-1. **The button now reads `Sync Changes 1` (not `Publish Branch`):** Hovering over it displays `"Push 1 commits to origin/main"`. Because `main` already exists on GitHub from our earlier push, VS Code now offers to *sync* your local branch with `origin/main` and shows a badge (`1`) counting the local commits waiting to go out.
-2. **The Graph shows `main` ahead of the purple cloud (`origin/main`):** At the bottom of the Source Control pane, the Graph now has three commits. Your newest commit (`beautiful graphic`) carries the blue `main` label on top, while the purple cloud icon for `origin/main` still sits one row lower on `added sentence`.
-
-Click **Sync Changes** to push the commit to GitHub, then click the **Quarto Preview** tab on the right side of the Panel and press `Ctrl + C` to stop the background preview server. Running `git log -n 1` (`-n 1` prints only the single most recent commit) in the **bash Terminal** confirms that `origin/main` has caught up to `HEAD -> main`:
-
-```{.bash filename="bash Terminal"}
-git log -n 1
-```
-
-```{.output}
-github-introduction $ git log -n 1
-commit 42b4257f7223a2ef8af1c6a7399ec777f2b90a3f (HEAD -> main, origin/main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:10:30 2026 +0000
-
-    beautiful graphic
-github-introduction $
-```
-
-::: {.callout-note}
-## "Pushing" versus "syncing"
-In everyday solo work, we treat **Sync Changes** and **push** as synonyms, which is slightly loose terminology. Strictly speaking, **syncing** performs two Git operations in sequence: first it **pulls** (`git pull`) any new commits from GitHub down to your local machine, and then it **pushes** (`git push`) your local commits up to GitHub. When nobody else is committing to your GitHub repository, there is nothing to pull, so clicking **Sync Changes** simply pushes your work.
-:::
-
-### Deploying to the gh-pages branch with quarto publish
-
-Before publishing, take a quick look at where GitHub Pages is configured on GitHub.com: open your `github-introduction` repository on GitHub, click **Settings** in the top menu bar, and click **Pages** in the left-hand sidebar:
-
-![](github-1/images/repo-settings-pages.png){width=90%}
-
-Notice that GitHub Pages is not enabled yet ("Build and deployment" has `None` selected under Branch). **Do not change any of these menus by hand!** Quarto's built-in `quarto publish` command configures everything automatically.
-
-Return to your Codespace and, in the **bash Terminal**, run:
-
-```{.bash filename="bash Terminal"}
-quarto publish gh-pages analysis-1.qmd
-```
-
-When Quarto asks whether you want to publish, type `Y` and press `Enter` (the full publish run takes roughly thirty to sixty seconds). Let's read through the output in three stages so you understand what Quarto and Git are doing under the hood.
-
-First, Quarto confirms the destination URL and provider (`gh-pages`):
-
-```{.output}
-github-introduction $ quarto publish gh-pages analysis-1.qmd
-? Publish site to https://your-username.github.io/github-introduction/ using gh-pages? (Y/n) › Yes
-```
-
-Quarto asks this confirmation question on every interactive publish (though there is a flag, `--no-prompt`, that turns it off in automated scripts).
-
-Second, Quarto creates and pushes a brand-new Git **branch** named `gh-pages`:
-
-```{.output}
-Switched to a new branch 'gh-pages'
-[gh-pages (root-commit) 08825ec] Initializing gh-pages branch
-remote: 
-remote: Create a pull request for 'gh-pages' on GitHub by visiting:        
-remote:      https://github.com/your-username/github-introduction/pull/new/gh-pages        
-remote: 
-To https://github.com/your-username/github-introduction.git
- * [new branch]      HEAD -> gh-pages
-```
-
-What is a **branch**, and why did `quarto publish` make one called `gh-pages`? In Git, a branch is simply a lightweight movable pointer to an independent timeline of commits. In software projects, branches let developers isolate unfinished features or experiments without disturbing the working code on `main`. For [GitHub Pages](https://pages.github.com/), the standard convention is a dedicated branch named **`gh-pages`** that holds *only* the fully rendered website files (HTML, plot PNGs, and CSS/JS support libraries), keeping all that generated web output completely separate from your clean `.qmd` source files on `main`! Notice also the `.git` suffix at the end of `https://github.com/your-username/github-introduction.git` — just as in `git remote -v`, this is Git pushing directly over HTTPS to GitHub's Git server.
-
-Third, Quarto immediately switches your working folder back to `main`, renders `analysis-1.qmd` fresh for publication, copies the rendered site onto `gh-pages`, and pushes it live:
-
-```{.output}
-Switched to branch 'main'
-Your branch is up to date with 'origin/main'.
-From https://github.com/your-username/github-introduction
- * branch            gh-pages   -> FETCH_HEAD
-Rendering for publish:
-
-
-
-processing file: analysis-1.qmd
-1/5                  
-2/5 [unnamed-chunk-1]
-3/5                  
-4/5 [unnamed-chunk-2]
-5/5                  
-output file: analysis-1.knit.md
-```
-
-Further down in the terminal output — right after the `pandoc` and `metadata` blocks — you will spot one scary-looking line on your very first publish:
-
-```{.output}
-fatal: pathspec '.' did not match any files
-```
-
-Do not let the word `fatal` alarm you — **it is completely harmless!** Before copying your newly rendered webpage onto `gh-pages`, Quarto tries to clear out any *previous* published files on the `gh-pages` branch; on the very first publish, that fresh `gh-pages` branch is still completely empty, so Git reports that `'.'` matched zero existing files, and Quarto marches right on to print `[✓] Published to https://your-username.github.io/github-introduction/`.
-
-Now return to your `github-introduction` repository page on GitHub and refresh your browser:
-
-![](github-1/images/gh-pages-published.png){width=90%}
-
-Look at what `quarto publish` updated on GitHub:
-
-- Near the upper left above the file table, the repository now shows **2 Branches** (`main` and `gh-pages`) alongside your **3 Commits** on `main`.
-- In the right-hand sidebar, a new **Deployments** section has appeared with a green checkmark beside **github-pages**.
-
-Click **github-pages** under **Deployments** to open the repository's Deployments page:
-
-![](github-1/images/gh-pages-deployments.png){width=90%}
-
-```{.output}
-github-pages
-Last deployed 2 minutes ago
-https://your-username.github.io/github-introduction/
-```
-
-Click that URL — your graphic is live on the public internet, ready to share with anyone! Memorize the predictable URL formula that GitHub Pages uses for every project repository:
-
-```default
-https://<your-username>.github.io/<repo-name>/
-```
-
-Notice two final conveniences of how `quarto publish gh-pages analysis-1.qmd` works:
-
-1. Quarto automatically places a redirect/index on the `gh-pages` branch so visitors who open `https://your-username.github.io/github-introduction/` see your rendered graphic immediately without needing to type `analysis-1.html` at the end of the URL.
-2. Because all the published web files went onto the separate `gh-pages` branch, **nothing on your `main` branch was altered**: VS Code's Source Control icon shows zero uncommitted changes, and your local `main` branch remains cleanly synced with `origin/main` on GitHub.
+Afterwards, the list still shows the Codespace you are working in, but no longer the raw one. Everything you set up by hand on that machine went with it: the login, the credential file, and the snippet in `bashrc.d`. Your `github-1` repo on GitHub is untouched, because nothing in it lived there.
 
 ---
 
 ## Summary
 
-This chapter introduced [Git](https://git-scm.com/) and [GitHub](https://github.com/), drawing on material from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Whenever you run into a Git or GitHub puzzle in future projects, consult [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) and [*Pro Git*](https://git-scm.com/book/en/v2).
+`connect-repo` does five things. You have now seen the result of each, and you know how to do them by hand:
 
-Here are the core ideas and workflows to carry forward:
+| Job | By hand |
+|---|---|
+| Drop the built-in token | `unset GITHUB_TOKEN`, and the same line in a file in `~/.config/codespace-starter/bashrc.d` |
+| Sign in as yourself | `gh auth login` |
+| Save the token where `git push` looks | `git config --global --add credential.helper store`, `gh auth token` written to `~/.git-credentials`, and `chmod 600` |
+| Create the repo and the folder wired to it | `gh repo create <name> --public --clone` |
+| Add `AGENTS.md` | `cp` from the `.devcontainer` folder in `codespace-starter` |
 
-- **Filing cabinet versus desk:** Your GitHub repository (`https://github.com/<your-username>/<repo-name>`) is the permanent filing cabinet where code and commit history live; your Codespace (`https://*.github.dev`) is a disposable cloud desk that you can delete anytime once your commits are pushed. Deleting one never deletes the other.
-- **What `connect-repo` actually does:** Comparing a raw Codespace against `github-introduction` revealed all five steps `connect-repo` automates: removing the restricted `GITHUB_TOKEN` container variable (in the current shell and via `~/.config/codespace-starter/bashrc.d/30-github-token.sh`), logging into `gh` via browser OAuth with a non-expiring token (`--no-expiring`; `hosts.yml` with `'repo'` scope, intentionally omitting `delete_repo` so repositories can only be deleted deliberately via **Settings -> Danger Zone** on GitHub.com), saving your token into `~/.git-credentials` with `chmod 600` for `git push`, running `gh repo create <name> --public --clone` inside `/workspaces`, and copying in an uncommitted `AGENTS.md` that tells AI tools how to work with a beginner (`connect-repo --clean` skips it). Apart from that file, the new repo holds nothing but `.git`.
-- **The local-to-remote Git cycle:** Files start out **U**ntracked (`U`), generated clutter like `analysis-1_files` is hidden with `.gitignore`, commits record immutable 40-character SHA-1 snapshots locally inside `.git` (`HEAD -> main`), and **Publish Branch** / **Sync Changes** pushes those commits to `origin/main` on GitHub.
-- **Publishing to the web with GitHub Pages:** Running `quarto publish gh-pages analysis-1.qmd` renders your Quarto document onto an isolated `gh-pages` branch and deploys it to `https://<your-username>.github.io/<repo-name>/` without cluttering `main`.
+Three commands show how things stand:
 
-In the next chapter, "GitHub Advanced," you will explore how to inspect diffs, travel through commit history, recover from mistakes, and collaborate across branches and pull requests.
+- `gh auth status` says who you are.
+- `git remote -v` says where your work goes.
+- `ls -a` shows whether a folder is a repo.
+
+If `connect-repo` ever fails, `connect-repo --help` prints these same steps.
+
+You also deleted a repo and a Codespace. A repo on GitHub, its local clone, and the Codespace around it are separate things. Deleting one leaves the others alone, except that a Codespace takes its local clones with it.
+
+The next chapter about GitHub, "GitHub 2," comes after "Analysis 5." It turns from the setup to Git itself: what happens each time you stage, commit, push, and pull.
