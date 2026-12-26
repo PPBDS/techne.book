@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Every GitHub Codespace you have opened so far has started out identical to every other student's Codespace. A fresh cloud machine built from `PPBDS/codespace-starter` knows how to run R, Quarto, Git, and bash, yet it knows nothing at all about *you* as an individual — not your name, not your GitHub credentials, not your shell shortcuts, and not your API keys. That blank-slate design is why "GitHub Advanced" ended with five sign-in commands you had to run "once per fresh Codespace," and why `connect-repo` existed in the earlier chapters to paper over that setup for beginners.
+Every GitHub Codespace you have opened so far has started out identical to every other student's Codespace. A fresh cloud machine built from `PPBDS/codespace-starter` knows how to run R, Quarto, Git, and bash, yet it knows nothing at all about *you* as an individual — not your name, not your GitHub credentials, not your shell shortcuts, and not your API keys. That blank-slate design is why "GitHub 2" ended with sign-in commands that you have to run once per machine, and why `connect-repo` existed in the earlier chapters to paper over that setup for beginners.
 
 This chapter retires those once-per-machine setup rituals permanently. When you finish, every brand-new Codespace you launch for the rest of this course — and in your future work on GitHub — will boot up already signed in to GitHub as you, configured with your Git identity and command shortcuts, equipped with your personal API keys, and carrying your VS Code settings before you type a single character.
 
@@ -20,7 +20,7 @@ Because dotfiles are just small plain-text files, developers realized decades ag
 
 ### A permanent repository and a four-part plan
 
-Every earlier repository you created in this course (`workflow`, `quarto`, `github-introduction`, `github-advanced`) was disposable practice work. **The `dotfiles` repository you build in this chapter is permanent.** Keep it on your GitHub account after the course ends; as you pick up new aliases, editor preferences, and Git shortcuts over the years, this single repository will carry them onto every cloud machine you open.
+Every earlier repository you created in this course (`workflow`, `quarto`, `github-1`, `github-2`) was disposable practice work. **The `dotfiles` repository you build in this chapter is permanent.** Keep it on your GitHub account after the course ends; as you pick up new aliases, editor preferences, and Git shortcuts over the years, this single repository will carry them onto every cloud machine you open.
 
 Our plan unfolds in four clear stages:
 
@@ -258,7 +258,7 @@ Next, create the second fragment in `/workspaces/dotfiles`, named `gitconfig` (a
 	helper = !gh auth git-credential
 ```
 
-Verify the saved file in the **bash Terminal** with `cat gitconfig` (shown here with David Kane's name and `your-username` as an example):
+Verify the saved file in the **bash Terminal** with `cat gitconfig` (shown here with `Your Name` and `your-username` where your own details go):
 
 ```{.bash filename="bash Terminal"}
 cat gitconfig
@@ -267,7 +267,7 @@ cat gitconfig
 ```{.output}
 dotfiles $ cat gitconfig
 [user]
-	name = David Kane
+	name = Your Name
 	email = your-username@users.noreply.github.com
 [init]
 	defaultBranch = main
@@ -297,7 +297,7 @@ git config --file gitconfig --list
 
 ```{.output}
 dotfiles $ git config --file gitconfig --list
-user.name=David Kane
+user.name=Your Name
 user.email=your-username@users.noreply.github.com
 init.defaultbranch=main
 alias.s=status --short --branch
@@ -442,7 +442,7 @@ Now open this pre-filled link in your browser to create your token:
 Notice what the query parameters at the end of that URL already filled in for you:
 
 - **Note (`Codespaces`):** Names the token so you remember six months from now what uses it.
-- **Selected scopes (`repo`, `read:org`, `workflow`):** The exact three operational scopes `gh auth login` requested in "GitHub Advanced." Together, they allow `gh` and `git` to create, read, and push to your repositories, check organization membership (such as `PPBDS`), and push GitHub Actions workflow files — while deliberately **leaving `delete_repo` unchecked** so neither a typo nor a rogue AI command can ever delete one of your GitHub repositories from the terminal!
+- **Selected scopes (`repo`, `read:org`, `workflow`):** The exact three operational scopes `gh auth login` requested in "GitHub 1" and "GitHub 2." Together, they allow `gh` and `git` to create, read, and push to your repositories, check organization membership (such as `PPBDS`), and push GitHub Actions workflow files — while deliberately **leaving `delete_repo` unchecked** so neither a typo nor a rogue AI command can ever delete one of your GitHub repositories from the terminal!
 
 Complete the token creation carefully:
 
@@ -455,7 +455,13 @@ Complete the token creation carefully:
 A string beginning with `ghp_` is a live key to your GitHub repositories. Never paste it into a file inside a Git workspace, an AI chat prompt, or a tutorial text box. If you ever accidentally expose a token, go straight to <https://github.com/settings/tokens>, delete it immediately, and generate a replacement.
 :::
 
-If you revisit <https://github.com/settings/tokens> after copying your token, the list now displays one entry named **`Codespaces`** alongside its scopes (`repo, read:org, workflow`) and expiration date — with zero `ghp_` characters visible anywhere on screen.
+If you go back to <https://github.com/settings/tokens> after copying your token, the list has one entry:
+
+![The list of classic tokens, with one named Codespaces](dotfiles/images/tokens-one.png){width=90%}
+
+It shows the token's name, **Codespaces**, its scopes (`read:org, repo, workflow`), and the date it expires. "Never used" changes once a Codespace signs in with it. No `ghp_` characters are visible anywhere, so this page is safe to show to someone. The **Delete** button beside the entry is how you revoke a token: anything still using it stops working at once.
+
+A leaked token works until someone revokes it. That is what the expiration date is for. It revokes the token whether you remember to or not.
 
 ### Requesting your US Census API key
 
@@ -471,7 +477,7 @@ Think about what happens to `~/.Renviron` in a cloud Codespace workflow, though:
 
 ### Storing `GH_TOKEN` and `CENSUS_API_KEY` in Codespaces secrets
 
-Open <https://github.com/settings/codespaces> in your browser and locate the **Codespaces secrets** section near the top of the page.
+Open <https://github.com/settings/codespaces> in your browser and find the **Codespace user secrets** section.
 
 #### 1. Add `GH_TOKEN`
 
@@ -480,6 +486,12 @@ Open <https://github.com/settings/codespaces> in your browser and locate the **C
 3. Under **Value**, paste your entire `ghp_...` GitHub personal access token.
 4. Under **Repository access**, click the dropdown, search for and select `PPBDS/codespace-starter`, and confirm the selection.
 5. Click **Add secret**.
+
+The list under **Codespace user secrets** now has its first row:
+
+![One secret, available to one repository](dotfiles/images/secrets-one.png){width=90%}
+
+The list shows names only, never values. It says "1 repository" rather than which one. Click the pencil to see its name, `PPBDS/codespace-starter`.
 
 Why must the secret be named **`GH_TOKEN`** rather than `GITHUB_TOKEN` or `MY_TOKEN`? Two reasons make `GH_TOKEN` work seamlessly out of the box:
 
@@ -497,7 +509,11 @@ Still at <https://github.com/settings/codespaces>, click **New secret** a second
 3. Under **Repository access**, select `PPBDS/codespace-starter`.
 4. Click **Add secret**.
 
-Look at your **Codespaces secrets** list on <https://github.com/settings/codespaces> now: it shows two rows — `CENSUS_API_KEY` and `GH_TOKEN` — along with `PPBDS/codespace-starter` under repository access, and **never** displays the secret values themselves (GitHub encrypts secret values in your browser before transmitting them and only decrypts them inside authorized Codespaces at creation time).
+The list now has two rows:
+
+![Both secrets, stored](dotfiles/images/secrets-two.png){width=90%}
+
+`CENSUS_API_KEY` and `GH_TOKEN` are each available to one repository, `PPBDS/codespace-starter`. GitHub **never** displays the values, not even to you. It encrypts them, and decrypts them only inside the Codespaces you authorized. If you lose track of a value, you do not look it up. You make a new one and use the pencil to replace it.
 
 Why that exact spelling `CENSUS_API_KEY`? Because **tidycensus** functions such as `get_acs()` and `get_decennial()` call `Sys.getenv("CENSUS_API_KEY")` automatically whenever you omit the `key =` argument. Because Codespaces injects every authorized secret as a standard Linux environment variable, every program on the machine — bash, R, Python, and Quarto renders alike — can read `CENSUS_API_KEY` immediately!
 
@@ -516,10 +532,12 @@ Your private `dotfiles` repository is pushed to GitHub, and both encrypted secre
 
 ### Enabling automatic dotfiles on GitHub
 
-Stay on (or return to) <https://github.com/settings/codespaces> and find the **Dotfiles** section right above or below **Codespaces secrets**:
+Stay on (or return to) <https://github.com/settings/codespaces> and find the **Dotfiles** section:
 
 1. Tick the checkbox labeled **Automatically install dotfiles**.
 2. In the repository dropdown that appears right underneath, select `your-username/dotfiles`. GitHub saves this selection automatically as soon as you pick the repository.
+
+![The Dotfiles section, with the box ticked and the repository chosen](dotfiles/images/dotfiles-switch.png){width=90%}
 
 Notice an important architectural fact: **both Dotfiles and Codespaces secrets are account-level settings on GitHub**, not settings tucked inside one repository's folder. From this moment forward, your `dotfiles` repository will be cloned and executed automatically on *every* new Codespace you ever create under your GitHub account, from any repository in the world.
 
@@ -527,10 +545,14 @@ Notice an important architectural fact: **both Dotfiles and Codespaces secrets a
 
 One more switch sits on the same page, <https://github.com/settings/codespaces>:
 
-1. Under **Settings Sync**, select **Enable**.
+1. Under **Settings Sync**, tick **Enable**.
 2. Under **Trusted repositories**, choose **Selected repositories** and add `PPBDS/codespace-starter`.
 
-When you are done, Settings Sync is enabled and `PPBDS/codespace-starter` is listed as a trusted repository.
+When you are done, the page looks like this:
+
+![Settings Sync enabled, with one trusted repository](dotfiles/images/settings-sync.png){width=90%}
+
+(Between the two sections is a box for **Notifications**. It is about something else: an email from GitHub when one of your Codespaces is about to be deleted because you have not used it. Leave it on.)
 
 Why a second switch, when you already have dotfiles? Because the two features carry different kinds of settings:
 
@@ -560,11 +582,13 @@ dotfiles $ echo $COOLEST_TEACHER
 
 Still completely blank! Even though you turned on **Automatically install dotfiles**, pushed `dotfiles`, and opened a fresh terminal tab, `COOLEST_TEACHER` is empty here — and it will stay empty in this Codespace forever.
 
-Why? Because **GitHub delivers dotfiles and Codespaces secrets at the moment a Codespace is created** (or fully rebuilt). Your current Codespace was created *before* you configured either setting, and GitHub never reaches back into an already-running machine to re-run `install.sh` or inject newly added secrets. Memorize this rule — it will save you hours of confusion whenever you later add a new alias to `dotfiles` or a new API key to Codespaces secrets:
+Why? Because **GitHub installs dotfiles at the moment a Codespace is created**. Your current Codespace was created *before* you had any, and nothing goes back to revisit it. Memorize this rule. It will save you hours of confusion whenever you add a new alias to `dotfiles`:
 
 > **Settings that apply at creation do not reach a machine that already exists.**
 
-To see your dotfiles and secrets in action, we need a brand-new Codespace!
+Secrets are a little more forgiving. GitHub hands them over each time a Codespace *starts*, not only when it is created. So stopping this Codespace and starting it again would bring in `GH_TOKEN` and `CENSUS_API_KEY`, although it would still not bring in your dotfiles.
+
+To see both in action, we need a brand-new Codespace.
 
 ### Launching and inspecting a brand-new Codespace
 
@@ -616,7 +640,7 @@ github.com
   - Token scopes: 'read:org', 'repo', 'workflow'
 ```
 
-Look at the second line: `✓ Logged in to github.com account your-username (GH_TOKEN)`, using your `ghp_****` token with scopes `'read:org', 'repo', 'workflow'`. Compare the three `gh auth status` states you have now mastered across "GitHub Introduction," "GitHub Advanced," and "Dotfiles":
+Look at the second line: `✓ Logged in to github.com account your-username (GH_TOKEN)`, using your `ghp_****` token with scopes `'read:org', 'repo', 'workflow'`. Compare the three `gh auth status` states you have now mastered across "GitHub 1," "GitHub 2," and "Dotfiles":
 
 | Parentheses in `gh auth status` | Token prefix | Where it came from | Can create & push your repos? | Survives onto new Codespaces? |
 |---|---|---|---|---|
@@ -636,7 +660,7 @@ git config --get user.name
 
 ```{.output}
 codespace-starter $ git config --get user.name
-David Kane
+Your Name
 ```
 
 *(Your own name from `gitconfig` prints here.)* Because `install.sh` appended `gitconfig` onto `~/.gitconfig`, Git knows your name, your `noreply` email, your `git s` and `git l` aliases, and `!gh auth git-credential` from second zero.
@@ -733,13 +757,17 @@ The setting follows you to any VS Code where you turn on Settings Sync, your own
 
 ### Deleting the test Codespace
 
-Now that the test Codespace has proved every piece of your setup works, throw it away — just as you practiced in "GitHub Advanced":
+Now that the test Codespace has proved every piece of your setup works, throw it away — just as you practiced in "GitHub 2":
 
 1. Go to <https://github.com/codespaces>.
 2. Locate the test Codespace you just created (be careful to pick the newer `codespace-starter` machine from a few minutes ago, **not** the older Codespace if you are still running an interactive tutorial inside it!).
 3. Click its `...` menu on the right, select **Delete**, and confirm.
 
-Once deleted, <https://github.com/codespaces> shows only your original working Codespace remaining. Deleting that test machine cost you **zero setup effort**: everything that made it yours lives permanently on GitHub inside your private `dotfiles` repository and your two Codespaces secrets (and the VS Code settings, including the workspace-trust change, that Settings Sync now keeps for you there).
+Afterwards, the page shows only the Codespace you are working in:
+
+![One Codespace left](dotfiles/images/codespaces-list.png){width=90%}
+
+Deleting that test machine cost you **zero setup effort**: everything that made it yours lives permanently on GitHub inside your private `dotfiles` repository and your two Codespaces secrets (and the VS Code settings, including the workspace-trust change, that Settings Sync now keeps for you there).
 
 ::: {.callout-important}
 #### Download tutorial answers before deleting a Codespace running a tutorial
@@ -761,7 +789,7 @@ Here is the permanent architecture you now own on GitHub:
 
 ### Your streamlined workflow from here on
 
-Starting with the very next chapter ("Websites 1"), whenever instructions say *"create a repository called `whatever` and connect to it,"* **you no longer need any login step at all**. On any fresh or existing Codespace, creating a project repository by hand takes three short commands in the **bash Terminal**:
+Starting with the very next chapter, "GitHub 3," whenever instructions say *"create a repository called `whatever` and connect to it,"* **you no longer need any login step at all**. On any fresh or existing Codespace, creating a project repository by hand takes three short commands in the **bash Terminal**:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces
@@ -771,4 +799,6 @@ cd whatever
 
 Followed by **`File -> Open Folder...`** on `/workspaces/whatever`. Even `connect-repo` benefits if you still choose to run it: `connect-repo` checks whether you are already signed in, immediately sees `(GH_TOKEN)`, skips the entire browser login ceremony, and goes straight to creating the repository, adding `AGENTS.md` unless you use `--clean`.
 
-Carry one rule forward whenever you update `dotfiles` or add a new API secret in later chapters: **settings that apply at creation do not reach a machine that already exists.** Push to `dotfiles` (or save your new secret), open a fresh Codespace, and your new configuration will be waiting for you at the prompt.
+Carry one rule forward: **settings that apply at creation do not reach a machine that already exists.** That is dotfiles. After you push a change to `dotfiles`, open a fresh Codespace, and the change will be waiting for you at the prompt. Secrets arrive each time a Codespace starts, so for a new secret a restart is enough.
+
+The next chapter, "GitHub 3," returns to Git: seeing what changed, undoing it, branches, and pull requests.
