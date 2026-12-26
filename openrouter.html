@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>26&nbsp; OpenRouter – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./models.html" rel="next">
+<link href="./your-starter.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./openrouter.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">26.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#why-a-model-router-matters-money-and-habit" id="toc-why-a-model-router-matters-money-and-habit" class="nav-link" data-scroll-target="#why-a-model-router-matters-money-and-habit"><span class="header-section-number">26.1.1</span> Why a model router matters: money and habit</a></li>
+  <li><a href="#zero-cost-today-and-what-changes-next-chapter" id="toc-zero-cost-today-and-what-changes-next-chapter" class="nav-link" data-scroll-target="#zero-cost-today-and-what-changes-next-chapter"><span class="header-section-number">26.1.2</span> Zero cost today (and what changes next chapter)</a></li>
+  <li><a href="#setting-up-your-openrouter-repository" id="toc-setting-up-your-openrouter-repository" class="nav-link" data-scroll-target="#setting-up-your-openrouter-repository"><span class="header-section-number">26.1.3</span> Setting up your <code>openrouter</code> repository</a></li>
+  <li><a href="#checking-aider-and-how-the-shell-finds-it" id="toc-checking-aider-and-how-the-shell-finds-it" class="nav-link" data-scroll-target="#checking-aider-and-how-the-shell-finds-it"><span class="header-section-number">26.1.4</span> Checking <code>aider</code> and how the shell finds it</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#your-openrouter-key" id="toc-your-openrouter-key" class="nav-link" data-scroll-target="#your-openrouter-key"><span class="header-section-number">26.2</span> Your OpenRouter key</a>
+  <ul class="collapse">
+<li><a href="#signing-in-to-openrouter" id="toc-signing-in-to-openrouter" class="nav-link" data-scroll-target="#signing-in-to-openrouter"><span class="header-section-number">26.2.1</span> Signing in to OpenRouter</a></li>
+  <li><a href="#enabling-free-endpoints-and-understanding-the-privacy-bargain" id="toc-enabling-free-endpoints-and-understanding-the-privacy-bargain" class="nav-link" data-scroll-target="#enabling-free-endpoints-and-understanding-the-privacy-bargain"><span class="header-section-number">26.2.2</span> Enabling free endpoints and understanding the privacy bargain</a></li>
+  <li><a href="#creating-your-api-key-codespace" id="toc-creating-your-api-key-codespace" class="nav-link" data-scroll-target="#creating-your-api-key-codespace"><span class="header-section-number">26.2.3</span> Creating your API key (<code>codespace</code>)</a></li>
+  <li><a href="#exporting-openrouter_api_key-in-the-bash-terminal" id="toc-exporting-openrouter_api_key-in-the-bash-terminal" class="nav-link" data-scroll-target="#exporting-openrouter_api_key-in-the-bash-terminal"><span class="header-section-number">26.2.4</span> Exporting <code>OPENROUTER_API_KEY</code> in the bash Terminal</a></li>
+  <li><a href="#testing-your-key-over-http-with-curl" id="toc-testing-your-key-over-http-with-curl" class="nav-link" data-scroll-target="#testing-your-key-over-http-with-curl"><span class="header-section-number">26.2.5</span> Testing your key over HTTP with <code>curl</code></a></li>
+  <li><a href="#why-export-vanishes-in-a-second-terminal-tab" id="toc-why-export-vanishes-in-a-second-terminal-tab" class="nav-link" data-scroll-target="#why-export-vanishes-in-a-second-terminal-tab"><span class="header-section-number">26.2.6</span> Why <code>export</code> vanishes in a second terminal tab</a></li>
+  <li><a href="#storing-openrouter_api_key-permanently-in-codespaces-secrets" id="toc-storing-openrouter_api_key-permanently-in-codespaces-secrets" class="nav-link" data-scroll-target="#storing-openrouter_api_key-permanently-in-codespaces-secrets"><span class="header-section-number">26.2.7</span> Storing <code>OPENROUTER_API_KEY</code> permanently in Codespaces secrets</a></li>
+  <li><a href="#protecting-.env-with-.gitignore-and-where-secrets-belong" id="toc-protecting-.env-with-.gitignore-and-where-secrets-belong" class="nav-link" data-scroll-target="#protecting-.env-with-.gitignore-and-where-secrets-belong"><span class="header-section-number">26.2.8</span> Protecting <code>.env</code> with <code>.gitignore</code> — and where secrets belong</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#driving-a-model" id="toc-driving-a-model" class="nav-link" data-scroll-target="#driving-a-model"><span class="header-section-number">26.3</span> Driving a model</a>
+  <ul class="collapse">
+<li><a href="#how-a-cli-coding-agent-talks-to-openrouter-over-http" id="toc-how-a-cli-coding-agent-talks-to-openrouter-over-http" class="nav-link" data-scroll-target="#how-a-cli-coding-agent-talks-to-openrouter-over-http"><span class="header-section-number">26.3.1</span> How a CLI coding agent talks to OpenRouter over HTTP</a></li>
+  <li><a href="#why-static-model-lists-lie-aider---list-models" id="toc-why-static-model-lists-lie-aider---list-models" class="nav-link" data-scroll-target="#why-static-model-lists-lie-aider---list-models"><span class="header-section-number">26.3.2</span> Why static model lists lie (<code>aider --list-models</code>)</a></li>
+  <li><a href="#querying-openrouters-live-model-catalog" id="toc-querying-openrouters-live-model-catalog" class="nav-link" data-scroll-target="#querying-openrouters-live-model-catalog"><span class="header-section-number">26.3.3</span> Querying OpenRouter’s live model catalog</a></li>
+  <li><a href="#starting-aider-with-a-free-model-and---no-auto-commits" id="toc-starting-aider-with-a-free-model-and---no-auto-commits" class="nav-link" data-scroll-target="#starting-aider-with-a-free-model-and---no-auto-commits"><span class="header-section-number">26.3.4</span> Starting <code>aider</code> with a free model and <code>--no-auto-commits</code></a></li>
+  <li><a href="#writing-an-r-script-hello.r-with-a-free-model" id="toc-writing-an-r-script-hello.r-with-a-free-model" class="nav-link" data-scroll-target="#writing-an-r-script-hello.r-with-a-free-model"><span class="header-section-number">26.3.5</span> Writing an R script (<code>hello.R</code>) with a free model</a></li>
+  <li><a href="#counting-context-and-hidden-overhead-with-tokens" id="toc-counting-context-and-hidden-overhead-with-tokens" class="nav-link" data-scroll-target="#counting-context-and-hidden-overhead-with-tokens"><span class="header-section-number">26.3.6</span> Counting context and hidden overhead with <code>/tokens</code></a></li>
+  <li><a href="#hot-swapping-to-another-companys-model-mid-session-model" id="toc-hot-swapping-to-another-companys-model-mid-session-model" class="nav-link" data-scroll-target="#hot-swapping-to-another-companys-model-mid-session-model"><span class="header-section-number">26.3.7</span> Hot-swapping to another company’s model mid-session (<code>/model</code>)</a></li>
+  <li><a href="#asking-questions-without-editing-files-ask-code-architect" id="toc-asking-questions-without-editing-files-ask-code-architect" class="nav-link" data-scroll-target="#asking-questions-without-editing-files-ask-code-architect"><span class="header-section-number">26.3.8</span> Asking questions without editing files (<code>/ask</code>, <code>/code</code>, <code>/architect</code>)</a></li>
+  <li><a href="#quitting-aider-checking-usage-and-hitting-http-429-rate-limits" id="toc-quitting-aider-checking-usage-and-hitting-http-429-rate-limits" class="nav-link" data-scroll-target="#quitting-aider-checking-usage-and-hitting-http-429-rate-limits"><span class="header-section-number">26.3.9</span> Quitting <code>aider</code>, checking usage, and hitting <code>HTTP 429</code> rate limits</a></li>
+  <li><a href="#committing-and-pushing-your-work-by-hand" id="toc-committing-and-pushing-your-work-by-hand" class="nav-link" data-scroll-target="#committing-and-pushing-your-work-by-hand"><span class="header-section-number">26.3.10</span> Committing and pushing your work by hand</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">26.4</span> Summary</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/openrouter.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="26.1"><h2 data-number="26.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">26.1</span> Introduction</h2>
+<p>Every AI coding tool you have used so far in this course — <a href="https://github.com/copilot">GitHub Copilot</a>, Antigravity (<code>agy</code>), and Claude Code (<code>claude</code>) — locks you to a single company’s ecosystem. Copilot routes through GitHub’s curated partner subscriptions, <code>agy</code> expects a Google account and talks to Gemini models, <code>claude</code> requires an Anthropic account, and OpenAI’s <code>codex</code> requires an OpenAI account. If you want to test how a model from DeepSeek, Meta, Mistral, Nvidia, Cohere, Google, Anthropic, or OpenAI handles the exact same coding problem, doing so the traditional way means creating half a dozen separate developer accounts, managing half a dozen billing dashboards, and juggling half a dozen incompatible API keys.</p>
+<p><a href="https://openrouter.ai/">OpenRouter</a> eliminates that lock-in. It is a <strong>model router</strong> (also called an <strong>AI API gateway</strong>): you create <strong>one</strong> account and generate <strong>one</strong> API key, and behind that single web address sit hundreds of large language models from dozens of competing labs and cloud hosts. Switching from an OpenAI model to a Google or Nvidia model takes no new login, no new software, and no new key — you simply pass a different model name.</p>
+<section id="why-a-model-router-matters-money-and-habit" class="level3" data-number="26.1.1"><h3 data-number="26.1.1" class="anchored" data-anchor-id="why-a-model-router-matters-money-and-habit">
+<span class="header-section-number">26.1.1</span> Why a model router matters: money and habit</h3>
+<p>Learning to work through a router like OpenRouter pays off for two reasons that go well beyond convenience:</p>
+<ol type="1">
+<li>
+<strong>Money:</strong> Flagship “frontier” models from the most famous AI labs are astonishingly capable, and priced accordingly. Yet the cheapest strong open-weight and small commercial models now cost roughly <strong>one hundredth</strong> (1%) of what the headline frontier models charge — or literally <strong>$0.00</strong> on rate-limited free endpoints — and for routine scripting, data cleaning, and quick debugging, they are plenty good enough. Routing lets you match the cost of the brain to the difficulty of the job.</li>
+<li>
+<strong>Habit:</strong> When you only ever interact with one vendor’s assistant, it is easy to fall into the habit of thinking that one product <em>is</em> AI. The moment you hot-swap between three different companies’ models inside a single five-minute coding session, the illusion vanishes. You begin to see a large language model for what it actually is: an interchangeable software component with a name, a context limit, a speed, and a price tag — a part <em>you</em> choose.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Without a router (vendor lock-in):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  claude  ──► Anthropic API key ──► Anthropic models only</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  codex   ──► OpenAI API key    ──► OpenAI models only</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  agy     ──► Google login      ──► Google models only</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>With OpenRouter (one key, swappable models):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                                ┌──► openai/gpt-oss-20b:free</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  aider   ──► OPENROUTER_API_KEY├──► google/gemma-4-31b-it:free</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  (or R)      (openrouter.ai)   ├──► nvidia/nemotron-...:free</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                                └──► hundreds of other models</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section id="zero-cost-today-and-what-changes-next-chapter" class="level3" data-number="26.1.2"><h3 data-number="26.1.2" class="anchored" data-anchor-id="zero-cost-today-and-what-changes-next-chapter">
+<span class="header-section-number">26.1.2</span> Zero cost today (and what changes next chapter)</h3>
+<p><strong>You do not need a credit card anywhere in this chapter.</strong> Every command you run here uses a free OpenRouter account and <code>:free</code> model endpoints, so your total balance spent at the start, middle, and end of this chapter is <code>$0</code>.</p>
+<p>The next chapter, “Models And Money,” is a deliberate contrast: partway through that chapter, you will make a one-time $10 purchase of OpenRouter credits with a real credit card so you can call paid frontier and budget models directly from bash and from R, compare their output quality head-to-head against free models, and measure down to fractions of a cent what real data science workloads cost. Today lays the entire foundation — account, privacy controls, API key, encrypted Codespaces secret, and terminal agent workflow — without spending a penny.</p>
+<p>Everything in this chapter happens in <strong>the Terminal</strong> (paired with a few settings pages in your web browser). There is no Quarto <code>.qmd</code> report to write and nothing to render.</p>
+</section><section id="setting-up-your-openrouter-repository" class="level3" data-number="26.1.3"><h3 data-number="26.1.3" class="anchored" data-anchor-id="setting-up-your-openrouter-repository">
+<span class="header-section-number">26.1.3</span> Setting up your <code>openrouter</code> repository</h3>
+<p>Start inside a dedicated GitHub repository named <code>openrouter</code>. The simplest way to create, clone, and open <code>/workspaces/openrouter</code> is <code>connect-repo openrouter</code> in the <strong>bash Terminal</strong>. As with every repo <code>connect-repo</code> creates, it also copies in <code>AGENTS.md</code>, the short file of instructions for AI tools you have met in earlier chapters, and leaves it uncommitted; you will commit it along with your own work at the end of this chapter. Thanks to the private <code>dotfiles</code> repository and <code>GH_TOKEN</code> secret you configured in the “Dotfiles” chapter, you could instead do it by hand in three lines (a repo made this way has no <code>AGENTS.md</code>, so leave that file out of the <code>git add</code> at the end):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create openrouter <span class="at">--public</span> <span class="at">--clone</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> /workspaces/openrouter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Once VS Code opens <code>/workspaces/openrouter</code>, your new, almost empty repository is backed on GitHub at a URL under your username:</p>
+<pre class="output"><code>https://github.com/your-username/openrouter</code></pre>
+</section><section id="checking-aider-and-how-the-shell-finds-it" class="level3" data-number="26.1.4"><h3 data-number="26.1.4" class="anchored" data-anchor-id="checking-aider-and-how-the-shell-finds-it">
+<span class="header-section-number">26.1.4</span> Checking <code>aider</code> and how the shell finds it</h3>
+<p>To drive models through OpenRouter today, we will use <strong><a href="https://aider.chat/">aider</a></strong>, an open-source AI pair-programming assistant that lives directly inside your terminal. Unlike vendor-bound CLIs (<code>claude</code>, <code>codex</code>, <code>agy</code>), <code>aider</code> is completely provider-agnostic: give it an API key for almost any model service — and especially a router like OpenRouter — and it goes right to work.</p>
+<p>You do not need to install <code>aider</code> because it is already baked into your Codespace image. Recall from “The Devcontainer Dockerfile” that our image Dockerfile pinned <code>ARG AIDER_VERSION=0.86.2</code> and installed <code>aider-chat</code> inside its own isolated Python 3.12 environment via <code>uv tool install</code>. Verify that installation in the <strong>bash Terminal</strong> inside <code>/workspaces/openrouter</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aider</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>openrouter $ aider --version
+aider 0.86.2</code></pre>
+<p>Where on the Linux filesystem does that <code>aider</code> command actually live? Ask the shell with <code>which</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> aider</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>openrouter $ which aider
+/usr/local/bin/aider</code></pre>
+<p>Remember from the “Terminal” chapters how <code>/bin/bash</code> resolves bare command names: whenever you type a word like <code>aider</code> (without a slash in it), bash walks left-to-right through the colon-separated list of directories stored in your <code>$PATH</code> environment variable until it finds a matching executable file. When the Dockerfile ran <code>uv tool install</code> with <code>UV_TOOL_BIN_DIR=/usr/local/bin</code>, it placed the <code>aider</code> launcher right inside <code>/usr/local/bin</code> — a standard system directory on <code>$PATH</code> — which is why <code>aider</code> starts cleanly from <code>/workspaces/openrouter</code> or any other folder on the machine.</p>
+<hr></section></section><section id="your-openrouter-key" class="level2" data-number="26.2"><h2 data-number="26.2" class="anchored" data-anchor-id="your-openrouter-key">
+<span class="header-section-number">26.2</span> Your OpenRouter key</h2>
+<p>When <em>you</em> visit a website in Chrome or Safari, you prove your identity interactively: you click “Sign in,” type a password or approve a GitHub login prompt, and your browser stores a temporary session cookie. Command-line programs like <code>aider</code>, <code>curl</code>, or an R script have no browser window and cannot click login buttons. Instead, they authenticate with an <strong>API key</strong> — a long, randomly generated secret string that acts as both username and password in a single machine-readable token.</p>
+<p>In this section, you will create a free OpenRouter account, configure the privacy switches required for <code>$0</code> endpoints, generate an API key, verify it with a live HTTP request, see firsthand why shell <code>export</code> statements vanish across terminal tabs, and lock your key safely inside GitHub <strong>Codespaces secrets</strong>.</p>
+<section id="signing-in-to-openrouter" class="level3" data-number="26.2.1"><h3 data-number="26.2.1" class="anchored" data-anchor-id="signing-in-to-openrouter">
+<span class="header-section-number">26.2.1</span> Signing in to OpenRouter</h3>
+<p>Open <a href="https://openrouter.ai/">openrouter.ai</a> in your browser and click <strong>Sign in</strong> in the upper-right corner. Choose <strong>Sign in with GitHub</strong> — since you already have an active GitHub account in this browser, authentication takes a single click and drops you right back on the OpenRouter home page:</p>
+<pre class="output"><code>https://openrouter.ai/</code></pre>
+<p>Signing up is completely free and never asks for a payment method. How does OpenRouter stay in business if accounts and keys are free? OpenRouter operates as a marketplace aggregator: when paying developers purchase prepaid credit balances to run commercial models, OpenRouter takes a small percentage fee on credit top-ups while passing model usage through at the upstream provider’s exact token rates. An account that never buys a cent of credits is still a first-class account with a real, working API key.</p>
+</section><section id="enabling-free-endpoints-and-understanding-the-privacy-bargain" class="level3" data-number="26.2.2"><h3 data-number="26.2.2" class="anchored" data-anchor-id="enabling-free-endpoints-and-understanding-the-privacy-bargain">
+<span class="header-section-number">26.2.2</span> Enabling free endpoints and understanding the privacy bargain</h3>
+<p>Before a <code>$0</code> model on OpenRouter will answer a single prompt, you must explicitly opt in to how free providers handle prompt data. Visit your OpenRouter privacy settings page at <a href="https://openrouter.ai/settings/privacy" class="uri">https://openrouter.ai/settings/privacy</a> and locate the <strong>Data Training</strong> section.</p>
+<p>You will see four toggle switches governing how model providers are allowed to use the text you send them:</p>
+<ol type="1">
+<li>
+<strong>Turn ON</strong> the two settings that mention <strong>free</strong> endpoints:
+<ul>
+<li><strong>Allow free endpoints that train on request data</strong></li>
+<li><strong>Allow free endpoints that publish prompts</strong></li>
+</ul>
+</li>
+<li>
+<strong>Leave OFF (untouched)</strong> the two settings about <strong>paid</strong> endpoints and the data-logging discount.</li>
+</ol>
+<p>Why does OpenRouter ship with both free-endpoint switches turned <strong>off</strong> by default — causing every <code>:free</code> model to reject your requests with an HTTP <code>404</code> / privacy-policy error until you flip them on by hand? Because OpenRouter wants you to read the bargain before accepting it.</p>
+<p>Running graphics processors (GPUs) to answer AI prompts costs real electricity and hardware depreciation. When a company offers a <code>:free</code> endpoint on OpenRouter, it is not acting out of charity: the host may retain the prompts and code snippets you send, use them to fine-tune or evaluate future models, or include them in public research datasets. Put plainly: <strong>a free model is free because you are paying with your words instead of your money.</strong></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The golden rule of free endpoints
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Never send anything private, confidential, or sensitive through a <code>:free</code> model.</strong> That means no personal information, no passwords or API keys, no unpublished research datasets, no human-subjects records, and no proprietary employer code. Public coursework, toy scripts, and standard R datasets like <code>diamonds</code> or <code>penguins</code> are completely fine. (When you use paid endpoints in later work with paid data-training switches kept off, OpenRouter routes your traffic only to providers that contractually do not train on your prompts.)</p>
+</div>
+</div>
+</section><section id="creating-your-api-key-codespace" class="level3" data-number="26.2.3"><h3 data-number="26.2.3" class="anchored" data-anchor-id="creating-your-api-key-codespace">
+<span class="header-section-number">26.2.3</span> Creating your API key (<code>codespace</code>)</h3>
+<p>Now visit <a href="https://openrouter.ai/workspaces/default/keys" class="uri">https://openrouter.ai/workspaces/default/keys</a> — the <strong>API Keys</strong> page of your default OpenRouter workspace — and click <strong>Create API Key</strong> (or <strong>Create Key</strong>):</p>
+<ol type="1">
+<li>In the <strong>Name</strong> field, name the key <code>codespace</code> (leaving any optional credit limit blank, since your account balance is <code>$0</code>).</li>
+<li>Click <strong>Create</strong>.</li>
+<li>OpenRouter displays your newly generated secret key <strong>once and only once</strong>. Copy it immediately so you have it ready for the next step.</li>
+</ol>
+<pre class="output"><code>codespace</code></pre>
+<p>Look closely at the format of the secret you copied (without ever pasting the secret itself into a public document or chat window!):</p>
+<ul>
+<li>Every OpenRouter API key begins with the prefix <code>sk-or-v1-</code> (<em>secret key — OpenRouter — version 1</em>) followed by roughly sixty-four hexadecimal characters (<code>0</code>–<code>9</code> and <code>a</code>–<code>f</code>).</li>
+<li>Why will OpenRouter never show you that string a second time? Just like GitHub with personal access tokens, OpenRouter does not store a readable plaintext copy of your key in its database — it stores only a one-way cryptographic hash. Even if someone broke into OpenRouter’s key table, they could not read your key back out, which also means OpenRouter cannot recover it if you forget to copy it. Losing a key is harmless: you simply delete the <code>codespace</code> entry on <a href="https://openrouter.ai/workspaces/default/keys" class="uri">https://openrouter.ai/workspaces/default/keys</a> and mint a fresh one in five seconds.</li>
+<li>
+<strong>Treat an API key with the exact same care as a password.</strong> Once credits are attached to an account, anyone holding <code>sk-or-v1-...</code> can spend your balance at machine speed, and OpenRouter’s servers have no way to tell their scripts apart from yours.</li>
+</ul></section><section id="exporting-openrouter_api_key-in-the-bash-terminal" class="level3" data-number="26.2.4"><h3 data-number="26.2.4" class="anchored" data-anchor-id="exporting-openrouter_api_key-in-the-bash-terminal">
+<span class="header-section-number">26.2.4</span> Exporting <code>OPENROUTER_API_KEY</code> in the bash Terminal</h3>
+<p>Let’s place your new key into the current <strong>bash Terminal</strong> session so command-line tools can use it right away. In the <strong>bash Terminal</strong> inside <code>/workspaces/openrouter</code>, run <code>export</code>, replacing the placeholder after <code>=</code> with the actual <code>sk-or-v1-...</code> key you just copied (with <strong>no spaces</strong> on either side of <code>=</code>):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OPENROUTER_API_KEY</span><span class="op">=</span>sk-or-v1-your-actual-key-here</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>To verify that the variable is stored without printing the secret onto your screen, slice out just the first eight characters (<code>0</code> through <code>7</code>) using bash substring expansion <code>${VARIABLE:offset:length}</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">${OPENROUTER_API_KEY</span><span class="op">:</span><span class="dv">0</span><span class="op">:</span><span class="dv">8</span><span class="va">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>openrouter $ echo ${OPENROUTER_API_KEY:0:8}
+sk-or-v1</code></pre>
+<p>Seeing <code>sk-or-v1</code> confirms two things at once: your key is loaded in memory, and the remaining sixty-four secret characters stayed off your screen! Printing a full API key with <code>echo $OPENROUTER_API_KEY</code> is one of the classic ways credentials leak into terminal screenshots, screen recordings, and tutorial submission files. The <code>export</code> line you typed does contain the whole key, so do not copy that line anywhere either.</p>
+<p>What did <code>export</code> actually do under the hood? In bash, setting a plain variable (<code>FOO=bar</code>) keeps it private inside <code>/bin/bash</code> itself. Prefixing with <code>export</code> marks <code>OPENROUTER_API_KEY</code> as an <strong>environment variable</strong> — part of the key-value environment table inherited automatically by every child program you launch from <em>this</em> bash Terminal. Notice the elegance of that design: when you run <code>aider</code> in a few minutes, you will never type your key on the <code>aider</code> command line. <code>aider</code> automatically checks its process environment for <code>OPENROUTER_API_KEY</code>, finds it waiting there, and authenticates silently.</p>
+</section><section id="testing-your-key-over-http-with-curl" class="level3" data-number="26.2.5"><h3 data-number="26.2.5" class="anchored" data-anchor-id="testing-your-key-over-http-with-curl">
+<span class="header-section-number">26.2.5</span> Testing your key over HTTP with <code>curl</code>
+</h3>
+<p>Before handing the key to a big tool like <code>aider</code>, let’s verify directly with OpenRouter’s web server that your key is valid and inspect what OpenRouter knows about your account. In the same <strong>bash Terminal</strong>, run this pipeline:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://openrouter.ai/api/v1/key <span class="at">-H</span> <span class="st">"Authorization: Bearer </span><span class="va">$OPENROUTER_API_KEY</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">python</span> <span class="at">-m</span> json.tool <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'"label"|"usage"|"is_free_tier"'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>        "label": "sk-or-v1-2f3...4db",
+        "usage": 0,
+        "is_free_tier": true,</code></pre>
+<p>That single line of bash demystifies how nearly every cloud API on the internet works. Let’s read the three stages connected by pipes (<code>|</code>) from left to right:</p>
+<ol type="1">
+<li>
+<strong><code>curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY"</code></strong>
+<ul>
+<li>
+<code>curl</code> (“client for URLs”) sends an HTTP <code>GET</code> request to <code>https://openrouter.ai/api/v1/key</code>, with <code>-s</code> (<em>silent</em>) suppressing <code>curl</code>’s download progress bar.</li>
+<li>
+<code>-H "Authorization: Bearer $OPENROUTER_API_KEY"</code> attaches an <strong>HTTP request header</strong>. Web APIs have no login page; instead, every single request carries an <code>Authorization</code> header presenting a <strong>Bearer token</strong> (<em>“the bearer of this secret string is authorized to act as this account”</em>). Notice the double quotes (<code>"..."</code>) around the header: in bash, double quotes expand <code>$OPENROUTER_API_KEY</code> into your real key before <code>curl</code> runs, whereas single quotes (<code>'...'</code>) would send the literal characters <code>$OPENROUTER_API_KEY</code> and fail with <code>401 Unauthorized</code>!</li>
+</ul>
+</li>
+<li>
+<strong><code>python -m json.tool</code></strong>
+<ul>
+<li>OpenRouter replies in <strong>JSON</strong> (<em>JavaScript Object Notation</em>), the universal text format web APIs use to exchange structured data. Raw API replies often arrive crammed onto one dense line; piping through Python’s built-in <code>json.tool</code> module formats each field cleanly onto its own indented line.</li>
+</ul>
+</li>
+<li>
+<strong><code>grep -E '"label"|"usage"|"is_free_tier"'</code></strong>
+<ul>
+<li>Filters the pretty-printed JSON using an extended regular expression (<code>-E</code>, where <code>|</code> means <em>OR</em>) to keep only the three lines we care about:
+<ul>
+<li>
+<strong><code>"label"</code>:</strong> Your key’s first few and last few characters (<code>"sk-or-v1-2f3...4db"</code>) with the middle masked out — enough for you to tell multiple keys apart when debugging, never enough for anyone else to use it.</li>
+<li>
+<strong><code>"usage": 0</code>:</strong> Total US dollars spent by this key so far (<code>0</code>, and it will still read <code>0</code> when you finish this chapter).</li>
+<li>
+<strong><code>"is_free_tier": true</code>:</strong> Confirms that this account has never purchased credits and is operating under free-tier rules.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol></section><section id="why-export-vanishes-in-a-second-terminal-tab" class="level3" data-number="26.2.6"><h3 data-number="26.2.6" class="anchored" data-anchor-id="why-export-vanishes-in-a-second-terminal-tab">
+<span class="header-section-number">26.2.6</span> Why <code>export</code> vanishes in a second terminal tab</h3>
+<p>Right now everything works inside your current bash Terminal. What happens the moment you open a second terminal?</p>
+<p>Click the <code>+</code> button in the upper-right toolbar of the <strong>Panel</strong> to open a <strong>new</strong> <strong>bash Terminal</strong> tab, and run the exact same eight-character check there:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">${OPENROUTER_API_KEY</span><span class="op">:</span><span class="dv">0</span><span class="op">:</span><span class="dv">8</span><span class="va">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>openrouter $ echo ${OPENROUTER_API_KEY:0:8}
+</code></pre>
+<p>Completely empty! Bash printed a blank line because <code>OPENROUTER_API_KEY</code> does not exist in that second terminal at all.</p>
+<p>Why did that happen? For the exact same architectural reason that <strong>QMD World</strong> and <strong>R World</strong> stayed isolated in “Quarto,” that two separate R processes did not share objects in “Orientation,” and that temporary shell variables vanished in “Dotfiles”: <strong>sibling processes never share each other’s memory.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>VS Code Server (parent inside Codespace)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a> ├── bash Terminal tab #1  ──► export OPENROUTER_API_KEY=sk-or-v1-...  (has key!)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a> │                              └── curl / aider launched here inherit it</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a> └── bash Terminal tab #2  ──► fresh /bin/bash process                 (empty!)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When you typed <code>export OPENROUTER_API_KEY=...</code> in Tab 1, you modified the memory of Tab 1’s <code>/bin/bash</code> process. When you clicked <code>+</code>, VS Code spawned Tab 2 as a brand-new child of VS Code’s server — <em>not</em> as a child of Tab 1 — so Tab 2 started with a clean slate. Leave the second tab open, because you will use it later in this chapter. For now, click the tab of your first terminal on the right side of the Panel, so that you are back in the first <strong>bash Terminal</strong> where <code>OPENROUTER_API_KEY</code> is still set for today’s work.</p>
+</section><section id="storing-openrouter_api_key-permanently-in-codespaces-secrets" class="level3" data-number="26.2.7"><h3 data-number="26.2.7" class="anchored" data-anchor-id="storing-openrouter_api_key-permanently-in-codespaces-secrets">
+<span class="header-section-number">26.2.7</span> Storing <code>OPENROUTER_API_KEY</code> permanently in Codespaces secrets</h3>
+<p>How do we make <code>OPENROUTER_API_KEY</code> survive across every terminal tab — and even across deleting this Codespace and building a brand-new one next week?</p>
+<p>In the “Dotfiles” chapter, you learned two distinct ways to make environment variables permanent across machines:</p>
+<ul>
+<li>For harmless personal preferences like <code>export COOLEST_TEACHER="Preceptor"</code>, you placed the <code>export</code> line inside <code>bashrc</code> in your <code>dotfiles</code> repository so <code>~/.bashrc</code> sets it whenever any bash Terminal opens.</li>
+<li>For genuine credentials — your GitHub personal access token (<code>GH_TOKEN</code>) and your US Census Bureau key (<code>CENSUS_API_KEY</code>) — you stored them as encrypted <strong>Codespaces secrets</strong> at <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a>.</li>
+</ul>
+<p>An OpenRouter API key belongs squarely in that second category. Open <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> in your browser and find <strong>Codespace user secrets</strong>:</p>
+<ol type="1">
+<li>Click <strong>New secret</strong>.</li>
+<li>Under <strong>Name</strong>, enter <code>OPENROUTER_API_KEY</code> (all caps, underscores, spelled identically to the variable we exported).</li>
+<li>Under <strong>Value</strong>, paste your full <code>sk-or-v1-...</code> key.</li>
+<li>Under <strong>Repository access</strong>, click the gear/dropdown picker and select <code>PPBDS/codespace-starter</code> (the exact same repository authorized for <code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code> — and if you also launch Codespaces from a personal template like <code>your-starter</code>, you can check that repository too).</li>
+<li>Click <strong>Add secret</strong>.</li>
+</ol>
+<p>Your <strong>Codespace user secrets</strong> list on <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> now displays <code>OPENROUTER_API_KEY</code> alongside <code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code>. Each is available to “1 repository,” which is <code>PPBDS/codespace-starter</code>. The list shows names only, keeping the secret value itself permanently hidden (even from you!).</p>
+<p>Pause to appreciate two subtleties of what you just configured:</p>
+<ul>
+<li>
+<strong>Why authorize <code>PPBDS/codespace-starter</code> instead of <code>openrouter</code>?</strong> Because GitHub attaches secrets to the repository <em>from which the Codespace virtual machine was built</em>. Even though VS Code currently has <code>/workspaces/openrouter</code> open in the Editor, the underlying cloud container belongs to <code>PPBDS/codespace-starter</code>.</li>
+<li>
+<strong>Why did we still need <code>export</code> earlier today?</strong> GitHub hands over secrets when a Codespace <strong>starts</strong>, and this one was already running when you saved <code>OPENROUTER_API_KEY</code>. The secret reaches it the next time you stop and restart it, and every new Codespace gets it from the beginning. Until then, your manual <code>export</code> covers your first bash Terminal for the rest of today.</li>
+</ul></section><section id="protecting-.env-with-.gitignore-and-where-secrets-belong" class="level3" data-number="26.2.8"><h3 data-number="26.2.8" class="anchored" data-anchor-id="protecting-.env-with-.gitignore-and-where-secrets-belong">
+<span class="header-section-number">26.2.8</span> Protecting <code>.env</code> with <code>.gitignore</code> — and where secrets belong</h3>
+<p>Even though <em>we</em> keep our API key out of files altogether, many software projects store local keys in a file named <code>.env</code> right inside the project directory. Let’s make sure Git refuses to track a <code>.env</code> file in <code>/workspaces/openrouter</code> if a tool or script ever creates one.</p>
+<p>Ask your AI assistant (such as GitHub Copilot in <strong>Agent</strong> mode) to add <code>.env</code> to <code>.gitignore</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Create a .gitignore file in my openrouter repository containing .env on its own line.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Verify the resulting file in the <strong>bash Terminal</strong> with <code>cat</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .gitignore</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>.env</code></pre>
+<p>Earlier in the book, <code>.gitignore</code> kept build clutter (<code>_site/</code>, <code>.quarto/</code>, <code>.DS_Store</code>) out of version control. Here <code>.gitignore</code> is doing <strong>security work</strong>: across Python, Node.js, Docker, and R projects, <code>.env</code> is the standard filename for local key-value secrets, making it the single highest-priority entry in any <code>.gitignore</code>. In this repo the line is only a safety net, because your key is not in the repo at all.</p>
+<p>Stepping back, you have now encountered all <strong>three places</strong> where developers put values like API keys. Comparing them side by side makes clear why professional teams draw such a sharp boundary between configuration and credentials:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th>Storage location</th>
+<th>How it works</th>
+<th>What happens if you rotate or revoke a key?</th>
+<th>Risk profile</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>.env</code> file in project repo (with <code>.gitignore</code>)</strong></td>
+<td>Plaintext file sitting next to project code on disk</td>
+<td>Must edit <code>.env</code> manually on each machine</td>
+<td>
+<strong>Fragile:</strong> Holds only as long as nobody forgets <code>.gitignore</code>, runs <code>git add -f</code>, shares a zip folder, or lets a careless AI agent commit it.</td>
+</tr>
+<tr class="even">
+<td><strong>Private <code>dotfiles</code> repository</strong></td>
+<td>
+<code>export KEY=...</code> committed into <code>bashrc</code> and appended to <code>~/.bashrc</code>
+</td>
+<td>Requires a new Git commit, and <strong>every old key remains in <code>.git</code> history forever</strong>
+</td>
+<td>
+<strong>Moderate:</strong> Works across machines, but leaves plaintext keys on disk everywhere and exposes them to anyone ever added as a collaborator.</td>
+</tr>
+<tr class="odd">
+<td><strong>GitHub Codespaces secret</strong></td>
+<td>Encrypted in GitHub’s vault; placed in the environment when a Codespace starts</td>
+<td>One edit at <code>github.com/settings/codespaces</code>; zero Git history to rewrite</td>
+<td>
+<strong>Gold standard:</strong> Never written to a file on disk, never committed to Git, and revocable in seconds.</td>
+</tr>
+</tbody>
+</table>
+<p>Carry this rule into every project you build after this course:</p>
+<blockquote class="blockquote">
+<p><strong>Settings in a repo; secrets in a secret store.</strong> Put your name, email, prompt theme, and shell aliases in <code>dotfiles</code>. Put anything that authenticates as you or can spend money into an encrypted secret store.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>What if you accidentally push an API key to GitHub?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Automated scraper bots monitor GitHub’s public event stream continuously and harvest exposed API keys <strong>within minutes</strong> (often seconds) of <code>git push</code>. GitHub’s Push Protection tries to detect known key prefixes like <code>sk-or-v1-</code> and block the push before it lands, <em>but never count on a safety net catching every leak.</em></p>
+<p>If an API key ever reaches a public repository, <strong>making a second commit that deletes the file (<code>git rm</code>) does NOT fix the leak</strong> — the key is still sitting in plain view one click back in the commit history, and bots have likely already copied it. Instead, go immediately to <a href="https://openrouter.ai/workspaces/default/keys" class="uri">https://openrouter.ai/workspaces/default/keys</a>, <strong>delete</strong> the compromised key so it stops working worldwide that instant, and create a new one.</p>
+</div>
+</div>
+<hr></section></section><section id="driving-a-model" class="level2" data-number="26.3"><h2 data-number="26.3" class="anchored" data-anchor-id="driving-a-model">
+<span class="header-section-number">26.3</span> Driving a model</h2>
+<section id="how-a-cli-coding-agent-talks-to-openrouter-over-http" class="level3" data-number="26.3.1"><h3 data-number="26.3.1" class="anchored" data-anchor-id="how-a-cli-coding-agent-talks-to-openrouter-over-http">
+<span class="header-section-number">26.3.1</span> How a CLI coding agent talks to OpenRouter over HTTP</h3>
+<p>Your free OpenRouter key is active in your <strong>bash Terminal</strong> environment, and <code>aider</code> is ready to use it. Before launching <code>aider</code>, take ten seconds to picture what a terminal coding agent actually does on your behalf when you press <code>Enter</code>.</p>
+<p>OpenRouter exposes a single <strong>OpenAI-compatible REST endpoint</strong> (<code>https://openrouter.ai/api/v1/chat/completions</code>) that speaks the exact same JSON wire format regardless of whether the model on the other end was built by OpenAI, Google, Anthropic, Meta, or Nvidia. Whenever you type an instruction at <code>aider</code>’s prompt, <code>aider</code> reads the relevant files in your repository, packs them together with system instructions and your message into a JSON <code>messages</code> array, and sends an ordinary HTTP <code>POST</code> request carrying the exact <code>Authorization: Bearer $OPENROUTER_API_KEY</code> header you just tested with <code>curl</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"model"</span><span class="fu">:</span> <span class="st">"nvidia/nemotron-3-ultra-550b-a55b:free"</span><span class="fu">,</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"messages"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"role"</span><span class="fu">:</span> <span class="st">"system"</span><span class="fu">,</span> <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"Act as an expert software developer..."</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"role"</span><span class="fu">:</span> <span class="st">"user"</span><span class="fu">,</span> <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"Create hello.R which prints..."</span><span class="fu">}</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>OpenRouter inspects the <code>"model"</code> field, translates the request if the upstream provider uses a different native dialect, streams the model’s reply back to <code>aider</code>, and <code>aider</code> writes any resulting file edits to disk. Because OpenRouter uses that standard schema, configuring <em>any</em> provider-agnostic CLI agent or library is straightforward: tools with native OpenRouter support (like <code>aider</code> and <a href="https://ellmer.tidyverse.org/"><strong>ellmer</strong></a>) look up <code>OPENROUTER_API_KEY</code> automatically, while any OpenAI-compatible tool can point its base URL at <code>https://openrouter.ai/api/v1</code> using your exact same key. (In the next chapter, “Models And Money,” you will send that raw HTTP <code>POST</code> request yourself — both from bash with <code>curl</code> and from R using <strong>ellmer</strong> and <a href="https://httr2.r-lib.org/"><strong>httr2</strong></a>!)</p>
+</section><section id="why-static-model-lists-lie-aider---list-models" class="level3" data-number="26.3.2"><h3 data-number="26.3.2" class="anchored" data-anchor-id="why-static-model-lists-lie-aider---list-models">
+<span class="header-section-number">26.3.2</span> Why static model lists lie (<code>aider --list-models</code>)</h3>
+<p>To launch <code>aider</code> at zero cost, we first need the exact identifier of a model that is free on OpenRouter <strong>today</strong>. <code>aider</code> includes a built-in <code>--list-models</code> flag for searching model names. Let’s see what happens when we ask <code>aider</code> which OpenRouter models end in <code>:free</code>. In your <strong>bash Terminal</strong> inside <code>/workspaces/openrouter</code>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aider</span> <span class="at">--no-gitignore</span> <span class="at">--no-analytics</span> <span class="at">--list-models</span> openrouter/ <span class="kw">|</span> <span class="fu">grep</span> <span class="st">':free'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>openrouter $ aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
+- openrouter/deepseek/deepseek-chat-v3-0324:free
+- openrouter/deepseek/deepseek-chat:free
+- openrouter/deepseek/deepseek-r1:free
+- openrouter/google/gemini-2.0-flash-exp:free</code></pre>
+<p>The two <code>--no-</code> options turn off two questions that <code>aider</code> asks when it starts: whether to add its own files to <code>.gitignore</code>, and whether it may collect usage data. With the output piped to <code>grep</code>, you would never see the questions, and the command would look frozen while it waited for your answers.</p>
+<p><code>aider</code> instantly prints four neat model names — <strong>and every single one of those four free endpoints is dead.</strong></p>
+<p>Why? Because <code>aider --list-models</code> <strong>never contacted OpenRouter over the network.</strong> Instead, it searched a static lookup file that was bundled inside <code>aider</code> <code>0.86.2</code> on the day that version was packaged. Those four endpoints really were free once, months ago, before their hosts retired them; if you try starting <code>aider</code> with any of those four names today, OpenRouter immediately rejects the request with an error (<code>404 No endpoints found</code>).</p>
+<p>Pause on that lesson — you will encounter it constantly in fast-moving AI tooling. A command-line program answered instantly, formatted its output cleanly, expressed zero doubt, and was 100% out of date because its internal catalog was frozen at release time. (This describes the version of <code>aider</code> in the course image. A newer version may carry a newer list, which will go stale in its turn.)</p>
+</section><section id="querying-openrouters-live-model-catalog" class="level3" data-number="26.3.3"><h3 data-number="26.3.3" class="anchored" data-anchor-id="querying-openrouters-live-model-catalog">
+<span class="header-section-number">26.3.3</span> Querying OpenRouter’s live model catalog</h3>
+<p>Instead of trusting a frozen local list, ask <strong>OpenRouter’s live catalog API</strong> directly! OpenRouter publishes its current roster of every active model at <code>https://openrouter.ai/api/v1/models</code> (a public catalog endpoint that does not even require an API key header). Run this command in the <strong>bash Terminal</strong> to fetch the live JSON catalog and print every model ID ending in <code>:free</code> in alphabetical order:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://openrouter.ai/api/v1/models <span class="kw">|</span> <span class="ex">python</span> <span class="at">-c</span> <span class="st">"import sys, json; print('\n'.join(sorted(m['id'] for m in json.load(sys.stdin)['data'] if m['id'].endswith(':free'))))"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>cohere/north-mini-code:free
+google/gemma-4-26b-a4b-it:free
+google/gemma-4-31b-it:free
+inclusionai/ling-3.0-flash:free
+nvidia/nemotron-3-nano-30b-a3b:free
+nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+nvidia/nemotron-3-super-120b-a12b:free
+nvidia/nemotron-3-ultra-550b-a55b:free
+nvidia/nemotron-nano-12b-v2-vl:free
+nvidia/nemotron-nano-9b-v2:free
+nvidia/nemotron-3.5-content-safety:free
+openai/gpt-oss-20b:free
+poolside/laguna-m.1:free
+poolside/laguna-s-2.1:free
+poolside/laguna-xs-2.1:free</code></pre>
+<p>Look at the difference: fifteen genuinely live free models, and <strong>not a single overlap</strong> with <code>aider</code>’s hardcoded four!</p>
+<p><strong>Expect your output today to differ from the fifteen lines above as well.</strong> Free endpoints on OpenRouter rotate constantly: an AI lab launches a promotional <code>:free</code> tier to showcase a new release, gathers feedback for a few months, and replaces it when the next generation arrives. <strong>Memorize the <code>curl</code> query, not the model names.</strong> Any blog post, textbook, or video that hardcodes a specific <code>:free</code> model string goes stale within months; querying <code>/api/v1/models</code> always gives you today’s truth.</p>
+<p>Notice also how every OpenRouter model ID is structured like <code>&lt;maker&gt;/&lt;model-name&gt;:free</code> — for instance, <code>google/gemma-4-31b-it:free</code>:</p>
+<ul>
+<li>
+<strong><code>google/</code></strong> — the organization that created the model family.</li>
+<li>
+<strong><code>gemma-4-31b-it</code></strong> — the specific model (<code>gemma-4</code>, 31 billion parameters, <code>it</code> = instruction-tuned for chat and coding).</li>
+<li>
+<strong><code>:free</code></strong> — selects the zero-dollar, rate-limited community endpoint rather than the paid commercial endpoint (<code>google/gemma-4-31b-it</code> without <code>:free</code>). Underneath, the neural network weights are identical; only the rate limits and prompt-logging policy differ.</li>
+</ul></section><section id="starting-aider-with-a-free-model-and---no-auto-commits" class="level3" data-number="26.3.4"><h3 data-number="26.3.4" class="anchored" data-anchor-id="starting-aider-with-a-free-model-and---no-auto-commits">
+<span class="header-section-number">26.3.4</span> Starting <code>aider</code> with a free model and <code>--no-auto-commits</code>
+</h3>
+<p>Pick any general-purpose or coding model from the live list you just printed (avoiding specialized classifiers like <code>content-safety</code> that only label moderation categories). In our walkthrough below, we start with <code>nvidia/nemotron-3-ultra-550b-a55b:free</code>; if that model has rotated off OpenRouter by the day you read this, substitute any live <code>:free</code> coding or chat model from your own <code>curl</code> output.</p>
+<p>Look carefully at the <strong>prefix</strong> you must add when handing an OpenRouter model ID to <code>aider</code>:</p>
+<ul>
+<li>OpenRouter calls the model: <code>nvidia/nemotron-3-ultra-550b-a55b:free</code>
+</li>
+<li>
+<code>aider</code> expects: <strong><code>openrouter/</code></strong><code>nvidia/nemotron-3-ultra-550b-a55b:free</code>
+</li>
+</ul>
+<p>Because <code>aider</code> supports dozens of direct API providers (Anthropic, OpenAI, Gemini, local Ollama, OpenRouter, and more), that leading <code>openrouter/</code> prefix tells <code>aider</code>: <em>“send these HTTP requests to <code>openrouter.ai</code> using <code>$OPENROUTER_API_KEY</code>, and ask OpenRouter for <code>nvidia/nemotron-3-ultra-550b-a55b:free</code>.”</em> Forgetting <code>openrouter/</code> on the front is the single most common typo when launching <code>aider</code>!</p>
+<p>Go to your first <strong>bash Terminal</strong>, the one where you typed the <code>export</code> line. (The second one, which you opened to see that the key was missing, still has no key.) There, start <code>aider</code> with <code>--no-auto-commits</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aider</span> <span class="at">--model</span> openrouter/nvidia/nemotron-3-ultra-550b-a55b:free <span class="at">--no-auto-commits</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If <code>aider</code> asks <code>Add .aider* to .gitignore (recommended)? (Y)es/(N)o [Yes]:</code>, type <code>Yes</code> (or simply press <code>Enter</code> to accept the default <code>Yes</code>). <code>aider</code> prints its startup banner and stops at a <code>&gt;</code> prompt:</p>
+<pre class="output"><code>Added .aider* to .gitignore
+Aider v0.86.2
+Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free with whole edit format
+Git repo: .git with 0 files
+Repo-map: using 4096 tokens, auto refresh
+&gt;</code></pre>
+<p>Every line of that banner tells you something useful about how <code>aider</code> operates:</p>
+<ul>
+<li>
+<strong><code>Added .aider* to .gitignore</code>:</strong> <code>aider</code> automatically detected your <code>.git</code> repository and appended <code>.aider*</code> to <code>.gitignore</code> right below <code>.env</code>. While <code>aider</code> runs, it saves local session logs (<code>.aider.chat.history.md</code>, <code>.aider.input.history</code>) and syntax caches on disk, and <code>.aider*</code> ensures those scratch files never pollute your Git commits.</li>
+<li>
+<strong><code>Model: ... with whole edit format</code>:</strong> Tells you how <code>aider</code> will ask this model to format file changes (here, returning the complete updated file cleanly rather than fragile line-number diffs).</li>
+<li>
+<strong><code>Git repo: .git with 0 files</code> and <code>Repo-map: using 4096 tokens</code>:</strong> As your project grows, <code>aider</code> scans tracked Git files and builds a compact map of function definitions and file names so the model can navigate multi-file repositories without reading every line of every file.</li>
+<li>
+<strong>Why <code>--no-auto-commits</code>?</strong> Left at its default settings, <code>aider</code> runs <code>git add</code> and <code>git commit</code> automatically after <em>every single edit</em> it makes. Seasoned <code>aider</code> users often enjoy that behavior (because <code>/undo</code> can revert individual AI edits cleanly), but when you are learning, automatic AI commits make <code>git log</code> confusing to read. Passing <code>--no-auto-commits</code> turns automatic committing off so <em>you</em> review and commit your finished work by hand at the end.</li>
+<li>
+<strong>The <code>&gt;</code> prompt:</strong> Just as <code>R 4.6.1&gt;</code> meant you were talking to R rather than bash, <strong><code>&gt;</code> means you are now inside <code>aider</code>’s interactive session.</strong> Plain English typed at <code>&gt;</code> goes straight to the AI model; commands starting with a forward slash (<code>/tokens</code>, <code>/model</code>, <code>/ask</code>, <code>/quit</code>) control <code>aider</code> itself.</li>
+</ul></section><section id="writing-an-r-script-hello.r-with-a-free-model" class="level3" data-number="26.3.5"><h3 data-number="26.3.5" class="anchored" data-anchor-id="writing-an-r-script-hello.r-with-a-free-model">
+<span class="header-section-number">26.3.5</span> Writing an R script (<code>hello.R</code>) with a free model</h3>
+<p>At <code>aider</code>’s <code>&gt;</code> prompt, ask the free model to write a short R script:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>Create hello.R which prints the number of rows in the diamonds data set from ggplot2.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>aider</code> sends your request through OpenRouter to <code>nvidia/nemotron-3-ultra-550b-a55b:free</code>, receives the proposed file contents, asks permission to create the new file <code>hello.R</code> if needed (press <code>Enter</code> for <code>Yes</code>), and writes <code>hello.R</code> directly into <code>/workspaces/openrouter</code>.</p>
+<p><code>aider</code> is occupying your first bash Terminal, so leave it running there. To look at the new file, switch to your second <strong>bash Terminal</strong> by clicking its tab on the right side of the Panel. (If you closed it, open another with the <code>+</code> button.) The second terminal has no key, but <code>cat</code> does not need one. There, print the script the free model created:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> hello.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code><a href="https://ggplot2.tidyverse.org">library(ggplot2)
+
+cat(nrow(diamonds), "\n")</a></code></pre>
+<p>Let’s verify what those two lines of R produce when executed:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">diamonds</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>53940 </code></pre>
+</div>
+</div>
+<p>Look closely at what <code>hello.R</code> does:</p>
+<ol type="1">
+<li>
+<code><a href="https://ggplot2.tidyverse.org">library(ggplot2)</a></code> loads the <a href="https://ggplot2.tidyverse.org/"><strong>ggplot2</strong></a> package, which ships with the classic <code>diamonds</code> dataset containing measurements and prices for 53,940 round-cut diamonds.</li>
+<li>
+<code>nrow(diamonds)</code> counts the rows (<code>53940</code>), and wrapping it inside <code>cat(..., "\n")</code> prints <code>53940</code> followed by a clean newline (<code>\n</code>) without R’s interactive <code>[1]</code> vector prefix.</li>
+</ol>
+<p>Pause for perspective: a model that cost you <strong>$0.00</strong> and needed no credit card just understood an R task, picked the right package and functions, formatted clean output, and saved a working file to disk. A few years ago, even paid tools struggled to do that reliably.</p>
+<p>At the same time, keep realistic expectations. A free model breezes through a two-line script like <code>hello.R</code>, yet many of them stumble badly if you ask them to refactor complex logic across six interconnected files at once. Developing intuition for <em>which job belongs on a free or ultra-cheap model and which job justifies a frontier model</em> is one of the highest-leverage skills in modern data science — and “Models And Money” will give you concrete numbers to guide that choice.</p>
+</section><section id="counting-context-and-hidden-overhead-with-tokens" class="level3" data-number="26.3.6"><h3 data-number="26.3.6" class="anchored" data-anchor-id="counting-context-and-hidden-overhead-with-tokens">
+<span class="header-section-number">26.3.6</span> Counting context and hidden overhead with <code>/tokens</code>
+</h3>
+<p>How much text did <code>aider</code> actually send across the network to produce those two lines of R? Go back to your first <strong>bash Terminal</strong>, where <code>aider</code> is running. At <code>aider</code>’s <code>&gt;</code> prompt, run <code>/tokens</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>/tokens</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="output"><code>&gt; /tokens
+
+Approximate context window usage for
+openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, in tokens:
+
+$ 0.0000      471 system messages
+$ 0.0000       24 hello.R         /drop to remove
+==================
+$ 0.0000      495 tokens total
+          999,505 tokens remaining in context window
+         1,000,000 tokens max context window size</code></pre>
+<p>That small table reveals three fundamental mechanics of how large language models work:</p>
+<ol type="1">
+<li>
+<strong>Tokens, not words, are the unit of AI computing.</strong> Before a model reads your text, a tokenizer chops characters into common word pieces called <strong>tokens</strong> — roughly <strong>three-quarters of an English word</strong> (or ~4 characters) per token on average. Models measure input size, generation speed, and billing exclusively in tokens.</li>
+<li>
+<strong>The context window is the model’s working memory.</strong> Here <code>1,000,000 tokens max context window size</code> is the maximum combined length of prompt + files + conversation history + reply that this model can hold in mind on a single turn.</li>
+<li>
+<strong>Every message re-sends the entire table from scratch.</strong> Cloud LLM APIs are completely <strong>stateless</strong> — OpenRouter does not “remember” your chat session between turns! Every single time you press <code>Enter</code> at <code>&gt;</code>, <code>aider</code> transmits all <code>471</code> tokens of hidden <code>system messages</code> (the behind-the-scenes rulebook <code>aider</code> wrote telling the LLM how to format file edits), plus every file currently attached to the chat (<code>hello.R</code>, <code>24</code> tokens), plus your cumulative chat transcript. Notice that before you typed a single character, <code>aider</code>’s system prompt (<code>471</code> tokens) was nearly twenty times larger than <code>hello.R</code> (<code>24</code> tokens)! That stateless re-transmission explains why marathon chat sessions grow noticeably slower and (on paid models) steadily more expensive with each turn — and why <code>aider</code> gives you <code>/clear</code> (to wipe old chat history while keeping your files) and <code>/drop</code> (to remove files you no longer need in context).</li>
+</ol>
+<p>Right now the left-hand cost column reads <code>$ 0.0000</code> on every row because <code>:free</code> endpoints cost zero dollars. When you switch to paid models in the next chapter, <code>aider</code> populates that column with live dollar-and-cent figures after every prompt.</p>
+</section><section id="hot-swapping-to-another-companys-model-mid-session-model" class="level3" data-number="26.3.7"><h3 data-number="26.3.7" class="anchored" data-anchor-id="hot-swapping-to-another-companys-model-mid-session-model">
+<span class="header-section-number">26.3.7</span> Hot-swapping to another company’s model mid-session (<code>/model</code>)</h3>
+<p>Now comes the moment that shows why a model router changes how you think about AI tools. Without quitting <code>aider</code>, without losing <code>hello.R</code>, and without signing into any new account, let’s swap out NVIDIA’s model and plug in a Google model right in the middle of our conversation.</p>
+<p>Pick a <em>second</em> model from the live <code>:free</code> list you printed earlier (remembering to put <code>openrouter/</code> on the front — here we use <code>openrouter/google/gemma-4-31b-it:free</code>; substitute another live <code>:free</code> model from your list if needed) and run <code>/model</code> at <code>aider</code>’s <code>&gt;</code> prompt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>/model openrouter/google/gemma-4-31b-it:free</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="output"><code>&gt; /model openrouter/google/gemma-4-31b-it:free
+Aider v0.86.2
+Main model: openrouter/google/gemma-4-31b-it:free with whole edit format
+Weak model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+Git repo: .git with 1 files
+Repo-map: using 4096 tokens, auto refresh
+Added hello.R to the chat.</code></pre>
+<p>One slash command, typed mid-session, and you are now talking to a completely different neural network trained by a completely different company! Because your files and conversation history live locally inside <code>aider</code> rather than locked inside one vendor’s website, Google’s Gemma 4 model picks up <code>hello.R</code> (<code>Added hello.R to the chat.</code>) right where NVIDIA’s model left off.</p>
+<p>Look closely at two details in that updated banner:</p>
+<ul>
+<li>
+<strong><code>Main model</code> vs.&nbsp;<code>Weak model</code>:</strong> Notice that <code>aider</code> now lists <em>two</em> active models: your newly chosen <code>Main model</code> (<code>openrouter/google/gemma-4-31b-it:free</code>) and a <code>Weak model</code> (<code>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</code>, kept from startup). Why two? Coding agents perform lots of tiny housekeeping chores behind the scenes — summarizing old chat turns when history gets long, or drafting short commit messages. Routing routine background chores to a fast, cheap “weak” model while saving the “main” model for your actual coding questions is standard professional practice, and <code>aider</code> sets up that division of labor automatically.</li>
+<li>
+<strong>Watch out for plural <code>/models</code>:</strong> <code>aider</code> also has a plural <code>/models &lt;query&gt;</code> command for searching model names interactively — and in the version installed here it reads the <strong>exact same outdated built-in table</strong> that misled us in <code>aider --list-models</code> earlier! Always pick model IDs from your live <code>curl https://openrouter.ai/api/v1/models</code> list rather than <code>/models</code>.</li>
+</ul>
+<p><strong>The tool stays; the model is a part you swap.</strong> Without a router, comparing those two models would have meant two accounts, two billing pages, and two keys. With OpenRouter, it took one line.</p>
+</section><section id="asking-questions-without-editing-files-ask-code-architect" class="level3" data-number="26.3.8"><h3 data-number="26.3.8" class="anchored" data-anchor-id="asking-questions-without-editing-files-ask-code-architect">
+<span class="header-section-number">26.3.8</span> Asking questions without editing files (<code>/ask</code>, <code>/code</code>, <code>/architect</code>)</h3>
+<p>By default, anything you type at <code>aider</code>’s <code>&gt;</code> prompt runs in <code>/code</code> mode, meaning the model is invited to edit your files immediately. What if you just want to understand how a script works or ask a “what if” question <em>without</em> letting the AI touch <code>hello.R</code> on disk?</p>
+<p>Prefix your message with <code>/ask</code>, still at <code>aider</code>’s <code>&gt;</code> prompt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>/ask What would break in hello.R if ggplot2 were not installed?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="output"><code>&gt; /ask What would break in hello.R if ggplot2 were not installed?
+
+The library(ggplot2) call on line 1 would fail with "there is no package
+called 'ggplot2'", and the script would stop there. Nothing after it runs,
+so nrow(diamonds) is never reached --- diamonds ships inside ggplot2, so
+it would not exist either way.</code></pre>
+<p>Google’s model read <code>hello.R</code> (which NVIDIA’s model wrote two minutes ago!), diagnosed the exact R error message (<code>there is no package called 'ggplot2'</code>) and dataset dependency (<code>diamonds</code> lives inside <strong>ggplot2</strong>), and left <code>hello.R</code> completely untouched.</p>
+<p>Together, <code>aider</code> gives you <strong>three modes</strong> worth knowing by name:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th>Mode</th>
+<th>Command</th>
+<th>What it does</th>
+<th>When to use it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ask mode</strong></td>
+<td>
+<code>/ask &lt;question&gt;</code> (or <code>/ask</code> to toggle)</td>
+<td>Answers questions about your codebase and changes <strong>zero</strong> files</td>
+<td>Exploring unfamiliar code, debugging errors, or sanity-checking a plan before editing</td>
+</tr>
+<tr class="even">
+<td>
+<strong>Code mode</strong> <em>(default)</em>
+</td>
+<td>Plain text (or <code>/code</code> to toggle back)</td>
+<td>Directly creates and edits files in your working directory</td>
+<td>Everyday scripting, refactoring, and implementing features</td>
+</tr>
+<tr class="odd">
+<td><strong>Architect mode</strong></td>
+<td><code>/architect &lt;request&gt;</code></td>
+<td>Uses <strong>two</strong> models in tandem: a strong <em>architect</em> model designs the solution and an inexpensive <em>editor</em> model writes out the file changes</td>
+<td>Hard multi-file changes when paying per token — you pay frontier prices only for the thinking tokens, while a cheap model handles the mechanical typing</td>
+</tr>
+</tbody>
+</table>
+<p>Notice how <code>/architect</code> extends the exact same economic principle as <code>Main model</code> + <code>Weak model</code>: <strong>hard reasoning is the scarce resource worth paying for; formatting and typing out the resulting code is easy work that a cheap model handles effortlessly.</strong></p>
+</section><section id="quitting-aider-checking-usage-and-hitting-http-429-rate-limits" class="level3" data-number="26.3.9"><h3 data-number="26.3.9" class="anchored" data-anchor-id="quitting-aider-checking-usage-and-hitting-http-429-rate-limits">
+<span class="header-section-number">26.3.9</span> Quitting <code>aider</code>, checking usage, and hitting <code>HTTP 429</code> rate limits</h3>
+<p>Exit <code>aider</code> cleanly by typing <code>/quit</code> at the <code>&gt;</code> prompt (or pressing <code>Ctrl + D</code>), which gives you back your first <strong>bash Terminal</strong>, the one that has the key:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>/quit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Let’s ask OpenRouter’s key API how much money our entire coding session — creating <code>hello.R</code>, counting tokens, hot-swapping from NVIDIA to Google, and asking a code-review question — cost us. In that same <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://openrouter.ai/api/v1/key <span class="at">-H</span> <span class="st">"Authorization: Bearer </span><span class="va">$OPENROUTER_API_KEY</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">python</span> <span class="at">-m</span> json.tool <span class="kw">|</span> <span class="fu">grep</span> <span class="st">'"usage"'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>        "usage": 0,</code></pre>
+<p>Still <code>0</code>! You drove a real terminal coding agent across two competing labs’ models, produced working R code, and spent nothing at all.</p>
+<p>What is the catch that stops someone from running a million free requests a day? <strong>Strict rate limits.</strong> On an unpaid OpenRouter account (<code>"is_free_tier": true</code>), OpenRouter enforces two hard caps across <em>all</em> <code>:free</code> models combined:</p>
+<ul>
+<li><strong>20 requests per minute</strong></li>
+<li><strong>50 requests per day</strong></li>
+</ul>
+<p>Keep in mind that <strong>50 requests per day goes faster than 50 chat messages</strong>: a single instruction in an agentic tool like <code>aider</code> sometimes fires two or three separate HTTP requests behind the scenes (one to the main model, one to the weak model for chat summarization, or an automatic retry if an edit block was malformed). In addition, individual upstream free hosts occasionally get crowded at peak hours.</p>
+<p>Whenever you exceed the per-minute or daily limit (or hit a temporarily overloaded upstream host), OpenRouter refuses the request with standard HTTP status code <strong><code>HTTP 429 Too Many Requests</code></strong>. When <code>HTTP 429</code> appears, you always have three clear options:</p>
+<ol type="1">
+<li>
+<strong>Wait:</strong> Pause sixty seconds if you tripped the 20-per-minute speed limit, or wait until tomorrow’s UTC reset if you used all 50 daily requests (and if just <em>one</em> free model’s host is congested while your daily quota remains, <code>/model</code> lets you hop to a different <code>:free</code> model immediately).</li>
+<li>
+<strong>Unlock the 1,000/day tier with a one-time $10 credit purchase:</strong> Once an OpenRouter account holds (or has purchased) at least $10 in credits, OpenRouter raises your <code>:free</code> allowance twenty-fold — from <strong>50 requests per day to 1,000 requests per day</strong> — even while those <code>:free</code> requests still deduct <code>$0.00</code> from your $10 balance!</li>
+<li>
+<strong>Switch to a low-cost paid model:</strong> Drop <code>:free</code> and pay per token — often well under a tenth of a cent per prompt on budget models, with higher speed, no prompt-publishing requirement, and far higher rate limits.</li>
+</ol>
+<p>“Models And Money” takes options 2 and 3 head-on: buying that one-time $10 credit balance unlocks both the 1,000/day <code>:free</code> ceiling and every paid model on OpenRouter so you can test for yourself whether frontier models earn their price premium.</p>
+</section><section id="committing-and-pushing-your-work-by-hand" class="level3" data-number="26.3.10"><h3 data-number="26.3.10" class="anchored" data-anchor-id="committing-and-pushing-your-work-by-hand">
+<span class="header-section-number">26.3.10</span> Committing and pushing your work by hand</h3>
+<p>Back in <code>/workspaces/openrouter</code>, let’s inspect what files are sitting in your repository, commit <code>hello.R</code>, <code>.gitignore</code>, and the <code>AGENTS.md</code> that <code>connect-repo</code> added, push them to GitHub, and inspect your commit history. In the <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add hello.R .gitignore AGENTS.md</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add hello.R and .gitignore"</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>openrouter $ git log --oneline
+a3f9c21 (HEAD -&gt; main, origin/main) Add hello.R and .gitignore</code></pre>
+<p>Notice two clean details in that finish:</p>
+<ol type="1">
+<li>Even though <code>aider</code> wrote local session history files (<code>.aider.chat.history.md</code>, <code>.aider.input.history</code>) inside <code>/workspaces/openrouter</code>, <code>git status</code> ignored every one of them automatically because <code>.gitignore</code> now lists both <code>.env</code> and <code>.aider*</code>.</li>
+<li>
+<code>git log --oneline</code> shows <strong>one</strong> concise commit that <em>you</em> authored and named (<code>Add hello.R and .gitignore</code>). <code>connect-repo</code> makes no commits of its own. Yours may show more lines if you also committed along the way. Had we left off <code>--no-auto-commits</code>, <code>aider</code> would have generated its own automatic commit (<code>aider: Create hello.R...</code>) the instant <code>hello.R</code> was written, recording the assistant’s intermediate steps rather than your finished work. Real software teams disagree over which style they prefer — some love fine-grained AI auto-commits, while others squash everything into human-written commits — and knowing <code>--no-auto-commits</code> puts that choice in your hands.</li>
+</ol>
+<hr></section></section><section id="summary" class="level2" data-number="26.4"><h2 data-number="26.4" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">26.4</span> Summary</h2>
+<p>You now have a working <a href="https://openrouter.ai/">OpenRouter</a> account and API key (<code>sk-or-v1-...</code>) that cost <code>$0.00</code> and required no credit card, and you have seen how a model router turns AI models from locked ecosystems into interchangeable parts:</p>
+<ul>
+<li>
+<strong>Privacy and free endpoints:</strong> On <a href="https://openrouter.ai/settings/privacy" class="uri">https://openrouter.ai/settings/privacy</a>, enabling the two free-endpoint <strong>Data Training</strong> toggles lets you run <code>:free</code> models at zero monetary cost — with the strict rule that you <strong>never send private, personal, or proprietary data through a free endpoint</strong> because free hosts may log, train on, and publish prompts.</li>
+<li>
+<strong>Process environments vs.&nbsp;encrypted secrets:</strong> Exporting <code>OPENROUTER_API_KEY</code> in a <strong>bash Terminal</strong> makes it available to child tools (<code>curl</code>, <code>aider</code>) in <em>that single terminal tab</em> only, while sibling terminal tabs start empty. Storing <code>OPENROUTER_API_KEY</code> at <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> (authorized for <code>PPBDS/codespace-starter</code>) alongside <code>.env</code> in <code>.gitignore</code> follows the core security rule drawn in “Dotfiles”: <strong>settings in a repo, secrets in a secret store</strong> — and if a key ever reaches a public commit, revoke and delete it at <a href="https://openrouter.ai/workspaces/default/keys" class="uri">https://openrouter.ai/workspaces/default/keys</a> immediately rather than trying to hide the commit.</li>
+<li>
+<strong>HTTP bearer authentication and live model discovery:</strong> Web APIs authenticate statelessly via <code>-H "Authorization: Bearer $OPENROUTER_API_KEY"</code> headers and exchange JSON. Because static model tables baked into tools (<code>aider --list-models</code> and <code>/models</code>) go stale as <code>:free</code> endpoints come and go, querying <code>https://openrouter.ai/api/v1/models</code> live always gives you today’s real catalog.</li>
+<li>
+<strong>Driving and hot-swapping models in <code>aider</code>:</strong> Launching <code>aider --model openrouter/&lt;maker&gt;/&lt;model&gt;:free --no-auto-commits</code> lets you write code (<code>hello.R</code>), inspect stateless context-window overhead (<code>/tokens</code>), swap seamlessly to another company’s model mid-conversation (<code>/model</code>, pairing a <code>Main model</code> with a <code>Weak model</code>), ask read-only questions (<code>/ask</code> alongside <code>/code</code> and <code>/architect</code>), track free-tier rate limits (<code>20/minute</code>, <code>50/day</code>, <code>HTTP 429</code>), and author clean Git commits yourself.</li>
+</ul>
+<p>A large language model is a component with a name, a context window, a rate limit, and a price — and you get to choose which one sits behind your tools.</p>
+<p>In the next and final chapter, “Models And Money,” you will peel away <code>aider</code> altogether and send HTTP requests straight to OpenRouter yourself — first from the <strong>bash Terminal</strong> and then from R with <strong>ellmer</strong> — to discover what paid models actually cost, why prices vary by a factor of forty or more, and how much of that gap reflects model capability versus open weights. Bring a real credit card to that chapter: it is the only tutorial in the course that asks for one, and its one-time $10 credit purchase is the entire budget.</p>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./your-starter.html" class="pagination-link" aria-label="Your Starter">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./models.html" class="pagination-link" aria-label="Models And Money">
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/openrouter.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

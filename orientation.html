@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>1&nbsp; Orientation – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./workflow.html" rel="next">
+<link href="./getting-started.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./orientation.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1.1</span> Introduction</a></li>
+  <li>
+<a href="#bash-terminal" id="toc-bash-terminal" class="nav-link" data-scroll-target="#bash-terminal"><span class="header-section-number">1.2</span> Bash terminal</a>
+  <ul class="collapse">
+<li><a href="#anatomy-of-the-terminal-and-prompt" id="toc-anatomy-of-the-terminal-and-prompt" class="nav-link" data-scroll-target="#anatomy-of-the-terminal-and-prompt"><span class="header-section-number">1.2.1</span> Anatomy of the terminal and prompt</a></li>
+  <li><a href="#who-you-are-and-what-shell-is-running" id="toc-who-you-are-and-what-shell-is-running" class="nav-link" data-scroll-target="#who-you-are-and-what-shell-is-running"><span class="header-section-number">1.2.2</span> Who you are and what shell is running</a></li>
+  <li><a href="#navigating-directories-and-hidden-files" id="toc-navigating-directories-and-hidden-files" class="nav-link" data-scroll-target="#navigating-directories-and-hidden-files"><span class="header-section-number">1.2.3</span> Navigating directories and hidden files</a></li>
+  <li><a href="#silent-commands-and-interrupting-a-process" id="toc-silent-commands-and-interrupting-a-process" class="nav-link" data-scroll-target="#silent-commands-and-interrupting-a-process"><span class="header-section-number">1.2.4</span> Silent commands and interrupting a process</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#r-terminal" id="toc-r-terminal" class="nav-link" data-scroll-target="#r-terminal"><span class="header-section-number">1.3</span> R terminal</a>
+  <ul class="collapse">
+<li><a href="#panel-views-terminals-and-tabs" id="toc-panel-views-terminals-and-tabs" class="nav-link" data-scroll-target="#panel-views-terminals-and-tabs"><span class="header-section-number">1.3.1</span> Panel views, terminals, and tabs</a></li>
+  <li><a href="#opening-an-r-terminal" id="toc-opening-an-r-terminal" class="nav-link" data-scroll-target="#opening-an-r-terminal"><span class="header-section-number">1.3.2</span> Opening an R terminal</a></li>
+  <li><a href="#expressions-functions-and-objects" id="toc-expressions-functions-and-objects" class="nav-link" data-scroll-target="#expressions-functions-and-objects"><span class="header-section-number">1.3.3</span> Expressions, functions, and objects</a></li>
+  <li><a href="#packages-namespaces-and-reading-files" id="toc-packages-namespaces-and-reading-files" class="nav-link" data-scroll-target="#packages-namespaces-and-reading-files"><span class="header-section-number">1.3.4</span> Packages, namespaces, and reading files</a></li>
+  <li><a href="#working-with-interactive-tutorials-and-screenshots" id="toc-working-with-interactive-tutorials-and-screenshots" class="nav-link" data-scroll-target="#working-with-interactive-tutorials-and-screenshots"><span class="header-section-number">1.3.5</span> Working with interactive tutorials and screenshots</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#github-copilot" id="toc-github-copilot" class="nav-link" data-scroll-target="#github-copilot"><span class="header-section-number">1.4</span> GitHub Copilot</a>
+  <ul class="collapse">
+<li><a href="#opening-copilot-chat-and-agent-mode" id="toc-opening-copilot-chat-and-agent-mode" class="nav-link" data-scroll-target="#opening-copilot-chat-and-agent-mode"><span class="header-section-number">1.4.1</span> Opening Copilot Chat and Agent mode</a></li>
+  <li><a href="#creating-files-with-an-ai-agent" id="toc-creating-files-with-an-ai-agent" class="nav-link" data-scroll-target="#creating-files-with-an-ai-agent"><span class="header-section-number">1.4.2</span> Creating files with an AI agent</a></li>
+  <li><a href="#writing-and-inspecting-an-r-script" id="toc-writing-and-inspecting-an-r-script" class="nav-link" data-scroll-target="#writing-and-inspecting-an-r-script"><span class="header-section-number">1.4.3</span> Writing and inspecting an R script</a></li>
+  <li><a href="#running-the-script-with-the-run-source-button" id="toc-running-the-script-with-the-run-source-button" class="nav-link" data-scroll-target="#running-the-script-with-the-run-source-button"><span class="header-section-number">1.4.4</span> Running the script with the Run Source button</a></li>
+  <li><a href="#asking-copilot-to-run-the-script" id="toc-asking-copilot-to-run-the-script" class="nav-link" data-scroll-target="#asking-copilot-to-run-the-script"><span class="header-section-number">1.4.5</span> Asking Copilot to run the script</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">1.5</span> Summary</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/orientation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="1.1"><h2 data-number="1.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">1.1</span> Introduction</h2>
+<p>This chapter tours your Visual Studio Code (VS Code) workspace: the <strong>bash Terminal</strong>, the <strong>R Terminal</strong>, and <a href="https://github.com/copilot">GitHub Copilot</a>, an AI coding assistant. It ends with your first R script, run two ways: with a button, and by an AI. You will normally work inside a <a href="https://github.com/features/codespaces">GitHub Codespace</a>, launched from <code>PPBDS/codespace-starter</code> as set up in <a href="https://ppbds.github.io/primer/getting-started.html">Getting Started</a>.</p>
+<p>Why work inside a cloud Codespace instead of installing R and VS Code directly on your laptop? First, laptops fail, get lost, or run out of disk space — professionals keep their data science work in the cloud so the machine itself is disposable while the work stays safe. Second, every student’s Codespace boots from the exact same pre-configured Linux container image, with R, Python, Quarto, Git, and AI tools already installed and tested together. Instead of spending the first week debugging operating-system quirks, you open a browser tab and have a complete workstation ready in seconds.</p>
+<p>When you launch a tutorial inside your Codespace, your workspace looks like this:</p>
+<p><img src="orientation/images/gs-1.png" class="img-fluid" style="width:90.0%"></p>
+<p>In this picture, the R Tutorials list is open on the left, and the Panel at the bottom shows the terminal named <strong>R Tutorial</strong>, where the interactive Orientation tutorial runs. Even if VS Code looks busy at first glance, the window divides cleanly into four main regions:</p>
+<ul>
+<li>
+<strong>Activity Bar (far left edge):</strong> The vertical strip of icons for switching between your file <strong>Explorer</strong>, Source Control (Git), Extensions, and <strong>R Tutorials</strong>.</li>
+<li>
+<strong>Side Bar (left or right column):</strong> Opens detailed panels such as the file tree, the list of tutorials, or <strong>Copilot Chat</strong> (often docked on the right).</li>
+<li>
+<strong>Editor (upper center):</strong> Where files, R scripts, and Quarto documents open when you read or edit them.</li>
+<li>
+<strong>Panel (bottom):</strong> Holds text-based views including <strong>Problems</strong>, <strong>Output</strong>, <strong>Ports</strong>, and <strong>Terminal</strong>.</li>
+</ul>
+<p>Throughout this book, keyboard shortcuts written with <code>Cmd/Ctrl</code> mean: press <code>Command</code> (<code>⌘</code>) if you are on a Mac, or press <code>Ctrl</code> if you are on Windows, Linux, or a Chromebook.</p>
+<hr></section><section id="bash-terminal" class="level2" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="bash-terminal">
+<span class="header-section-number">1.2</span> Bash terminal</h2>
+<section id="anatomy-of-the-terminal-and-prompt" class="level3" data-number="1.2.1"><h3 data-number="1.2.1" class="anchored" data-anchor-id="anatomy-of-the-terminal-and-prompt">
+<span class="header-section-number">1.2.1</span> Anatomy of the terminal and prompt</h3>
+<p>Most everyday software uses a <em>graphical user interface</em> (GUI): you click folders, drag files, and press buttons. A <strong>bash Terminal</strong> is a <em>command-line interface</em>: a text-based window where you type a short command, press <code>Enter</code> (labeled <code>return</code> on a Mac and <code>enter</code> on Windows or Linux — “running” and “executing” a command mean the exact same thing), and read whatever response the computer prints back. Text commands may look old-fashioned, but they have two superpowers that menus cannot match: commands can be copied, shared, and re-run identically every time, and AI coding agents do almost all of their work by running terminal commands on your behalf. Understanding what happens in the bash Terminal lets you read and supervise everything an AI assistant does.</p>
+<p>Look at the <strong>Panel</strong> at the bottom of VS Code. It already shows an open bash Terminal, listed as <strong>bash</strong> on the right side. Below it in the list is a second terminal named <strong>R Tutorial</strong>, which runs the interactive tutorial. In the picture below, <strong>bash</strong> is selected, and the red arrow points to the plus button:</p>
+<p><img src="orientation/images/gs-2.png" class="img-fluid" style="width:90.0%"></p>
+<p>Notice two details before typing anything:</p>
+<ol type="1">
+<li>
+<strong>The <code>READY</code> banner and <code>connect-repo</code>:</strong> The welcome message printed in the bash Terminal announces that your Codespace is <code>READY</code> and suggests running <code>connect-repo</code> to create your own GitHub repository. Do <strong>not</strong> run <code>connect-repo</code> during Orientation. Right now we are simply exploring the shared <code>codespace-starter</code> workspace; the next chapter, “Workflow,” walks through <code>connect-repo</code> step by step to create a repository that belongs to you.</li>
+<li>
+<strong>The plus button (<code>+</code>) on the right side of the Panel:</strong> Clicking <code>+</code> opens an additional bash Terminal whenever you want one.</li>
+</ol>
+<p>At the bottom of the welcome text sits the <strong>prompt</strong>:</p>
+<pre class="output"><code>codespace-starter $</code></pre>
+<p>The prompt is the shell’s way of saying, <em>“I am currently in the <code>codespace-starter</code> folder, and I am ready for your next instruction.”</em> Never type <code>codespace-starter $</code> yourself! When you see a transcript in this book, only the text <em>after</em> the <code>$</code> is the command you type; everything else is either the prompt or the output printed back by the computer.</p>
+</section><section id="who-you-are-and-what-shell-is-running" class="level3" data-number="1.2.2"><h3 data-number="1.2.2" class="anchored" data-anchor-id="who-you-are-and-what-shell-is-running">
+<span class="header-section-number">1.2.2</span> Who you are and what shell is running</h3>
+<p>Let’s start with a simple question for the cloud computer: <em>which user account am I signed in as?</em> In the bash Terminal, running <code>whoami</code> asks the operating system to print the active username:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ whoami
+rstudio
+codespace-starter $</code></pre>
+<p>Your Codespace is a complete Linux computer running in the cloud, and inside that container you work under the pre-created account named <code>rstudio</code> (a historical nod to the Rocker Project base images on which our R environment is built). Once <code>whoami</code> finishes printing <code>rstudio</code>, a fresh <code>codespace-starter $</code> prompt appears immediately below, waiting for your next command. Slight differences in spacing or formatting between your screen and the transcript above are completely normal.</p>
+<p>What program actually read the letters <code>whoami</code> and ran it? A <strong>terminal</strong> is just the visual window that displays characters and forwards your keystrokes; the program running <em>inside</em> that window that interprets your commands is called a <strong>shell</strong>. You can inspect which shell program is running by printing the special variable <code>$0</code> with <code>echo</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ echo $0
+/bin/bash
+codespace-starter $</code></pre>
+<p>Here <code>echo</code> simply prints whatever you hand it, and <code>$0</code> is a built-in shell variable holding the path of the running shell program itself: <code>/bin/bash</code>, the <a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash shell</a> (<em>Bourne-Again SHell</em>, the standard command interpreter on Linux). Every command you type in a bash Terminal — starting with <code>whoami</code> — is read and interpreted by <code>/bin/bash</code>.</p>
+</section><section id="navigating-directories-and-hidden-files" class="level3" data-number="1.2.3"><h3 data-number="1.2.3" class="anchored" data-anchor-id="navigating-directories-and-hidden-files">
+<span class="header-section-number">1.2.3</span> Navigating directories and hidden files</h3>
+<p>Every running shell is always standing inside one specific folder, called its <strong>current working directory</strong>. Whenever you create, read, or run a file without typing out its full address on the computer, bash looks in the current working directory first. The command <code>pwd</code> stands for <strong>p</strong>rint <strong>w</strong>orking <strong>d</strong>irectory:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $</code></pre>
+<p>On Linux, paths start at the root of the filesystem, written as a single forward slash (<code>/</code>). GitHub Codespaces place every repository you open inside <code>/workspaces/</code>. Since you launched this Codespace from <code>codespace-starter</code>, your starting working directory is <code>/workspaces/codespace-starter</code> — and notice that the prompt (<code>codespace-starter $</code>) always shows the final folder name of that path so you can tell where you are at a glance.</p>
+<p>To see what files live inside the current working directory, use <code>ls</code> (the lowercase letter <code>L</code> followed by the lowercase letter <code>S</code>, short for <strong>l</strong>i<strong>s</strong>t — be careful not to type the number <code>1</code>!):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ ls
+codespace-starter $</code></pre>
+<p>Nothing was printed! At first it looks as though <code>/workspaces/codespace-starter</code> is completely empty, yet this repository clearly configured an entire Codespace. Why did <code>ls</code> stay silent?</p>
+<p>By a fifty-year-old Unix convention, any file or folder whose name starts with a period (<code>.</code>) is treated as a <strong>hidden</strong> (or “dot”) entry. Configuration files and version-control folders begin with a dot so they do not clutter your everyday file listings. To tell <code>ls</code> to show <em>all</em> entries — including hidden ones — pass the <code>-a</code> <strong>flag</strong> (an option preceded by a dash that modifies how a command behaves):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-a</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ ls -a
+.  ..  .devcontainer  .git  .github
+codespace-starter $</code></pre>
+<p>Every single entry in <code>codespace-starter</code> begins with a dot, which explains why plain <code>ls</code> printed nothing at all. Each of those five items has a specific role:</p>
+<ul>
+<li>
+<code>.</code> — shorthand for <strong>this current directory</strong> (<code>/workspaces/codespace-starter</code>).</li>
+<li>
+<code>..</code> — shorthand for the <strong>parent directory</strong> one level up (<code>/workspaces</code>).</li>
+<li>
+<code>.devcontainer</code> — instructions telling GitHub Codespaces which container image and setup scripts to use when building this machine.</li>
+<li>
+<code>.git</code> — the database where Git stores the project’s full version history.</li>
+<li>
+<code>.github</code> — GitHub-specific files such as automated workflows.</li>
+</ul>
+<p>There is nothing mystical about those three folders — any file or directory you ever name with a leading dot (such as <code>.gitignore</code> or <code>.Renviron</code>) will likewise stay hidden from plain <code>ls</code> and appear under <code>ls -a</code>.</p>
+</section><section id="silent-commands-and-interrupting-a-process" class="level3" data-number="1.2.4"><h3 data-number="1.2.4" class="anchored" data-anchor-id="silent-commands-and-interrupting-a-process">
+<span class="header-section-number">1.2.4</span> Silent commands and interrupting a process</h3>
+<p>Newcomers to the command line are often surprised when a command prints no confirmation message at all. We already saw <code>ls</code> print nothing when there were no visible files; another classic example is <code>sleep</code>, which simply pauses for a chosen number of seconds (<code>sleep [number]</code>):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ sleep 5
+codespace-starter $</code></pre>
+<p>Watch carefully what happens during those five seconds: after you press <code>Enter</code>, <strong>no new prompt appears</strong>. While <code>sleep 5</code> is running, the shell waits quietly; only when the five seconds elapse does <code>codespace-starter $</code> return. In Unix tools, silence usually means <em>“everything succeeded with nothing to report.”</em> As long as the prompt has not returned, a command is still running; once the prompt reappears, the command is finished.</p>
+<p>What if you start a command that takes far too long, gets stuck waiting for network input, or enters an accidental loop — say <code>sleep 60</code>, which pauses for a full minute? You do not have to close the window or wait it out. While the command is running, press <code>Ctrl + C</code> on your keyboard (note: even Mac users press <code>Ctrl + C</code> here, <strong>not</strong> <code>Cmd + C</code>!):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 60</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ sleep 60
+^C
+codespace-starter $</code></pre>
+<p>In a terminal, <code>Ctrl + C</code> does <em>not</em> mean “copy” — it sends an <strong>interrupt signal</strong> (<code>SIGINT</code>) to whatever foreground program is currently running, stopping it immediately and returning you to a fresh prompt. The <code>^C</code> echoed on screen marks the moment you pressed <code>Ctrl + C</code>. Whenever a command hangs or you change your mind mid-run, <code>Ctrl + C</code> is your emergency brake.</p>
+<hr></section></section><section id="r-terminal" class="level2" data-number="1.3"><h2 data-number="1.3" class="anchored" data-anchor-id="r-terminal">
+<span class="header-section-number">1.3</span> R terminal</h2>
+<section id="panel-views-terminals-and-tabs" class="level3" data-number="1.3.1"><h3 data-number="1.3.1" class="anchored" data-anchor-id="panel-views-terminals-and-tabs">
+<span class="header-section-number">1.3.1</span> Panel views, terminals, and tabs</h3>
+<p>Before opening R, let’s pin down the exact names VS Code uses for the bottom of the screen so instructions never feel ambiguous:</p>
+<ul>
+<li>
+<strong>Panel:</strong> The entire bottom region of the VS Code window. It holds several <strong>views</strong> side by side along its top bar — <strong>Problems</strong>, <strong>Output</strong>, <strong>Ports</strong>, and <strong>Terminal</strong>.</li>
+<li>
+<strong>the Terminal:</strong> Specifically the <strong>Terminal</strong> view inside the Panel.</li>
+<li>
+<strong>terminal (lowercase) and tabs:</strong> Inside the Terminal view, you can keep multiple interactive sessions open at the same time. Each session is a <strong>terminal</strong>, and you switch between them by clicking its <strong>tab</strong> in the list on the right side of the Panel.</li>
+</ul>
+<p>Remember the core idea: a terminal is just a text window connected to a program. A <strong>bash Terminal</strong> connects that window to <code>/bin/bash</code> so you can talk to the operating system (<code>ls</code>, <code>pwd</code>, <code>whoami</code>). An <strong>R Terminal</strong> connects the exact same kind of window to <strong>R</strong>, the programming language we use for statistics and data visualization. Both work identically — type an instruction, press <code>Enter</code>, read the response — and only the language changes.</p>
+<blockquote class="blockquote">
+<p><strong>Common pitfall:</strong> Typing a bash command like <code>pwd</code> or <code>ls -a</code> into the R Terminal (or typing R code like <code>sqrt(16)</code> into the bash Terminal) is the single most common mistake in the first week. Always glance at the prompt before pressing <code>Enter</code>: <code>codespace-starter $</code> means bash is listening; <code>R 4.6.1&gt;</code> (or <code>&gt;</code>) means R is listening.</p>
+</blockquote>
+</section><section id="opening-an-r-terminal" class="level3" data-number="1.3.2"><h3 data-number="1.3.2" class="anchored" data-anchor-id="opening-an-r-terminal">
+<span class="header-section-number">1.3.2</span> Opening an R terminal</h3>
+<p>To open a new R Terminal, click the small down-arrow (<code>⌄</code>) right next to the <code>+</code> button in the upper-right toolbar of the Panel and select <strong>R Terminal</strong>. The two red arrows below mark the down-arrow and the menu item:</p>
+<p><img src="orientation/images/gs-4.png" class="img-fluid" style="width:60.0%"></p>
+<p>One minor VS Code naming quirk is worth noting: although the menu item is labeled <strong>R Terminal</strong>, the tab that appears in the terminal list on the right side of the Panel is labeled <strong>R Interactive</strong> (powered in our Codespace by <code>arf</code>, an interactive R console that displays the R version right in the prompt, such as <code>R 4.6.1&gt;</code> or <code>R 4.6.2&gt;</code>). If the Panel does not switch to it automatically, click the <strong>R Interactive</strong> tab at the bottom of the terminal list on the right side of the Panel to bring it to the front. It is outlined in red here:</p>
+<p><img src="orientation/images/r-interactive-tab.png" class="img-fluid" style="width:90.0%"></p>
+<p>The lines above the prompt are <code>arf</code> introducing itself. The prompt, <code>R 4.6.2&gt;</code>, is where you type.</p>
+<p>Notice the two small icons at the right end of the <strong>R Interactive</strong> row. They appear when you hover over any terminal’s tab. The trash can ends that terminal. This sounds alarming and is not: a terminal is only a window onto a running program, so none of your files are lost, and a new terminal is one click on the plus button away. Ending a terminal is a normal way to get unstuck, or to restart R with an empty memory. The split icon beside the trash can puts two terminals side by side, which you do not need. The one terminal to leave alone is <strong>R Tutorial</strong>, because it is the program serving the tutorial in your browser. Trash it, and the tutorial page stops responding.</p>
+</section><section id="expressions-functions-and-objects" class="level3" data-number="1.3.3"><h3 data-number="1.3.3" class="anchored" data-anchor-id="expressions-functions-and-objects">
+<span class="header-section-number">1.3.3</span> Expressions, functions, and objects</h3>
+<p>At its simplest, the R Terminal acts as an immediate calculator. Type <code>4 + 5</code> and press <code>Enter</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">4</span> <span class="op">+</span> <span class="fl">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; 4 + 5
+[1] 9
+R 4.6.1&gt;</code></pre>
+<p>R evaluates <code>4 + 5</code> and prints <code>9</code>. Why is there a <code>[1]</code> in square brackets before <code>9</code>? In R, even a single number is stored as a <strong>vector</strong> (an ordered sequence of values) of length one. When R prints a long vector that wraps across several lines, it stamps the position of the first number on each line in brackets (<code>[1]</code> on the first line, <code>[16]</code> on the next line, and so on) so you never lose count. Because <code>9</code> has only one element, <code>[1]</code> simply marks element number one.</p>
+<p>Beyond arithmetic operators like <code>+</code>, almost everything you do in R happens by calling <strong>functions</strong>. A function is a named, reusable recipe that takes inputs, performs a calculation or action, and returns a result. You <strong>call</strong> a function by writing its name followed by parentheses <code>()</code>, placing any inputs — called <strong>arguments</strong> — inside the parentheses. For example, <code>sqrt(16)</code> calls the function <code><a href="https://rdrr.io/r/base/MathFun.html">sqrt()</a></code>, which computes a square root, on the argument <code>16</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">16</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; sqrt(16)
+[1] 4
+R 4.6.1&gt;</code></pre>
+<p>Some functions need no input arguments at all, yet you <strong>still must include the empty parentheses <code>()</code></strong> to tell R <em>“run this function now.”</em> A great example is <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> (<strong>g</strong>et <strong>w</strong>orking <strong>d</strong>irectory), the R counterpart to bash’s <code>pwd</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; getwd()
+[1] "/workspaces/codespace-starter"
+R 4.6.1&gt;</code></pre>
+<p>Just like the bash Terminal, this R process started inside <code>/workspaces/codespace-starter</code>. Notice those empty parentheses in <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code>. What happens if you leave parentheses off a name in R? Without <code>()</code>, R does not call a function — instead, it looks up a stored value (an <strong>object</strong> or variable) with that name and prints it. We can see this with <code>R.version.string</code>, a built-in character variable baked into R that stores the version and release date of your R installation:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">R.version.string</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; R.version.string
+[1] "R version 4.6.1 (2026-06-24)"
+R 4.6.1&gt;</code></pre>
+<p>Your exact R version string may be slightly newer (for instance, <code>R version 4.6.2</code>), which is completely fine. Notice the contrast: <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> has parentheses because it is a function call that inspects your current folder, whereas <code>R.version.string</code> has no parentheses because it is simply a stored string of text. (If you ever accidentally type <code>getwd</code> without parentheses, R will print the internal code of the <code>getwd</code> function itself rather than your directory path!)</p>
+</section><section id="packages-namespaces-and-reading-files" class="level3" data-number="1.3.4"><h3 data-number="1.3.4" class="anchored" data-anchor-id="packages-namespaces-and-reading-files">
+<span class="header-section-number">1.3.4</span> Packages, namespaces, and reading files</h3>
+<p>Out of the box, R comes with “base R” functions like <code><a href="https://rdrr.io/r/base/MathFun.html">sqrt()</a></code> and <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code>. Most of R’s power, however, comes from <strong>packages</strong> — add-on collections of functions and datasets written by the R community and pre-installed in your Codespace. For example, the <a href="https://ppbds.github.io/learnr2/"><strong>learnr2</strong></a> package powers all of our interactive course tutorials and includes helper utilities such as <code>show_file()</code>, which prints selected lines of a file cleanly to the console so students can inspect or submit their work.</p>
+<p>When you want to use a function from a specific package without loading the entire package into memory first, you write the package name, <strong>two colons (<code>::</code>)</strong>, and the function name: <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">learnr2::show_file()</a></code>. That double-colon syntax tells R unambiguously: <em>“reach into the <strong>learnr2</strong> namespace and call its <code>show_file()</code> function.”</em></p>
+<p>Let’s see how three functions compose together from the inside out in a single R command:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">learnr2</span><span class="fu">::</span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html">R.home</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"COPYING"</span><span class="op">)</span>, end <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            GNU GENERAL PUBLIC LICENSE
+               Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.</code></pre>
+</div>
+</div>
+<p>Read that expression from the innermost parentheses outward:</p>
+<ol type="1">
+<li>
+<code><a href="https://rdrr.io/r/base/Rhome.html">R.home()</a></code> returns the system directory where R itself is installed on the Linux machine (for example, <code>"/usr/local/lib/R"</code>).</li>
+<li>
+<code>file.path(R.home(), "COPYING")</code> joins that directory path and the filename <code>"COPYING"</code> with the appropriate <code>/</code> separator, producing the full path to R’s software license file.</li>
+<li>
+<code>learnr2::show_file(..., end = 7)</code> opens that file and prints lines 1 through 7 (<code>end = 7</code>).</li>
+</ol>
+<p>Whenever you encounter an unfamiliar R function, you can read its built-in documentation right inside the R Terminal by typing a question mark followed by the function name (with no parentheses):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">?</span><span class="va">R.home</span></span>
+<span><span class="op">?</span><span class="va">file.path</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>(If a help page opens inside the terminal pager with a <code>:</code> or <code>(END)</code> marker at the bottom, press <code>q</code> to quit the help viewer and return to the <code>R&gt;</code> prompt.)</p>
+</section><section id="working-with-interactive-tutorials-and-screenshots" class="level3" data-number="1.3.5"><h3 data-number="1.3.5" class="anchored" data-anchor-id="working-with-interactive-tutorials-and-screenshots">
+<span class="header-section-number">1.3.5</span> Working with interactive tutorials and screenshots</h3>
+<p>When you complete the companion Orientation tutorial (and every tutorial after it), <strong>learnr2</strong> runs right inside a browser tab and asks you to record brief evidence as you complete each step. Knowing a few mechanics upfront removes all the guesswork:</p>
+<ul>
+<li>
+<p><strong>Command transcripts vs.&nbsp;prose:</strong> Many tutorial prompts end with “CP/CR” — short for <em>copy and paste the command and its response</em> from the bash Terminal or R Terminal into the answer box. Other prompts ask you to copy specific text or write one or two sentences of prose. Orientation has you practice on a fixed passage, copied from the tutorial page rather than from a terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>A Codespace is a complete computer that runs in the cloud. You can close your laptop and your saved work will still be there when you come back.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The exercise is about copying exactly what is asked for, all of it and nothing else, which is what a CP/CR answer needs too.</p>
+</li>
+<li><p><strong>Locked submissions and gated sections:</strong> Clicking <strong>Submit Answer</strong> locks that box and reveals the tutorial’s reference output below it, and a section’s <strong>Continue</strong> button unlocks only after every question above it has been submitted. Tutorials are typically graded pass/fail on honest effort; if you ever get genuinely stuck on a step, typing <code>"I skipped this question"</code> lets you move forward without penalty.</p></li>
+<li><p><strong>Browser auto-save and recovery:</strong> Your submitted answers are stored automatically in your browser’s local storage. They survive reloading the page and even stopping or restarting your Codespace, provided you use the same browser. Do <strong>not</strong> click the <strong>Start Over</strong> button in the tutorial sidebar unless you intentionally want to erase all your saved answers. If a tutorial tab ever greys out or stops responding, reload the browser tab first; if it still misbehaves, close that browser tab, click the trash-can icon next to the old <strong>R Tutorial</strong> terminal tab in the Panel, and launch the tutorial fresh from <strong>R Tutorials</strong> — your saved answers will still be waiting for you.</p></li>
+<li><p><strong>Spoken answers:</strong> Some questions ask you to speak instead of type. Click <strong>Record</strong>, say your answer, and click <strong>Stop</strong>. You can listen to it, and click <strong>Record again</strong> if you want another try, before you submit. The first time, your browser asks for permission to use the microphone; click to allow it. Recording works in Chrome and Edge, so use one of those for the tutorials. These questions always ask you to describe what is on your screen, not to recite a definition. A good answer is one to three sentences. For an R Terminal, you might say that it shows the commands you ran, <code>4 + 5</code>, <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code>, and <code>R.version.string</code>, each next to the <code>R 4.6.1&gt;</code> prompt with its result just below, and that the last line is an empty prompt, which means that R is ready for the next command. Naming what you see, out loud, is a quick test of whether you know what you are looking at.</p></li>
+<li>
+<p><strong>Taking and pasting screenshots:</strong> Whenever a tutorial needs to check something visual — such as a web page you published or a browser screen like <a href="https://ppbds.github.io/learnr2/">the <strong>learnr2</strong> homepage</a> (whose opening paragraph begins <em>“learnr2 creates interactive R tutorials that run entirely in the reader’s web browser”</em>) — it provides an image-only answer box instead of a text box. Copy a region of your screen to the clipboard and paste it directly into the box:</p>
+<ul>
+<li>
+<strong>Mac:</strong> Press <code>Cmd + Ctrl + Shift + 4</code>, drag to select the region, click inside the answer box, and press <code>Cmd + V</code>. <em>(Watch out for the <code>Ctrl</code> key: the more familiar <code>Cmd + Shift + 4</code> without <code>Ctrl</code> saves a PNG file onto your Desktop instead of copying the image to your clipboard, so <code>Cmd + V</code> will have nothing to paste unless you include <code>Ctrl</code> or choose clipboard output in Screenshot options.)</em>
+</li>
+<li>
+<strong>Windows:</strong> Press <code>Win + Shift + S</code>, drag to select the region, click inside the answer box, and press <code>Ctrl + V</code>.</li>
+<li>
+<strong>Chromebook:</strong> Press <code>Ctrl + Shift + Show windows</code> (the key showing a rectangle next to two vertical lines), select the region, click <strong>Copy to clipboard</strong> in the pop-up notification, click inside the answer box, and press <code>Ctrl + V</code>.</li>
+</ul>
+</li>
+</ul>
+<hr></section></section><section id="github-copilot" class="level2" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="github-copilot">
+<span class="header-section-number">1.4</span> GitHub Copilot</h2>
+<section id="opening-copilot-chat-and-agent-mode" class="level3" data-number="1.4.1"><h3 data-number="1.4.1" class="anchored" data-anchor-id="opening-copilot-chat-and-agent-mode">
+<span class="header-section-number">1.4.1</span> Opening Copilot Chat and Agent mode</h3>
+<p>Your Codespace includes <strong>GitHub Copilot</strong>, an AI coding assistant built directly into VS Code that can answer questions, explain errors, write and edit files, and run terminal commands for you.</p>
+<p>Copilot Chat usually opens on the right side of your workspace automatically when a Codespace starts. If you do not see it, click the menu button (<code>☰</code>) in the top-left corner of VS Code, select <strong>View</strong>, and click <strong>Chat</strong>. Red arrows mark the button and the menu item in the picture below. Or press the keyboard shortcut <code>Ctrl + Cmd + I</code> on a Mac or <code>Ctrl + Alt + I</code> on Windows.</p>
+<p><img src="orientation/images/cs-open-copilot-chat.png" class="img-fluid" style="width:90.0%"></p>
+<p>If VS Code asks you to sign in or authorize GitHub Copilot on first use, follow the on-screen prompts. Look at the bottom of the Chat panel where you type messages:</p>
+<p><img src="orientation/images/gs-5.png" class="img-fluid" style="width:90.0%"></p>
+<p>Notice the mode selector near the bottom of the chat box, which defaults to <strong>Agent</strong>. That distinction matters:</p>
+<ul>
+<li>A plain chat window (like standard ChatGPT in a browser) can only read what you paste into it and reply with text for you to copy back out.</li>
+<li>
+<strong>Agent</strong> mode gives the AI controlled hands inside your workspace: it can read your project folders, create or edit files directly on disk, and execute commands in a terminal to test its work.</li>
+</ul>
+<p>At the simplest level, you talk to Copilot in plain English — for instance, introducing yourself:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>Hello! My name is David</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="output"><code>Hello David! How can I help you today?</code></pre>
+<p>Unlike bash or R, where <code>4 + 5</code> always produces <code>[1] 9</code>, large language models sample probabilistically when generating words, so Copilot’s exact phrasing will vary slightly every time you send the same prompt.</p>
+</section><section id="creating-files-with-an-ai-agent" class="level3" data-number="1.4.2"><h3 data-number="1.4.2" class="anchored" data-anchor-id="creating-files-with-an-ai-agent">
+<span class="header-section-number">1.4.2</span> Creating files with an AI agent</h3>
+<p>Now let’s put Agent mode to work creating a real file in <code>/workspaces/codespace-starter</code>. Suppose we send Copilot this prompt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>Make a file called presidents.txt which includes the names of the first 5 US Presidents.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Depending on VS Code’s current version and approval settings, Copilot presents its file creation in one of two ways — and knowing both prevents confusion:</p>
+<ol type="1">
+<li>
+<p><strong>Direct creation in the Explorer:</strong> Copilot writes <code>presidents.txt</code> straight into your working directory. Clicking the <strong>Explorer</strong> icon (the two overlapping pages near the top of the far-left Activity Bar) shows the new file:</p>
+<p><img src="orientation/images/pres.png" class="img-fluid" style="width:90.0%"></p>
+<p>Notice the badges that can appear beside <code>presidents.txt</code> in the Explorer:</p>
+<ul>
+<li>
+<strong><code>U</code> (Untracked):</strong> Git — the version control system watching this folder — sees that <code>presidents.txt</code> is a brand-new file it has never been told to track yet.</li>
+<li>
+<strong>Dark circle vs.&nbsp;boxed dark circle:</strong> In VS Code, an ordinary dark dot next to a filename means <em>you</em> have unsaved edits in that file; a dark dot enclosed inside a small square box indicates a pending creation or edit made <em>by AI</em>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Reviewing and clicking Keep:</strong> Often, Copilot opens the newly drafted file in the Editor (or shows a compact change-summary card right above the chat input box) with <strong>Keep</strong> and <strong>Undo</strong> buttons so you can inspect its work before accepting it. Clicking <strong>Keep</strong> finalizes and saves the file to disk:</p>
+<p><img src="orientation/images/cs-copilot-keep-editor.png" class="img-fluid" style="width:90.0%"></p>
+<p>The same <strong>Keep</strong> confirmation can also appear in the compact summary bar above the chat box:</p>
+<p><img src="orientation/images/cs-copilot-keep-summary.png" class="img-fluid" style="width:90.0%"></p>
+</li>
+</ol>
+<p>Once kept, <code>presidents.txt</code> is an ordinary plain-text file sitting in <code>/workspaces/codespace-starter</code>. We can verify its contents from the <strong>R Terminal</strong> (making sure to use the R Terminal rather than the bash Terminal, since <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">learnr2::show_file()</a></code> is an R function!):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">learnr2</span><span class="fu">::</span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="st">"presidents.txt"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>George Washington
+John Adams
+Thomas Jefferson
+James Madison
+James Monroe</code></pre>
+<p>The <strong>Explorer</strong> lists the files in your working directory, dot-folders included, with two exceptions: VS Code hides <code>.git</code> by default, and this Codespace is set up (through a <code>files.exclude</code> setting in its <code>devcontainer.json</code>) to hide <code>.github</code> as well. So next to <code>presidents.txt</code> you also see <code>.devcontainer</code>, one of the three dot-folders <code>ls -a</code> showed you. Later, when you create your own repositories, the Explorer will show everything <code>ls -a</code> shows except <code>.git</code>.</p>
+<p>Whenever you want to inspect or edit a file directly, click the <strong>Explorer</strong> icon (outlined in red below) and click the filename to open it in the Editor:</p>
+<p><img src="orientation/images/gs-6.png" class="img-fluid" style="width:90.0%"></p>
+</section><section id="writing-and-inspecting-an-r-script" class="level3" data-number="1.4.3"><h3 data-number="1.4.3" class="anchored" data-anchor-id="writing-and-inspecting-an-r-script">
+<span class="header-section-number">1.4.3</span> Writing and inspecting an R script</h3>
+<p>Typing one-off expressions like <code>sqrt(16)</code> directly into the R Terminal is great for quick checks, but commands typed at a prompt vanish as soon as the session closes. Real data science lives in <strong>R scripts</strong> — plain-text files whose names end in <code>.R</code> that store a sequence of R instructions so they can be saved, edited, tracked with Git, and re-run anytime.</p>
+<p>Let’s see this with the smallest possible script. Suppose we give Copilot this prompt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>Create an R script called script.R containing only this line: 2 + 2. Do not run the script.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After clicking <strong>Keep</strong> (if prompted), checking the file from the R Terminal confirms that <code>script.R</code> contains a single line of text:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">learnr2</span><span class="fu">::</span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="st">"script.R"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>2 + 2</code></pre>
+<p>Notice an important distinction: <strong>creating or opening <code>script.R</code> does not run it.</strong> Right now <code>script.R</code> is just text sitting passively on disk — R has not calculated <code>4</code> yet. Running the script means instructing an R process to read that file and execute the code inside.</p>
+</section><section id="running-the-script-with-the-run-source-button" class="level3" data-number="1.4.4"><h3 data-number="1.4.4" class="anchored" data-anchor-id="running-the-script-with-the-run-source-button">
+<span class="header-section-number">1.4.4</span> Running the script with the Run Source button</h3>
+<p>Click <code>script.R</code> in the Explorer to open it in the Editor. Then click the triangular <strong>Run Source</strong> button in the upper-right corner of the Editor, marked with a red arrow below:</p>
+<p><img src="orientation/images/gs-6-b.png" class="img-fluid" style="width:90.0%"></p>
+<p>If VS Code asks you to choose where to run the code, it did not find an open R Terminal. Select <strong>Create R terminal</strong>, and it opens one for you.</p>
+<p>Look down at your <strong>R Terminal</strong> to see what clicking that button actually did:</p>
+<pre class="output"><code>R 4.6.1&gt; source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
+
+&gt; 2 + 2
+[1] 4
+R 4.6.1&gt;</code></pre>
+<p>The button is not magic. VS Code saves <code>script.R</code> and then types an R command into your R Terminal on your behalf. The command is a call to the function <code><a href="https://rdrr.io/r/base/source.html">source()</a></code>, which reads a file and executes the R code inside it. Its three arguments are worth a glance:</p>
+<ul>
+<li>The first is the full path to your script, <code>"/workspaces/codespace-starter/script.R"</code>. VS Code uses the full path so that the command works no matter which directory R is in.</li>
+<li>
+<code>encoding = "UTF-8"</code> says how the characters in the file are stored, so that accented letters and symbols are read correctly.</li>
+<li>
+<code>echo = TRUE</code> makes R display each instruction (<code>&gt; 2 + 2</code>) before its result (<code>[1] 4</code>). Without it, you would not see the code.</li>
+</ul>
+<p>You could have typed that <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> command yourself and gotten the same answer.</p>
+</section><section id="asking-copilot-to-run-the-script" class="level3" data-number="1.4.5"><h3 data-number="1.4.5" class="anchored" data-anchor-id="asking-copilot-to-run-the-script">
+<span class="header-section-number">1.4.5</span> Asking Copilot to run the script</h3>
+<p>AI can also run files for you. In Copilot Chat, send:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>Run script.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If Copilot asks for permission to run a command, provide it. The end of the conversation then shows your message, “Run script.R,” followed by a reply that reports the result, <code>4</code>.</p>
+<p>Copilot does not work out <code>2 + 2</code> in its head. It usually chooses a bash command such as <code>Rscript script.R</code>, which starts R, has it execute the file, and prints what comes back. Copilot reads that output and tells you about it in a sentence. Asking an AI delegates the work, but the work is still done by commands on the computer, the same ones you could type. That is why the answer matches the one in the R Terminal: the same script ran both times.</p>
+<p>You have now run one script in two ways. There are several others, including keyboard shortcuts and running <code>Rscript</code> yourself. They do not all use the same R session, which matters once scripts start to store things in R’s memory. “Code,” three chapters from now, goes through all of them.</p>
+<hr></section></section><section id="summary" class="level2" data-number="1.5"><h2 data-number="1.5" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">1.5</span> Summary</h2>
+<p>You now have the full map of your Codespace workspace:</p>
+<ul>
+<li>The <strong>bash Terminal</strong> talks to the Linux shell (<code>/bin/bash</code>) using commands like <code>whoami</code>, <code>echo $0</code>, <code>pwd</code>, <code>ls</code>, <code>ls -a</code>, and <code>sleep</code>, with <code>Ctrl + C</code> ready whenever you need to interrupt a running command.</li>
+<li>The <strong>R Terminal</strong> talks to R for interactive calculation, function calls (<code><a href="https://rdrr.io/r/base/MathFun.html">sqrt()</a></code>, <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code>), built-in objects (<code>R.version.string</code>), and package functions called with double-colon notation (<code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">learnr2::show_file()</a></code>).</li>
+<li>
+<strong>GitHub Copilot</strong> in <strong>Agent</strong> mode can create, edit, and run files in your workspace. You ran <code>script.R</code> with the <strong>Run Source</strong> button, which sends a <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> command to your R Terminal, and by asking Copilot, which runs a command of its own.</li>
+<li>Tutorials take answers as text, as a screenshot, or as a recording of your voice.</li>
+</ul>
+<p>In the next chapter, “Workflow,” you will leave the shared <code>codespace-starter</code> directory behind, run <code>connect-repo</code> to create your own GitHub repository, build R plots with AI, and save your work permanently to GitHub.</p>
+<p><img src="orientation/images/neo-cs.gif" class="img-fluid" alt="Neo learns codespaces" width="320"></p>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./getting-started.html" class="pagination-link" aria-label="Getting Started">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting Started</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./workflow.html" class="pagination-link" aria-label="Workflow">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/orientation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

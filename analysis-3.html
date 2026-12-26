@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>10&nbsp; Analysis 3 – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./terminal-1.html" rel="next">
+<link href="./analysis-2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./analysis-3.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">10.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#setting-up-the-project" id="toc-setting-up-the-project" class="nav-link" data-scroll-target="#setting-up-the-project"><span class="header-section-number">10.1.1</span> Setting up the project</a></li>
+  <li><a href="#loading-readxl" id="toc-loading-readxl" class="nav-link" data-scroll-target="#loading-readxl"><span class="header-section-number">10.1.2</span> Loading readxl</a></li>
+  <li><a href="#a-place-for-the-data" id="toc-a-place-for-the-data" class="nav-link" data-scroll-target="#a-place-for-the-data"><span class="header-section-number">10.1.3</span> A place for the data</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#births" id="toc-births" class="nav-link" data-scroll-target="#births"><span class="header-section-number">10.2</span> Births</a>
+  <ul class="collapse">
+<li><a href="#downloading-a-binary-file" id="toc-downloading-a-binary-file" class="nav-link" data-scroll-target="#downloading-a-binary-file"><span class="header-section-number">10.2.1</span> Downloading a binary file</a></li>
+  <li><a href="#looking-at-the-structure" id="toc-looking-at-the-structure" class="nav-link" data-scroll-target="#looking-at-the-structure"><span class="header-section-number">10.2.2</span> Looking at the structure</a></li>
+  <li><a href="#factors-with-an-order" id="toc-factors-with-an-order" class="nav-link" data-scroll-target="#factors-with-an-order"><span class="header-section-number">10.2.3</span> Factors with an order</a></li>
+  <li><a href="#one-chunk-one-job-and-a-cache" id="toc-one-chunk-one-job-and-a-cache" class="nav-link" data-scroll-target="#one-chunk-one-job-and-a-cache"><span class="header-section-number">10.2.4</span> One chunk, one job, and a cache</a></li>
+  <li><a href="#averaging-over-the-years" id="toc-averaging-over-the-years" class="nav-link" data-scroll-target="#averaging-over-the-years"><span class="header-section-number">10.2.5</span> Averaging over the years</a></li>
+  <li><a href="#a-calendar-heatmap" id="toc-a-calendar-heatmap" class="nav-link" data-scroll-target="#a-calendar-heatmap"><span class="header-section-number">10.2.6</span> A calendar heatmap</a></li>
+  <li><a href="#first-attempt-christmas-as-a-share-of-nearby-days" id="toc-first-attempt-christmas-as-a-share-of-nearby-days" class="nav-link" data-scroll-target="#first-attempt-christmas-as-a-share-of-nearby-days"><span class="header-section-number">10.2.7</span> First attempt: Christmas as a share of nearby days</a></li>
+  <li><a href="#second-attempt-plot-it-by-year" id="toc-second-attempt-plot-it-by-year" class="nav-link" data-scroll-target="#second-attempt-plot-it-by-year"><span class="header-section-number">10.2.8</span> Second attempt: plot it by year</a></li>
+  <li><a href="#third-attempt-color-by-weekday" id="toc-third-attempt-color-by-weekday" class="nav-link" data-scroll-target="#third-attempt-color-by-weekday"><span class="header-section-number">10.2.9</span> Third attempt: color by weekday</a></li>
+  <li><a href="#fourth-attempt-a-model" id="toc-fourth-attempt-a-model" class="nav-link" data-scroll-target="#fourth-attempt-a-model"><span class="header-section-number">10.2.10</span> Fourth attempt: a model</a></li>
+  <li><a href="#from-residuals-to-a-calendar" id="toc-from-residuals-to-a-calendar" class="nav-link" data-scroll-target="#from-residuals-to-a-calendar"><span class="header-section-number">10.2.11</span> From residuals to a calendar</a></li>
+  <li><a href="#the-final-chart" id="toc-the-final-chart" class="nav-link" data-scroll-target="#the-final-chart"><span class="header-section-number">10.2.12</span> The final chart</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.3</span> Summary</a>
+  <ul class="collapse">
+<li><a href="#finishing-and-publishing" id="toc-finishing-and-publishing" class="nav-link" data-scroll-target="#finishing-and-publishing"><span class="header-section-number">10.3.1</span> Finishing and publishing</a></li>
+  <li><a href="#what-to-take-away" id="toc-what-to-take-away" class="nav-link" data-scroll-target="#what-to-take-away"><span class="header-section-number">10.3.2</span> What to take away</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/analysis-3.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="10.1"><h2 data-number="10.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">10.1</span> Introduction</h2>
+<p>How many babies are born on Christmas Day? Fewer than on other days, you might guess, since doctors and parents would both rather be at home. This chapter finds out how many fewer. The question sounds simple. Answering it properly takes four attempts, and each attempt fixes a problem that the one before it made visible.</p>
+<p>The chapter is practice with the basic tools (Quarto documents, the Terminal, Git, and an AI agent) in the course of a small data analysis. The R ideas involved, which are reading spreadsheets, layering plots, exploratory data analysis, and communication, are covered in depth in <a href="https://r4ds.hadley.nz/"><em>R for Data Science (2e)</em></a>.</p>
+<p>You will work with tabular data from an Excel file, using <a href="https://readxl.tidyverse.org/"><strong>readxl</strong></a> and <a href="https://ggplot2.tidyverse.org/"><strong>ggplot2</strong></a>. The key techniques are calendar heatmaps with <code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code>, ordered factors for the correct order on an axis, grouped summaries as the raw material for plots, and a linear model whose leftovers isolate the effect of a holiday.</p>
+<p>Use AI however you like. None of this code needs to come from your own fingers. You do need to know what to ask for, and to recognize when the answer is not good enough.</p>
+<section id="setting-up-the-project" class="level3" data-number="10.1.1"><h3 data-number="10.1.1" class="anchored" data-anchor-id="setting-up-the-project">
+<span class="header-section-number">10.1.1</span> Setting up the project</h3>
+<p>Create and connect to a repo named <code>analysis-3</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> analysis-3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Create <code>work.qmd</code> with the title <code>"Analyzing US Births"</code> and your name as the author, and render it in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Open <code>work.html</code> with Live Server (right-click it in the Explorer, then <strong>Open with Live Server</strong>), and keep the tab open. It refreshes on every render. From here on, “Render” means to do both.</p>
+<p>Create a <code>.gitignore</code> with <code>work_files</code> followed by a blank line, and commit and push. In the R Terminal, <code>show_file(".gitignore")</code> shows what you have, once you have run <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code>:</p>
+<pre class="output"><code>work_files</code></pre>
+</section><section id="loading-readxl" class="level3" data-number="10.1.2"><h3 data-number="10.1.2" class="anchored" data-anchor-id="loading-readxl">
+<span class="header-section-number">10.1.2</span> Loading readxl</h3>
+<p>The data arrives as an <code>.xlsx</code> file, an Excel workbook, and reading one takes a package of its own. <strong>readxl</strong> is <em>installed</em> together with the <a href="https://www.tidyverse.org/"><strong>tidyverse</strong></a>, but <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> does not <em>load</em> it. The tidyverse is a large family, and <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> loads only the members that nearly every analysis needs. For the others you ask by name:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="work.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Analyzing US Births"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As always, <code>#| message: false</code> hides the messages from this one chunk, and <code>echo: false</code> in the YAML header hides the code from all of them. Render, and only the title and author appear.</p>
+</section><section id="a-place-for-the-data" class="level3" data-number="10.1.3"><h3 data-number="10.1.3" class="anchored" data-anchor-id="a-place-for-the-data">
+<span class="header-section-number">10.1.3</span> A place for the data</h3>
+<p>Make a <code>data</code> directory at the top level of the repo, with <code>mkdir data</code> in the bash Terminal or <code>dir.create("data")</code> in the R Terminal:</p>
+<pre class="output"><code>analysis-3 $ ls
+AGENTS.md  data  work_files  work.html  work.qmd
+analysis-3 $</code></pre>
+<p>Keeping raw data in its own directory is a convention worth keeping, and with spreadsheets it matters more than ever. The great temptation of an Excel file is to open it in Excel and fix something: rename a column, delete a stray row, correct a typo. An Excel workbook edited by hand carries no record of what was edited. A month later, neither you nor anyone else can tell what the original said. If instead the spreadsheet you download stays untouched, and every change you make to it lives in code, then your QMD <em>is</em> the record.</p>
+<hr></section></section><section id="births" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="births">
+<span class="header-section-number">10.2</span> Births</h2>
+<p>In 2016, FiveThirtyEight published <a href="https://fivethirtyeight.com/features/some-people-are-too-superstitious-to-have-a-baby-on-friday-the-13th/">“Some People Are Too Superstitious to Have a Baby on Friday the 13th”</a>. The article came with this graphic:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="analysis-3/images/us-births-heatmap.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>FiveThirtyEight’s chart of US births on each day of the year, compared with an adjusted average</figcaption></figure>
+</div>
+<p>It shows US births relative to average, across the full calendar year. Read the subtitle with care: “adjusted for time, seasonality and day of week.” The line is not the number of births. It is how far each date is from what you would <em>expect</em>, given the year, the time of year, and the weekday. Zero, marked <code>AVG</code>, means “about as many as expected.”</p>
+<p>New Year’s Day and Christmas show the deepest dips, with July 4 close behind. Smaller dips sit at Memorial Day, Labor Day, Halloween, and Thanksgiving. Even the 13th of each month, marked with black dots, is slightly lower than the days around it.</p>
+<p>You will investigate the same data and produce a version of this chart. When you get there, you will know exactly what “adjusted” means, because you will have done it.</p>
+<section id="downloading-a-binary-file" class="level3" data-number="10.2.1"><h3 data-number="10.2.1" class="anchored" data-anchor-id="downloading-a-binary-file">
+<span class="header-section-number">10.2.1</span> Downloading a binary file</h3>
+<p>Ask your AI to fetch the file, or do it yourself in the R Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html">download.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-3/data/us_births_1994_2014.xlsx"</span>,</span>
+<span>  <span class="st">"data/us_births_1994_2014.xlsx"</span>,</span>
+<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>analysis-3 $ ls data
+us_births_1994_2014.xlsx
+analysis-3 $</code></pre>
+<p>The new part is <code>mode = "wb"</code>, for “write binary.” A CSV is plain text. An <code>.xlsx</code> file is <strong>binary</strong>: a compressed package of several files, which only makes sense to a program that knows the format. On some computers, chiefly Windows ones, <code><a href="https://rdrr.io/r/utils/download.file.html">download.file()</a></code> tidies up what it takes to be line endings as it saves. In a text file that is harmless. In a binary file it changes bytes that were never line endings, and the file is ruined. In a Codespace, which runs Linux, you would get away without it. Include it anyway, because your code may run somewhere else one day.</p>
+<p>You can see the difference by opening the file. A CSV opens in the Editor as readable text. Click on the <code>.xlsx</code>, and VS Code tells you that it cannot show it as text.</p>
+<p>FiveThirtyEight published this data under a CC-BY license alongside the article. CC-BY means that anyone may reuse it, as long as they give credit. It combines two overlapping government sources: a file from the Centers for Disease Control and Prevention (CDC) that covers 1994 to 2003, and one from the Social Security Administration (SSA) for 2000 to 2014. Our spreadsheet takes 1994 to 1999 from the first and everything from 2000 on from the second, to avoid counting the overlap twice.</p>
+</section><section id="looking-at-the-structure" class="level3" data-number="10.2.2"><h3 data-number="10.2.2" class="anchored" data-anchor-id="looking-at-the-structure">
+<span class="header-section-number">10.2.2</span> Looking at the structure</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>In a new chunk in work.qmd, read data/us_births_1994_2014.xlsx with readxl and show its column names, their types, and a few example values.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://readxl.tidyverse.org">readxl</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/us_births_1994_2014.xlsx"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 7,670
+Columns: 5
+$ year          &lt;dbl&gt; 1994, 1994, 1994, 1994, 1994, 1994, 1994, 1994, 1994, 19…
+$ month         &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
+$ date_of_month &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1…
+$ day_of_week   &lt;chr&gt; "Sat", "Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat…
+$ births        &lt;dbl&gt; 8096, 7772, 10142, 11248, 11053, 11406, 11251, 8653, 791…</code></pre>
+</div>
+</div>
+<p><code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> does for a workbook what <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> does for a CSV. It needs to guess less, because Excel does store whether a cell is a number, text, or a date. If a workbook has several sheets, it reads the first one unless you name another with <code>sheet =</code>.</p>
+<p>There are 7,670 rows and five columns. Is that the right number of rows? You can work it out. The data claims to have one row for each day of 21 years. 21 × 365 is 7,665, and there were 5 leap days in that time (1996, 2000, 2004, 2008, and 2012). That makes 7,670 exactly, so no days are missing. This is a check that takes ten seconds, and few people think of making it.</p>
+<p>Daily counts run from 5,728, on Sunday, December 25, 2011, up to 16,081, on Wednesday, September 9, 2009. That is 09/09/09, incidentally. Your question already has a hint of an answer: the lowest day in 21 years is a Christmas.</p>
+<p><code>day_of_week</code> arrives as <code>&lt;chr&gt;</code>, plain text, in the abbreviations that FiveThirtyEight uses: “Mon”, “Tues”, “Wed”, “Thurs”, “Fri”, “Sat”, “Sun”. That is a problem in waiting.</p>
+</section><section id="factors-with-an-order" class="level3" data-number="10.2.3"><h3 data-number="10.2.3" class="anchored" data-anchor-id="factors-with-an-order">
+<span class="header-section-number">10.2.3</span> Factors with an order</h3>
+<p>Text has only one natural order, which is alphabetical. If you put <code>day_of_week</code> on an axis as it is, the week will run Fri, Mon, Sat, Sun, Thurs, Tues, Wed. <strong>ggplot2</strong> cannot know better. Spreadsheets often store categories as plain text like this, and before those columns display in the right order they need to be converted to <strong>ordered factors</strong>. A factor is R’s type for a category with a fixed list of possible values, called its levels. An <em>ordered</em> factor also knows which level comes after which.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>Change that chunk so that it builds a tibble named births_tibble from the spreadsheet, with day_of_week as an ordered factor that runs Sun, Mon, Tues, Wed, Thurs, Fri, Sat. Then glimpse it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">births_tibble</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/us_births_1994_2014.xlsx"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    day_of_week <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span></span>
+<span>      <span class="va">day_of_week</span>,</span>
+<span>      levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Sun"</span>, <span class="st">"Mon"</span>, <span class="st">"Tues"</span>, <span class="st">"Wed"</span>, <span class="st">"Thurs"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span><span class="op">)</span>,</span>
+<span>      ordered <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">births_tibble</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 7,670
+Columns: 5
+$ year          &lt;dbl&gt; 1994, 1994, 1994, 1994, 1994, 1994, 1994, 1994, 1994, 19…
+$ month         &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
+$ date_of_month &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1…
+$ day_of_week   &lt;ord&gt; Sat, Sun, Mon, Tues, Wed, Thurs, Fri, Sat, Sun, Mon, Tue…
+$ births        &lt;dbl&gt; 8096, 7772, 10142, 11248, 11053, 11406, 11251, 8653, 791…</code></pre>
+</div>
+</div>
+<p><code>day_of_week</code> is now <code>&lt;ord&gt;</code>. The values look the same, and the order travels with the column from here on. Every plot and every table will use it, with no further instructions.</p>
+<p>There is a trap in <code><a href="https://rdrr.io/r/base/factor.html">factor()</a></code>. The levels have to match the text in the data <em>exactly</em>. If the AI writes <code>"Tue"</code> where the data says <code>"Tues"</code>, every Tuesday becomes <code>NA</code>, and there is no warning. That is a reason to look at the data before asking for this step, and to give the AI the actual labels. It is also a reason to look at the result: the <code><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse()</a></code> above shows real day names and no <code>NA</code>.</p>
+</section><section id="one-chunk-one-job-and-a-cache" class="level3" data-number="10.2.4"><h3 data-number="10.2.4" class="anchored" data-anchor-id="one-chunk-one-job-and-a-cache">
+<span class="header-section-number">10.2.4</span> One chunk, one job, and a cache</h3>
+<p><code>births_tibble</code> is worth keeping around, so the chunk that builds it should do nothing else. Delete the <code><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse()</a></code> line, and add <code>#| cache: true</code> at the top:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd (data chunk)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="work.qmd (data chunk)"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>births_tibble <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/us_births_1994_2014.xlsx"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">day_of_week =</span> <span class="fu">factor</span>(</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>      day_of_week,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Sun"</span>, <span class="st">"Mon"</span>, <span class="st">"Tues"</span>, <span class="st">"Wed"</span>, <span class="st">"Thurs"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span>),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">ordered =</span> <span class="cn">TRUE</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A chunk that both builds an object and prints something about it has to run again whenever you want a different printout. Kept apart, the building happens once.</p>
+<p>Render, and <code>work_cache/</code> appears next to <code>work.qmd</code>. It holds the parsed result, so later renders reload it rather than parsing the Excel file again:</p>
+<pre class="output"><code>analysis-3 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-3 $</code></pre>
+<p>The change count on Source Control has jumped, because everything inside <code>work_cache/</code> now looks to Git like untracked work. Cached files should never go to GitHub. They are specific to one machine, and every render can rebuild them. Add a line to <code>.gitignore</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>work_files</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>work_cache</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="averaging-over-the-years" class="level3" data-number="10.2.5"><h3 data-number="10.2.5" class="anchored" data-anchor-id="averaging-over-the-years">
+<span class="header-section-number">10.2.5</span> Averaging over the years</h3>
+<p>One Christmas tells you about one Christmas. To see the pattern of a typical year, average each date over all 21 years.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>In a new chunk, compute the average number of births for each combination of month and date_of_month, averaged across all the years.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">births_tibble</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">month</span>, <span class="va">date_of_month</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_births <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">births</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 366 × 3
+   month date_of_month mean_births
+   &lt;dbl&gt;         &lt;dbl&gt;       &lt;dbl&gt;
+ 1     1             1       7827.
+ 2     1             2       9356.
+ 3     1             3      10869.
+ 4     1             4      11064.
+ 5     1             5      10992.
+ 6     1             6      10942.
+ 7     1             7      10963.
+ 8     1             8      10656.
+ 9     1             9      10672.
+10     1            10      11072.
+# ℹ 356 more rows</code></pre>
+</div>
+</div>
+<p><code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> sorts the rows into piles, one for each combination of month and day. <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> then reduces each pile to a single row, here its mean. <code>.groups = "drop"</code> puts the piles away afterwards, so that later steps treat the result as one ordinary table. The help pages use both <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise()</a></code>. They are the same function, spelled for Americans and for everyone else.</p>
+<p>The summary turns 7,670 daily observations into 366 rows, one for each date on the calendar. All but one of them are averages of 21 numbers. The exception is February 29, which came around only five times. An average of five numbers is a shakier thing than an average of 21, and nothing in the table marks it as different.</p>
+</section><section id="a-calendar-heatmap" class="level3" data-number="10.2.6"><h3 data-number="10.2.6" class="anchored" data-anchor-id="a-calendar-heatmap">
+<span class="header-section-number">10.2.6</span> A calendar heatmap</h3>
+<p>Nobody can read 366 numbers. A picture can hold them all:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>Turn that summary into a calendar heatmap: one colored tile per date, with the day of the month running across the bottom, the months running down the side starting with January at the top, and the color showing mean births. Add a title, a subtitle with the main takeaway, and a caption with the source.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">births_tibble</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">month</span>, <span class="va">date_of_month</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_births <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">births</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">date_of_month</span>, y <span class="op">=</span> <span class="va">month</span>, fill <span class="op">=</span> <span class="va">mean_births</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"white"</span>, linewidth <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">12</span>, labels <span class="op">=</span> <span class="va">month.abb</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"#fff7ec"</span>, high <span class="op">=</span> <span class="st">"#7f0000"</span>,</span>
+<span>                      labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/comma.html">comma</a></span>,</span>
+<span>                      name <span class="op">=</span> <span class="st">"Mean births"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Mean US Births by Calendar Day (1994–2014)"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"September peaks; holidays show deep dips"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Day of month"</span>,</span>
+<span>    y <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: FiveThirtyEight/SSA (1994–2014)"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-3_files/figure-html/analysis-3-heatmap-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code> draws a small rectangle at each position. <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse()</a></code> puts January at the top, where a reader expects it, since a <code>y</code> axis normally counts upward. <code>month.abb</code> is a list of the twelve abbreviations that comes with R. <code><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient()</a></code> sets the two ends of the color range.</p>
+<p>A calendar heatmap lays the year out as a grid, day across and month down, and uses color as a third dimension. September is the darkest band. Count back nine months, and you arrive at the winter holidays. The holidays are the palest tiles: December 25 and 24, January 1, and July 4.</p>
+<p>Look also at the last weeks of November. There is a pale smudge rather than a sharp mark. That is Thanksgiving, which falls on a different date each year. Averaging by <em>date</em> smears it over a week. A summary can only show clearly what it was organized to show.</p>
+</section><section id="first-attempt-christmas-as-a-share-of-nearby-days" class="level3" data-number="10.2.7"><h3 data-number="10.2.7" class="anchored" data-anchor-id="first-attempt-christmas-as-a-share-of-nearby-days">
+<span class="header-section-number">10.2.7</span> First attempt: Christmas as a share of nearby days</h3>
+<p>Now for the question itself. How low is Christmas? “Compared to what?” is always the next thing to ask. A sensible comparison is with the days around it, in the same year:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>For each year, compute the number of births on December 25 and the average number of births on the surrounding days, December 20 to 24 and 27 to 30. Then express December 25 as a share of that baseline. Also keep the weekday that December 25 fell on. Call the result christmas_data and show it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">christmas_data</span> <span class="op">&lt;-</span> <span class="va">births_tibble</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">month</span> <span class="op">==</span> <span class="fl">12</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
+<span>    christmas_births <span class="op">=</span> <span class="va">births</span><span class="op">[</span><span class="va">date_of_month</span> <span class="op">==</span> <span class="fl">25</span><span class="op">]</span>,</span>
+<span>    baseline         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">births</span><span class="op">[</span><span class="va">date_of_month</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">20</span><span class="op">:</span><span class="fl">24</span>, <span class="fl">27</span><span class="op">:</span><span class="fl">30</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    weekday          <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">day_of_week</span><span class="op">[</span><span class="va">date_of_month</span> <span class="op">==</span> <span class="fl">25</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    .groups          <span class="op">=</span> <span class="st">"drop"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    pct_of_baseline <span class="op">=</span> <span class="va">christmas_births</span> <span class="op">/</span> <span class="va">baseline</span>,</span>
+<span>    weekday <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">weekday</span>,</span>
+<span>                     levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Sun"</span>, <span class="st">"Mon"</span>, <span class="st">"Tues"</span>, <span class="st">"Wed"</span>,</span>
+<span>                                <span class="st">"Thurs"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">christmas_data</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>pct_of_baseline <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">pct_of_baseline</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">christmas_births</span>, <span class="va">baseline</span>, <span class="va">pct_of_baseline</span>, <span class="va">weekday</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">21</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 21 × 5
+    year christmas_births baseline pct_of_baseline weekday
+   &lt;dbl&gt;            &lt;dbl&gt;    &lt;dbl&gt;           &lt;dbl&gt; &lt;fct&gt;  
+ 1  1994             7192   11392.           0.631 Sun    
+ 2  1995             7027   10664.           0.659 Mon    
+ 3  1996             7092   10019.           0.708 Wed    
+ 4  1997             7055   10239.           0.689 Thurs  
+ 5  1998             7020   11094.           0.633 Fri    
+ 6  1999             6674   11790.           0.566 Sat    
+ 7  2000             6719   11684.           0.575 Mon    
+ 8  2001             6603   10791.           0.612 Tues   
+ 9  2002             6774   10578.           0.64  Wed    
+10  2003             6744   10716.           0.629 Thurs  
+11  2004             6259   12560.           0.498 Sat    
+12  2005             6224   12690            0.49  Sun    
+13  2006             6409   12341.           0.519 Mon    
+14  2007             6624   11515.           0.575 Tues   
+15  2008             6471   10971.           0.59  Thurs  
+16  2009             6160   11596.           0.531 Fri    
+17  2010             6159   12437.           0.495 Sat    
+18  2011             5728   11907.           0.481 Sun    
+19  2012             6325   10415.           0.607 Tues   
+20  2013             6620   10526.           0.629 Wed    
+21  2014             6749   10376.           0.65  Thurs  </code></pre>
+</div>
+</div>
+<p>Square brackets pick out some of a column’s values. <code>births[date_of_month == 25]</code> is “the births, on the row where the date is 25.” <code>%in%</code> means “is one of.” <code>20:24</code> is short for the numbers 20 to 24.</p>
+<p>December 26 is left out of the baseline, because it is half a holiday itself. (December 24 is too, and you might decide to leave it out as well. Choices like these are yours, not the AI’s, and a careful reader will want to know what you chose.)</p>
+<p><code>pct_of_baseline</code> runs from 48.1% to 70.8%, with a median of 60.7%. So the first answer is that a typical Christmas has about 60% as many births as the days around it. But the range is wide, 23 percentage points from lowest to highest, and that is too much to be noise alone. Why would one Christmas be so different from another?</p>
+<p>The <code>weekday</code> column holds a clue. Christmas fell on a Sunday in 1994, a Monday in 1995, and, because 1996 was a leap year, a Wednesday in 1996. But a table like this cannot tell you how much of the swing comes from the weekday, how much from year-to-year changes in the number of births, and how much from chance.</p>
+</section><section id="second-attempt-plot-it-by-year" class="level3" data-number="10.2.8"><h3 data-number="10.2.8" class="anchored" data-anchor-id="second-attempt-plot-it-by-year">
+<span class="header-section-number">10.2.8</span> Second attempt: plot it by year</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>Make a line and point chart of pct_of_baseline by year.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">christmas_data</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="va">pct_of_baseline</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"gray60"</span>, linewidth <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/percent_format.html">percent_format</a></span><span class="op">(</span>accuracy <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Dec 25 Births as a Share of Surrounding-Day Baseline"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Year-over-year comparison looks noisy"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Year"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Dec 25 births as % of baseline"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: FiveThirtyEight/SSA (1994–2014)"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-3_files/figure-html/analysis-3-christmas-line-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There seems to be a general downward trend, with something swinging up and down on top of it. Two things change from year to year and might be behind it: the weekday that Christmas falls on, and the overall level of births in the country. 2007 was a near-record year, with about 12,000 births on an average day. By 2012 that had fallen by roughly 9%.</p>
+<p>Look at the swing itself. It does not look random. The line rises for a few years, falls sharply, and rises again. When something repeats every five or six years, and the calendar shifts by one weekday a year, two in leap years, the calendar is a natural suspect.</p>
+</section><section id="third-attempt-color-by-weekday" class="level3" data-number="10.2.9"><h3 data-number="10.2.9" class="anchored" data-anchor-id="third-attempt-color-by-weekday">
+<span class="header-section-number">10.2.9</span> Third attempt: color by weekday</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>Color each point in that plot by the weekday that December 25 fell on.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">christmas_data</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="va">pct_of_baseline</span>, color <span class="op">=</span> <span class="va">weekday</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"gray70"</span>, linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/percent_format.html">percent_format</a></span><span class="op">(</span>accuracy <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html">scale_color_brewer</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Dark2"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Dec 25 Births as a Share of Surrounding-Day Baseline"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Color shows the weekday Christmas fell on each year"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Year"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Dec 25 births as % of baseline"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"Weekday"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: FiveThirtyEight/SSA (1994–2014)"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-3_files/figure-html/analysis-3-christmas-weekday-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>One more column, mapped to color, and the noise turns into a pattern. The Saturday and Sunday Christmases sit at the bottom of each swing. The ones in the middle of the week, Wednesday and Thursday among them, sit toward the top.</p>
+<p>The explanation is outside the data. Many births are scheduled. Doctors plan cesareans and induced labors for working days, so weekend days average roughly a third fewer births than weekdays, all year round. A Christmas on a Saturday is therefore low twice over, once for being Christmas and once for being a Saturday. A Christmas on a Wednesday is only low once.</p>
+<p>There is a word for this. The weekday is a <strong>confounder</strong>: something that moves along with the thing you are studying, and affects the outcome too, so that the two effects are tangled together. When you compare Christmas 2010 with Christmas 2008, you are also comparing a Saturday with a Thursday, whether you meant to or not.</p>
+</section><section id="fourth-attempt-a-model" class="level3" data-number="10.2.10"><h3 data-number="10.2.10" class="anchored" data-anchor-id="fourth-attempt-a-model">
+<span class="header-section-number">10.2.10</span> Fourth attempt: a model</h3>
+<p>How do you untangle them? The FiveThirtyEight graphic removes both confounders, weekday and year, and a third, the season, and then measures what is left over. The tool for the job is a <strong>linear model</strong>.</p>
+<p>You do not need to know much statistics to follow the idea. A model is a machine for making predictions. This one is told three things about a day: the year, the month, and the weekday. From those it predicts how many babies should have been born. It knows nothing about holidays. Its prediction for December 25, 2010, amounts to “2010 was a lowish year, December is an average month, and Saturdays are slow, so I expect this many.”</p>
+<p>Then compare the prediction with what really happened. The gap is called the <strong>residual</strong>. If December 25 has thousands fewer births than the model expected, the year cannot explain that, since the model already took the year into account. Nor can the month or the weekday. Whatever is left must be something else about the day.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>Fit a linear model that explains each day's birth count from the year, the month, and the day of the week, treating all three as categories. Assign it to births_model and print its R-squared.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">births_model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">births</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">month</span><span class="op">)</span> <span class="op">+</span> <span class="va">day_of_week</span>,</span>
+<span>                   data <span class="op">=</span> <span class="va">births_tibble</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">births_model</span><span class="op">)</span><span class="op">$</span><span class="va">r.squared</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8777789</code></pre>
+</div>
+</div>
+<p><code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> fits the model. The part with the tilde, <code>~</code>, is a formula. Read it as “births, explained by year, month, and day of the week.” <code><a href="https://rdrr.io/r/base/factor.html">factor()</a></code> around <code>year</code> and <code>month</code> matters. Without it, R would treat the month as a quantity, and assume that each month adds the same number of births as the one before. September does not work like that. As a factor, each month gets its own level.</p>
+<p>R² is the share of the day-to-day variation that the model accounts for, from 0 (none) to 1 (all of it). This one is about 0.88. Year, month, and weekday together explain about 88% of the variation in US births, and that is without knowing a single holiday. The remaining 12% is where the holiday signal is, along with plain chance.</p>
+</section><section id="from-residuals-to-a-calendar" class="level3" data-number="10.2.11"><h3 data-number="10.2.11" class="anchored" data-anchor-id="from-residuals-to-a-calendar">
+<span class="header-section-number">10.2.11</span> From residuals to a calendar</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>Add a column named pct_resid to births_tibble with each day's residual from births_model, as a percentage of the overall mean number of births, and call the result births_adjusted. Then average pct_resid over the years for each month and date_of_month, leaving out February 29. Add a column calendar_date that puts each date in 2001, so that I can use a date axis. Call the result calendar_resid and show it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">births_adjusted</span> <span class="op">&lt;-</span> <span class="va">births_tibble</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>pct_resid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">births_model</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">births</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">calendar_resid</span> <span class="op">&lt;-</span> <span class="va">births_adjusted</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="op">(</span><span class="va">month</span> <span class="op">==</span> <span class="fl">2</span> <span class="op">&amp;</span> <span class="va">date_of_month</span> <span class="op">==</span> <span class="fl">29</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">month</span>, <span class="va">date_of_month</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_pct_resid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">pct_resid</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>calendar_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"2001"</span>, <span class="va">month</span>, <span class="va">date_of_month</span>,</span>
+<span>                                       sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">calendar_resid</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 365 × 4
+   month date_of_month mean_pct_resid calendar_date
+   &lt;dbl&gt;         &lt;dbl&gt;          &lt;dbl&gt; &lt;date&gt;       
+ 1     1             1       -24.3    2001-01-01   
+ 2     1             2       -11.8    2001-01-02   
+ 3     1             3        -0.373  2001-01-03   
+ 4     1             4         2.54   2001-01-04   
+ 5     1             5         2.51   2001-01-05   
+ 6     1             6         2.00   2001-01-06   
+ 7     1             7         2.25   2001-01-07   
+ 8     1             8         0.993  2001-01-08   
+ 9     1             9        -0.0256 2001-01-09   
+10     1            10         1.44   2001-01-10   
+# ℹ 355 more rows</code></pre>
+</div>
+</div>
+<p>There are three steps here:</p>
+<ol type="1">
+<li>
+<code>resid(births_model)</code> gives the residual for each of the 7,670 days. A residual of −3,000 births is hard to judge by itself, so it is divided by the average number of births in a day, about 11,175, to make a percentage.</li>
+<li>The next step is the same grouped average as before, one row per date. February 29 is dropped, leaving 365 rows.</li>
+<li>To draw a proper date axis, R needs real dates, and a real date has a year. These rows are averages over 21 years and do not belong to any one of them. So we borrow a year. 2001 will do, since it is not a leap year. The year never appears on the plot.</li>
+</ol>
+<p>The first row is already telling. January 1 is about 24 points below what the model expected. Which other dates are far below?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calendar_resid</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_min</a></span><span class="op">(</span><span class="va">mean_pct_resid</span>, n <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+  month date_of_month mean_pct_resid calendar_date
+  &lt;dbl&gt;         &lt;dbl&gt;          &lt;dbl&gt; &lt;date&gt;       
+1    12            25          -39.4 2001-12-25   
+2     7             4          -26.1 2001-07-04   
+3    12            24          -25.9 2001-12-24   
+4     1             1          -24.3 2001-01-01   
+5    12            26          -14.1 2001-12-26   
+6    10            31          -12.0 2001-10-31   
+7     1             2          -11.8 2001-01-02   
+8    11            27          -10.5 2001-11-27   </code></pre>
+</div>
+</div>
+<p>December 25 is lowest, at −39.4. Then come July 4 and Christmas Eve, both about −26, and New Year’s Day, at −24. Next are the days right after a holiday, and Halloween. Thanksgiving comes just below, spread over a week in late November because its date moves. Meanwhile, typical September dates sit near zero. September is a busy month, but the model expected it to be.</p>
+</section><section id="the-final-chart" class="level3" data-number="10.2.12"><h3 data-number="10.2.12" class="anchored" data-anchor-id="the-final-chart">
+<span class="header-section-number">10.2.12</span> The final chart</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>Plot calendar_resid as a line chart with calendar_date on the x-axis and mean_pct_resid on the y-axis. Add a horizontal line at zero and label the dips at January 1, July 4, and December 25. Give it a title, a subtitle that says what the baseline is adjusted for, and a caption with the source.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">calendar_resid</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">calendar_date</span>, y <span class="op">=</span> <span class="va">mean_pct_resid</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, color <span class="op">=</span> <span class="st">"gray60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html">annotate</a></span><span class="op">(</span><span class="st">"text"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="st">"2001-01-01"</span><span class="op">)</span>, y <span class="op">=</span> <span class="op">-</span><span class="fl">21</span>, label <span class="op">=</span> <span class="st">"Jan. 1"</span>,  size <span class="op">=</span> <span class="fl">3</span>, hjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html">annotate</a></span><span class="op">(</span><span class="st">"text"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="st">"2001-07-04"</span><span class="op">)</span>, y <span class="op">=</span> <span class="op">-</span><span class="fl">28</span>, label <span class="op">=</span> <span class="st">"July 4"</span>,  size <span class="op">=</span> <span class="fl">3</span>, hjust <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html">annotate</a></span><span class="op">(</span><span class="st">"text"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="st">"2001-12-25"</span><span class="op">)</span>, y <span class="op">=</span> <span class="op">-</span><span class="fl">36</span>, label <span class="op">=</span> <span class="st">"Dec. 25"</span>, size <span class="op">=</span> <span class="fl">3</span>, hjust <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_date.html">scale_x_date</a></span><span class="op">(</span>date_labels <span class="op">=</span> <span class="st">"%b."</span>, date_breaks <span class="op">=</span> <span class="st">"3 months"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/label_percent.html">label_percent</a></span><span class="op">(</span>scale <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Fewer Babies Are Born on Holidays"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"US births relative to year-, month-, and weekday-adjusted baseline (1994–2014)"</span>,</span>
+<span>    x <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"% vs. adjusted baseline"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: FiveThirtyEight/SSA (1994–2014)"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-3_files/figure-html/analysis-3-final-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline()</a></code> draws the horizontal reference line. Each <code><a href="https://ggplot2.tidyverse.org/reference/annotate.html">annotate()</a></code> puts one piece of text at one position. Those positions are found by trial and error, and it usually takes a round or two of “move the July 4 label down a little” before they look right.</p>
+<p>Put it next to the original:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="analysis-3/images/us-births-heatmap.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The FiveThirtyEight original, for comparison</figcaption></figure>
+</div>
+<p>The pattern matches: deep dips at Christmas, New Year’s Day, and July 4, with the rest of the year near zero. The September peak, the most striking thing in the heatmap, has disappeared. It was entirely seasonal, and the model removed it.</p>
+<p>Now compare the details. In the original, Christmas goes below −50, and New Year’s Day to about −40. Ours stop at −39 and −24. Is one of them wrong? Not necessarily. Their subtitle says 2000 to 2014, and ours covers 1994 to 2014. They also used a different and more elaborate model. “Adjusted” is not one single operation, and two careful analyses can agree on the pattern without agreeing on every number.</p>
+<p>There is one more thing in both charts that is easy to miss. The days just before Christmas, and those between Christmas and New Year’s Eve, are <em>above</em> the line, by 8 to 10 points in ours. Those are the babies who were not born on Christmas. The births did not vanish. They moved.</p>
+<p>Then decide which parts of the working chunks belong on your page, delete the rest, and commit and push with the message <code>Add births analysis</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>a1b2c3d (HEAD -&gt; main, origin/main) Add births analysis
+e4f5a6b Add work.qmd and .gitignore</code></pre>
+<p>This is a textbook case of how <strong>exploratory data analysis</strong> goes. A simple plot reveals a pattern. A second one makes it look noisy. A third reveals the confounder that was blurring the signal. Inspect, notice, refine, and go around again. At no point would “write me the right code” have been enough of a request, because nobody knew what the right code was until the previous plot had been looked at.</p>
+<hr></section></section><section id="summary" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">10.3</span> Summary</h2>
+<p>This chapter worked with tabular data from an Excel file, using <strong>readxl</strong> and <strong>ggplot2</strong>. The key techniques were calendar heatmaps with <code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code>, ordered factors, grouped summaries, and a linear model whose residuals isolate the effect of a holiday.</p>
+<section id="finishing-and-publishing" class="level3" data-number="10.3.1"><h3 data-number="10.3.1" class="anchored" data-anchor-id="finishing-and-publishing">
+<span class="header-section-number">10.3.1</span> Finishing and publishing</h3>
+<p>Render one last time, and look at the page in Live Server. It should be attractive and show a clean version of your plot. Commit and push. Your source is at an address like this:</p>
+<pre class="output"><code>https://github.com/your-username/analysis-3/blob/main/work.qmd</code></pre>
+<p>Then publish the page:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>? Publish site to https://your-username.github.io/analysis-3/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+[1/1] work.qmd
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-3.git
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-3/</code></pre>
+<p>The published page carries one finding: births on December 25 run about 39 percentage points below the baseline, once the year, month, and weekday have been taken into account. Christmas Eve and July 4 (both about −26) and New Year’s Day (−24) are the next-deepest dips.</p>
+<p>The series stops at 2014, and not because nobody has updated it. The CDC’s public files no longer give the day of birth, for the sake of privacy, so the analysis cannot be extended without access to restricted data. Knowing where your data ends, and why, is part of knowing your data.</p>
+</section><section id="what-to-take-away" class="level3" data-number="10.3.2"><h3 data-number="10.3.2" class="anchored" data-anchor-id="what-to-take-away">
+<span class="header-section-number">10.3.2</span> What to take away</h3>
+<ul>
+<li>Never edit raw data by hand. Change it in code, where there is a record.</li>
+<li>Work out how many rows there should be, and check.</li>
+<li>Turn categories with a natural order into ordered factors, once, when you read the data.</li>
+<li>“Compared to what?” comes before any claim that something is high or low.</li>
+<li>When a comparison looks noisy, look for a confounder before you blame chance.</li>
+<li>A residual is what is left after everything you already know has been taken into account.</li>
+</ul>
+<p>After “Terminal 1,” which returns to the command line, “Analysis 4” looks at another spreadsheet, and at a story that turns out to depend on how you slice it.</p>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./analysis-2.html" class="pagination-link" aria-label="Analysis 2">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./terminal-1.html" class="pagination-link" aria-label="Terminal 1">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/analysis-3.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

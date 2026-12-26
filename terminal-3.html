@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Terminal 3 – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./github-1.html" rel="next">
+<link href="./terminal-2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./terminal-3.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">14.1</span> Introduction</a></li>
+  <li><a href="#wildcards" id="toc-wildcards" class="nav-link" data-scroll-target="#wildcards"><span class="header-section-number">14.2</span> Wildcards</a>
+  <ul class="collapse">
+  <li><a href="#what-shell-expansion-globbing-actually-does" id="toc-what-shell-expansion-globbing-actually-does" class="nav-link" data-scroll-target="#what-shell-expansion-globbing-actually-does"><span class="header-section-number">14.2.1</span> What shell expansion (globbing) actually does</a></li>
+  <li><a href="#creating-a-wildcards-sandbox-and-multiple-files-on-one-line" id="toc-creating-a-wildcards-sandbox-and-multiple-files-on-one-line" class="nav-link" data-scroll-target="#creating-a-wildcards-sandbox-and-multiple-files-on-one-line"><span class="header-section-number">14.2.2</span> Creating a <code>wildcards</code> sandbox and multiple files on one line</a></li>
+  <li><a href="#matching-filenames-with-the-star-wildcard" id="toc-matching-filenames-with-the-star-wildcard" class="nav-link" data-scroll-target="#matching-filenames-with-the-star-wildcard"><span class="header-section-number">14.2.3</span> Matching filenames with the star wildcard (<code>*</code>)</a></li>
+  <li><a href="#command-history-and-redirecting-wildcard-output" id="toc-command-history-and-redirecting-wildcard-output" class="nav-link" data-scroll-target="#command-history-and-redirecting-wildcard-output"><span class="header-section-number">14.2.4</span> Command history and redirecting wildcard output</a></li>
+  <li><a href="#moving-groups-of-files-and-recursive-listings-ls--r" id="toc-moving-groups-of-files-and-recursive-listings-ls--r" class="nav-link" data-scroll-target="#moving-groups-of-files-and-recursive-listings-ls--r"><span class="header-section-number">14.2.5</span> Moving groups of files and recursive listings (<code>ls -R</code>)</a></li>
+  <li><a href="#cleaning-up-temporary-directories-cd-..-and-rm--r" id="toc-cleaning-up-temporary-directories-cd-..-and-rm--r" class="nav-link" data-scroll-target="#cleaning-up-temporary-directories-cd-..-and-rm--r"><span class="header-section-number">14.2.6</span> Cleaning up temporary directories (<code>cd ..</code> and <code>rm -r</code>)</a></li>
+  </ul></li>
+  <li><a href="#grep" id="toc-grep" class="nav-link" data-scroll-target="#grep"><span class="header-section-number">14.3</span> grep</a>
+  <ul class="collapse">
+  <li><a href="#filename-wildcards-vs.-searching-inside-files" id="toc-filename-wildcards-vs.-searching-inside-files" class="nav-link" data-scroll-target="#filename-wildcards-vs.-searching-inside-files"><span class="header-section-number">14.3.1</span> Filename wildcards vs.&nbsp;searching inside files</a></li>
+  <li><a href="#creating-grepping-and-chaining-commands-safely-with" id="toc-creating-grepping-and-chaining-commands-safely-with" class="nav-link" data-scroll-target="#creating-grepping-and-chaining-commands-safely-with"><span class="header-section-number">14.3.2</span> Creating <code>grepping</code> and chaining commands safely with <code>&amp;&amp;</code></a></li>
+  <li><a href="#matching-substrings-and-line-anchors-and" id="toc-matching-substrings-and-line-anchors-and" class="nav-link" data-scroll-target="#matching-substrings-and-line-anchors-and"><span class="header-section-number">14.3.3</span> Matching substrings and line anchors (<code>^</code> and <code>$</code>)</a></li>
+  <li><a href="#downloading-raw-files-from-github-with-curl--o" id="toc-downloading-raw-files-from-github-with-curl--o" class="nav-link" data-scroll-target="#downloading-raw-files-from-github-with-curl--o"><span class="header-section-number">14.3.4</span> Downloading raw files from GitHub with <code>curl -o</code></a></li>
+  <li><a href="#counting-lines-words-and-characters-with-wc" id="toc-counting-lines-words-and-characters-with-wc" class="nav-link" data-scroll-target="#counting-lines-words-and-characters-with-wc"><span class="header-section-number">14.3.5</span> Counting lines, words, and characters with <code>wc</code></a></li>
+  <li><a href="#practicing-regular-expressions-and-metacharacters" id="toc-practicing-regular-expressions-and-metacharacters" class="nav-link" data-scroll-target="#practicing-regular-expressions-and-metacharacters"><span class="header-section-number">14.3.6</span> Practicing regular expressions and metacharacters</a></li>
+  <li><a href="#searching-an-entire-project-at-once-grep--rn" id="toc-searching-an-entire-project-at-once-grep--rn" class="nav-link" data-scroll-target="#searching-an-entire-project-at-once-grep--rn"><span class="header-section-number">14.3.7</span> Searching an entire project at once (<code>grep -rn</code>)</a></li>
+  </ul></li>
+  <li><a href="#pipes" id="toc-pipes" class="nav-link" data-scroll-target="#pipes"><span class="header-section-number">14.4</span> Pipes</a>
+  <ul class="collapse">
+  <li><a href="#standard-input-standard-output-and-the-unix-philosophy" id="toc-standard-input-standard-output-and-the-unix-philosophy" class="nav-link" data-scroll-target="#standard-input-standard-output-and-the-unix-philosophy"><span class="header-section-number">14.4.1</span> Standard input, standard output, and the Unix philosophy</a></li>
+  <li><a href="#counting-lines-through-a-pipe-cat-into-wc--l" id="toc-counting-lines-through-a-pipe-cat-into-wc--l" class="nav-link" data-scroll-target="#counting-lines-through-a-pipe-cat-into-wc--l"><span class="header-section-number">14.4.2</span> Counting lines through a pipe (<code>cat</code> into <code>wc -l</code>)</a></li>
+  <li><a href="#filtering-and-counting-grep-into-wc--l" id="toc-filtering-and-counting-grep-into-wc--l" class="nav-link" data-scroll-target="#filtering-and-counting-grep-into-wc--l"><span class="header-section-number">14.4.3</span> Filtering and counting (<code>grep</code> into <code>wc -l</code>)</a></li>
+  <li><a href="#multi-stage-pipelines-and-comparing-and" id="toc-multi-stage-pipelines-and-comparing-and" class="nav-link" data-scroll-target="#multi-stage-pipelines-and-comparing-and"><span class="header-section-number">14.4.4</span> Multi-stage pipelines and comparing <code>|</code>, <code>&amp;&amp;</code>, and <code>;</code></a></li>
+  <li><a href="#auditing-commands-and-ai-agent-safety-rm---help-grep--w-force" id="toc-auditing-commands-and-ai-agent-safety-rm---help-grep--w-force" class="nav-link" data-scroll-target="#auditing-commands-and-ai-agent-safety-rm---help-grep--w-force"><span class="header-section-number">14.4.5</span> Auditing commands and AI agent safety (<code>rm --help | grep -w force</code>)</a></li>
+  <li><a href="#returning-to-workspacesterminal-3-and-cleaning-up" id="toc-returning-to-workspacesterminal-3-and-cleaning-up" class="nav-link" data-scroll-target="#returning-to-workspacesterminal-3-and-cleaning-up"><span class="header-section-number">14.4.6</span> Returning to <code>/workspaces/terminal-3</code> and cleaning up</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">14.5</span> Summary</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/terminal-3.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">14.1</span> Introduction</h2>
+<p>This chapter completes the command-line trilogy begun in “Terminal 1” and “Terminal 2.” You already know the core bash verbs for navigating folders (<code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code>), reading and downloading files (<code>cat</code>, <code>head</code>, <code>tail</code>, <code>less</code>, <code>diff</code>, <code>curl</code>), locating files by name (<code>find</code>), modifying commands with options (<code>-a</code>, <code>-l</code>, <code>-r</code>), and running scripts (<code>Rscript</code>, <code>python</code>, <code>chmod +x</code>). Here we bring all of those pieces together with three final building blocks of the <strong>bash Terminal</strong>:</p>
+<ul>
+<li><strong>Wildcards</strong> — matching groups of filenames at once using metacharacters like <code>*</code> so a single command can list, move, or organize dozens of files simultaneously.</li>
+<li><strong><code>grep</code> and regular expressions</strong> — searching <em>inside</em> text files (or across an entire project directory) for lines that match specific character patterns and line anchors (<code>^</code> and <code>$</code>).</li>
+<li><strong>Pipes (<code>|</code>)</strong> — snapping small programs together like LEGO bricks so the text output of one command flows directly into the input of the next.</li>
+</ul>
+<p>Why do these three topics matter so much when AI coding assistants can write shell commands for you? Because wildcards, <code>grep</code>, and pipes are the <strong>grammar of compound shell commands</strong>. Whenever an AI agent explores an unfamiliar codebase, filters model lists, inspects help pages, or reorganizes files, it expresses its plan using wildcard patterns, <code>grep -rn</code>, <code>&amp;&amp;</code>, and <code>|</code>. Before you click “Approve” on a command an agent proposes to run on your behalf, you need to be able to read that grammar fluently — spotting immediately whether a command is harmlessly counting lines or dangerously wiping files.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Setting up the <code>terminal-3</code> repository
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Throughout this chapter (and its companion tutorial), all work takes place inside a dedicated GitHub repository named <code>terminal-3</code> located at <code>/workspaces/terminal-3</code>. If you have not created and connected to it yet, run <code>connect-repo terminal-3</code> in your bash Terminal before following along.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="wildcards" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="wildcards"><span class="header-section-number">14.2</span> Wildcards</h2>
+<section id="what-shell-expansion-globbing-actually-does" class="level3" data-number="14.2.1">
+<h3 data-number="14.2.1" class="anchored" data-anchor-id="what-shell-expansion-globbing-actually-does"><span class="header-section-number">14.2.1</span> What shell expansion (globbing) actually does</h3>
+<p>Up to now, whenever you wanted <code>ls</code>, <code>mv</code>, or <code>rm</code> to act on specific files, you had to type each filename one by one. That works fine for two files, brutally poorly for two hundred. Unix shells solve this problem with <strong>wildcards</strong> — special characters such as <code>*</code> that stand in for unknown text inside <strong>wildcard patterns</strong> (historically called <strong>globs</strong> in Unix terminology, short for <em>global</em> filename patterns).</p>
+<p>Before typing a single wildcard, there is one behind-the-scenes rule worth understanding because it makes everything else click: <strong>individual commands like <code>ls</code> and <code>mv</code> do not actually expand wildcards — <code>/bin/bash</code> does!</strong></p>
+<p>When you type a command containing <code>*</code> and press <code>Enter</code>, a two-step handoff takes place:</p>
+<ol type="1">
+<li><strong>Shell expansion:</strong> Before starting the program you asked for, bash scans the target directory, finds every filename that matches your wildcard pattern, sorts those names alphabetically, and <em>rewrites your command line in memory</em> by replacing the wildcard pattern with the matching list of filenames.</li>
+<li><strong>Program execution:</strong> Only <em>after</em> that substitution finishes does bash launch <code>ls</code> (or <code>mv</code>, or <code>rm</code>), handing it the plain list of filenames as ordinary arguments. The program itself never even sees the <code>*</code> character!</li>
+</ol>
+<p>Because the shell itself performs wildcard expansion prior to launching any program, wildcards work identically across <code>ls</code>, <code>mv</code>, <code>cp</code>, <code>rm</code>, <code>cat</code>, <code>wc</code>, and every other command you will ever use.</p>
+</section>
+<section id="creating-a-wildcards-sandbox-and-multiple-files-on-one-line" class="level3" data-number="14.2.2">
+<h3 data-number="14.2.2" class="anchored" data-anchor-id="creating-a-wildcards-sandbox-and-multiple-files-on-one-line"><span class="header-section-number">14.2.2</span> Creating a <code>wildcards</code> sandbox and multiple files on one line</h3>
+<p>Let’s build a clean workspace folder called <code>wildcards</code> inside <code>/workspaces/terminal-3</code> so we can experiment safely. In the bash Terminal, start by confirming your current working directory with <code>pwd</code> and creating the <code>wildcards</code> directory with <code>mkdir wildcards</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> wildcards</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ pwd
+/workspaces/terminal-3
+terminal-3 $ mkdir wildcards
+terminal-3 $</code></pre>
+<p>Remember the Unix rule of silence from “Orientation” and “Terminal 1”: <code>mkdir</code> prints nothing at all when it succeeds, quietly returning a fresh <code>terminal-3 $</code> prompt. (If you ever want visual reassurance that a silent command worked, run <code>ls</code> right afterward.)</p>
+<p>Next, move into the new <code>wildcards</code> directory with <code>cd</code> and verify your updated location with <code>pwd</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> wildcards/</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ cd wildcards/
+wildcards $ pwd
+/workspaces/terminal-3/wildcards
+wildcards $</code></pre>
+<p>Notice that the prompt immediately changes from <code>terminal-3 $</code> to <code>wildcards $</code> to reflect your new working directory. Always keep one eye on that prompt word before running file commands — right now you are standing inside <code>/workspaces/terminal-3/wildcards</code>.</p>
+<p>Now let’s populate <code>wildcards</code> with three small text files — <code>hat.txt</code>, <code>cat.txt</code>, and <code>ate.txt</code> — using a single line in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">""</span> <span class="op">&gt;</span> hat.txt<span class="kw">;</span> <span class="bu">echo</span> <span class="st">""</span> <span class="op">&gt;</span> cat.txt<span class="kw">;</span> <span class="bu">echo</span> <span class="st">""</span> <span class="op">&gt;</span> ate.txt</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ echo "" &gt; hat.txt; echo "" &gt; cat.txt; echo "" &gt; ate.txt
+wildcards $ ls
+ate.txt cat.txt hat.txt
+wildcards $</code></pre>
+<p>Unpack the two pieces of syntax working together on that line:</p>
+<ul>
+<li><strong><code>echo "" &gt; filename</code>:</strong> <code>echo ""</code> outputs a single empty line (just a newline character), and the output redirection operator <code>&gt;</code> routes that line into a file instead of printing it to your screen, creating the file automatically if it does not yet exist. As in “Terminal 1,” each file therefore holds one newline character, and not nothing at all.</li>
+<li><strong>Semicolons (<code>;</code>):</strong> Separating commands with <code>;</code> lets you write several independent commands on one line; bash runs the first command to completion, then runs the second, then runs the third, exactly as if you had pressed <code>Enter</code> after each one.</li>
+</ul>
+<p>Running <code>ls</code> confirms that <code>ate.txt</code>, <code>cat.txt</code>, and <code>hat.txt</code> now exist in alphabetical order. (If you ever make a typo while creating a file — say <code>hta.txt</code> — simply delete the misnamed file with <code>rm hta.txt</code> and run the command again.)</p>
+</section>
+<section id="matching-filenames-with-the-star-wildcard" class="level3" data-number="14.2.3">
+<h3 data-number="14.2.3" class="anchored" data-anchor-id="matching-filenames-with-the-star-wildcard"><span class="header-section-number">14.2.3</span> Matching filenames with the star wildcard (<code>*</code>)</h3>
+<p>Suppose we want <code>ls</code> to list all files in our directory whose names involve the letter <code>a</code>. What happens if we run plain <code>ls a</code> without any wildcard in the bash Terminal?</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls a
+ls: cannot access 'a': No such file or directory
+wildcards $</code></pre>
+<p>Up to now we usually ran bare <code>ls</code> (to list everything in the current directory) or <code>ls some-folder</code> (to list a folder’s contents), so seeing <code>ls</code> take a specific filename argument might look new. When you hand <code>ls</code> a plain argument like <code>a</code>, <code>ls</code> looks for a literal file or folder named <code>a</code> — and since none of our files is literally named <code>a</code>, it reports <code>No such file or directory</code>.</p>
+<p>Now add the <strong>star wildcard</strong> (<code>*</code>), which stands for <strong>zero or more of any character</strong>. Run <code>ls a*</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> a<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls a*
+ate.txt
+wildcards $</code></pre>
+<p>Only <code>ate.txt</code> comes back! Why didn’t <code>cat.txt</code> or <code>hat.txt</code> appear, even though both contain the letter <code>a</code>?</p>
+<p>Because <strong>position matters in a wildcard pattern.</strong> Writing <code>a*</code> requires the filename to <em>begin</em> with <code>a</code>, followed by zero or more characters of any kind (<code>te.txt</code>). By contrast, <code>*a</code> would match only filenames that <em>end</em> with <code>a</code> (which would match none of our files, since all three end with <code>.txt</code>).</p>
+<p>To match every filename that contains <code>a</code> <em>anywhere</em> — at the start, in the middle, or at the end — place a <code>*</code> on <strong>both</strong> sides of <code>a</code> and run <code>ls *a*</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="pp">*</span>a<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls *a*
+ate.txt cat.txt hat.txt
+wildcards $</code></pre>
+<p>All three files match <code>*a*</code>! Notice why <code>ate.txt</code> still matches even though nothing comes before its <code>a</code>: <code>*</code> means <strong>zero</strong> or more characters, so the first <code>*</code> happily matches zero characters in <code>ate.txt</code>, one character (<code>c</code>) in <code>cat.txt</code>, and one character (<code>h</code>) in <code>hat.txt</code>, while the second <code>*</code> matches everything after <code>a</code>.</p>
+<p>Keep two rules in mind whenever you read or write wildcard patterns:</p>
+<ol type="1">
+<li><strong>Case sensitivity:</strong> On Linux, wildcard patterns are strictly case-sensitive. <code>*a*</code> matches lowercase <code>a</code> but will never match <code>Apple.txt</code> unless there is also a lowercase <code>a</code> elsewhere in the name.</li>
+<li><strong>Pre-execution expansion:</strong> When you ran <code>ls *a*</code>, bash expanded <code>*a*</code> into <code>ate.txt cat.txt hat.txt</code> <em>before</em> starting <code>ls</code>. As far as <code>ls</code> could tell, you had typed <code>ls ate.txt cat.txt hat.txt</code> by hand!</li>
+</ol>
+<p>Let’s try a slightly sharper pattern. Suppose we want only the files whose base name (the stem <em>before</em> the <code>.txt</code> extension) ends with the letter <code>t</code>. Run <code>ls *t.*</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="pp">*</span>t.<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls *t.*
+cat.txt hat.txt
+wildcards $</code></pre>
+<p>Read <code>*t.*</code> character by character from left to right:</p>
+<ul>
+<li><code>*</code> — any zero or more characters at the start (<code>ca</code> or <code>ha</code>),</li>
+<li><code>t.</code> — a literal <code>t</code> followed <strong>immediately</strong> by a literal period <code>.</code>,</li>
+<li><code>*</code> — any zero or more characters for the file extension (<code>txt</code>).</li>
+</ul>
+<p>Why was <code>ate.txt</code> left out? Because in <code>ate.txt</code>, the letter <code>e</code> sits between <code>t</code> and <code>.</code>, so <code>t</code> is not followed directly by a period!</p>
+</section>
+<section id="command-history-and-redirecting-wildcard-output" class="level3" data-number="14.2.4">
+<h3 data-number="14.2.4" class="anchored" data-anchor-id="command-history-and-redirecting-wildcard-output"><span class="header-section-number">14.2.4</span> Command history and redirecting wildcard output</h3>
+<p>Suppose we want to save our list of <code>a</code>-containing filenames (<code>ls *a*</code>) into a new file named <code>afiles.txt</code>. Instead of retyping <code>ls *a*</code> from scratch, use your shell’s <strong>command history</strong>, as you did in “Files”: press the <strong>Up</strong> arrow key repeatedly in the bash Terminal to step backward through your previous commands (and the <strong>Down</strong> arrow key if you overshoot) until <code>ls *a*</code> reappears at the prompt. Then type <code>&gt; afiles.txt</code> at the end of the line, press <code>Enter</code>, and run <code>ls</code> to inspect the directory:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="pp">*</span>a<span class="pp">*</span> <span class="op">&gt;</span> afiles.txt</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls *a* &gt; afiles.txt
+wildcards $ ls
+afiles.txt      ate.txt         cat.txt         hat.txt
+wildcards $</code></pre>
+<p>Just as before, <code>&gt;</code> intercepted the text that <code>ls *a*</code> would have printed to the screen and wrote those three filenames (<code>ate.txt</code>, <code>cat.txt</code>, <code>hat.txt</code>) into <code>afiles.txt</code>. Notice a subtle timing detail here: because <code>afiles.txt</code> did not exist yet when bash expanded <code>*a*</code> on the left-hand side, <code>afiles.txt</code> was created <em>after</em> <code>*a*</code> expanded to the original three files, and now <code>wildcards</code> holds four <code>.txt</code> files.</p>
+</section>
+<section id="moving-groups-of-files-and-recursive-listings-ls--r" class="level3" data-number="14.2.5">
+<h3 data-number="14.2.5" class="anchored" data-anchor-id="moving-groups-of-files-and-recursive-listings-ls--r"><span class="header-section-number">14.2.5</span> Moving groups of files and recursive listings (<code>ls -R</code>)</h3>
+<p>Wildcards become truly time-saving when combined with action commands like <code>mv</code>, <code>cp</code>, and <code>rm</code>. Let’s group Dr.&nbsp;Seuss’s pair — <code>cat.txt</code> and <code>hat.txt</code> — into a subdirectory named <code>seuss</code>.</p>
+<p>First, create the <code>seuss</code> subdirectory inside <code>wildcards</code> and confirm with <code>ls</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> seuss</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ mkdir seuss
+wildcards $ ls
+afiles.txt      ate.txt         cat.txt         hat.txt         seuss
+wildcards $</code></pre>
+<p>Plain <code>ls</code> lists five names (<code>afiles.txt</code>, <code>ate.txt</code>, <code>cat.txt</code>, <code>hat.txt</code>, and <code>seuss</code>), though from the names alone you cannot tell which entries are text files and which entry is a folder. Running <code>ls -l</code> in the bash Terminal gives the full <strong>l</strong>ong-format breakdown:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls -l
+total 20
+-rw-rw-rw-  1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 ate.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 cat.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 hat.txt
+drwxrwxrwx+ 2 rstudio rstudio 4096 Oct 12 12:00 seuss
+wildcards $</code></pre>
+<p>Every column in <code>ls -l</code> tells part of the story:</p>
+<ul>
+<li><strong>Leading character (<code>-</code> vs.&nbsp;<code>d</code>):</strong> The four <code>.txt</code> entries start with <code>-</code> (ordinary files), whereas <code>seuss</code> starts with <code>d</code> (<strong>d</strong>irectory). The <code>+</code> at the end of its permissions means that the Codespace has set extra access rules on the directory. You can ignore it.</li>
+<li><strong>Byte sizes (<code>24</code>, <code>1</code>, <code>4096</code>):</strong> <code>ate.txt</code>, <code>cat.txt</code>, and <code>hat.txt</code> each occupy <code>1</code> byte (the single newline character written by <code>echo ""</code>), <code>afiles.txt</code> occupies <code>24</code> bytes (the three filenames <code>ate.txt</code>, <code>cat.txt</code>, and <code>hat.txt</code>, each 7 characters plus a newline: <span class="math inline">\(3 \times 8 = 24\)</span>), and <code>4096</code> is the standard 4 KB filesystem block allocated for directory metadata on Linux.</li>
+<li><strong>Timestamp:</strong> Shows the date and time each item was last modified.</li>
+</ul>
+<p>Now we want to move <code>cat.txt</code> and <code>hat.txt</code> — and <em>only</em> those two files, not <code>afiles.txt</code> or <code>ate.txt</code> — into <code>seuss</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Preview wildcard patterns with <code>ls</code> before modifying or deleting files
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Whenever you plan to move, overwrite, or delete files with a wildcard, <strong>always run <code>ls</code> with your wildcard pattern first!</strong> Because <code>ls</code> and <code>mv</code> (or <code>rm</code>) receive the exact same expanded list from bash, checking <code>ls &lt;pattern&gt;</code> acts as a zero-risk dry run so an overly broad <code>*</code> never sweeps up files you meant to keep.</p>
+</div>
+</div>
+<p>Let’s run that dry run in the bash Terminal with <code>ls *t.*</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="pp">*</span>t.<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls *t.*
+cat.txt hat.txt
+wildcards $</code></pre>
+<p>Even with <code>afiles.txt</code> and <code>seuss</code> now sitting in the folder, <code>*t.*</code> still selects <em>exclusively</em> <code>cat.txt</code> and <code>hat.txt</code> (<code>afiles.txt</code> has <code>s.</code> before the dot, and <code>seuss</code> has no dot at all). Once confirmed, press the <strong>Up</strong> arrow to recall <code>ls *t.*</code>, replace <code>ls</code> with <code>mv</code>, add the destination directory <code>seuss</code> at the end, and run <code>mv *t.* seuss</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="pp">*</span>t.<span class="pp">*</span> seuss</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ mv *t.* seuss
+wildcards $</code></pre>
+<p>Under the hood, bash expanded <code>*t.*</code> to <code>cat.txt hat.txt</code> and executed <code>mv cat.txt hat.txt seuss</code> — when <code>mv</code> receives multiple arguments whose final argument is an existing directory, it moves all preceding files into that directory. Like <code>mkdir</code>, <code>mv</code> stays completely silent when it succeeds.</p>
+<p>How can we verify in a single glance that <code>cat.txt</code> and <code>hat.txt</code> left <code>wildcards</code> and arrived inside <code>seuss</code>? Pass the uppercase <code>-R</code> (<strong>r</strong>ecursive) flag to <code>ls</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ ls -R
+.:
+afiles.txt  ate.txt  seuss
+
+./seuss:
+cat.txt  hat.txt
+wildcards $</code></pre>
+<p>With <code>-R</code>, <code>ls</code> displays the contents of the current directory (<code>.:</code>, holding <code>afiles.txt</code>, <code>ate.txt</code>, and <code>seuss</code>) and then descends into every subdirectory (<code>./seuss:</code>) to display its contents (<code>cat.txt</code> and <code>hat.txt</code>) as well.</p>
+</section>
+<section id="cleaning-up-temporary-directories-cd-..-and-rm--r" class="level3" data-number="14.2.6">
+<h3 data-number="14.2.6" class="anchored" data-anchor-id="cleaning-up-temporary-directories-cd-..-and-rm--r"><span class="header-section-number">14.2.6</span> Cleaning up temporary directories (<code>cd ..</code> and <code>rm -r</code>)</h3>
+<p>Professional workflows keep repositories free of scratch clutter, so this chapter cleans up every temporary folder as soon as we finish with it. Because you cannot cleanly delete the directory you are currently standing inside, first step one level up out of <code>wildcards</code> with <code>cd ..</code> and confirm with <code>pwd</code> in the bash Terminal that you are back in <code>/workspaces/terminal-3</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>wildcards $ cd ..
+terminal-3 $ pwd
+/workspaces/terminal-3
+terminal-3 $</code></pre>
+<p>Now see what happens if you try plain <code>rm wildcards</code>, and then remove the directory properly with <code>rm -r wildcards</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> wildcards</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> wildcards</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ rm wildcards
+rm: cannot remove 'wildcards': Is a directory
+terminal-3 $ rm -r wildcards
+terminal-3 $</code></pre>
+<p>Plain <code>rm</code> refuses to delete directories as a built-in safety barrier; adding <code>-r</code> (<strong>r</strong>ecursive) instructs <code>rm</code> to enter <code>wildcards</code>, delete everything inside it (including <code>seuss/cat.txt</code> and <code>seuss/hat.txt</code>), and then remove <code>wildcards</code> itself. (Notice a classic Unix flag quirk: <code>ls</code> uses uppercase <code>-R</code> for recursive because lowercase <code>ls -r</code> means <em>reverse sort order</em>, whereas <code>rm</code> uses lowercase <code>-r</code> for recursive!)</p>
+<p>One small tab-completion detail is worth noting: if you typed <code>rm -r wild</code> and pressed <code>Tab</code>, bash automatically completed the line as <code>rm -r wildcards/</code> with a trailing slash. Bash adds that <code>/</code> whenever tab-completing a folder name as a visual cue that the target is a directory rather than an ordinary file. Both <code>wildcards</code> and <code>wildcards/</code> refer to the exact same directory, so either spelling works identically.</p>
+<hr>
+</section>
+</section>
+<section id="grep" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="grep"><span class="header-section-number">14.3</span> grep</h2>
+<section id="filename-wildcards-vs.-searching-inside-files" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="filename-wildcards-vs.-searching-inside-files"><span class="header-section-number">14.3.1</span> Filename wildcards vs.&nbsp;searching inside files</h3>
+<p>In the previous section, <strong>wildcards</strong> matched patterns against file <em>names</em> out in the filesystem. What happens when you want to search for a pattern in the text <em>inside</em> one or hundreds of files?</p>
+<p>That is the job of <strong><code>grep</code></strong>, one of the most famous and heavily used tools in all of computing. Its odd name comes from a command in the original 1970s Unix line editor (<code>g/re/p</code>): <strong>g</strong>lobally search for a <strong>r</strong>egular <strong>e</strong>xpression and <strong>p</strong>rint matching lines. Hand <code>grep</code> a pattern and one or more files, and it scans every line of text, printing each line that matches.</p>
+</section>
+<section id="creating-grepping-and-chaining-commands-safely-with" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="creating-grepping-and-chaining-commands-safely-with"><span class="header-section-number">14.3.2</span> Creating <code>grepping</code> and chaining commands safely with <code>&amp;&amp;</code></h3>
+<p>From <code>/workspaces/terminal-3</code>, create a new directory named <code>grepping</code> with <code>mkdir</code> and inspect your repository with <code>ls</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> grepping</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ mkdir grepping
+terminal-3 $ ls
+AGENTS.md  grepping
+terminal-3 $</code></pre>
+<p>One detail in that <code>ls</code> output deserves a quick note. Your repository held only <code>AGENTS.md</code> before this command (a freshly connected repo contains just that file, which <code>connect-repo</code> adds to tell AI tools how to work with you, plus the hidden <code>.git</code> directory), so <code>ls</code> now shows <code>AGENTS.md</code> and the new <code>grepping</code> folder.</p>
+<p><strong>Why <code>grepping</code> instead of <code>grep</code>?</strong> Never name a file or directory after a built-in command (<code>grep</code>, <code>ls</code>, <code>test</code>, <code>rm</code>). Although Linux technically permits a folder named <code>grep</code>, having the exact same token mean a command at the start of a line and a folder later on the line breeds endless human confusion!</p>
+<p>Now move into <code>grepping</code> with <code>cd grepping</code>, build a four-line text file named <code>files.txt</code>, and print its contents with <code>cat files.txt</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> grepping</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> hat.txt <span class="op">&gt;</span> files.txt <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> cat.txt <span class="op">&gt;&gt;</span> files.txt <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> ate.txt <span class="op">&gt;&gt;</span> files.txt <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">""</span> <span class="op">&gt;&gt;</span> files.txt</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> files.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ cd grepping
+grepping $ echo hat.txt &gt; files.txt &amp;&amp; echo cat.txt &gt;&gt; files.txt &amp;&amp; echo ate.txt &gt;&gt; files.txt &amp;&amp; echo "" &gt;&gt; files.txt
+grepping $ cat files.txt
+hat.txt
+cat.txt
+ate.txt
+
+grepping $</code></pre>
+<p>Look closely at how <code>&gt;</code>, <code>&gt;&gt;</code>, and <code>&amp;&amp;</code> cooperate in that command:</p>
+<ul>
+<li><strong><code>&gt;</code> vs.&nbsp;<code>&gt;&gt;</code> (overwrite vs.&nbsp;append):</strong> A single <code>&gt;</code> creates a brand-new <code>files.txt</code> (or wipes out whatever was previously inside <code>files.txt</code>) and writes <code>hat.txt</code> as line 1. Each double <code>&gt;&gt;</code> <strong>appends</strong> a new line to the bottom of the existing file without erasing earlier lines (<code>cat.txt</code> on line 2, <code>ate.txt</code> on line 3, and an intentional blank line from <code>echo ""</code> on line 4). Ending text files with a trailing newline is standard Unix practice — and here that extra blank line at the bottom will also demonstrate what <code>grep</code> does with non-matching lines!</li>
+<li><strong><code>&amp;&amp;</code> vs.&nbsp;<code>;</code> (conditional vs.&nbsp;unconditional chaining):</strong> Earlier we chained commands with <code>;</code>, which plows ahead blindly even if an earlier command fails. By contrast, <code>&amp;&amp;</code> (“AND-then”) checks each command’s hidden <strong>exit status</strong> (<code>0</code> when a command succeeds, non-zero when an error occurs) and <strong>runs the next command only if the previous one succeeded</strong>. Here that order matters: if creating <code>files.txt</code> with <code>&gt;</code> failed (say, due to a read-only disk or mistyped folder path), <code>&amp;&amp;</code> stops immediately instead of running the three <code>&gt;&gt;</code> appends against a broken state. AI agents love <code>&amp;&amp;</code> (<code>mkdir build &amp;&amp; cd build</code>) for this exact reason.</li>
+</ul>
+</section>
+<section id="matching-substrings-and-line-anchors-and" class="level3" data-number="14.3.3">
+<h3 data-number="14.3.3" class="anchored" data-anchor-id="matching-substrings-and-line-anchors-and"><span class="header-section-number">14.3.3</span> Matching substrings and line anchors (<code>^</code> and <code>$</code>)</h3>
+<p>Let’s run our very first <code>grep</code> search to find every line inside <code>files.txt</code> that contains the letter <code>a</code> (remember you can press <code>Tab</code> after typing <code>fi</code> to auto-complete <code>files.txt</code>):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> a files.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ grep a files.txt
+hat.txt
+cat.txt
+ate.txt
+grepping $</code></pre>
+<p><code>grep</code> read all four lines of <code>files.txt</code>, printed the three lines containing <code>a</code>, and skipped the blank fourth line because it did not contain <code>a</code>.</p>
+<p>Pause and notice a crucial difference between <strong>wildcard patterns</strong> (from the previous section) and <strong>regular expressions</strong> (the pattern language <code>grep</code> uses):</p>
+<ul>
+<li>Earlier, when matching <em>filenames</em> with <code>ls</code>, we had to write <code>*a*</code> with stars on both sides to mean <em>“contains <code>a</code> anywhere in the name.”</em></li>
+<li>In <code>grep</code>, regular expressions perform <strong>substring matching by default</strong>! Writing bare <code>grep a files.txt</code> already means <em>“print any line where <code>a</code> appears anywhere on the line.”</em> (You may optionally wrap the pattern in quotes, such as <code>grep 'a' files.txt</code>, though a plain letter like <code>a</code> needs none.)</li>
+</ul>
+<p>If <code>grep a</code> matches <code>a</code> <em>anywhere</em> on a line, how do you restrict <code>grep</code> to lines that <strong>begin</strong> with <code>a</code>? In regular expressions, you use <strong>line anchors</strong>:</p>
+<ul>
+<li><strong><code>^</code> (caret)</strong> at the start of a regular expression anchors the pattern to the <strong>beginning of a line</strong>.</li>
+<li><strong><code>$</code> (dollar sign)</strong> at the end of a regular expression anchors the pattern to the <strong>end of a line</strong>.</li>
+</ul>
+<p>Test <code>^a</code> on <code>files.txt</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'^a'</span> files.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ grep '^a' files.txt
+ate.txt
+grepping $</code></pre>
+<p>Only <code>ate.txt</code> begins with <code>a</code>, so <code>hat.txt</code> and <code>cat.txt</code> are filtered out!</p>
+<p>Because newcomers constantly mix up shell wildcards (for filenames) and <code>grep</code> regular expressions (for text lines), keep this side-by-side translation table handy:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Shell wildcard pattern (matches whole <em>filenames</em>)</th>
+<th><code>grep</code> regular expression (matches inside <em>text lines</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contains <code>a</code> anywhere</td>
+<td><code>*a*</code></td>
+<td><code>a</code></td>
+</tr>
+<tr class="even">
+<td>Starts with <code>a</code></td>
+<td><code>a*</code></td>
+<td><code>^a</code></td>
+</tr>
+<tr class="odd">
+<td>Ends with <code>e</code></td>
+<td><code>*e</code></td>
+<td><code>e$</code></td>
+</tr>
+<tr class="even">
+<td>Exact whole line/name is <code>R</code></td>
+<td><code>R</code></td>
+<td><code>^R$</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="downloading-raw-files-from-github-with-curl--o" class="level3" data-number="14.3.4">
+<h3 data-number="14.3.4" class="anchored" data-anchor-id="downloading-raw-files-from-github-with-curl--o"><span class="header-section-number">14.3.4</span> Downloading raw files from GitHub with <code>curl -o</code></h3>
+<p>Let’s download a slightly richer text file from GitHub so we can test <code>grep</code> further. In your browser, you can inspect the file’s GitHub webpage at:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/grepping.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you passed that <code>github.com/.../blob/...</code> URL directly to <code>curl</code>, you would not get a 7-line text file — you would download thousands of lines of GitHub HTML markup (navigation bars, buttons, CSS, and scripts)! Whenever you want to download the pure underlying file from GitHub, click the <strong>Raw</strong> button at the top right of the file preview box:</p>
+<p><img src="terminal-3/images/grepping-gh-webpage.png" class="img-fluid" style="width:90.0%"></p>
+<p>Clicking <strong>Raw</strong> opens the plain-text file by itself in your browser at a URL starting with <code>https://raw.githubusercontent.com/</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>https://raw.githubusercontent.com/PPBDS/techne.tutorials/refs/heads/main/inst/extdata/grepping.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Back in your Codespace’s bash Terminal, first move up one directory to <code>/workspaces/terminal-3</code> with <code>cd ..</code>, then download that raw URL directly into <code>grepping/grepping.txt</code> using <code>curl -o</code> (where <code>URL</code> is the raw URL from your browser’s address bar), and verify with <code>ls grepping</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-o</span> grepping/grepping.txt https://raw.githubusercontent.com/PPBDS/techne.tutorials/refs/heads/main/inst/extdata/grepping.txt</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> grepping</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ curl -o grepping/grepping.txt https://raw.githubusercontent.com/PPBDS/techne.tutorials/refs/heads/main/inst/extdata/grepping.txt
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    38  100    38    0     0    455      0 --:--:-- --:--:-- --:--:--   457
+terminal-3 $ ls grepping
+files.txt  grepping.txt
+terminal-3 $</code></pre>
+<p>Recall from “Terminal 2” how lowercase <code>-o</code> (<strong>o</strong>utput) works on <code>curl</code>: unlike uppercase <code>-O</code> (which saves the file in your current directory under its original name), <code>-o grepping/grepping.txt</code> lets you choose <strong>both</strong> the destination folder (<code>grepping/</code>) and the saved filename (<code>grepping.txt</code>) in one command. Notice in <code>curl</code>’s progress table that all <code>38</code> bytes (<code>100%</code>) arrived cleanly.</p>
+</section>
+<section id="counting-lines-words-and-characters-with-wc" class="level3" data-number="14.3.5">
+<h3 data-number="14.3.5" class="anchored" data-anchor-id="counting-lines-words-and-characters-with-wc"><span class="header-section-number">14.3.5</span> Counting lines, words, and characters with <code>wc</code></h3>
+<p>Move back into <code>grepping</code> with <code>cd grepping</code> and run <code>wc grepping.txt</code> (<strong>w</strong>ord <strong>c</strong>ount) in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> grepping</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> grepping.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ cd grepping
+grepping $ wc grepping.txt
+ 7  7 38 grepping.txt
+grepping $</code></pre>
+<p><code>wc</code> always prints three counts in fixed order before the filename:</p>
+<ol type="1">
+<li><strong>Lines (<code>7</code>):</strong> The file contains 7 lines.</li>
+<li><strong>Words (<code>7</code>):</strong> Across all 7 lines, there are 7 whitespace-separated words total — meaning each line holds just one word!</li>
+<li><strong>Characters / bytes (<code>38</code>):</strong> Total size in characters (including newline characters), matching the <code>38</code> bytes <code>curl</code> reported downloading.</li>
+</ol>
+<p>If you peek inside <code>grepping.txt</code> (with <code>cat grepping.txt</code> or from the GitHub preview screenshot above), its seven one-word lines — a nod to Robert Frost’s <em>“Whose woods these are…”</em> — look like this:</p>
+<pre class="output"><code>R
+Robert
+rabbit
+whose
+woods
+these
+aRe</code></pre>
+<p>Having those seven lines right in front of us makes testing regular expressions crystal clear.</p>
+</section>
+<section id="practicing-regular-expressions-and-metacharacters" class="level3" data-number="14.3.6">
+<h3 data-number="14.3.6" class="anchored" data-anchor-id="practicing-regular-expressions-and-metacharacters"><span class="header-section-number">14.3.6</span> Practicing regular expressions and metacharacters</h3>
+<p>First, search <code>grepping.txt</code> for every line containing uppercase <code>R</code> by running <code>grep R grepping.txt</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> R grepping.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ grep R grepping.txt
+R
+Robert
+aRe
+grepping $</code></pre>
+<p>Notice both what <em>is</em> included and what <em>is not</em>:</p>
+<ul>
+<li><code>aRe</code> <strong>is</strong> included because unanchored <code>R</code> matches an uppercase <code>R</code> anywhere on the line — first letter, middle letter, or last letter.</li>
+<li><code>rabbit</code> is <strong>not</strong> included because <code>grep</code>, like bash wildcards, is <strong>case-sensitive</strong> by default (<code>R</code> does not match lowercase <code>r</code>; passing <code>-i</code> for <strong>i</strong>gnore-case, <code>grep -i r grepping.txt</code>, would match all four).</li>
+</ul>
+<p>Next, anchor <code>R</code> to the <strong>start</strong> of the line with <code>^</code> by running <code>grep '^R' grepping.txt</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'^R'</span> grepping.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ grep '^R' grepping.txt
+R
+Robert
+grepping $</code></pre>
+<p>Now <code>aRe</code> drops out because its <code>R</code> is the second character rather than the first.</p>
+<p>Characters like <code>^</code> and <code>$</code> that carry special pattern-matching meaning instead of matching themselves literally are called <strong>metacharacters</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Wrap regular expressions with metacharacters in quotes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We write <code>grep '^R' grepping.txt</code>, with the pattern in quotes, although <code>grep ^R grepping.txt</code> would happen to work too. Make the quotes a habit whenever a regular expression contains metacharacters. The reason is that bash reads your command first, and bash gives its own meaning to <code>$</code> (environment variables), <code>*</code> (wildcards), <code>|</code>, <code>(</code>, and spaces. Single quotes tell bash to keep its hands off and pass everything inside along as it is. The quotes are for the shell. <code>grep</code> never sees them. A plain letter, as in <code>grep a files.txt</code>, does not need them.</p>
+</div>
+</div>
+<p>Now test the end-of-line anchor <code>$</code> to find every line in <code>grepping.txt</code> that <strong>ends</strong> with lowercase <code>e</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'e$'</span> grepping.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ grep 'e$' grepping.txt
+whose
+these
+aRe
+grepping $</code></pre>
+<p>Out of the seven lines (<code>R</code>, <code>Robert</code>, <code>rabbit</code>, <code>whose</code>, <code>woods</code>, <code>these</code>, <code>aRe</code>), <code>whose</code>, <code>these</code>, and <code>aRe</code> are the exact three whose final character before the newline is <code>e</code>.</p>
+<p>Basic <code>grep</code> supports core metacharacters like <code>^</code>, <code>$</code>, <code>.</code> (any single character), and <code>*</code> (zero or more repetitions of the preceding item). When you see AI agents run <strong><code>grep -E</code></strong>, the <code>-E</code> flag switches on <strong>extended regular expressions</strong>, unlocking convenient extra metacharacters such as <code>+</code> (one or more), <code>?</code> (optional), <code>()</code> (grouping), and <code>|</code> for “OR” alternation (for instance, <code>grep -E '^R|e$' grepping.txt</code> finds lines that begin with <code>R</code> or end with <code>e</code>).</p>
+</section>
+<section id="searching-an-entire-project-at-once-grep--rn" class="level3" data-number="14.3.7">
+<h3 data-number="14.3.7" class="anchored" data-anchor-id="searching-an-entire-project-at-once-grep--rn"><span class="header-section-number">14.3.7</span> Searching an entire project at once (<code>grep -rn</code>)</h3>
+<p>Searching a single named file is great for learning <code>grep</code>’s syntax, yet in real-world software and data science projects you almost never know <em>which</em> file holds the function name, error string, or configuration key you are hunting for. <code>grep</code>’s true superpower — and the exact way AI coding agents invoke it dozens of times per session — is <strong>searching every file across an entire directory tree in one command</strong>.</p>
+<p>In the bash Terminal, step up to <code>/workspaces/terminal-3</code> with <code>cd ..</code>, run <code>grep -rn Robert .</code>, and then step back into <code>grepping</code> with <code>cd grepping</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rn</span> Robert .</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> grepping</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ cd ..
+terminal-3 $ grep -rn Robert .
+./grepping/grepping.txt:2:Robert
+terminal-3 $ cd grepping
+grepping $</code></pre>
+<p>Look at how much work <code>grep -rn Robert .</code> accomplished in a millisecond:</p>
+<ul>
+<li><strong><code>-r</code> (recursive):</strong> Starting from <code>.</code> (your current working directory, <code>/workspaces/terminal-3</code>), <code>grep</code> walked down into every subdirectory (<code>./grepping</code> and any nested folders inside it) and scanned every file automatically.</li>
+<li><strong><code>-n</code> (line number):</strong> Tells <code>grep</code> to stamp the exact 1-indexed line number onto every match.</li>
+<li><strong><code>file:line:text</code> output (<code>./grepping/grepping.txt:2:Robert</code>):</strong> Prints the relative file path (<code>./grepping/grepping.txt</code>), a colon, the exact line number (<code>2</code>), another colon, and the matching line (<code>Robert</code>).</li>
+</ul>
+<p>Pair this command with <code>find</code> from “Terminal 2” and you now know the two main search tools behind every AI coding assistant:</p>
+<ul>
+<li><strong><code>find . -name "..."</code></strong> locates files by <strong>filename</strong>.</li>
+<li><strong><code>grep -rn "..." .</code></strong> locates files by <strong>content</strong>.</li>
+</ul>
+<p>Whenever GitHub Copilot or Antigravity seems to know instantly which file in a large repository defines a helper function or sets a configuration option, there is no magic involved — under the hood, it ran <code>grep -rn</code> (or a fast modern cousin like <code>rg</code>) to jump straight to <code>file:line</code>!</p>
+<hr>
+</section>
+</section>
+<section id="pipes" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="pipes"><span class="header-section-number">14.4</span> Pipes</h2>
+<section id="standard-input-standard-output-and-the-unix-philosophy" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="standard-input-standard-output-and-the-unix-philosophy"><span class="header-section-number">14.4.1</span> Standard input, standard output, and the Unix philosophy</h3>
+<p>In 1973, Unix pioneer Doug McIlroy proposed a simple idea that shaped fifty years of computing: instead of building giant all-in-one programs that try to do everything poorly, build tiny, sharp programs that each do <strong>one job well</strong> (<code>cat</code> prints files, <code>grep</code> filters lines, <code>wc</code> counts lines/words, <code>head</code> takes top lines), and give the shell a universal connector that snaps any two programs together.</p>
+<p>That connector is the <strong>pipe</strong> symbol — <strong><code>|</code></strong> (typed with <code>Shift + \</code> on standard US keyboards, usually right above <code>Enter</code>).</p>
+<p>To understand how a pipe works, picture every command-line program as having an input hose and an output hose:</p>
+<ul>
+<li><strong>Standard output (<code>stdout</code>):</strong> By default, whatever text a program prints goes to your terminal screen. Earlier, we used <code>&gt;</code> and <code>&gt;&gt;</code> to redirect <code>stdout</code> into a <strong>file on disk</strong>.</li>
+<li><strong>Standard input (<code>stdin</code>):</strong> When you do not hand a program like <code>wc</code> or <code>grep</code> a filename argument, it waits to read text lines arriving through its input stream (<code>stdin</code>).</li>
+<li><strong>The pipe (<code>|</code>):</strong> Placing <code>|</code> between <code>program_A | program_B</code> plugs <code>program_A</code>’s <code>stdout</code> straight into <code>program_B</code>’s <code>stdin</code> in memory — <strong>no temporary files needed!</strong></li>
+</ul>
+</section>
+<section id="counting-lines-through-a-pipe-cat-into-wc--l" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="counting-lines-through-a-pipe-cat-into-wc--l"><span class="header-section-number">14.4.2</span> Counting lines through a pipe (<code>cat</code> into <code>wc -l</code>)</h3>
+<p>We are still inside <code>/workspaces/terminal-3/grepping</code> (<code>grepping $</code>). Run <code>cat files.txt | wc -l</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> files.txt <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ cat files.txt | wc -l
+4
+grepping $</code></pre>
+<p>Read that two-stage pipeline from left to right:</p>
+<ol type="1">
+<li><code>cat files.txt</code> read <code>files.txt</code> and emitted its four lines (<code>hat.txt</code>, <code>cat.txt</code>, <code>ate.txt</code>, plus the trailing blank line) onto <code>stdout</code>.</li>
+<li>Instead of appearing on your screen, those four lines flowed through <code>|</code> directly into <code>wc -l</code> (where <code>-l</code> asks <code>wc</code> for the <strong>l</strong>ine count alone rather than all three columns), which counted them and printed <code>4</code>.</li>
+</ol>
+<p>Could you get the same count without a pipe by running <code>wc -l files.txt</code>? Yes (<code>wc -l files.txt</code> prints <code>4 files.txt</code>)! That flexibility is intentional: almost every Unix text utility (<code>wc</code>, <code>grep</code>, <code>head</code>, <code>tail</code>, <code>less</code>) is designed to read <strong>either</strong> from a named file argument <strong>or</strong> from a pipe when no filename is supplied.</p>
+</section>
+<section id="filtering-and-counting-grep-into-wc--l" class="level3" data-number="14.4.3">
+<h3 data-number="14.4.3" class="anchored" data-anchor-id="filtering-and-counting-grep-into-wc--l"><span class="header-section-number">14.4.3</span> Filtering and counting (<code>grep</code> into <code>wc -l</code>)</h3>
+<p>Pipes really shine when the first program <em>transforms or filters</em> data before the second program summarizes it. Suppose you want to know <strong>how many</strong> entries in <code>files.txt</code> end with <code>t.txt</code> without cluttering your screen with every matching line (imagine <code>files.txt</code> had ten thousand entries instead of four!). Run <code>grep 't.txt$' files.txt | wc -l</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'t.txt$'</span> files.txt <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ grep 't.txt$' files.txt | wc -l
+2
+grepping $</code></pre>
+<p>Trace the pipeline left to right, one program at a time:</p>
+<ol type="1">
+<li><strong>Filter (<code>grep 't.txt$' files.txt</code>):</strong> Scans <code>files.txt</code> and keeps only the lines ending in <code>t.txt</code> — namely <code>hat.txt</code> and <code>cat.txt</code> (<code>ate.txt</code> ends in <code>e.txt</code>, and line 4 is blank, so both are discarded). <em>(Note for eagle-eyed readers: inside a regular expression, <code>.</code> technically matches any single character, which of course includes a literal period; to insist on a strictly literal period in regex, you can escape it with a backslash as <code>'t\.txt$'</code>, which likewise yields <code>2</code>.)</em></li>
+<li><strong>Count (<code>wc -l</code>):</strong> Receives the two surviving lines over the pipe and outputs <code>2</code>.</li>
+</ol>
+</section>
+<section id="multi-stage-pipelines-and-comparing-and" class="level3" data-number="14.4.4">
+<h3 data-number="14.4.4" class="anchored" data-anchor-id="multi-stage-pipelines-and-comparing-and"><span class="header-section-number">14.4.4</span> Multi-stage pipelines and comparing <code>|</code>, <code>&amp;&amp;</code>, and <code>;</code></h3>
+<p>Pipelines are not limited to two programs — you can chain three, four, or ten stages in sequence, reading left to right as data narrows down at each step. Run <code>cat files.txt | grep '^a' | wc -l</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> files.txt <span class="kw">|</span> <span class="fu">grep</span> <span class="st">'^a'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ cat files.txt | grep '^a' | wc -l
+1
+grepping $</code></pre>
+<p>Follow the stream stage by stage:</p>
+<ol type="1">
+<li><code>cat files.txt</code> outputs all 4 lines of <code>files.txt</code>.</li>
+<li><code>grep '^a'</code> reads from the pipe (notice no filename argument is needed!) and keeps only lines beginning with <code>a</code> (<code>ate.txt</code>).</li>
+<li><code>wc -l</code> counts that single surviving line and prints <code>1</code>.</li>
+</ol>
+<p>You will see this exact filter pattern throughout later chapters. For instance, in the “OpenRouter” chapter, running <code>aider --list-models openrouter/</code> by itself dumps hundreds of AI model names across your screen — whereas piping it through <code>grep</code>,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aider</span> <span class="at">--no-gitignore</span> <span class="at">--no-analytics</span> <span class="at">--list-models</span> openrouter/ <span class="kw">|</span> <span class="fu">grep</span> <span class="st">':free'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>instantly filters that firehose down to just the free models!</p>
+<p>Because compound lines in AI transcripts routinely mix <code>;</code>, <code>&amp;&amp;</code>, <code>&gt;</code>, <code>&gt;&gt;</code>, and <code>|</code>, here is a complete reference comparing all five connectors so you never confuse them:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Connector</th>
+<th>Example</th>
+<th>Does it pass text output?</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>;</code></strong> (semicolon)</td>
+<td><code>cmd1 ; cmd2</code></td>
+<td>No</td>
+<td>Runs <code>cmd1</code>, then unconditionally runs <code>cmd2</code> even if <code>cmd1</code> failed</td>
+</tr>
+<tr class="even">
+<td><strong><code>&amp;&amp;</code></strong> (logical AND)</td>
+<td><code>mkdir data &amp;&amp; cd data</code></td>
+<td>No</td>
+<td>Runs <code>cmd1</code>, and <strong>only if <code>cmd1</code> succeeded</strong>, runs <code>cmd2</code></td>
+</tr>
+<tr class="odd">
+<td><strong><code>|</code></strong> (pipe)</td>
+<td><code>cmd1 | cmd2</code></td>
+<td><strong>Yes</strong> (program <span class="math inline">\(\to\)</span> program)</td>
+<td>Feeds <code>cmd1</code>’s text output directly into <code>cmd2</code>’s input</td>
+</tr>
+<tr class="even">
+<td><strong><code>&gt;</code></strong> (overwrite redirect)</td>
+<td><code>cmd1 &gt; out.txt</code></td>
+<td><strong>Yes</strong> (program <span class="math inline">\(\to\)</span> file)</td>
+<td>Writes <code>cmd1</code>’s text output to <code>out.txt</code>, replacing any prior contents</td>
+</tr>
+<tr class="odd">
+<td><strong><code>&gt;&gt;</code></strong> (append redirect)</td>
+<td><code>cmd1 &gt;&gt; out.txt</code></td>
+<td><strong>Yes</strong> (program <span class="math inline">\(\to\)</span> file)</td>
+<td>Appends <code>cmd1</code>’s text output to the bottom of <code>out.txt</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="auditing-commands-and-ai-agent-safety-rm---help-grep--w-force" class="level3" data-number="14.4.5">
+<h3 data-number="14.4.5" class="anchored" data-anchor-id="auditing-commands-and-ai-agent-safety-rm---help-grep--w-force"><span class="header-section-number">14.4.5</span> Auditing commands and AI agent safety (<code>rm --help | grep -w force</code>)</h3>
+<p>Let’s run one more pipeline — both to show a practical everyday trick for searching long <code>--help</code> pages and to spotlight command-line safety when working with AI agents. Run <code>rm --help | grep -w force</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">--help</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-w</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ rm --help | grep -w force
+  -f, --force           ignore nonexistent files and arguments, never prompt
+grepping $</code></pre>
+<p>Running <code>rm --help</code> by itself prints dozens of lines of documentation, most of which scroll off the top of a small Panel. Piping <code>rm --help</code> into <code>grep -w force</code> (where <code>-w</code> restricts matches to the whole <strong>w</strong>ord <code>force</code>) plucks out the exact one-line definition you wanted!</p>
+<p>Read what <code>-f</code> (<code>--force</code>) actually means when combined with <code>-r</code> in the notorious command <strong><code>rm -rf</code></strong>: delete <strong>r</strong>ecursively, <strong>f</strong>orcing past every safeguard, ignoring missing files, and <strong>never prompting for confirmation</strong>. Remember from “Terminal 1” that Linux command-line <code>rm</code> has no Trash or Recycle Bin — whatever <code>rm -rf</code> touches vanishes permanently.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Three checks before approving any AI agent’s terminal command
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Approving a terminal command proposed by an AI assistant carries the <strong>exact same consequences</strong> as typing that command and pressing <code>Enter</code> yourself. Before clicking “Approve” or “Allow,” take three seconds to read the command left to right and check three things:</p>
+<ol type="1">
+<li><strong>What is <code>rm</code> (or <code>mv</code>, or <code>&gt;</code>) targeting?</strong> Watch closely for <code>rm -rf</code>, overly broad wildcards like <code>rm *</code>, or <code>&gt;</code> overwriting an existing data or source file you care about.</li>
+<li><strong>Does any path point outside your repository?</strong> Commands during project work should almost always stay inside <code>/workspaces/&lt;your-repo&gt;</code>. Pause immediately if you see paths pointing to <code>/</code>, <code>~</code>, <code>..</code> above your repo, or sibling <code>/workspaces/</code> folders.</li>
+<li><strong>Does a pipe download and immediately execute code from the internet (<code>curl ... | sh</code> or <code>curl ... | bash</code>)?</strong> Piping <code>curl</code> directly into a shell (<code>sh</code> or <code>bash</code>) streams remote text straight from a web server into live execution without letting you read what the script does first. Unless the URL comes from an explicitly trusted tool vendor you recognize and intend to install, reject <code>curl ... | sh</code>!</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="returning-to-workspacesterminal-3-and-cleaning-up" class="level3" data-number="14.4.6">
+<h3 data-number="14.4.6" class="anchored" data-anchor-id="returning-to-workspacesterminal-3-and-cleaning-up"><span class="header-section-number">14.4.6</span> Returning to <code>/workspaces/terminal-3</code> and cleaning up</h3>
+<p>Let’s leave <code>/workspaces/terminal-3</code> just as clean as we found it. First, move one level up out of <code>grepping</code> back to your repository root with <code>cd ..</code> and confirm your working directory with <code>pwd</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>grepping $ cd ..
+terminal-3 $ pwd
+/workspaces/terminal-3
+terminal-3 $</code></pre>
+<p>Finally, remove the temporary <code>grepping</code> directory and everything inside it with <code>rm -r grepping</code> in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> grepping</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>terminal-3 $ rm -r grepping
+terminal-3 $</code></pre>
+<p>Always clean up temporary scratch files and folders once they have served their purpose so your repository stays tidy for version control.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">14.5</span> Summary</h2>
+<p>Across “Terminal 1,” “Terminal 2,” and this chapter, you have learned the essential vocabulary and grammar of the Unix command line. In this chapter, three interlocking tools completed that foundation:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool / concept</th>
+<th>Examples</th>
+<th>What happens under the hood</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Wildcards (shell globs)</strong></td>
+<td><code>ls a*</code>, <code>ls *a*</code>, <code>ls *t.*</code>, <code>mv *t.* seuss</code></td>
+<td>The <strong>shell</strong> expands <code>*</code> (zero or more characters) into matching filenames <em>before</em> launching the command</td>
+</tr>
+<tr class="even">
+<td><strong><code>grep</code> &amp; regular expressions</strong></td>
+<td><code>grep a files.txt</code>, <code>grep '^R' grepping.txt</code>, <code>grep 'e$' grepping.txt</code>, <code>grep -rn Robert .</code>, <code>grep -w force</code></td>
+<td><strong><code>grep</code></strong> scans text <em>inside</em> files (or recursively across <code>.</code> with <code>-rn</code>) using metacharacters like <code>^</code> (start of line) and <code>$</code> (end of line)</td>
+</tr>
+<tr class="odd">
+<td><strong>Pipes &amp; command connectors</strong></td>
+<td><code>cat files.txt | wc -l</code>, <code>grep 't.txt$' files.txt | wc -l</code>, <code>cmd1 &amp;&amp; cmd2</code>, <code>cmd1 ; cmd2</code></td>
+<td><code>|</code> streams <code>stdout</code> from one program directly into the next program’s <code>stdin</code>; <code>&amp;&amp;</code> chains commands sequentially only when each step succeeds</td>
+</tr>
+<tr class="even">
+<td><strong>Supporting utilities</strong></td>
+<td><code>curl -o path/file URL</code>, <code>wc</code>, <code>wc -l</code>, <code>ls -R</code>, <code>rm -r</code></td>
+<td>Download raw files to a chosen path, count lines/words/bytes, inspect subdirectories recursively, and clean up scratch directories</td>
+</tr>
+</tbody>
+</table>
+<p>Notice the two distinct pattern languages you met side by side: <strong>wildcard patterns</strong>, which <code>/bin/bash</code> expands into file names, and <strong>regular expressions</strong>, which <code>grep</code> matches against lines of text — both constructed from compact metacharacters like <code>*</code>, <code>^</code>, and <code>$</code>. In the age of AI coding agents, you may rarely need to compose elaborate regular expressions or five-stage pipelines from memory, <strong>but you will read them constantly</strong> in the commands agents propose to run on your behalf. Knowing how to read wildcards, <code>grep</code> flags, redirections, and pipes is how you audit an AI assistant’s work confidently before approving it.</p>
+<p>To explore the Unix command line in even greater depth, read <a href="https://seankross.com/the-unix-workbench/"><em>The Unix Workbench</em></a> by Sean Kross.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./terminal-2.html" class="pagination-link" aria-label="Terminal 2">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./github-1.html" class="pagination-link" aria-label="GitHub 1">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/terminal-3.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

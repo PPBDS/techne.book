@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>6&nbsp; Publishing – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./antigravity.html" rel="next">
+<link href="./quarto.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./publishing.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">6.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#connecting-to-the-publishing-repository" id="toc-connecting-to-the-publishing-repository" class="nav-link" data-scroll-target="#connecting-to-the-publishing-repository"><span class="header-section-number">6.1.1</span> Connecting to the publishing repository</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#work.qmd" id="toc-work.qmd" class="nav-link" data-scroll-target="#work.qmd"><span class="header-section-number">6.2</span> work.qmd</a>
+  <ul class="collapse">
+<li><a href="#the-yaml-header" id="toc-the-yaml-header" class="nav-link" data-scroll-target="#the-yaml-header"><span class="header-section-number">6.2.1</span> The YAML header</a></li>
+  <li><a href="#the-setup-chunk" id="toc-the-setup-chunk" class="nav-link" data-scroll-target="#the-setup-chunk"><span class="header-section-number">6.2.2</span> The setup chunk</a></li>
+  <li><a href="#the-graphic" id="toc-the-graphic" class="nav-link" data-scroll-target="#the-graphic"><span class="header-section-number">6.2.3</span> The graphic</a></li>
+  <li><a href="#looking-at-the-whole-file" id="toc-looking-at-the-whole-file" class="nav-link" data-scroll-target="#looking-at-the-whole-file"><span class="header-section-number">6.2.4</span> Looking at the whole file</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#render" id="toc-render" class="nav-link" data-scroll-target="#render"><span class="header-section-number">6.3</span> Render</a>
+  <ul class="collapse">
+<li><a href="#rendering-from-the-bash-terminal" id="toc-rendering-from-the-bash-terminal" class="nav-link" data-scroll-target="#rendering-from-the-bash-terminal"><span class="header-section-number">6.3.1</span> Rendering from the bash Terminal</a></li>
+  <li><a href="#what-the-render-made" id="toc-what-the-render-made" class="nav-link" data-scroll-target="#what-the-render-made"><span class="header-section-number">6.3.2</span> What the render made</a></li>
+  <li><a href="#viewing-the-page-with-live-server" id="toc-viewing-the-page-with-live-server" class="nav-link" data-scroll-target="#viewing-the-page-with-live-server"><span class="header-section-number">6.3.3</span> Viewing the page with Live Server</a></li>
+  <li><a href="#reading-the-plot" id="toc-reading-the-plot" class="nav-link" data-scroll-target="#reading-the-plot"><span class="header-section-number">6.3.4</span> Reading the plot</a></li>
+  <li><a href="#changing-something" id="toc-changing-something" class="nav-link" data-scroll-target="#changing-something"><span class="header-section-number">6.3.5</span> Changing something</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#git" id="toc-git" class="nav-link" data-scroll-target="#git"><span class="header-section-number">6.4</span> Git</a>
+  <ul class="collapse">
+<li><a href="#leaving-out-what-can-be-rebuilt" id="toc-leaving-out-what-can-be-rebuilt" class="nav-link" data-scroll-target="#leaving-out-what-can-be-rebuilt"><span class="header-section-number">6.4.1</span> Leaving out what can be rebuilt</a></li>
+  <li><a href="#caching-slow-chunks" id="toc-caching-slow-chunks" class="nav-link" data-scroll-target="#caching-slow-chunks"><span class="header-section-number">6.4.2</span> Caching slow chunks</a></li>
+  <li><a href="#checking-what-git-sees" id="toc-checking-what-git-sees" class="nav-link" data-scroll-target="#checking-what-git-sees"><span class="header-section-number">6.4.3</span> Checking what Git sees</a></li>
+  <li><a href="#committing-and-pushing" id="toc-committing-and-pushing" class="nav-link" data-scroll-target="#committing-and-pushing"><span class="header-section-number">6.4.4</span> Committing and pushing</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#the-web" id="toc-the-web" class="nav-link" data-scroll-target="#the-web"><span class="header-section-number">6.5</span> The web</a>
+  <ul class="collapse">
+<li><a href="#publishing" id="toc-publishing" class="nav-link" data-scroll-target="#publishing"><span class="header-section-number">6.5.1</span> Publishing</a></li>
+  <li><a href="#your-pages-address" id="toc-your-pages-address" class="nav-link" data-scroll-target="#your-pages-address"><span class="header-section-number">6.5.2</span> Your page’s address</a></li>
+  <li><a href="#around-the-loop-again" id="toc-around-the-loop-again" class="nav-link" data-scroll-target="#around-the-loop-again"><span class="header-section-number">6.5.3</span> Around the loop again</a></li>
+  <li><a href="#publishing-again" id="toc-publishing-again" class="nav-link" data-scroll-target="#publishing-again"><span class="header-section-number">6.5.4</span> Publishing again</a></li>
+  <li><a href="#the-page-and-the-code-behind-it" id="toc-the-page-and-the-code-behind-it" class="nav-link" data-scroll-target="#the-page-and-the-code-behind-it"><span class="header-section-number">6.5.5</span> The page and the code behind it</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.6</span> Summary</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/publishing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">6.1</span> Introduction</h2>
+<p>In the Quarto chapter, you made documents that only you could see. In this one, you make a document with a graphic in it and publish it on the web, where anyone can see it. The steps are the same ones you will follow in every data analysis from now on, so this chapter takes them slowly.</p>
+<p>It helps to see the whole route before starting. One small file that you write, <code>work.qmd</code>, passes through four stages:</p>
+<ol type="1">
+<li>You <strong>write</strong> <code>work.qmd</code>. It holds your words and your code.</li>
+<li>You <strong>render</strong> it. Quarto runs the code and makes a web page, <code>work.html</code>, in your Codespace.</li>
+<li>You <strong>commit and push</strong>. Your files are now on GitHub, safe, and readable by anyone who wants to see how you did it.</li>
+<li>You <strong>publish</strong>. Your page is now a real web page, readable by anyone who wants to see what you found.</li>
+</ol>
+<p>Each stage leaves something in a different place, and most confusion about publishing comes from mixing up the places. “I changed it but the website still shows the old one” almost always means that a stage was skipped. By the end of this chapter, you will know which.</p>
+<p>The Publishing tutorial asks for spoken descriptions of your screen in a few places, so open it in Chrome or Edge.</p>
+<section id="connecting-to-the-publishing-repository" class="level3" data-number="6.1.1"><h3 data-number="6.1.1" class="anchored" data-anchor-id="connecting-to-the-publishing-repository">
+<span class="header-section-number">6.1.1</span> Connecting to the publishing repository</h3>
+<p>The work belongs in a repo named <code>publishing</code>. In the bash Terminal, run <code>pwd</code>. If the result is not <code>/workspaces/publishing</code>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> publishing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If VS Code does not switch to the new folder by itself, use <code>File -&gt; Open Folder...</code> to open <code>/workspaces/publishing</code>. Then, in a new bash Terminal, check:</p>
+<pre class="output"><code>publishing $ pwd
+/workspaces/publishing
+publishing $</code></pre>
+<p>Stop and fix the open folder if your result does not end in <code>publishing</code>. The name matters more than usual here, because your repo’s name will be part of your web page’s address.</p>
+<hr></section></section><section id="work.qmd" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="work.qmd">
+<span class="header-section-number">6.2</span> work.qmd</h2>
+<p>From now on, the document for each analysis is always called <code>work.qmd</code>. The name never changes, so the commands never change either: <code>quarto render work.qmd</code> is right in every project. The repo’s name tells you which analysis it is. A file called <code>work.qmd</code> tells you nothing by itself, but you never see it by itself. You see <code>publishing/work.qmd</code>, or <code>analysis-1/work.qmd</code>.</p>
+<section id="the-yaml-header" class="level3" data-number="6.2.1"><h3 data-number="6.2.1" class="anchored" data-anchor-id="the-yaml-header">
+<span class="header-section-number">6.2.1</span> The YAML header</h3>
+<p>Create a new Quarto document with <code>File -&gt; New File... -&gt; Quarto Document</code>. Edit the YAML header so that it looks like this, with your own name as the author:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Fuel Economy"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your Name"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Delete anything below the header, and save the file as <code>work.qmd</code>. Then look at it from the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>publishing $ cat work.qmd
+---
+title: "Fuel Economy"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+publishing $</code></pre>
+<p>The title is what readers see at the top of the page. The file name, <code>work.qmd</code>, is what you type in commands. Readers never need to know it. <code>echo: false</code> keeps your code off the page. It is indented two spaces, because it is a setting <em>inside</em> <code>execute:</code>. Recall from the Quarto chapter that YAML is strict about this.</p>
+<p>Why hide the code? Because of who the page is for. Someone who wants to know about fuel economy wants the graphic, not the instructions for making it. Someone who wants to check your work can go to GitHub, where the whole file is on view.</p>
+</section><section id="the-setup-chunk" class="level3" data-number="6.2.2"><h3 data-number="6.2.2" class="anchored" data-anchor-id="the-setup-chunk">
+<span class="header-section-number">6.2.2</span> The setup chunk</h3>
+<p>Add a code chunk below the YAML header with <code>Cmd/Ctrl + Shift + I</code>. Put <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> in it, and give it two options:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd (first chunk)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="work.qmd (first chunk)"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Nearly every analysis starts with this chunk. <code>label: setup</code> names it, and <code>message: false</code> hides the message that the <a href="https://www.tidyverse.org/"><strong>tidyverse</strong></a> prints when it loads. As an analysis grows, any other packages it needs are loaded here too. Keeping them all in one place, at the top, means that a reader can see at a glance what the document depends on, and that every later chunk can count on them.</p>
+<p>Remember that this matters because rendering starts a brand-new R session. That you loaded the <strong>tidyverse</strong> in your R Terminal an hour ago makes no difference. If <code>work.qmd</code> does not load it, the render does not have it.</p>
+</section><section id="the-graphic" class="level3" data-number="6.2.3"><h3 data-number="6.2.3" class="anchored" data-anchor-id="the-graphic">
+<span class="header-section-number">6.2.3</span> The graphic</h3>
+<p>The <strong>tidyverse</strong> comes with several datasets. One is <code>mpg</code>, which records the fuel economy of 234 cars. It is part of <a href="https://ggplot2.tidyverse.org/"><strong>ggplot2</strong></a>, so loading the <strong>tidyverse</strong> is enough to use it. Each row is one model of car. Three of its columns matter here:</p>
+<ul>
+<li>
+<code>displ</code> is the engine’s displacement in liters, which is a measure of its size.</li>
+<li>
+<code>hwy</code> is highway mileage, in miles per gallon.</li>
+<li>
+<code>class</code> is the type of car, such as <code>compact</code>, <code>suv</code>, or <code>2seater</code>.</li>
+</ul>
+<p>Add a second code chunk at the bottom of <code>work.qmd</code>, with the option <code>#| label: mpg-plot</code>. Then ask AI for the code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Using ggplot2 and the mpg dataset, write R code for a scatterplot of highway mileage (hwy) against engine displacement (displ), with the points colored by class. Include a title and axis labels.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It is a good prompt because it names the package, the dataset, and the columns. An AI cannot see what is in your head. “Make a plot about cars” would get you <em>a</em> plot.</p>
+<p>Here is the code we got, and the plot it makes:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">mpg</span>,</span>
+<span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">displ</span>, y <span class="op">=</span> <span class="va">hwy</span>, color <span class="op">=</span> <span class="va">class</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Cars with Bigger Engines Get Fewer Miles per Gallon"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Engine Displacement (liters)"</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Highway Miles per Gallon"</span>,</span>
+<span>       color <span class="op">=</span> <span class="st">"Class"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="publishing_files/figure-html/publishing-mpg-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Read it from the top:</p>
+<ul>
+<li>
+<code>ggplot(data = mpg, ...)</code> says which data to use. The <code>mapping</code> says which column controls what you see: engine size goes across, mileage goes up, and the class of car sets the color.</li>
+<li>
+<code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> draws one point for each row.</li>
+<li>
+<code><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs()</a></code> supplies the words. The title says what the plot shows, not just what is in it. The last line, <code>color = "Class"</code>, sets the heading of the legend.</li>
+</ul>
+<p>If your AI added its own <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> line, delete it. The <code>setup</code> chunk has already loaded the <strong>tidyverse</strong>. A second <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> call does no harm to the result, but it hides from the reader where the packages come from. (In this book, the code above includes <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> so that the example runs on its own.) If your AI added <code><a href="https://rdrr.io/r/utils/install.packages.html">install.packages()</a></code>, delete that too, for the reasons given in the Quarto chapter.</p>
+</section><section id="looking-at-the-whole-file" class="level3" data-number="6.2.4"><h3 data-number="6.2.4" class="anchored" data-anchor-id="looking-at-the-whole-file">
+<span class="header-section-number">6.2.4</span> Looking at the whole file</h3>
+<p>To see the whole document, use <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file()</a></code> from <a href="https://ppbds.github.io/learnr2/"><strong>learnr2</strong></a> in the R Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PPBDS/learnr2">learnr2</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="st">"work.qmd"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>It prints your whole file, much as <code>cat</code> does from the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="work.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Fuel Economy"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: mpg-plot</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg,</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> hwy, <span class="at">color =</span> class)) <span class="sc">+</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Cars with Bigger Engines Get Fewer Miles per Gallon"</span>,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Engine Displacement (liters)"</span>,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Highway Miles per Gallon"</span>,</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Class"</span>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A YAML header, a <code>setup</code> chunk that loads libraries, and a chunk that makes a graphic: that is the skeleton of every analysis document you will make from now on.</p>
+<hr></section></section><section id="render" class="level2" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="render">
+<span class="header-section-number">6.3</span> Render</h2>
+<p>So far you have rendered with <code>Cmd/Ctrl + Shift + K</code>. From now on, you will render from the bash Terminal and look at the result in your browser.</p>
+<section id="rendering-from-the-bash-terminal" class="level3" data-number="6.3.1"><h3 data-number="6.3.1" class="anchored" data-anchor-id="rendering-from-the-bash-terminal">
+<span class="header-section-number">6.3.1</span> Rendering from the bash Terminal</h3>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>publishing $ quarto render work.qmd
+
+processing file: work.qmd
+1/5
+2/5 [setup]
+3/5
+4/5 [mpg-plot]
+5/5
+output file: work.knit.md
+
+pandoc
+  to: html
+  output-file: work.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Fuel Economy
+  author: Your Name
+
+Output created: work.html
+
+publishing $</code></pre>
+<p>This looks like a lot, but it is only two steps, one after the other:</p>
+<ol type="1">
+<li>
+<strong>Run the code.</strong> Everything down to <code>output file: work.knit.md</code> is this step. A package called <a href="https://yihui.org/knitr/"><strong>knitr</strong></a> goes through your file from top to bottom, in five pieces: the two chunks, plus the text before, between, and after them. It names each chunk as it runs it: <code>setup</code>, then <code>mpg-plot</code>. This is why labels are worth the trouble. If a chunk fails, the last name printed is the one to look at. A chunk with no label shows up as <code>unnamed-chunk-1</code>, which is much less help.</li>
+<li>
+<strong>Make the page.</strong> A program called pandoc takes the result, which is now plain text and pictures, and turns it into HTML. The <code>pandoc</code> and <code>metadata</code> sections list the settings it used. You can see your own title and name there, on their way from the YAML header to the page.</li>
+</ol>
+<p><code>Output created</code> tells you that it worked. If something goes wrong, you see an error message instead, and no such line. Read the error from the top. The first complaint is usually the real one.</p>
+<p>How does this differ from the shortcut? <code>Cmd/Ctrl + Shift + K</code> runs <code>quarto preview</code>, which renders once and then keeps watching your file. <code>quarto render</code> renders once and stops, so you get your prompt back. That makes it easy to know when it has finished, and whether it worked. It is also a command that you, an AI agent, and a script can all run in the same way.</p>
+</section><section id="what-the-render-made" class="level3" data-number="6.3.2"><h3 data-number="6.3.2" class="anchored" data-anchor-id="what-the-render-made">
+<span class="header-section-number">6.3.2</span> What the render made</h3>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>publishing $ ls
+AGENTS.md  work_files  work.html  work.qmd
+publishing $</code></pre>
+<p>You wrote <code>work.qmd</code>. The render made the other two:</p>
+<ul>
+<li>
+<code>work.html</code> is the page itself.</li>
+<li>
+<code>work_files</code> is a directory of support files: the style sheets and scripts that make the page look right, and the image of your plot. <code>work.html</code> refers to them by name, so the page needs them.</li>
+</ul>
+<p>Keep the distinction between what you wrote and what was made <em>from</em> what you wrote. If <code>work.html</code> and <code>work_files</code> vanished, one command would bring them back. If <code>work.qmd</code> vanished, your work would be gone. So never edit <code>work.html</code> by hand. The next render replaces it, along with anything you changed.</p>
+</section><section id="viewing-the-page-with-live-server" class="level3" data-number="6.3.3"><h3 data-number="6.3.3" class="anchored" data-anchor-id="viewing-the-page-with-live-server">
+<span class="header-section-number">6.3.3</span> Viewing the page with Live Server</h3>
+<p>How do you look at <code>work.html</code>? On your own computer, you would double-click it, and it would open in your browser. Here that is not possible. Your files live on a remote computer, and your browser cannot reach into that computer’s disk. Something has to send the page to the browser, and that is what a web server is: a program that waits for a browser to ask for a page, and sends it.</p>
+<p>The <strong>Live Server</strong> extension is a small web server that runs in your Codespace. It opens an HTML file in its own browser tab and refreshes that tab whenever the file changes. In the Explorer, right-click <code>work.html</code> and select <strong>Open with Live Server</strong>:</p>
+<p><img src="publishing/images/live-server.png" class="img-fluid" style="width:60.0%"></p>
+<p><strong>Port : 5500</strong> appears in the Status Bar at the bottom of the window:</p>
+<p><img src="publishing/images/live-server-started.png" class="img-fluid" style="width:90.0%"></p>
+<p>A <strong>port</strong> is a numbered door on a computer. One computer can run many servers at once, and the number says which one you want. Live Server uses 5500. Clicking <strong>Port : 5500</strong> in the Status Bar shuts the server down. If you do that by mistake, right-click <code>work.html</code> and open it again.</p>
+<p>A new browser tab opens with your page, at an address like this one:</p>
+<pre class="output"><code>https://congenial-chainsaw-wv757pv4pp67cpw-5500.app.github.dev/work.html</code></pre>
+<p>You can read it. <code>congenial-chainsaw-...</code> is the name of your Codespace, <code>5500</code> is the port, and <code>work.html</code> is the file. This address is private. It works for you, while your Codespace is running, and for nobody else. Anyone else who tries it is turned away, and when your Codespace stops, so does the page. Do not send it to a friend. You will have a real address soon.</p>
+<p>Keep this tab open while you work.</p>
+</section><section id="reading-the-plot" class="level3" data-number="6.3.4"><h3 data-number="6.3.4" class="anchored" data-anchor-id="reading-the-plot">
+<span class="header-section-number">6.3.4</span> Reading the plot</h3>
+<p>Look at the graphic in your Live Server tab. It shows the engine size and highway mileage of 234 cars, with one color for each class of car. The points slope downward: most cars with small engines get at least 25 miles per gallon, while most cars with engines above 5 liters get 20 or fewer. Cars with bigger engines generally use more fuel, although a few two-seaters on the right do better than other cars with engines that large.</p>
+<p>That is a good pattern for describing any graphic. Say what it shows, say what the pattern is and put a number or two on it, and then mention what does not fit. Two-seaters are sports cars. They have big engines in light bodies, which is why they stand apart.</p>
+</section><section id="changing-something" class="level3" data-number="6.3.5"><h3 data-number="6.3.5" class="anchored" data-anchor-id="changing-something">
+<span class="header-section-number">6.3.5</span> Changing something</h3>
+<p>Now change the document. Edit your plotting code, by hand or with AI, so that the plot has this caption:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Source: EPA data for model years 1999 and 2008</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It takes one more line inside <code><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs()</a></code>, with a comma after the line before it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">caption</span> <span class="op">=</span> <span class="st">"Source: EPA data for model years 1999 and 2008"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Forgetting that comma is the most common error at this point. R reports an <code>unexpected symbol</code>, which is its way of saying that two things sit side by side with nothing between them.</p>
+<p>Save the file, and run <code>quarto render work.qmd</code> again. In the bash Terminal, the up arrow brings back your last command, so you never need to retype it. Then look at your Live Server tab. It refreshes by itself, and the caption is at the bottom right of the plot. If the tab still shows the old plot, reload it.</p>
+<p>This is the loop: edit, render, glance at the tab. <strong>From now on, tutorials just say “Render.”</strong> That always means: save <code>work.qmd</code>, run <code>quarto render work.qmd</code> in the bash Terminal, and look at the refreshed Live Server tab.</p>
+<hr></section></section><section id="git" class="level2" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="git">
+<span class="header-section-number">6.4</span> Git</h2>
+<p>Your page looks right, so it is time to send your work to GitHub. First, decide which files should go.</p>
+<section id="leaving-out-what-can-be-rebuilt" class="level3" data-number="6.4.1"><h3 data-number="6.4.1" class="anchored" data-anchor-id="leaving-out-what-can-be-rebuilt">
+<span class="header-section-number">6.4.1</span> Leaving out what can be rebuilt</h3>
+<p>Look at the badge on the Source Control icon. You wrote one file, but the number is much larger, because <code>work_files</code> holds many small support files. Every render makes them again, so they do not belong on GitHub. Committing them would do no direct harm, but each commit would list dozens of files that you never touched, and your own changes would be lost among them.</p>
+<p>Git has a way to leave things out. Create a new file named <code>.gitignore</code>, with the leading dot, containing this line followed by a blank line:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>work_files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Save it, and watch the badge drop. Then check the file from the R Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="st">".gitignore"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>work_files</code></pre>
+<p>(If R says it could not find the function <code>show_file</code>, run <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code> in the R Terminal and try again. Each new R Terminal needs its own <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code>.)</p>
+<p><code>.gitignore</code> tells Git which files to leave alone, with one name on each line. The files stay in your Codespace. Git just stops listing them. The name of the file must be exact, dot included, because Git looks for a file with that name and no other. A file called <code>gitignore</code> or <code>.gitignore.txt</code> has no effect, and Git does not warn you.</p>
+<p>One limit is worth knowing. <code>.gitignore</code> applies to files that Git is not yet tracking. If you commit <code>work_files</code> first and add it to <code>.gitignore</code> later, Git keeps on tracking it. So make this file <em>before</em> your first commit, as you are doing here.</p>
+<p>What about <code>work.html</code>? It can be rebuilt too, so you could leave it out by the same reasoning. We keep it. It is one file, not dozens, and it is the finished product.</p>
+</section><section id="caching-slow-chunks" class="level3" data-number="6.4.2"><h3 data-number="6.4.2" class="anchored" data-anchor-id="caching-slow-chunks">
+<span class="header-section-number">6.4.2</span> Caching slow chunks</h3>
+<p>Some chunks are slow, perhaps because they read a big file or fit a complicated model. Every render runs every chunk from scratch, so a chunk that takes five minutes makes <em>every</em> render take five minutes, even if you only fixed a typo in a sentence.</p>
+<p>Quarto can save a chunk’s results and use them again in the next render. This is called <strong>caching</strong>. Add <code>#| cache: true</code> as a new line below the label in your plotting chunk:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd (plotting chunk)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="work.qmd (plotting chunk)"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: mpg-plot</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> hwy, <span class="at">color =</span> class)) <span class="sc">+</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Cars with Bigger Engines Get Fewer Miles per Gallon"</span>,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Engine Displacement (liters)"</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Highway Miles per Gallon"</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Class"</span>,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: EPA data for model years 1999 and 2008"</span>)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Render, and then list the directory:</p>
+<pre class="output"><code>publishing $ ls
+AGENTS.md  work_cache  work_files  work.html  work.qmd
+publishing $</code></pre>
+<p>The new directory, <code>work_cache</code>, holds the saved results. The page looks exactly the same as before.</p>
+<p>When you change the code in a cached chunk, Quarto notices and runs it again. So for ordinary editing, you can forget that the cache is there. What it does <em>not</em> notice is a change somewhere else, such as a data file that the chunk reads. The code is the same, so Quarto uses the old result. If a cached document shows you something stale, delete the <code>work_cache</code> directory (<code>rm -r work_cache</code>) and render again. Nothing is lost except time.</p>
+<p>Our plot takes less than a second to draw, so caching saves nothing here. It matters when a chunk takes minutes. Later chapters use it for chunks that read data.</p>
+</section><section id="checking-what-git-sees" class="level3" data-number="6.4.3"><h3 data-number="6.4.3" class="anchored" data-anchor-id="checking-what-git-sees">
+<span class="header-section-number">6.4.3</span> Checking what Git sees</h3>
+<p>The badge has gone up again, because Git now sees <code>work_cache</code>. The next render can always rebuild it, so it does not belong on GitHub either. Add <code>work_cache</code> to <code>.gitignore</code> on its own line:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>work_files</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>work_cache</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Save the file, and ask Git for a report:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>publishing $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+    .gitignore
+    AGENTS.md
+    work.html
+    work.qmd
+
+nothing added to commit but untracked files present (use "git add" to track)
+publishing $</code></pre>
+<p>The output shows a repo on the <code>main</code> branch with no commits yet and four untracked files. The two directories that rendering made, <code>work_files</code> and <code>work_cache</code>, are not in the list. That means <code>.gitignore</code> is working, and these four files are the ones that will go into the first commit. <code>.gitignore</code> is one of them. It is part of your project, because anyone who works on the project will need it.</p>
+<p>If <code>work_files/</code> or <code>work_cache/</code> is in your list, check the spelling in <code>.gitignore</code>, and check that each name is on its own line.</p>
+</section><section id="committing-and-pushing" class="level3" data-number="6.4.4"><h3 data-number="6.4.4" class="anchored" data-anchor-id="committing-and-pushing">
+<span class="header-section-number">6.4.4</span> Committing and pushing</h3>
+<p>In the Source Control view, type <code>Add work.qmd</code> as the message, press <strong>Commit</strong>, and then press <strong>Publish Branch</strong>. Check the result with a shorter form of <code>git log</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>publishing $ git log --oneline -3
+1a241df (HEAD -&gt; main, origin/main) Add work.qmd
+publishing $</code></pre>
+<p><code>--oneline</code> puts each commit on one line, and <code>-3</code> shows at most the last three. You have only one so far. The first seven characters are the commit’s ID, so yours will differ. (The full ID has 40 characters. Seven are nearly always enough to tell commits apart.)</p>
+<p><code>main</code> is the branch in your Codespace, and <code>origin/main</code> is the copy on GitHub. Both names on the same line mean that the two agree: your push worked. If <code>origin/main</code> is missing or on an older line, you have committed but not pushed.</p>
+<p><strong>Publish Branch</strong> appears only the first time you push from a new repo. After that, the button is <strong>Sync Changes</strong>. Later tutorials just say “Commit and push.”</p>
+<hr></section></section><section id="the-web" class="level2" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="the-web">
+<span class="header-section-number">6.5</span> The web</h2>
+<p>The button’s name is misleading. <strong>Publish Branch</strong> sent your files to GitHub, but it did not make a web page. An HTML file in a repo is still just a file. If you click <code>work.html</code> on GitHub, you see its raw code, as you saw with <code>quarto-2.html</code> in the last chapter.</p>
+<p><a href="https://pages.github.com/">GitHub Pages</a> solves this. It serves files from your repo as a public website, with a real URL you can share. It does the same job as Live Server, but on GitHub’s computers, which are always on, and for everyone.</p>
+<section id="publishing" class="level3" data-number="6.5.1"><h3 data-number="6.5.1" class="anchored" data-anchor-id="publishing">
+<span class="header-section-number">6.5.1</span> Publishing</h3>
+<p>Always commit and push before you publish. You just did. The reason is that the published page is made from the files in your Codespace, and if those differ from what is on GitHub, your page and your repo tell different stories. In the bash Terminal, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>When it asks whether to publish, press <code>Enter</code> to accept “Yes.” This might take a minute or two. The output is long. Here is ours, with some lines replaced by <code>...</code>:</p>
+<pre class="output"><code>publishing $ quarto publish gh-pages work.qmd
+? Publish site to https://your-username.github.io/publishing/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+[gh-pages (root-commit) bc7b56d] Initializing gh-pages branch
+...
+To https://github.com/your-username/publishing.git
+ * [new branch]      HEAD -&gt; gh-pages
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+...
+Rendering for publish:
+
+processing file: work.qmd
+1/5
+2/5 [setup]
+3/5
+4/5 [mpg-plot]
+5/5
+output file: work.knit.md
+...
+HEAD is now at bc7b56d Initializing gh-pages branch
+fatal: pathspec '.' did not match any files
+[gh-pages fe24b21] Built site for gh-pages
+ 16 files changed, 4313 insertions(+)
+ create mode 100644 .nojekyll
+ create mode 100644 index.html
+ create mode 100644 work.html
+ create mode 100644 work_files/figure-html/mpg-plot-1.png
+...
+To https://github.com/your-username/publishing.git
+   bc7b56d..fe24b21  HEAD -&gt; gh-pages
+
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/publishing/
+
+publishing $</code></pre>
+<p>The line to look for is <code>[✓] Published to</code>. Everything above it is Quarto at work, and it follows a simple plan:</p>
+<ol type="1">
+<li>
+<strong>Make a separate branch.</strong> A <strong>branch</strong> is a separate line of commits within one repo. Your own files are on <code>main</code>. Quarto creates a second branch called <code>gh-pages</code> and then switches back to <code>main</code>, so your files are not disturbed.</li>
+<li>
+<strong>Render again.</strong> Quarto does not trust the <code>work.html</code> that is lying around. It makes a new one, so the published page always matches <code>work.qmd</code> as it is now.</li>
+<li>
+<strong>Put the page on <code>gh-pages</code>.</strong> The new branch gets <code>work.html</code>, and also <code>index.html</code>, a second way in to the same page. A web server sends <code>index.html</code> when an address names a folder and no file, which is why your address will not need a file name. It also gets <code>work_files</code>, plot and all. A reader’s browser needs those files. They are left out of <code>main</code> because there they are clutter. Here they are the product.</li>
+<li>
+<strong>Push <code>gh-pages</code> to GitHub.</strong> GitHub Pages notices the branch and serves it as a website.</li>
+</ol>
+<p>One line looks alarming: <code>fatal: pathspec '.' did not match any files</code>. It is harmless. Before adding the new page, Quarto clears out whatever is on the branch from last time. The brand-new <code>gh-pages</code> branch simply had nothing in it yet, so there was nothing to clear.</p>
+<p>You do not need to work with the <code>gh-pages</code> branch yourself. Later, “GitHub 2” looks inside it.</p>
+</section><section id="your-pages-address" class="level3" data-number="6.5.2"><h3 data-number="6.5.2" class="anchored" data-anchor-id="your-pages-address">
+<span class="header-section-number">6.5.2</span> Your page’s address</h3>
+<p>The last lines of the output include the address of your page, and the page may have opened in your browser. It can take a minute or two to appear. If you see a “404” page, which is how a web server says “not found,” wait a little and reload. The address looks like this:</p>
+<pre class="output"><code>https://your-username.github.io/publishing/</code></pre>
+<p>The pattern is always the same: your GitHub username, then <code>.github.io/</code>, then the name of the repo. So you can work out the address of any page you publish without looking it up. The address with <code>work.html</code> on the end shows the same page.</p>
+<p>Anyone you send this URL to can read the page, even when your Codespace is stopped, and even if you delete the Codespace. If your URL contains <code>app.github.dev</code>, you copied the Live Server address, which works only for you.</p>
+<p>Open the page and look at it as a stranger would. It shows the title, “Fuel Economy,” with your name below it, and then a scatterplot of highway mileage against engine size for 234 cars. No code appears anywhere. A reader sees only the finished result: bigger engines generally mean fewer miles per gallon.</p>
+</section><section id="around-the-loop-again" class="level3" data-number="6.5.3"><h3 data-number="6.5.3" class="anchored" data-anchor-id="around-the-loop-again">
+<span class="header-section-number">6.5.3</span> Around the loop again</h3>
+<p>Projects are never finished in one pass, so go around the whole loop a second time. Edit your plotting code to give the plot a subtitle that states something you notice in it. Ours is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>Two-seaters are the exception</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In the code, that is one new line inside <code><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs()</a></code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">subtitle</span> <span class="op">=</span> <span class="st">"Two-seaters are the exception"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Render, and check the Live Server tab. Commit with the message <code>Add subtitle</code>, and push. This time the button is <strong>Sync Changes</strong>. Then look at the log:</p>
+<pre class="output"><code>publishing $ git log --oneline -3
+e6b2850 (HEAD -&gt; main, origin/main) Add subtitle
+1a241df Add work.qmd
+publishing $</code></pre>
+<p>The newest commit is at the top, and <code>origin/main</code> has moved up to it. Your change is on GitHub.</p>
+<p>Now reload your <em>published</em> page. The subtitle is not there. <strong>Pushing updates your repo, but only publishing updates your web page.</strong> The two are separate, because the page comes from <code>gh-pages</code> and you pushed to <code>main</code>.</p>
+<p>So there are now three versions of your document, and the subtitle is in two of them:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th>Where</th>
+<th>Address</th>
+<th>Updated by</th>
+<th>Who can see it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Live Server</td>
+<td><code>...-5500.app.github.dev/work.html</code></td>
+<td><code>quarto render work.qmd</code></td>
+<td>You</td>
+</tr>
+<tr class="even">
+<td>Your repo</td>
+<td><code>github.com/your-username/publishing</code></td>
+<td>Commit and push</td>
+<td>Anyone</td>
+</tr>
+<tr class="odd">
+<td>Your web page</td>
+<td><code>your-username.github.io/publishing</code></td>
+<td><code>quarto publish gh-pages work.qmd</code></td>
+<td>Anyone</td>
+</tr>
+</tbody>
+</table>
+<p>When something looks out of date, find the row, and run the command in it.</p>
+</section><section id="publishing-again" class="level3" data-number="6.5.4"><h3 data-number="6.5.4" class="anchored" data-anchor-id="publishing-again">
+<span class="header-section-number">6.5.4</span> Publishing again</h3>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Press <code>Enter</code> to accept “Yes.” The question is a little different this time:</p>
+<pre class="output"><code>? Update site at https://your-username.github.io/publishing/? (Y/n) › Yes</code></pre>
+<p>Quarto found the site you had already published and replaced it. The address stays the same however many times you publish, so a link you sent someone last week shows them the latest version. Wait a minute or two after the command finishes, and then reload the page until the subtitle appears. Browsers keep copies of pages to save time, so a second reload is sometimes needed.</p>
+</section><section id="the-page-and-the-code-behind-it" class="level3" data-number="6.5.5"><h3 data-number="6.5.5" class="anchored" data-anchor-id="the-page-and-the-code-behind-it">
+<span class="header-section-number">6.5.5</span> The page and the code behind it</h3>
+<p>Your web page shows the result. Your repo shows how you made it. Open your repo on GitHub, at <code>https://github.com/your-username/publishing</code>, and click <code>work.qmd</code>. The address of that page is:</p>
+<pre class="output"><code>https://github.com/your-username/publishing/blob/main/work.qmd</code></pre>
+<p>In this URL, <code>main</code> is the branch and <code>work.qmd</code> is the file. (<code>blob</code> is Git’s word for the contents of a file.) Later tutorials ask for both addresses: <code>github.io</code> for the page and <code>github.com</code> for the code behind it. They look alike, so check which one you are copying.</p>
+<p>Being able to hand someone both is worth a good deal. The page makes a claim. The repo lets them check it. Someone who doubts your plot, or admires it, can see exactly what you did.</p>
+<hr></section></section><section id="summary" class="level2" data-number="6.6"><h2 data-number="6.6" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">6.6</span> Summary</h2>
+<p>You made a document, put it on GitHub, and published it to the web. Then you changed it and published it again. The routine is always the same:</p>
+<ol type="1">
+<li>Create <code>work.qmd</code>, with a YAML header and a <code>setup</code> chunk.</li>
+<li>Render with <code>quarto render work.qmd</code> in the bash Terminal, and keep <code>work.html</code> open with Live Server.</li>
+<li>List <code>work_files</code> in <code>.gitignore</code>, and <code>work_cache</code> too if any chunk uses <code>#| cache: true</code>.</li>
+<li>Edit, render, and look, as many times as you need.</li>
+<li>Commit and push, and check with <code>git log --oneline -3</code>.</li>
+<li>Publish with <code>quarto publish gh-pages work.qmd</code>.</li>
+</ol>
+<p>Later tutorials assume that you know these steps. Come back to this list whenever you need it.</p>
+<p>The next chapter, “Antigravity,” introduces an AI agent that works in your terminal.</p>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./quarto.html" class="pagination-link" aria-label="Quarto">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./antigravity.html" class="pagination-link" aria-label="Antigravity">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/publishing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

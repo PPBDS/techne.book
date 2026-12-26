@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>8&nbsp; Analysis 1 – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./analysis-2.html" rel="next">
+<link href="./antigravity.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./analysis-1.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">8.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#setting-up-the-project" id="toc-setting-up-the-project" class="nav-link" data-scroll-target="#setting-up-the-project"><span class="header-section-number">8.1.1</span> Setting up the project</a></li>
+  <li><a href="#ignoring-committing-and-pushing" id="toc-ignoring-committing-and-pushing" class="nav-link" data-scroll-target="#ignoring-committing-and-pushing"><span class="header-section-number">8.1.2</span> Ignoring, committing, and pushing</a></li>
+  <li><a href="#loading-the-tidyverse-and-hiding-code" id="toc-loading-the-tidyverse-and-hiding-code" class="nav-link" data-scroll-target="#loading-the-tidyverse-and-hiding-code"><span class="header-section-number">8.1.3</span> Loading the tidyverse and hiding code</a></li>
+  <li><a href="#a-place-for-the-data" id="toc-a-place-for-the-data" class="nav-link" data-scroll-target="#a-place-for-the-data"><span class="header-section-number">8.1.4</span> A place for the data</a></li>
+  <li><a href="#what-a-csv-is" id="toc-what-a-csv-is" class="nav-link" data-scroll-target="#what-a-csv-is"><span class="header-section-number">8.1.5</span> What a CSV is</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#billboard-hot-100" id="toc-billboard-hot-100" class="nav-link" data-scroll-target="#billboard-hot-100"><span class="header-section-number">8.2</span> Billboard Hot 100</a>
+  <ul class="collapse">
+<li><a href="#downloading-the-file" id="toc-downloading-the-file" class="nav-link" data-scroll-target="#downloading-the-file"><span class="header-section-number">8.2.1</span> Downloading the file</a></li>
+  <li><a href="#reading-the-file" id="toc-reading-the-file" class="nav-link" data-scroll-target="#reading-the-file"><span class="header-section-number">8.2.2</span> Reading the file</a></li>
+  <li><a href="#one-chunk-one-job" id="toc-one-chunk-one-job" class="nav-link" data-scroll-target="#one-chunk-one-job"><span class="header-section-number">8.2.3</span> One chunk, one job</a></li>
+  <li><a href="#caching-the-data" id="toc-caching-the-data" class="nav-link" data-scroll-target="#caching-the-data"><span class="header-section-number">8.2.4</span> Caching the data</a></li>
+  <li><a href="#a-first-look" id="toc-a-first-look" class="nav-link" data-scroll-target="#a-first-look"><span class="header-section-number">8.2.5</span> A first look</a></li>
+  <li><a href="#what-period-does-it-cover" id="toc-what-period-does-it-cover" class="nav-link" data-scroll-target="#what-period-does-it-cover"><span class="header-section-number">8.2.6</span> What period does it cover?</a></li>
+  <li><a href="#where-do-songs-start" id="toc-where-do-songs-start" class="nav-link" data-scroll-target="#where-do-songs-start"><span class="header-section-number">8.2.7</span> Where do songs start?</a></li>
+  <li><a href="#how-many-songs-are-left-each-week" id="toc-how-many-songs-are-left-each-week" class="nav-link" data-scroll-target="#how-many-songs-are-left-each-week"><span class="header-section-number">8.2.8</span> How many songs are left each week?</a></li>
+  <li><a href="#reshaping-the-data" id="toc-reshaping-the-data" class="nav-link" data-scroll-target="#reshaping-the-data"><span class="header-section-number">8.2.9</span> Reshaping the data</a></li>
+  <li><a href="#investigating-the-cliff" id="toc-investigating-the-cliff" class="nav-link" data-scroll-target="#investigating-the-cliff"><span class="header-section-number">8.2.10</span> Investigating the cliff</a></li>
+  <li><a href="#three-stories" id="toc-three-stories" class="nav-link" data-scroll-target="#three-stories"><span class="header-section-number">8.2.11</span> Three stories</a></li>
+  <li><a href="#the-finished-plot" id="toc-the-finished-plot" class="nav-link" data-scroll-target="#the-finished-plot"><span class="header-section-number">8.2.12</span> The finished plot</a></li>
+  <li><a href="#committing-the-work" id="toc-committing-the-work" class="nav-link" data-scroll-target="#committing-the-work"><span class="header-section-number">8.2.13</span> Committing the work</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.3</span> Summary</a>
+  <ul class="collapse">
+<li><a href="#finishing-the-page" id="toc-finishing-the-page" class="nav-link" data-scroll-target="#finishing-the-page"><span class="header-section-number">8.3.1</span> Finishing the page</a></li>
+  <li><a href="#publishing" id="toc-publishing" class="nav-link" data-scroll-target="#publishing"><span class="header-section-number">8.3.2</span> Publishing</a></li>
+  <li><a href="#what-to-take-away" id="toc-what-to-take-away" class="nav-link" data-scroll-target="#what-to-take-away"><span class="header-section-number">8.3.3</span> What to take away</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/analysis-1.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="8.1"><h2 data-number="8.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">8.1</span> Introduction</h2>
+<p>This is the first of five chapters that put the tools to work. Nothing in it is a new tool. You create a Quarto document, run commands in the Terminal, use Git, and direct an AI agent, all of which you have done. What is new is that they serve a purpose: finding something out from data. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in <a href="https://r4ds.hadley.nz/"><em>R for Data Science (2e)</em></a>.</p>
+<p>The data is a year of rankings from the Billboard Hot 100, the weekly chart of the most popular songs in the United States. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show. The AI’s job is to write the code.</p>
+<p>Use AI however you like: Copilot, Antigravity, or anything else. The rhythm is always the same:</p>
+<ol type="1">
+<li>Describe the result you want.</li>
+<li>Let the agent edit your files.</li>
+<li>Review its changes.</li>
+<li>Render.</li>
+<li>Inspect the output, and decide what to ask for next.</li>
+</ol>
+<p>This chapter shows a prompt you might write at each step, the code that comes back, what the code does, and what the result says. Your AI’s code will differ from ours. There are many ways to write the same analysis. What should <em>not</em> differ is the numbers. If your count of songs is not the same as the one here, one of us has made a mistake, and finding out which is a useful exercise.</p>
+<section id="setting-up-the-project" class="level3" data-number="8.1.1"><h3 data-number="8.1.1" class="anchored" data-anchor-id="setting-up-the-project">
+<span class="header-section-number">8.1.1</span> Setting up the project</h3>
+<p>The repo for this chapter is named <code>analysis-1</code>, all lowercase. Every path and address below assumes it, and Linux treats <code>Analysis-1</code> as a different name. If you are not in it already, create it and connect to it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> analysis-1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Create a new file, <code>work.qmd</code>, with the title <code>"Billboard Hot 100"</code> and your name as the author:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Billboard Hot 100"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your Name"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Render it in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then right-click <code>work.html</code> in the Explorer, choose <strong>Open with Live Server</strong>, and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. From here on, “Render” means both steps: render in the bash Terminal, then glance at the refreshed Live Server tab.</p>
+<pre class="output"><code>analysis-1 $ ls
+AGENTS.md  work_files  work.html  work.qmd
+analysis-1 $</code></pre>
+<p>If <code>work.qmd</code> is not in this listing, you saved it somewhere else. Move it into the <code>analysis-1</code> folder before going on. (The order of names in a listing depends on your computer’s settings. Yours may show <code>work_files</code> last.)</p>
+<p>Why render an empty document? Because it tests everything except your analysis. If this render fails, the problem is in the setup, and there is almost nowhere for it to hide. Get the machinery running first, and then add to it.</p>
+</section><section id="ignoring-committing-and-pushing" class="level3" data-number="8.1.2"><h3 data-number="8.1.2" class="anchored" data-anchor-id="ignoring-committing-and-pushing">
+<span class="header-section-number">8.1.2</span> Ignoring, committing, and pushing</h3>
+<p>Create a <code>.gitignore</code> with one line, <code>work_files</code>, followed by a blank line. Then commit and push. In the R Terminal, <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file()</a></code> confirms what the file says:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PPBDS/learnr2">learnr2</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="st">".gitignore"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>work_files</code></pre>
+<p>If <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file()</a></code> fails, it is probably because you have not yet run <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code> in this R Terminal.</p>
+</section><section id="loading-the-tidyverse-and-hiding-code" class="level3" data-number="8.1.3"><h3 data-number="8.1.3" class="anchored" data-anchor-id="loading-the-tidyverse-and-hiding-code">
+<span class="header-section-number">8.1.3</span> Loading the tidyverse and hiding code</h3>
+<p>Put <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> in a new code chunk, with <code>#| message: false</code> so that the startup messages do not appear on the page. Add two lines to the YAML header to hide code:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="work.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Billboard Hot 100"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Render again. Only the title and author should appear. A page with nothing on it is the correct result: the chunk ran, and both its code and its messages are hidden.</p>
+</section><section id="a-place-for-the-data" class="level3" data-number="8.1.4"><h3 data-number="8.1.4" class="anchored" data-anchor-id="a-place-for-the-data">
+<span class="header-section-number">8.1.4</span> A place for the data</h3>
+<p>By convention, data files live in a directory called <code>data</code>. You could make it with <code>mkdir data</code> in the bash Terminal. Here we use R, to show that R can do the same job:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"data"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html">list.files</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>&gt; getwd()
+[1] "/workspaces/analysis-1"
+&gt; dir.create("data")
+&gt; list.files()
+[1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
+&gt;</code></pre>
+<p>These are R’s versions of <code>pwd</code>, <code>mkdir data</code>, and <code>ls</code>. Check the first result before running the second command. If <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> does not end in <code>analysis-1</code>, stop and fix that, because <code><a href="https://rdrr.io/r/base/files2.html">dir.create()</a></code> makes the directory wherever R happens to be. The usual cause is an R Terminal that was opened before you switched folders. Trash it and open a new one.</p>
+</section><section id="what-a-csv-is" class="level3" data-number="8.1.5"><h3 data-number="8.1.5" class="anchored" data-anchor-id="what-a-csv-is">
+<span class="header-section-number">8.1.5</span> What a CSV is</h3>
+<p>The data arrives the way most data in the world arrives: as a plain-text file that you fetch and parse yourself. A <strong>CSV</strong> is the plainest possible table, with one line per row, values separated by commas, and a first line naming the columns. Here are the first lines of the file you will download, cut off after five columns:</p>
+<pre class="output"><code>artist,track,date.entered,wk1,wk2
+2 Pac,Baby Don't Cry (Keep...,2000-02-26,87,82
+2Ge+her,The Hardest Part Of ...,2000-09-02,91,87</code></pre>
+<p>No types, no formulas, no formatting. That is exactly why every programming language, database, and spreadsheet program can read one.</p>
+<p>It is also why reading one takes some thought. To the file, <code>2000-02-26</code> is ten characters. Nothing says that it is a date. <code>87</code> is two characters, not a number. Whoever reads the file has to work that out. In R, <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> from <a href="https://readr.tidyverse.org/"><strong>readr</strong></a> does it for you. It looks at the values in each column, guesses a type (whole number, decimal number, text, date), and then tells you what it settled on. The guesses are usually right, and you should always look at them.</p>
+<p>The file is a copy of the <code>billboard</code> dataset that ships with <a href="https://tidyr.tidyverse.org/"><strong>tidyr</strong></a>, one of the <strong>tidyverse</strong> packages: every song that was on the Hot 100 during 2000, with its rank in each of the 76 weeks after it entered the chart.</p>
+<hr></section></section><section id="billboard-hot-100" class="level2" data-number="8.2"><h2 data-number="8.2" class="anchored" data-anchor-id="billboard-hot-100">
+<span class="header-section-number">8.2</span> Billboard Hot 100</h2>
+<p><a href="https://www.billboard.com/charts/hot-100/">Billboard</a> has published the Hot 100 every week since August 1958. In 2000, the ranking combined radio airplay with sales. The file covers one year of it: one row per song, with the song’s rank in each week after it entered the chart.</p>
+<section id="downloading-the-file" class="level3" data-number="8.2.1"><h3 data-number="8.2.1" class="anchored" data-anchor-id="downloading-the-file">
+<span class="header-section-number">8.2.1</span> Downloading the file</h3>
+<p><code><a href="https://rdrr.io/r/utils/download.file.html">download.file()</a></code> takes two arguments: the address to fetch from, and the path to save to.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html">download.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-1/data/billboard.csv"</span>,</span>
+<span>  <span class="st">"data/billboard.csv"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>analysis-1 $ ls data
+billboard.csv
+analysis-1 $</code></pre>
+<p>The second argument is a relative path. It works because R is in <code>analysis-1</code>, and <code>data</code> is one level down.</p>
+<p>Notice that we ran this in the R Terminal and did not put it in <code>work.qmd</code>. A document that downloads its data every time you render is slow, and it breaks on the day the website is down. Download once, keep the file, and have the document read your copy.</p>
+<p><code>billboard.csv</code> is about 85 KB: 317 rows, one per song, and 79 columns. Those are the artist, the track, the date it entered the chart, and its rank in each of the next 76 weeks. Most of the week cells hold <code>NA</code>, because few songs stay on the chart for more than a few months.</p>
+</section><section id="reading-the-file" class="level3" data-number="8.2.2"><h3 data-number="8.2.2" class="anchored" data-anchor-id="reading-the-file">
+<span class="header-section-number">8.2.2</span> Reading the file</h3>
+<p>Ask your AI:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>In work.qmd, add a new code chunk that reads data/billboard.csv into an object named billboard and then prints it. Suppress the column specification message from readr.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">billboard</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/billboard.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">billboard</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 317 × 79
+   artist     track date.entered   wk1   wk2   wk3   wk4   wk5   wk6   wk7   wk8
+   &lt;chr&gt;      &lt;chr&gt; &lt;date&gt;       &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+ 1 2 Pac      Baby… 2000-02-26      87    82    72    77    87    94    99    NA
+ 2 2Ge+her    The … 2000-09-02      91    87    92    NA    NA    NA    NA    NA
+ 3 3 Doors D… Kryp… 2000-04-08      81    70    68    67    66    57    54    53
+ 4 3 Doors D… Loser 2000-10-21      76    76    72    69    67    65    55    59
+ 5 504 Boyz   Wobb… 2000-04-15      57    34    25    17    17    31    36    49
+ 6 98^0       Give… 2000-08-19      51    39    34    26    26    19     2     2
+ 7 A*Teens    Danc… 2000-07-08      97    97    96    95   100    NA    NA    NA
+ 8 Aaliyah    I Do… 2000-01-29      84    62    51    41    38    35    35    38
+ 9 Aaliyah    Try … 2000-03-18      59    53    38    28    21    18    16    14
+10 Adams, Yo… Open… 2000-08-26      76    76    74    69    68    67    61    58
+# ℹ 307 more rows
+# ℹ 68 more variables: wk9 &lt;dbl&gt;, wk10 &lt;dbl&gt;, wk11 &lt;dbl&gt;, wk12 &lt;dbl&gt;,
+#   wk13 &lt;dbl&gt;, wk14 &lt;dbl&gt;, wk15 &lt;dbl&gt;, wk16 &lt;dbl&gt;, wk17 &lt;dbl&gt;, wk18 &lt;dbl&gt;,
+#   wk19 &lt;dbl&gt;, wk20 &lt;dbl&gt;, wk21 &lt;dbl&gt;, wk22 &lt;dbl&gt;, wk23 &lt;dbl&gt;, wk24 &lt;dbl&gt;,
+#   wk25 &lt;dbl&gt;, wk26 &lt;dbl&gt;, wk27 &lt;dbl&gt;, wk28 &lt;dbl&gt;, wk29 &lt;dbl&gt;, wk30 &lt;dbl&gt;,
+#   wk31 &lt;dbl&gt;, wk32 &lt;dbl&gt;, wk33 &lt;dbl&gt;, wk34 &lt;dbl&gt;, wk35 &lt;dbl&gt;, wk36 &lt;dbl&gt;,
+#   wk37 &lt;dbl&gt;, wk38 &lt;dbl&gt;, wk39 &lt;dbl&gt;, wk40 &lt;dbl&gt;, wk41 &lt;dbl&gt;, wk42 &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p><code>show_col_types = FALSE</code> stops <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> from printing its list of guesses onto your page. You can still see the guesses, because a <strong>tibble</strong>, which is the <strong>tidyverse</strong>’s kind of table, prints them under the column names.</p>
+<p>Read the printout from the top. The first line gives the size: 317 rows by 79 columns. Below the names, <code>&lt;chr&gt;</code> means text, <code>&lt;date&gt;</code> means a date, and <code>&lt;dbl&gt;</code> means a number. So <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> worked out that <code>date.entered</code> holds dates. The tibble shows ten rows and as many columns as fit, and starts a list of the rest at the bottom.</p>
+<p>That list is cut short too, so ask about the far end:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">wk64</span><span class="op">:</span><span class="va">wk68</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 317
+Columns: 5
+$ wk64 &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ wk65 &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ wk66 &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ wk67 &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ wk68 &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…</code></pre>
+</div>
+</div>
+<p><code><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse()</a></code> turns the table on its side, with one line for each column. From <code>wk66</code> on, through <code>wk76</code>, the type is <code>&lt;lgl&gt;</code>, for “logical,” the type of <code>TRUE</code> and <code>FALSE</code>. That is odd for a ranking. The reason is that those last eleven columns are entirely <code>NA</code>. No song lasted that long, so <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> had nothing to go on, and <code>&lt;lgl&gt;</code> is what R uses for a column of nothing but missing values. It does no harm here. But a type that surprises you is always worth a minute, because it usually means that the column does not hold what you thought.</p>
+</section><section id="one-chunk-one-job" class="level3" data-number="8.2.3"><h3 data-number="8.2.3" class="anchored" data-anchor-id="one-chunk-one-job">
+<span class="header-section-number">8.2.3</span> One chunk, one job</h3>
+<p>That chunk does two jobs. It defines <code>billboard</code>, and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/billboard.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>While you are looking at the data, think about what the file does <em>not</em> tell you. Nothing in it says that a rank of 1 is best and 100 is worst. Nothing says that an <code>NA</code> means “not on the chart that week” rather than “not recorded.” You know these things because you know what a music chart is. <strong>readr</strong> can guess a column’s type, never its meaning. An AI may guess the meaning, often correctly, but it is your job to know.</p>
+</section><section id="caching-the-data" class="level3" data-number="8.2.4"><h3 data-number="8.2.4" class="anchored" data-anchor-id="caching-the-data">
+<span class="header-section-number">8.2.4</span> Caching the data</h3>
+<p>Add <code>#| cache: true</code> as the first line inside that chunk, and render:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd (data chunk)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="work.qmd (data chunk)"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>billboard <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/billboard.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>analysis-1 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-1 $</code></pre>
+<p>The new <code>work_cache</code> directory stores the parsed data, so later renders reload it instead of reading the file again. A 317-row CSV parses in a fraction of a second, so the saving here is small. Billboard’s own archive runs to more than 3,000 weekly charts since 1958, and at that scale the one-time read is the step worth keeping. We cache now to make a habit of it.</p>
+<p>The change count on the Source Control icon just jumped, because <code>work_cache/</code> and everything inside it look like untracked work to Git. Cached files should never go to GitHub. They are specific to your machine and regenerated on every render. Add <code>work_cache</code> to <code>.gitignore</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>work_files</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>work_cache</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>With both generated directories ignored, the only changes Git now sees are <code>work.qmd</code>, <code>.gitignore</code>, and the new <code>data/billboard.csv</code>. Those are the files that someone else would need to rebuild your page, and that is a good test for what belongs in a repo.</p>
+</section><section id="a-first-look" class="level3" data-number="8.2.5"><h3 data-number="8.2.5" class="anchored" data-anchor-id="a-first-look">
+<span class="header-section-number">8.2.5</span> A first look</h3>
+<p>From here on, leave the data chunk alone and work in a new chunk below it. We call this your <strong>working chunk</strong>. You will change its contents again and again. Each version replaces the last, so the page always shows the current state of your thinking, not a pile of old attempts.</p>
+<p>Printing all 79 columns is hopeless, so start with a few:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>In a new chunk below the data chunk, print the artist, track, date entered, and first four week columns from billboard.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">artist</span>, <span class="va">track</span>, <span class="va">date.entered</span>, <span class="va">wk1</span><span class="op">:</span><span class="va">wk4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 7
+  artist       track                   date.entered   wk1   wk2   wk3   wk4
+  &lt;chr&gt;        &lt;chr&gt;                   &lt;date&gt;       &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 2 Pac        Baby Don't Cry (Keep... 2000-02-26      87    82    72    77
+2 2Ge+her      The Hardest Part Of ... 2000-09-02      91    87    92    NA
+3 3 Doors Down Kryptonite              2000-04-08      81    70    68    67
+4 3 Doors Down Loser                   2000-10-21      76    76    72    69
+5 504 Boyz     Wobble Wobble           2000-04-15      57    34    25    17
+6 98^0         Give Me Just One Nig... 2000-08-19      51    39    34    26
+7 A*Teens      Dancing Queen           2000-07-08      97    97    96    95
+8 Aaliyah      I Don't Wanna           2000-01-29      84    62    51    41</code></pre>
+</div>
+</div>
+<p><code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code> picks columns. <code>wk1:wk4</code> means “from <code>wk1</code> through <code>wk4</code>.” <code>slice_head(n = 8)</code> keeps the first eight rows. The pipe, <code>|&gt;</code>, hands the result of one step to the next, so read it as “take <code>billboard</code>, then select these columns, then keep the top.”</p>
+<p>Follow one row across. 2 Pac’s song entered at 87, moved up to 82, then to 72, and then dropped back to 77. Moving “up” means that the number goes <em>down</em>, which is worth getting straight now.</p>
+<p>The weekly columns are relative to when each song entered the chart. <code>wk4</code> means the fourth chart week for that song. It is not the same calendar week for every song: for one it is March, for another it is September. That makes the data good for asking how songs behave over their lives, and awkward for asking what was popular in July.</p>
+</section><section id="what-period-does-it-cover" class="level3" data-number="8.2.6"><h3 data-number="8.2.6" class="anchored" data-anchor-id="what-period-does-it-cover">
+<span class="header-section-number">8.2.6</span> What period does it cover?</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>Replace the contents of the working chunk with a summary of the date.entered column.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">billboard</span><span class="op">$</span><span class="va">date.entered</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Min.      1st Qu.       Median         Mean      3rd Qu.         Max. 
+"1999-06-05" "2000-02-05" "2000-04-29" "2000-05-03" "2000-08-12" "2000-12-30" </code></pre>
+</div>
+</div>
+<p><code>billboard$date.entered</code> pulls out one column, and <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> gives its smallest and largest values and some points in between.</p>
+<p>This is supposed to be data for 2000, and the earliest date is in 1999. Is that a mistake? No.&nbsp;Every song here was on the Hot 100 at some point in 2000, but some first entered the chart in 1999 and were still on it when the new year began. Before interpreting any plot, ask what time period and population the data actually covers. The label on the box is not always right.</p>
+<p>It also hints at something missing. A song that entered in 1999 and dropped off before January is <em>not</em> here. So the 1999 songs in this file are not typical of 1999. They are the ones that lasted.</p>
+</section><section id="where-do-songs-start" class="level3" data-number="8.2.7"><h3 data-number="8.2.7" class="anchored" data-anchor-id="where-do-songs-start">
+<span class="header-section-number">8.2.7</span> Where do songs start?</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>In the working chunk, make a histogram of the wk1 rankings with ggplot2. Mention the number of songs in the subtitle.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">billboard</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">wk1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">5</span>, boundary <span class="op">=</span> <span class="fl">0</span>, fill <span class="op">=</span> <span class="st">"steelblue"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Most songs enter the Billboard chart at lower ranks"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Rank 1 is best; rank 100 is the bottom of the chart (n = 317 songs)"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Week 1 rank"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Songs"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: tidyr::billboard"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-1_files/figure-html/analysis-1-week-1-histogram-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>A <strong>histogram</strong> cuts the range of a variable into equal pieces and counts how many values fall in each. <code>binwidth = 5</code> makes each piece five ranks wide, and <code>boundary = 0</code> lines the edges up with 0, 5, 10, and so on.</p>
+<p>Most songs start near the bottom. A few arrive much higher. That makes sense, since a song usually needs time to be heard.</p>
+<p>Rankings run backward from most numeric measures. Rank 1 is more popular than rank 100, so smaller is better. That is easy to forget when reading a plot, which is why the subtitle says it. The subtitle also gives the number of songs, so that a reader knows how much data is behind the picture. If you ever see a histogram with no count, ask for it.</p>
+</section><section id="how-many-songs-are-left-each-week" class="level3" data-number="8.2.8"><h3 data-number="8.2.8" class="anchored" data-anchor-id="how-many-songs-are-left-each-week">
+<span class="header-section-number">8.2.8</span> How many songs are left each week?</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>In the working chunk, make a small table showing how many rankings are missing and how many are present for weeks 1, 4, 10, 20, 40, and 76.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>    wk1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wk1</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    wk4 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wk4</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    wk10 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wk10</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    wk20 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wk20</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    wk40 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wk40</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    wk76 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">wk76</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"missing"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>present <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">billboard</span><span class="op">)</span> <span class="op">-</span> <span class="va">missing</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  week  missing present
+  &lt;chr&gt;   &lt;int&gt;   &lt;int&gt;
+1 wk1         0     317
+2 wk4        17     300
+3 wk10       73     244
+4 wk20      171     146
+5 wk40      310       7
+6 wk76      317       0</code></pre>
+</div>
+</div>
+<p>The code uses a trick that you will see often. <code>is.na(wk1)</code> asks of every value, “Is this missing?” and gives back a column of <code>TRUE</code> and <code>FALSE</code>. R counts <code>TRUE</code> as 1 and <code>FALSE</code> as 0, so <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> of that column is the number of missing values. <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise()</a></code> boils the table down to a single row of six counts. <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> then turns that wide row into six short ones, which is easier to read. <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code> adds a column, by subtracting from the number of songs.</p>
+<p><code>wk1</code> has no missing rankings, because every song is on the chart in its first week. That is what “entered the chart” means. Later weeks have more, because songs drop off. By week 76, nobody is left.</p>
+<p>So a comparison of week 1 with week 20 is not a comparison of the same songs. It compares all the songs with those that survived. Of the 280 songs still charting in week 6, 251 had improved on their week-1 rank. That sounds as though songs mostly rise. But the chart is thinning out at the same time, and the ones that did badly are the ones that left. The chart is thinning out <em>and</em> the survivors are rising, and you cannot understand one without the other.</p>
+</section><section id="reshaping-the-data" class="level3" data-number="8.2.9"><h3 data-number="8.2.9" class="anchored" data-anchor-id="reshaping-the-data">
+<span class="header-section-number">8.2.9</span> Reshaping the data</h3>
+<p>To plot each song’s rank over time, the week has to be a variable, something you can put on the horizontal axis. In <code>billboard</code>, it is not. The week is hidden in the column <em>names</em>: <code>wk1</code>, <code>wk2</code>, <code>wk3</code>. The data has to be turned on its side, so that each row is one song in one week.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>In the working chunk, reshape billboard so that the week columns become two columns, week (a number) and rank. Drop the missing ranks. Then plot each song's rank over time as a thin gray line, with rank 1 at the top.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Take the reshaping by itself first, because it is the most important idea in this chapter:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>song <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="va">artist</span>, <span class="st">" - "</span>, <span class="va">track</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>week <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">song</span>, <span class="va">week</span>, <span class="va">rank</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5,307 × 3
+   song                               week  rank
+   &lt;chr&gt;                             &lt;dbl&gt; &lt;dbl&gt;
+ 1 2 Pac - Baby Don't Cry (Keep...       1    87
+ 2 2 Pac - Baby Don't Cry (Keep...       2    82
+ 3 2 Pac - Baby Don't Cry (Keep...       3    72
+ 4 2 Pac - Baby Don't Cry (Keep...       4    77
+ 5 2 Pac - Baby Don't Cry (Keep...       5    87
+ 6 2 Pac - Baby Don't Cry (Keep...       6    94
+ 7 2 Pac - Baby Don't Cry (Keep...       7    99
+ 8 2Ge+her - The Hardest Part Of ...     1    91
+ 9 2Ge+her - The Hardest Part Of ...     2    87
+10 2Ge+her - The Hardest Part Of ...     3    92
+# ℹ 5,297 more rows</code></pre>
+</div>
+</div>
+<p>Step by step:</p>
+<ol type="1">
+<li>
+<code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code> glues the artist and the track together into one name for the song. Two artists can have songs with the same title.</li>
+<li>
+<code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> takes all the columns that start with <code>wk</code> and stacks them. The old column names go into a new column called <code>week</code>, and the old cell values go into a new column called <code>rank</code>. One row with 76 week cells becomes 76 rows.</li>
+<li>
+<code>week</code> now holds text, like <code>"wk1"</code>. <code><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number()</a></code> pulls the number out.</li>
+<li>
+<code>filter(!is.na(rank))</code> keeps the rows where the rank is not missing. (<code>!</code> means “not.”) Most of the 24,092 rows were <code>NA</code>, and those are weeks when the song was off the chart.</li>
+</ol>
+<p>The result is a long, narrow table with one observation in each row. This arrangement is called <strong>tidy</strong> data. The wide version is easier for a person to read. The long version is easier for a computer to work with, because each variable has a column of its own, and <strong>ggplot2</strong> maps columns to things you see.</p>
+<p>Now add the plot:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>song <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="va">artist</span>, <span class="st">" - "</span>, <span class="va">track</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>week <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">week</span>, y <span class="op">=</span> <span class="va">rank</span>, group <span class="op">=</span> <span class="va">song</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.18</span>, color <span class="op">=</span> <span class="st">"gray50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Billboard rankings over time"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Each line is one song after it entered the Hot 100"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Weeks since entering the chart"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Billboard rank"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: tidyr::billboard"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-1_files/figure-html/analysis-1-trajectories-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Three choices make this plot work. <code>group = song</code> tells <strong>ggplot2</strong> which points to join up. Without it, all the points become one frantic zigzag. <code>alpha = 0.18</code> makes each line mostly transparent, so that where many lines overlap, the plot gets darker. And <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse()</a></code> puts rank 1 at the top, where the best rank belongs.</p>
+<p>Look at the plot before reading on. What is strange about it?</p>
+<p>Most lines stop at week 20. It looks as though someone took scissors to it. The chart holds 146 of these songs in week 20 and only 65 in week 21, a cliff that none of the summaries so far gave any hint of. The table above even included week 20, and nothing in it looked odd. This is what plots are for. A summary answers the question you asked. A plot can show you something you did not think to ask.</p>
+</section><section id="investigating-the-cliff" class="level3" data-number="8.2.10"><h3 data-number="8.2.10" class="anchored" data-anchor-id="investigating-the-cliff">
+<span class="header-section-number">8.2.10</span> Investigating the cliff</h3>
+<p>If songs were simply losing popularity, the lines would thin out gradually. A sharp edge at a round number suggests a rule. If there is one, the songs that vanish should have something in common, so look at where they were ranked:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>In the working chunk, find each song's last week on the chart. Count the songs whose last week is exactly week 20, and how many of those were ranked below 50 in that week.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>week <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">artist</span>, <span class="va">track</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">week</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">ungroup</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">week</span> <span class="op">==</span> <span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>    songs_ending_week_20 <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    ranked_below_50 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rank</span> <span class="op">&gt;</span> <span class="fl">50</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  songs_ending_week_20 ranked_below_50
+                 &lt;int&gt;           &lt;int&gt;
+1                   80              77</code></pre>
+</div>
+</div>
+<p><code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> says “treat each song separately,” and <code>slice_max(week, n = 1)</code> keeps the row with the largest week in each group, which is the song’s last week on the chart. <code>filter(week == 20)</code> keeps the songs for which that was week 20. <code><a href="https://dplyr.tidyverse.org/reference/context.html">n()</a></code> counts them, and <code>sum(rank &gt; 50)</code> counts those whose rank number was above 50. “Below 50” on the chart is <em>more</em> than 50 in the data. Watch for that in code an AI writes: <code>rank &lt; 50</code> would look right and be wrong.</p>
+<p>The two numbers are nearly the same, and that is the answer. Billboard has a <em>recurrent</em> rule: a song that has been on the Hot 100 for 20 weeks and has fallen below #50 is removed from the chart, however steadily it is still selling. The purpose is to make room for new music. That rule, not a sudden loss of popularity, is why the lines stop in a cliff at week 20 rather than tapering off.</p>
+<p>Think about what would have happened if you had not noticed. You might have reported that “songs typically last about 20 weeks,” as if it were a fact about how people listen to music. It is a fact about how Billboard makes its chart. Data always records two things at once, the world and the process that measured the world, and much of the skill in this work is telling them apart.</p>
+</section><section id="three-stories" class="level3" data-number="8.2.11"><h3 data-number="8.2.11" class="anchored" data-anchor-id="three-stories">
+<span class="header-section-number">8.2.11</span> Three stories</h3>
+<p>The plot of every song is useful, but too dense to explain individual stories. Narrow it to songs that reached the top 10, and look for different kinds of hit.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>In the working chunk, make a summary with one row per song: its first rank, best rank, first week at its best rank, and total weeks on the chart. Then pick out three top-10 songs: the fastest to reach number one, the slowest to reach number one, and the one with the longest chart run.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard_song_summary</span> <span class="op">&lt;-</span> <span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>song <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="va">artist</span>, <span class="st">" - "</span>, <span class="va">track</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>week <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">artist</span>, <span class="va">track</span>, <span class="va">song</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>    first_rank <span class="op">=</span> <span class="va">rank</span><span class="op">[</span><span class="va">week</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
+<span>    best_rank <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span>,</span>
+<span>    first_best_week <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">week</span><span class="op">[</span><span class="va">rank</span> <span class="op">==</span> <span class="va">best_rank</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    weeks_on_chart <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_min</a></span><span class="op">(</span><span class="va">first_best_week</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>story <span class="op">=</span> <span class="st">"Fastest to #1"</span><span class="op">)</span>,</span>
+<span>  <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">first_best_week</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>story <span class="op">=</span> <span class="st">"Slowest to #1"</span><span class="op">)</span>,</span>
+<span>  <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">&lt;=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">weeks_on_chart</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>story <span class="op">=</span> <span class="st">"Longest top-10 run"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">story</span>, <span class="va">artist</span>, <span class="va">track</span>, <span class="va">first_rank</span>, <span class="va">best_rank</span>, <span class="va">first_best_week</span>, <span class="va">weeks_on_chart</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 7
+  story         artist track first_rank best_rank first_best_week weeks_on_chart
+  &lt;chr&gt;         &lt;chr&gt;  &lt;chr&gt;      &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;          &lt;int&gt;
+1 Fastest to #1 Madon… Music         41         1               6             24
+2 Slowest to #1 Lones… Amaz…         81         1              40             55
+3 Longest top-… Creed  High…         81         7              46             57</code></pre>
+</div>
+</div>
+<p>This is the longest code so far, but it has only two parts. The first makes one row per song. Square brackets mean “the values for which this is true,” so <code>min(week[rank == best_rank])</code> is “among the weeks when the song was at its best rank, the earliest one.” A song’s best rank is its <code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code>, because small is good.</p>
+<p>The second part asks three questions of that table and stacks the three answers with <code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows()</a></code>. Each answer has the same shape: keep the songs that qualify, take the one at the extreme, and label it. <code>with_ties = FALSE</code> insists on exactly one song even if two are tied. That is convenient, and it also hides something from you. If you wanted to claim in print that a song was <em>the</em> fastest, you would first check whether another was just as fast.</p>
+<p>Madonna’s “Music” entered at #41 and hit #1 in its sixth week, while Lonestar’s “Amazed” entered at #81 and needed 40 weeks to get there. Creed’s “Higher” never rose above #7 but stayed on the chart for 57 weeks, the longest run of any top-10 song.</p>
+</section><section id="the-finished-plot" class="level3" data-number="8.2.12"><h3 data-number="8.2.12" class="anchored" data-anchor-id="the-finished-plot">
+<span class="header-section-number">8.2.12</span> The finished plot</h3>
+<p>Now put the two ideas together: everything for context, and three songs for the story.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>In the working chunk, plot only the songs that reached the top 10. Draw all of them in gray, then draw the three notable songs in color on top, with a legend showing their names. Mark the week when each one first hit its best rank, and label it with its story.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard_longer</span> <span class="op">&lt;-</span> <span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>song <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="va">artist</span>, <span class="st">" - "</span>, <span class="va">track</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>week <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">billboard_song_summary</span> <span class="op">&lt;-</span> <span class="va">billboard_longer</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">artist</span>, <span class="va">track</span>, <span class="va">song</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
+<span>    best_rank <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span>,</span>
+<span>    first_best_week <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">week</span><span class="op">[</span><span class="va">rank</span> <span class="op">==</span> <span class="va">best_rank</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    weeks_on_chart <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">billboard_top10_stories</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_min</a></span><span class="op">(</span><span class="va">first_best_week</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>story <span class="op">=</span> <span class="st">"Fastest to #1"</span><span class="op">)</span>,</span>
+<span>  <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">first_best_week</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>story <span class="op">=</span> <span class="st">"Slowest to #1"</span><span class="op">)</span>,</span>
+<span>  <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">&lt;=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">weeks_on_chart</span>, n <span class="op">=</span> <span class="fl">1</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>story <span class="op">=</span> <span class="st">"Longest top-10 run"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">billboard_top10_longer</span> <span class="op">&lt;-</span> <span class="va">billboard_longer</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join</a></span><span class="op">(</span></span>
+<span>    <span class="va">billboard_song_summary</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">best_rank</span> <span class="op">&lt;=</span> <span class="fl">10</span><span class="op">)</span>,</span>
+<span>    by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"artist"</span>, <span class="st">"track"</span>, <span class="st">"song"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">billboard_top10_longer</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">week</span>, y <span class="op">=</span> <span class="va">rank</span>, group <span class="op">=</span> <span class="va">song</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"gray75"</span>, alpha <span class="op">=</span> <span class="fl">0.35</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">billboard_top10_longer</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join</a></span><span class="op">(</span><span class="va">billboard_top10_stories</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"artist"</span>, <span class="st">"track"</span>, <span class="st">"song"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">song</span><span class="op">)</span>,</span>
+<span>    linewidth <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">billboard_top10_stories</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">first_best_week</span>, y <span class="op">=</span> <span class="va">best_rank</span>, color <span class="op">=</span> <span class="va">song</span><span class="op">)</span>,</span>
+<span>    size <span class="op">=</span> <span class="fl">2</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">billboard_top10_stories</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
+<span>      x <span class="op">=</span> <span class="va">first_best_week</span>,</span>
+<span>      y <span class="op">=</span> <span class="va">best_rank</span>,</span>
+<span>      label <span class="op">=</span> <span class="va">story</span>,</span>
+<span>      color <span class="op">=</span> <span class="va">song</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    hjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.05</span>,</span>
+<span>    vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>,</span>
+<span>    size <span class="op">=</span> <span class="fl">2.8</span>,</span>
+<span>    show.legend <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Top-10 hits follow different chart paths"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Each line is one song that reached the top 10 of the Billboard Hot 100"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Weeks since entering the chart"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Billboard rank"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"Song"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: tidyr::billboard"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-1_files/figure-html/analysis-1-final-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>You would not want to type that, and you do not have to. You do want to be able to read it. The first half prepares four tables: the long data, one row per song, the three stories, and the long data for top-10 songs only. <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join()</a></code> is the one new function. It keeps the rows of one table that have a match in another, which is how “only the songs that reached the top 10” is said in code.</p>
+<p>The second half stacks four layers, from back to front: gray lines for every top-10 song, colored lines for three of them, a dot where each one first reached its best rank, and a label on each dot. <strong>ggplot2</strong> draws layers in the order you write them. If the colored lines came first, the gray ones would be painted over them. Each layer can have its own <code>data</code>, which is what makes this possible.</p>
+<p>Drawing the whole population in gray and a few named songs in color is a standard layering move. The gray lines give context, and the colored lines carry the story. Without the gray, a reader could not tell whether Lonestar’s 40 weeks was unusual. Without the color, there is no story, only a tangle.</p>
+<p>Look closely at the green and red lines. Each has a long, perfectly straight stretch after week 20. No song moves that smoothly. The two songs left the chart at week 20, by the rule you just met, and came back about ten weeks later. <strong>ggplot2</strong> joined the last point before the gap to the first point after it. This is why <code>weeks_on_chart</code> is 57 for “Higher” even though its line runs all the way to week 65: <code><a href="https://dplyr.tidyverse.org/reference/context.html">n()</a></code> counted only the weeks when the song was really there. A straight line in a plot of real data is often a sign that nothing was measured in between.</p>
+<p>Is there anything the plot does not tell you? Ranks are <strong>ordinal</strong>, not interval: they give an order and nothing else. The gap between #1 and #2 is not the same as the gap between #50 and #51. The plot shows each song’s <em>position</em> over time but not the <em>size</em> of its popularity. Two songs that sat at rank 50 in different weeks could have had very different sales and airplay. So do not say that a song that went from 40 to 20 “doubled its popularity.” The data cannot support it.</p>
+</section><section id="committing-the-work" class="level3" data-number="8.2.13"><h3 data-number="8.2.13" class="anchored" data-anchor-id="committing-the-work">
+<span class="header-section-number">8.2.13</span> Committing the work</h3>
+<p>Commit and push with the message <code>Add Billboard chart analysis</code>, and check:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>a1b2c3d (HEAD -&gt; main, origin/main) Add Billboard chart analysis
+e4f5a6b Add work.qmd and .gitignore</code></pre>
+<p><code>HEAD -&gt; main</code> and <code>origin/main</code> are together on the top line, so the work is on GitHub.</p>
+<hr></section></section><section id="summary" class="level2" data-number="8.3"><h2 data-number="8.3" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">8.3</span> Summary</h2>
+<p>This chapter used AI to analyze a year of Billboard Hot 100 rankings. You downloaded and parsed a CSV file, cached the parse so that it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.</p>
+<section id="finishing-the-page" class="level3" data-number="8.3.1"><h3 data-number="8.3.1" class="anchored" data-anchor-id="finishing-the-page">
+<span class="header-section-number">8.3.1</span> Finishing the page</h3>
+<p>Render one last time and look at the page as a reader would. It should be attractive, with a clean version of your plot and nothing left over from earlier attempts. Commit and push. The source is now on GitHub, at an address like this:</p>
+<pre class="output"><code>https://github.com/your-username/analysis-1/blob/main/work.qmd</code></pre>
+<p>Your page tells one story: how top-10 hits move through the chart, with three paths called out by name. Madonna’s “Music” was the fastest to #1, Lonestar’s “Amazed” was the slowest, and Creed’s “Higher” had the longest run.</p>
+</section><section id="publishing" class="level3" data-number="8.3.2"><h3 data-number="8.3.2" class="anchored" data-anchor-id="publishing">
+<span class="header-section-number">8.3.2</span> Publishing</h3>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>? Publish site to https://your-username.github.io/analysis-1/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+...
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-1.git
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-1/</code></pre>
+<p>The address on the last line is your page. It shows only the 53 songs that reached the top 10, about one in six of the 317 in <code>billboard.csv</code>. Of those, 17 went all the way to #1.</p>
+<p>The repo shows how the published page was made. <code>data/billboard.csv</code> belongs in it, but <code>work_cache/</code> does not. The CSV is the input that someone else needs, and the cache is something their own render rebuilds.</p>
+</section><section id="what-to-take-away" class="level3" data-number="8.3.3"><h3 data-number="8.3.3" class="anchored" data-anchor-id="what-to-take-away">
+<span class="header-section-number">8.3.3</span> What to take away</h3>
+<ul>
+<li>Get an empty document rendering before you add anything to it.</li>
+<li>Look at what <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> guessed, and at the period the data covers, before you plot.</li>
+<li>When the information you need is in the column names, reshape the data so that it is in a column.</li>
+<li>When a plot shows a sharp edge, look for a rule behind it.</li>
+<li>Gray for context, color for the story.</li>
+</ul>
+<p>The next chapter, “Analysis 2,” uses the same routine on a file that is larger, and much less trustworthy.</p>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./antigravity.html" class="pagination-link" aria-label="Antigravity">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./analysis-2.html" class="pagination-link" aria-label="Analysis 2">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/analysis-1.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

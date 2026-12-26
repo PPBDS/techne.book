@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Files – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./code.html" rel="next">
+<link href="./workflow.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./files.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">3.1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#connecting-to-the-files-repository" id="toc-connecting-to-the-files-repository" class="nav-link" data-scroll-target="#connecting-to-the-files-repository"><span class="header-section-number">3.1.1</span> Connecting to the files repository</a></li>
+  </ul></li>
+  <li><a href="#where-am-i" id="toc-where-am-i" class="nav-link" data-scroll-target="#where-am-i"><span class="header-section-number">3.2</span> Where am I?</a>
+  <ul class="collapse">
+  <li><a href="#listing-a-directory" id="toc-listing-a-directory" class="nav-link" data-scroll-target="#listing-a-directory"><span class="header-section-number">3.2.1</span> Listing a directory</a></li>
+  <li><a href="#seeing-the-hidden-items" id="toc-seeing-the-hidden-items" class="nav-link" data-scroll-target="#seeing-the-hidden-items"><span class="header-section-number">3.2.2</span> Seeing the hidden items</a></li>
+  </ul></li>
+  <li><a href="#directories" id="toc-directories" class="nav-link" data-scroll-target="#directories"><span class="header-section-number">3.3</span> Directories</a>
+  <ul class="collapse">
+  <li><a href="#making-a-directory" id="toc-making-a-directory" class="nav-link" data-scroll-target="#making-a-directory"><span class="header-section-number">3.3.1</span> Making a directory</a></li>
+  <li><a href="#bringing-back-a-command" id="toc-bringing-back-a-command" class="nav-link" data-scroll-target="#bringing-back-a-command"><span class="header-section-number">3.3.2</span> Bringing back a command</a></li>
+  <li><a href="#moving-between-directories" id="toc-moving-between-directories" class="nav-link" data-scroll-target="#moving-between-directories"><span class="header-section-number">3.3.3</span> Moving between directories</a></li>
+  <li><a href="#getting-lost-and-finding-your-way-back" id="toc-getting-lost-and-finding-your-way-back" class="nav-link" data-scroll-target="#getting-lost-and-finding-your-way-back"><span class="header-section-number">3.3.4</span> Getting lost, and finding your way back</a></li>
+  <li><a href="#absolute-and-relative-paths" id="toc-absolute-and-relative-paths" class="nav-link" data-scroll-target="#absolute-and-relative-paths"><span class="header-section-number">3.3.5</span> Absolute and relative paths</a></li>
+  </ul></li>
+  <li><a href="#one-codespace-many-repos" id="toc-one-codespace-many-repos" class="nav-link" data-scroll-target="#one-codespace-many-repos"><span class="header-section-number">3.4</span> One Codespace, many repos</a>
+  <ul class="collapse">
+  <li><a href="#listing-a-directory-from-a-distance" id="toc-listing-a-directory-from-a-distance" class="nav-link" data-scroll-target="#listing-a-directory-from-a-distance"><span class="header-section-number">3.4.1</span> Listing a directory from a distance</a></li>
+  <li><a href="#visiting-the-folder-next-door" id="toc-visiting-the-folder-next-door" class="nav-link" data-scroll-target="#visiting-the-folder-next-door"><span class="header-section-number">3.4.2</span> Visiting the folder next door</a></li>
+  <li><a href="#the-explorer-does-not-follow-you" id="toc-the-explorer-does-not-follow-you" class="nav-link" data-scroll-target="#the-explorer-does-not-follow-you"><span class="header-section-number">3.4.3</span> The Explorer does not follow you</a></li>
+  <li><a href="#opening-a-file-from-anywhere" id="toc-opening-a-file-from-anywhere" class="nav-link" data-scroll-target="#opening-a-file-from-anywhere"><span class="header-section-number">3.4.4</span> Opening a file from anywhere</a></li>
+  </ul></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files"><span class="header-section-number">3.5</span> Files</a>
+  <ul class="collapse">
+  <li><a href="#making-a-file-by-hand" id="toc-making-a-file-by-hand" class="nav-link" data-scroll-target="#making-a-file-by-hand"><span class="header-section-number">3.5.1</span> Making a file by hand</a></li>
+  <li><a href="#printing-a-file-with-help-from-tab" id="toc-printing-a-file-with-help-from-tab" class="nav-link" data-scroll-target="#printing-a-file-with-help-from-tab"><span class="header-section-number">3.5.2</span> Printing a file, with help from <code>Tab</code></a></li>
+  <li><a href="#copying-and-renaming" id="toc-copying-and-renaming" class="nav-link" data-scroll-target="#copying-and-renaming"><span class="header-section-number">3.5.3</span> Copying and renaming</a></li>
+  <li><a href="#deleting" id="toc-deleting" class="nav-link" data-scroll-target="#deleting"><span class="header-section-number">3.5.4</span> Deleting</a></li>
+  <li><a href="#moving" id="toc-moving" class="nav-link" data-scroll-target="#moving"><span class="header-section-number">3.5.5</span> Moving</a></li>
+  </ul></li>
+  <li><a href="#files-in-and-out" id="toc-files-in-and-out" class="nav-link" data-scroll-target="#files-in-and-out"><span class="header-section-number">3.6</span> Files in and out</a>
+  <ul class="collapse">
+  <li><a href="#getting-a-file-onto-your-computer" id="toc-getting-a-file-onto-your-computer" class="nav-link" data-scroll-target="#getting-a-file-onto-your-computer"><span class="header-section-number">3.6.1</span> Getting a file onto your computer</a></li>
+  <li><a href="#uploading-it-to-the-codespace" id="toc-uploading-it-to-the-codespace" class="nav-link" data-scroll-target="#uploading-it-to-the-codespace"><span class="header-section-number">3.6.2</span> Uploading it to the Codespace</a></li>
+  <li><a href="#what-is-in-a-csv-file" id="toc-what-is-in-a-csv-file" class="nav-link" data-scroll-target="#what-is-in-a-csv-file"><span class="header-section-number">3.6.3</span> What is in a CSV file</a></li>
+  <li><a href="#downloading-a-file" id="toc-downloading-a-file" class="nav-link" data-scroll-target="#downloading-a-file"><span class="header-section-number">3.6.4</span> Downloading a file</a></li>
+  </ul></li>
+  <li><a href="#save-your-work" id="toc-save-your-work" class="nav-link" data-scroll-target="#save-your-work"><span class="header-section-number">3.7</span> Save your work</a>
+  <ul class="collapse">
+  <li><a href="#what-git-sees" id="toc-what-git-sees" class="nav-link" data-scroll-target="#what-git-sees"><span class="header-section-number">3.7.1</span> What Git sees</a></li>
+  <li><a href="#commit-and-push" id="toc-commit-and-push" class="nav-link" data-scroll-target="#commit-and-push"><span class="header-section-number">3.7.2</span> Commit and push</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">3.8</span> Summary</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/files.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">3.1</span> Introduction</h2>
+<p>Every project is a directory full of files: data, scripts, plots, documents. This chapter covers the handful of bash commands you need to move around those directories and keep the files in order. It assumes that you have read “Orientation” and “Workflow.”</p>
+<p>You could do all of this by clicking in the Explorer. There are three reasons to learn the commands anyway. First, R code refers to files by name and location, in text, so you must be able to write a location down. Second, AI assistants do nearly all their work by running commands like these, and you cannot check work you cannot read. Third, when something goes wrong, the message you get is about a path, not about a picture of a folder.</p>
+<p>By the end of this chapter, you will know how to:</p>
+<ul>
+<li>Find out where you are and what is there, with <code>pwd</code> and <code>ls</code>.</li>
+<li>Make directories with <code>mkdir</code> and move between them with <code>cd</code>.</li>
+<li>Visit the other repos in your Codespace, and open a file from one of them.</li>
+<li>Look at a file with <code>cat</code>, copy it with <code>cp</code>, move or rename it with <code>mv</code>, and delete it with <code>rm</code>.</li>
+<li>Upload a file from your computer to your Codespace, and download one back.</li>
+<li>Commit your work and push it to GitHub.</li>
+</ul>
+<p>“Folder” and “directory” mean the same thing. This book uses both words, and so does everyone else. If there is a difference, it is one of habit: people who click tend to say “folder,” and people who type tend to say “directory.”</p>
+<p>As in every tutorial, some exercises in the Files tutorial ask for a spoken description of your screen, so open it in Chrome or Edge.</p>
+<section id="connecting-to-the-files-repository" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="connecting-to-the-files-repository"><span class="header-section-number">3.1.1</span> Connecting to the files repository</h3>
+<p>The work in this chapter belongs in a repo named <code>files</code>. In the bash Terminal, run <code>pwd</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If the answer is <code>/workspaces/files</code>, you are already there. If it is anything else, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This works just as it did in the Workflow chapter. If you are asked to sign in, press <code>Enter</code>, copy the one-time code, and paste it into the GitHub page. If you did “Workflow” in this same Codespace, you are signed in already, and that step is skipped. If VS Code asks whether you trust the authors of the files in this folder, click <strong>Trust Folder &amp; Continue</strong>. If the Explorer still says <code>CODESPACE-STARTER</code> afterward, use <code>File -&gt; Open Folder...</code> to open <code>/workspaces/files</code>.</p>
+<p>Then check:</p>
+<pre class="output"><code>files $ pwd
+/workspaces/files
+files $</code></pre>
+<p><code>pwd</code> <strong>p</strong>rints the <strong>w</strong>orking <strong>d</strong>irectory, the directory you are in right now. The prompt gives you the short version: <code>files $</code> means that you are in a directory called <code>files</code>. The short version leaves something out. There could be two directories named <code>files</code> in different places, and the prompt would look the same in both. <code>pwd</code> tells you which one.</p>
+<hr>
+</section>
+</section>
+<section id="where-am-i" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="where-am-i"><span class="header-section-number">3.2</span> Where am I?</h2>
+<p>Two questions come up all day long: Where am I? What is here? <code>pwd</code> answers the first. <code>ls</code> answers the second.</p>
+<p>Every program that is running on a computer has a working directory, including the bash shell in your terminal. It is simply a note that bash keeps to itself, saying “when I am given a file name with no location, look here.” That is why the two questions matter so much. The command <code>cat notes.txt</code> succeeds or fails depending on where you are when you run it, and nothing in the command itself tells you that.</p>
+<section id="listing-a-directory" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="listing-a-directory"><span class="header-section-number">3.2.1</span> Listing a directory</h3>
+<p>In the bash Terminal, run <code>ls</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ ls
+AGENTS.md
+files $</code></pre>
+<p><code>connect-repo</code> put <code>AGENTS.md</code> in your new repo, as it did in the Workflow chapter. It holds instructions for AI tools.</p>
+<p>Now click the Explorer icon in the Activity Bar. The Explorer shows <code>AGENTS.md</code> too. The Explorer and <code>ls</code> are two views of the same directory: one you click, one you type. Neither of them <em>is</em> the directory. Both ask the computer’s disk what is there and show you the answer. So a change made in either place shows up in the other. If you make a file by clicking, <code>ls</code> lists it. If a command deletes a file, it vanishes from the Explorer.</p>
+</section>
+<section id="seeing-the-hidden-items" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="seeing-the-hidden-items"><span class="header-section-number">3.2.2</span> Seeing the hidden items</h3>
+<p>Plain <code>ls</code> leaves out every name that begins with a dot. To see everything, add <code>-a</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-a</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ ls -a
+.  ..  .git  AGENTS.md
+files $</code></pre>
+<p><code>-a</code> is an <strong>option</strong>. An option starts with a dash and changes what a command does. Here it tells <code>ls</code> to list <strong>a</strong>ll the items, including the hidden ones. The space between <code>ls</code> and <code>-a</code> matters. bash splits what you type at the spaces: the first piece is the command, and the rest are handed to it. Without the space, bash looks for a command called <code>ls-a</code>, and there isn’t one.</p>
+<p>There are four items in the listing: dot, dot-dot, <code>.git</code>, and <code>AGENTS.md</code>. Three of the four names begin with a dot, and only <code>AGENTS.md</code> does not. So <code>AGENTS.md</code> is the only ordinary file here, and the rest are items that plain <code>ls</code> hides:</p>
+<ul>
+<li><code>.</code> is this directory itself.</li>
+<li><code>..</code> is the directory one level up, which here is <code>/workspaces</code>. You will use it in a moment.</li>
+<li><code>.git</code> is where Git keeps the history of the repo. Leave it alone.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="directories" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="directories"><span class="header-section-number">3.3</span> Directories</h2>
+<p>A project with three files needs no organizing. A project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called <code>data</code>. Nothing enforces that name. It is a convention, and its value is that anyone who opens your project, including you next year, knows where to look.</p>
+<section id="making-a-directory" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="making-a-directory"><span class="header-section-number">3.3.1</span> Making a directory</h3>
+<p><code>mkdir</code> <strong>m</strong>a<strong>k</strong>es a <strong>dir</strong>ectory:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> data</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ mkdir data
+files $ ls
+AGENTS.md  data
+files $</code></pre>
+<p><code>mkdir</code> prints nothing when it works. Most bash commands are like that: silence means success. They were designed so that the output of one could be fed to another, and a cheerful “Done!” would get in the way. When something fails, you do hear about it. Run <code>mkdir data</code> a second time and you get a complaint that the file exists.</p>
+<p>Give directories short, lowercase names without spaces. A space is legal in a name, but because bash splits your command at spaces, <code>mkdir my data</code> makes <em>two</em> directories, <code>my</code> and <code>data</code>.</p>
+</section>
+<section id="bringing-back-a-command" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="bringing-back-a-command"><span class="header-section-number">3.3.2</span> Bringing back a command</h3>
+<p>bash remembers the commands you run. Press the up-arrow key to bring back the last one, and press it again for the one before that. The down-arrow goes the other way. This is handy when a long command has one typo: bring it back, fix the typo, and press <code>Enter</code>. You can move the cursor through the line with the left and right arrows. It is also handy for commands you run over and over, like <code>ls</code>.</p>
+</section>
+<section id="moving-between-directories" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="moving-between-directories"><span class="header-section-number">3.3.3</span> Moving between directories</h3>
+<p><code>cd</code> <strong>c</strong>hanges the working <strong>d</strong>irectory. Two dots, <code>..</code>, stand for the directory one level up. Here are four commands, run one at a time:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> data</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ cd data
+data $ pwd
+/workspaces/files/data
+data $ cd ..
+files $ pwd
+/workspaces/files
+files $</code></pre>
+<p><code>cd data</code> goes down one level, into the directory you just made. <code>cd ..</code> comes back up. The prompt changed each time because you moved: <code>files $</code>, then <code>data $</code>, then <code>files $</code> again. Glance at the prompt before you run a command. It tells you where that command will act.</p>
+<p>This is the most common source of confusion for beginners. A command that worked a minute ago now says <code>No such file or directory</code>, and the file is plainly there in the Explorer. Nearly always, the file is fine and the terminal has moved. Look at the prompt, or run <code>pwd</code>.</p>
+</section>
+<section id="getting-lost-and-finding-your-way-back" class="level3" data-number="3.3.4">
+<h3 data-number="3.3.4" class="anchored" data-anchor-id="getting-lost-and-finding-your-way-back"><span class="header-section-number">3.3.4</span> Getting lost, and finding your way back</h3>
+<p>What does <code>cd</code> do with nothing after it?</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces/files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ cd
+~ $ pwd
+/home/rstudio
+~ $ cd /workspaces/files
+files $</code></pre>
+<p><code>cd</code> by itself takes you to your <strong>home directory</strong>, which the prompt writes as <code>~</code>. The symbol is called a tilde. Every user on a Linux computer has a home directory. Yours is <code>/home/rstudio</code>, because <code>rstudio</code> is the account you use in a Codespace. Programs keep your personal settings there; the sign-in you made in the Workflow chapter, for instance, is saved in a file under <code>/home/rstudio</code>.</p>
+<p>Your work is <em>not</em> kept there, so you rarely go on purpose. Many people go by accident, by pressing <code>Enter</code> too soon after typing <code>cd</code>. The way back is the last command: <code>cd /workspaces/files</code>.</p>
+</section>
+<section id="absolute-and-relative-paths" class="level3" data-number="3.3.5">
+<h3 data-number="3.3.5" class="anchored" data-anchor-id="absolute-and-relative-paths"><span class="header-section-number">3.3.5</span> Absolute and relative paths</h3>
+<p><code>/workspaces/files</code> and <code>data</code> are both <strong>paths</strong>: directions to a file or directory.</p>
+<ul>
+<li><code>/workspaces/files</code> starts with a slash, so it is an <strong>absolute path</strong>. It gives the whole route from the top of the filesystem, and it works from anywhere, like a street address with the city and country on it.</li>
+<li><code>data</code> does not start with a slash, so it is a <strong>relative path</strong>. It starts from wherever you are, like “two doors down on the left.” The directions are good, but only if you are standing in the right place.</li>
+</ul>
+<p>That is the whole rule. The first character decides. The path <code>/data</code> and the path <code>data</code> differ by one keystroke and mean quite different things: the first is a directory at the very top of the filesystem, and the second is one inside the directory you are in.</p>
+<p>Both kinds are useful. If you are ever lost, run <code>cd</code> with an absolute path, which does not care where you are. In the code you write for a project, use relative paths, such as <code>data/mountains.csv</code>. They keep working when the project is copied to another computer, where the absolute path would be different.</p>
+<hr>
+</section>
+</section>
+<section id="one-codespace-many-repos" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="one-codespace-many-repos"><span class="header-section-number">3.4</span> One Codespace, many repos</h2>
+<p>Each time you run <code>connect-repo</code>, it makes a new folder under <code>/workspaces</code> and moves you into it. The older folders stay where they were. One Codespace can hold a dozen repos, and that is fine. You do not need a new Codespace for a new project.</p>
+<section id="listing-a-directory-from-a-distance" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="listing-a-directory-from-a-distance"><span class="header-section-number">3.4.1</span> Listing a directory from a distance</h3>
+<p>You can list any directory without going there. Give <code>ls</code> its path:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> /workspaces</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ ls /workspaces
+codespace-starter  files
+files $</code></pre>
+<p>Yours may list more. If you did the Workflow tutorial in this same Codespace, <code>workflow</code> is there too. A new Codespace begins with only <code>codespace-starter</code>, and each <code>connect-repo</code> adds one folder. If you start a new Codespace, the repos you made in the old one are not in it. They are safe on GitHub, as long as you pushed them. Running <code>connect-repo</code> with the name of a repo you already have brings it back, by downloading a copy instead of creating a new one.</p>
+<p>Here is a picture of the filesystem in your Codespace, with only the parts that matter to you:</p>
+<pre class="output"><code>/
+├── home
+│   └── rstudio            your home directory (~)
+└── workspaces
+    ├── codespace-starter  the folder every Codespace starts with
+    ├── workflow           the repo from the last tutorial
+    └── files              the repo for this tutorial
+        ├── AGENTS.md
+        └── data</code></pre>
+<p>Everything hangs from the single slash at the top, which is called the <strong>root</strong> directory. (If you have used Windows, there is no <code>C:</code> here. Linux has just one tree.) An absolute path, such as <code>/workspaces/files/data</code>, is the route from that slash down to the thing you want. Read it against the picture: start at <code>/</code>, go to <code>workspaces</code>, then <code>files</code>, then <code>data</code>. The first slash is the root itself, and the other slashes only separate the names.</p>
+<p>The picture also explains <code>..</code>. From <code>data</code>, one level up is <code>files</code>. From <code>files</code>, one level up is <code>workspaces</code>. You can string them together, so from <code>data</code>, the path <code>../..</code> is <code>/workspaces</code>.</p>
+</section>
+<section id="visiting-the-folder-next-door" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="visiting-the-folder-next-door"><span class="header-section-number">3.4.2</span> Visiting the folder next door</h3>
+<p>Take a trip to <code>codespace-starter</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces/codespace-starter</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-a</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ cd /workspaces/codespace-starter
+codespace-starter $ ls -a
+.  ..  .devcontainer  .git  .github
+codespace-starter $</code></pre>
+<p>If this is the Codespace you used for “Orientation,” you will also see the files you made there, such as <code>script.R</code>. The rest are the starter’s own files. All of their names begin with a dot, so plain <code>ls</code> would not show them. The <code>.devcontainer</code> folder holds the instructions GitHub used to build your Codespace. “Devcontainers,” much later in the book, explains how.</p>
+</section>
+<section id="the-explorer-does-not-follow-you" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="the-explorer-does-not-follow-you"><span class="header-section-number">3.4.3</span> The Explorer does not follow you</h3>
+<p>Your prompt now says <code>codespace-starter $</code>. Look at the Explorer. It still shows your <code>files</code> repo, with one directory, <code>data</code>, and one file, <code>AGENTS.md</code>. Nothing from <code>codespace-starter</code> is listed.</p>
+<p>So the bash Terminal and the Explorer can be in different places. The bash Terminal can go anywhere. The Explorer shows only the one folder that is open. <code>cd</code> moves the bash Terminal and leaves the Explorer alone. To change the folder in the Explorer, use <code>File -&gt; Open Folder...</code>.</p>
+<p>It is worth being clear about why, because the mismatch causes real trouble. The folder that is open is a setting of the VS Code window as a whole. The Explorer, the Source Control view, and Copilot all use it. The working directory is private to one bash session. If you open three bash Terminals, each has its own, and moving in one does not move the others. If your prompt and your Explorer disagree, ask which one you mean to work in, and bring the other to it. <code>cd</code> moves the terminal. <code>File -&gt; Open Folder...</code> moves the window.</p>
+</section>
+<section id="opening-a-file-from-anywhere" class="level3" data-number="3.4.4">
+<h3 data-number="3.4.4" class="anchored" data-anchor-id="opening-a-file-from-anywhere"><span class="header-section-number">3.4.4</span> Opening a file from anywhere</h3>
+<p><code>code</code> opens a file in the Editor, and the file can be anywhere. Go back to your repo, and then open a file from <code>codespace-starter</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces/files</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> /workspaces/codespace-starter/.devcontainer/devcontainer.json</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ cd /workspaces/files
+files $ code /workspaces/codespace-starter/.devcontainer/devcontainer.json
+files $ pwd
+/workspaces/files
+files $</code></pre>
+<p>A tab named <code>devcontainer.json</code> opens in the Editor. Look, but do not change anything, and then close the tab. If you type a character by mistake, undo it with <code>Cmd/Ctrl + Z</code> before you close, because this Codespace saves files automatically.</p>
+<p>You opened a file from another repo without leaving <code>files</code>, as <code>pwd</code> confirms. The Explorer could not have shown you that file, because its folder is not the one that is open. If you know the path to a file, <code>code</code> will open it. For a file in the current directory, the name is enough, as in <code>code AGENTS.md</code>. (The command has nothing to do with the next chapter, “Code.” It is named for the program: VS <strong>Code</strong>.)</p>
+<hr>
+</section>
+</section>
+<section id="files" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="files"><span class="header-section-number">3.5</span> Files</h2>
+<p>You will now make one small file and then copy, rename, delete, and move it.</p>
+<section id="making-a-file-by-hand" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="making-a-file-by-hand"><span class="header-section-number">3.5.1</span> Making a file by hand</h3>
+<p>Click the menu button, the three horizontal bars at the top left of the VS Code window, and choose <code>File -&gt; New File...</code>:</p>
+<p><img src="files/images/create-new-file.png" class="img-fluid" style="width:90.0%"></p>
+<p>When VS Code asks what kind of file to make, choose <strong>Text File</strong>. An empty tab opens. Type these three lines, and press <code>Enter</code> after the last one, so that the file ends with a blank line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Lagos</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>Lima</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>Tokyo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why the blank line? A text file is a series of lines, and each line is supposed to end with an invisible “newline” character, which is what <code>Enter</code> types. Without the last one, the final line is unfinished. Some programs warn about it, and when you print the file, your prompt appears on the same line as <code>Tokyo</code>.</p>
+<p>So far the file exists only in the Editor. Press <code>Cmd/Ctrl + S</code> to save it. VS Code suggests a name. Replace it, so that the full path in the box is <code>/workspaces/files/cities.txt</code>, and press <strong>OK</strong>:</p>
+<p><img src="files/images/save-as-cities.png" class="img-fluid" style="width:90.0%"></p>
+<p>The box holds an absolute path, and the list under it shows what is in that directory now: <code>.git</code>, <code>data</code>, and <code>AGENTS.md</code>. That list is a useful check that you are about to save in the right place. (<strong>Show Local</strong> switches to saving on your own computer. You do not want that here.)</p>
+<p>Check from the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ ls
+AGENTS.md  cities.txt  data
+files $</code></pre>
+<p>You made the file in the Editor, and <code>ls</code> sees it at once. If <code>cities.txt</code> is missing from your list, it was probably saved in a different directory. Save it again with <code>File -&gt; Save As...</code>.</p>
+<p>The <code>.txt</code> at the end is the file’s <strong>extension</strong>. The computer does not much care about it, since the contents are what they are. People and programs use it as a hint: <code>.txt</code> for plain text, <code>.R</code> for an R script, <code>.csv</code> for data.</p>
+</section>
+<section id="printing-a-file-with-help-from-tab" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="printing-a-file-with-help-from-tab"><span class="header-section-number">3.5.2</span> Printing a file, with help from <code>Tab</code></h3>
+<p><code>cat</code> prints the contents of a file. Rather than typing the whole command, type <code>cat ci</code> and then press the <code>Tab</code> key. bash finishes the file name for you. Then press <code>Enter</code>:</p>
+<pre class="output"><code>files $ cat cities.txt
+Lagos
+Lima
+Tokyo
+files $</code></pre>
+<p>This is <strong>tab completion</strong>. When you press <code>Tab</code>, bash looks in the current directory for names that start with what you have typed. If there is exactly one, bash fills in the rest. Use it constantly. It saves typing and prevents spelling mistakes, since bash can only complete a name that exists.</p>
+<p>If you press <code>Tab</code> and nothing happens, either no name starts that way or more than one does. Press <code>Tab</code> a second time. If there are several matches, bash lists them, and you can type another letter or two to choose. If there are none, nothing appears, and that is information too: the file is not here, or it is not called what you think. Tab completion works on longer paths as well, one directory at a time.</p>
+</section>
+<section id="copying-and-renaming" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="copying-and-renaming"><span class="header-section-number">3.5.3</span> Copying and renaming</h3>
+<p><code>cp</code> <strong>c</strong>o<strong>p</strong>ies a file. <code>mv</code> renames one. Give each command the name of the file you have and then the name you want:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> cities.txt backup.txt</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> backup.txt extra.txt</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ cp cities.txt backup.txt
+files $ mv backup.txt extra.txt
+files $ ls
+AGENTS.md  cities.txt  data  extra.txt
+files $</code></pre>
+<p><code>cp</code> made a second, separate file, so changing one does not change the other. After <code>cp</code>, there were two files. <code>mv</code> then gave the copy a new name, which is why <code>backup.txt</code> is gone. After <code>mv</code>, there were still two files.</p>
+<p>The order is always <em>from</em>, then <em>to</em>. It is the same for both commands, and for many others.</p>
+<p>Be careful with both: if a file with the new name already exists, they replace it without asking. Had there been an important <code>extra.txt</code> in this directory, it would now hold three city names, and the old contents would be lost. Run <code>ls</code> first if you are not sure what is there.</p>
+</section>
+<section id="deleting" class="level3" data-number="3.5.4">
+<h3 data-number="3.5.4" class="anchored" data-anchor-id="deleting"><span class="header-section-number">3.5.4</span> Deleting</h3>
+<p><code>rm</code> <strong>r</strong>e<strong>m</strong>oves a file:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> extra.txt</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ rm extra.txt
+files $ ls
+AGENTS.md  cities.txt  data
+files $</code></pre>
+<p>This is permanent. The bash Terminal has no trash can, and there is no undo. <code>rm</code> did not ask whether you were sure, and it did not tell you that it had finished. It just did it. Read the file name once more before you press <code>Enter</code>. When an AI asks permission to run <code>rm</code>, read the name even more carefully. The AI can be wrong about which file is in the way, and you are the one who loses it.</p>
+<p>There is one kind of safety net. A file that you have committed can be brought back from Git’s history. That is a good reason to commit often. A file you never committed, like <code>extra.txt</code>, cannot.</p>
+<p>Plain <code>rm</code> refuses to remove a directory. <code>rm -r</code>, followed by the name of a directory, removes that directory and everything inside it, just as fast and just as permanently. The <code>r</code> stands for “recursive”: it goes into the directory, removes what it finds, goes into any directories there, and so on down. Treat it with respect.</p>
+</section>
+<section id="moving" class="level3" data-number="3.5.5">
+<h3 data-number="3.5.5" class="anchored" data-anchor-id="moving"><span class="header-section-number">3.5.5</span> Moving</h3>
+<p><code>mv</code> is short for <strong>m</strong>o<strong>v</strong>e. You have seen it rename a file. When the second name is a directory, <code>mv</code> moves the file into it instead:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> cities.txt data</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ mv cities.txt data
+files $ ls data
+cities.txt
+files $</code></pre>
+<p>How can one command do both jobs? Because they are really the same job. A file’s full name is its path. Renaming changes the last part of the path, from <code>/workspaces/files/backup.txt</code> to <code>/workspaces/files/extra.txt</code>. Moving changes the middle, from <code>/workspaces/files/cities.txt</code> to <code>/workspaces/files/data/cities.txt</code>. Either way, the file is now found at a different address.</p>
+<p>This also means that <code>mv</code> depends on <code>data</code> being there. If you had not made the directory first, <code>mv cities.txt data</code> would have <em>renamed</em> your file to <code>data</code>, without complaint.</p>
+<p><code>ls data</code> lists the contents of <code>data</code> without going there. You are still in <code>files</code>, as the prompt shows. From here, the relative path to your file is <code>data/cities.txt</code>. You will write paths like that whenever you read data from a <code>data</code> directory. In R, for example, <code>read_csv("data/mountains.csv")</code> reads a file that is one level down from the directory where R is running.</p>
+<hr>
+</section>
+</section>
+<section id="files-in-and-out" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="files-in-and-out"><span class="header-section-number">3.6</span> Files in and out</h2>
+<p>Your Codespace is a different computer from the one in front of you. It looks like a page in your browser, but the files it shows are on a disk in a data center. Files on your computer are not in your Codespace until you <strong>upload</strong> them. Files in your Codespace are not on your computer until you <strong>download</strong> them. “Up” and “down” are from your point of view: up to the cloud, down to your desk.</p>
+<section id="getting-a-file-onto-your-computer" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="getting-a-file-onto-your-computer"><span class="header-section-number">3.6.1</span> Getting a file onto your computer</h3>
+<p>Start with a file that is on neither computer. In your browser, go to:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is GitHub’s page <em>about</em> a file: it shows the contents as a tidy table, with buttons around it. What you want is the file itself. Click the “Download raw file” symbol, the down-arrow icon to the right of the <strong>Raw</strong> button, outlined in red below:</p>
+<p><img src="files/images/download-file.png" class="img-fluid" style="width:90.0%"></p>
+<p>“Raw” means the file as it really is, with none of the page around it. Your browser saves <code>mountains.csv</code> to your computer’s <code>Downloads</code> folder. A common mistake is to save the web page instead, with the browser’s own <code>Save As...</code>. That gives you a file full of HTML with a misleading name.</p>
+</section>
+<section id="uploading-it-to-the-codespace" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="uploading-it-to-the-codespace"><span class="header-section-number">3.6.2</span> Uploading it to the Codespace</h3>
+<p>Back in your Codespace, right-click the <code>data</code> directory in the Explorer. In the menu that appears, below <strong>Cut</strong>, <strong>Copy</strong>, and <strong>Paste</strong>, is the entry <strong>Upload…</strong>. (In most browsers, <strong>Download…</strong> sits just above it.)</p>
+<p><img src="files/images/explorer-upload-menu.png" class="img-fluid" style="width:45.0%"></p>
+<p>Select <strong>Upload…</strong>, and then pick <code>mountains.csv</code> from the file selection window that opens. That window shows the files on <em>your</em> computer. It matters that you right-clicked <code>data</code> and not something else, because the file goes into whatever directory you clicked.</p>
+<p>There is a second way to upload: drag the file from your computer and drop it onto the <code>data</code> directory in the Explorer.</p>
+<p>Confirm that it arrived, and look inside:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> data</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> data/mountains.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ ls data
+cities.txt  mountains.csv
+files $ cat data/mountains.csv
+name,country,height_m
+Everest,Nepal,8849
+K2,Pakistan,8611
+Denali,United States,6190
+Kilimanjaro,Tanzania,5895
+Mont Blanc,France,4806
+files $</code></pre>
+<p>The file made a round trip: from GitHub to your computer’s <code>Downloads</code> folder, then up into the Codespace. For a file that is already on the web, that is the long way around. In later chapters you download straight into the Codespace with one command. Uploading is for files that begin on your computer: a spreadsheet someone emailed you, a photo, a data set from a colleague.</p>
+</section>
+<section id="what-is-in-a-csv-file" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="what-is-in-a-csv-file"><span class="header-section-number">3.6.3</span> What is in a CSV file</h3>
+<p><code>mountains.csv</code> is a <strong>CSV</strong> file, which stands for <strong>c</strong>omma-<strong>s</strong>eparated <strong>v</strong>alues. The first line names the columns. Each line after that is one mountain. The commas mark where one column stops and the next begins.</p>
+<p>GitHub’s page showed you a table with lines and cells. <code>cat</code> shows you the truth, which is that the file is plain text and the table was GitHub’s doing. That is the appeal of the format. Any program can read it, on any computer, now or in fifty years. Most of the data you meet in this course will arrive in files like this one.</p>
+</section>
+<section id="downloading-a-file" class="level3" data-number="3.6.4">
+<h3 data-number="3.6.4" class="anchored" data-anchor-id="downloading-a-file"><span class="header-section-number">3.6.4</span> Downloading a file</h3>
+<p>Files also need to come <em>out</em>. In the Explorer, click <code>data</code> to expand it, right-click <code>cities.txt</code>, and select <strong>Download…</strong>. Your browser saves the file to your computer’s <code>Downloads</code> folder, or asks you where to put it. Open the downloaded copy on your computer, and its first line is the first line you typed:</p>
+<pre class="output"><code>Lagos</code></pre>
+<p><strong>Download…</strong> makes a copy, so <code>cities.txt</code> is still in your Codespace. The two copies now have nothing to do with each other. If you edit the one on your computer, the one in the Codespace does not change.</p>
+<p>A Codespace is not forever. Anything you care about should be either pushed to GitHub or downloaded. Pushing is better for work in progress, because it keeps the whole history. Downloading suits a finished thing that you want to attach to an email or open in another program.</p>
+<hr>
+</section>
+</section>
+<section id="save-your-work" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="save-your-work"><span class="header-section-number">3.7</span> Save your work</h2>
+<p>The repo is tidy: one file from <code>connect-repo</code> and one directory with two data files. The last job is to send it to GitHub, as you did in the Workflow chapter.</p>
+<section id="what-git-sees" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="what-git-sees"><span class="header-section-number">3.7.1</span> What Git sees</h3>
+<p>Before a commit, ask Git what it sees:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+    AGENTS.md
+    data/
+
+nothing added to commit but untracked files present (use "git add" to track)
+files $</code></pre>
+<p>The report says that you are on the <code>main</code> branch, that there are no commits yet, and that two items are untracked: <code>AGENTS.md</code> and the <code>data</code> directory. Everything in the repo is on the untracked list. Git can see your work but has not saved any of it.</p>
+<p>The slash at the end of <code>data/</code> marks it as a directory. Git lists the directory once, rather than listing each file inside, because nothing in it is tracked yet. The two files are still there, and both will be committed.</p>
+<p>What about an empty directory? Git keeps track of files, not directories. Had you run <code>git status</code> right after <code>mkdir data</code>, the directory would not have been listed at all. It appears now because it has something in it.</p>
+</section>
+<section id="commit-and-push" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="commit-and-push"><span class="header-section-number">3.7.2</span> Commit and push</h3>
+<p>Open the Source Control view, type the message <code>Add data directory</code>, press <strong>Commit</strong>, and then press <strong>Publish Branch</strong>. Then check from the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>files $ git log -1
+commit 3f9c1e7a5b2d48060c7e91fa4d83b652e0a71c94 (HEAD -&gt; main, origin/main)
+Author: Your Name &lt;your-username@users.noreply.github.com&gt;
+Date:   Mon Dec 28 15:12:40 2026 +0000
+
+    Add data directory
+files $</code></pre>
+<p>Your commit code, name, and date will differ. <code>main</code> and <code>origin/main</code> on the same line mean that your Codespace and GitHub agree, so the push worked. If you see only <code>HEAD -&gt; main</code>, the commit was made but not pushed. Press <strong>Publish Branch</strong> and look again.</p>
+<p>Your repository is now at an address like this one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>https://github.com/your-username/files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open that page and you will see <code>AGENTS.md</code> and <code>data</code>. Click <code>data</code> to find <code>cities.txt</code> and <code>mountains.csv</code>. GitHub keeps the same directories you made in the bash Terminal.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.8</span> Summary</h2>
+<p>You can now find your way around a project from the bash Terminal:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td>Print the working directory</td>
+</tr>
+<tr class="even">
+<td><code>ls</code>, <code>ls -a</code>, <code>ls data</code></td>
+<td>List what is here, everything that is here, or what is in <code>data</code></td>
+</tr>
+<tr class="odd">
+<td><code>mkdir data</code></td>
+<td>Make a directory</td>
+</tr>
+<tr class="even">
+<td><code>cd data</code>, <code>cd ..</code>, <code>cd</code></td>
+<td>Go into a directory, up one level, or home</td>
+</tr>
+<tr class="odd">
+<td><code>cd /workspaces/files</code></td>
+<td>Go to this repo, from anywhere</td>
+</tr>
+<tr class="even">
+<td><code>code</code>, followed by a path</td>
+<td>Open a file in the Editor, wherever it is</td>
+</tr>
+<tr class="odd">
+<td><code>cat cities.txt</code></td>
+<td>Print a file</td>
+</tr>
+<tr class="even">
+<td><code>cp</code>, <code>mv</code></td>
+<td>Copy a file; move or rename it</td>
+</tr>
+<tr class="odd">
+<td><code>rm</code>, <code>rm -r</code></td>
+<td>Remove a file or a directory, permanently</td>
+</tr>
+</tbody>
+</table>
+<p>Press <code>Tab</code> to finish a name and the up-arrow to bring back a command.</p>
+<p>Three more things to remember:</p>
+<ul>
+<li>One Codespace holds many repos, side by side under <code>/workspaces</code>.</li>
+<li>The bash Terminal can visit all of them, while the Explorer shows only the folder that is open.</li>
+<li>Your Codespace is a different computer from yours, so use <strong>Upload…</strong> and <strong>Download…</strong> in the Explorer to move files between the two.</li>
+</ul>
+<p>And one habit: when a command says <code>No such file or directory</code>, look at your prompt before you look for the file.</p>
+<p>This is all you need for now. Three later chapters, “Terminal 1,” “Terminal 2,” and “Terminal 3,” return to all of this in depth. The next chapter, “Code,” is about writing and running R scripts.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./workflow.html" class="pagination-link" aria-label="Workflow">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./code.html" class="pagination-link" aria-label="Code">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/files.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

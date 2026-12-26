@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22&nbsp; Devcontainers – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./our-codespace-starter.html" rel="next">
+<link href="./websites-2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./devcontainers.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">22.1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#why-it-works-on-my-machine-breaks-and-how-containers-fix-it" id="toc-why-it-works-on-my-machine-breaks-and-how-containers-fix-it" class="nav-link" data-scroll-target="#why-it-works-on-my-machine-breaks-and-how-containers-fix-it"><span class="header-section-number">22.1.1</span> Why “it works on my machine” breaks — and how containers fix it</a></li>
+  <li><a href="#setting-up-your-devcontainers-repository-and-inspecting-its-urls" id="toc-setting-up-your-devcontainers-repository-and-inspecting-its-urls" class="nav-link" data-scroll-target="#setting-up-your-devcontainers-repository-and-inspecting-its-urls"><span class="header-section-number">22.1.2</span> Setting up your <code>devcontainers</code> repository and inspecting its URLs</a></li>
+  <li><a href="#where-is-the-devcontainer-that-built-this-machine" id="toc-where-is-the-devcontainer-that-built-this-machine" class="nav-link" data-scroll-target="#where-is-the-devcontainer-that-built-this-machine"><span class="header-section-number">22.1.3</span> Where is the devcontainer that built <em>this</em> machine?</a></li>
+  </ul></li>
+  <li><a href="#jupyter-notebook-devcontainer" id="toc-jupyter-notebook-devcontainer" class="nav-link" data-scroll-target="#jupyter-notebook-devcontainer"><span class="header-section-number">22.2</span> Jupyter Notebook devcontainer</a>
+  <ul class="collapse">
+  <li><a href="#launching-a-second-codespace-from-a-github-template" id="toc-launching-a-second-codespace-from-a-github-template" class="nav-link" data-scroll-target="#launching-a-second-codespace-from-a-github-template"><span class="header-section-number">22.2.1</span> Launching a second Codespace from a GitHub template</a></li>
+  <li><a href="#managing-active-codespaces-and-monthly-compute-quotas" id="toc-managing-active-codespaces-and-monthly-compute-quotas" class="nav-link" data-scroll-target="#managing-active-codespaces-and-monthly-compute-quotas"><span class="header-section-number">22.2.2</span> Managing active Codespaces and monthly compute quotas</a></li>
+  <li><a href="#inside-the-jupyter-templates-devcontainer.json" id="toc-inside-the-jupyter-templates-devcontainer.json" class="nav-link" data-scroll-target="#inside-the-jupyter-templates-devcontainer.json"><span class="header-section-number">22.2.3</span> Inside the Jupyter template’s <code>devcontainer.json</code></a></li>
+  <li><a href="#experimenting-with-ai-edits-and-reverting-uncommitted-changes" id="toc-experimenting-with-ai-edits-and-reverting-uncommitted-changes" class="nav-link" data-scroll-target="#experimenting-with-ai-edits-and-reverting-uncommitted-changes"><span class="header-section-number">22.2.4</span> Experimenting with AI edits — and reverting uncommitted changes</a></li>
+  <li><a href="#committing-a-change-and-discovering-git.enablesmartcommit" id="toc-committing-a-change-and-discovering-git.enablesmartcommit" class="nav-link" data-scroll-target="#committing-a-change-and-discovering-git.enablesmartcommit"><span class="header-section-number">22.2.5</span> Committing a change and discovering <code>git.enableSmartCommit</code></a></li>
+  <li><a href="#touring-.gitignore-dataatlantis.csv-and-population.ipynb" id="toc-touring-.gitignore-dataatlantis.csv-and-population.ipynb" class="nav-link" data-scroll-target="#touring-.gitignore-dataatlantis.csv-and-population.ipynb"><span class="header-section-number">22.2.6</span> Touring <code>.gitignore</code>, <code>data/atlantis.csv</code>, and <code>population.ipynb</code></a></li>
+  <li><a href="#publishing-a-template-codespace-to-a-new-github-repository" id="toc-publishing-a-template-codespace-to-a-new-github-repository" class="nav-link" data-scroll-target="#publishing-a-template-codespace-to-a-new-github-repository"><span class="header-section-number">22.2.7</span> Publishing a template Codespace to a new GitHub repository</a></li>
+  <li><a href="#stopping-the-jupyter-notebook-codespace" id="toc-stopping-the-jupyter-notebook-codespace" class="nav-link" data-scroll-target="#stopping-the-jupyter-notebook-codespace"><span class="header-section-number">22.2.8</span> Stopping the Jupyter Notebook Codespace</a></li>
+  </ul></li>
+  <li><a href="#new-devcontainer" id="toc-new-devcontainer" class="nav-link" data-scroll-target="#new-devcontainer"><span class="header-section-number">22.3</span> New devcontainer</a>
+  <ul class="collapse">
+  <li><a href="#starting-from-a-blank-slate" id="toc-starting-from-a-blank-slate" class="nav-link" data-scroll-target="#starting-from-a-blank-slate"><span class="header-section-number">22.3.1</span> Starting from a blank slate</a></li>
+  <li><a href="#creating-.devcontainerdevcontainer.json" id="toc-creating-.devcontainerdevcontainer.json" class="nav-link" data-scroll-target="#creating-.devcontainerdevcontainer.json"><span class="header-section-number">22.3.2</span> Creating <code>.devcontainer/devcontainer.json</code></a></li>
+  <li><a href="#drafting-with-ai-and-knowing-what-to-trim" id="toc-drafting-with-ai-and-knowing-what-to-trim" class="nav-link" data-scroll-target="#drafting-with-ai-and-knowing-what-to-trim"><span class="header-section-number">22.3.3</span> Drafting with AI — and knowing what to trim</a></li>
+  <li><a href="#writing-a-clean-minimal-r-devcontainer.json" id="toc-writing-a-clean-minimal-r-devcontainer.json" class="nav-link" data-scroll-target="#writing-a-clean-minimal-r-devcontainer.json"><span class="header-section-number">22.3.4</span> Writing a clean, minimal R <code>devcontainer.json</code></a></li>
+  <li><a href="#rebuilding-the-container-to-bring-r-to-life" id="toc-rebuilding-the-container-to-bring-r-to-life" class="nav-link" data-scroll-target="#rebuilding-the-container-to-bring-r-to-life"><span class="header-section-number">22.3.5</span> Rebuilding the container to bring R to life</a></li>
+  <li><a href="#anatomy-of-the-three-fields-in-your-r-devcontainer" id="toc-anatomy-of-the-three-fields-in-your-r-devcontainer" class="nav-link" data-scroll-target="#anatomy-of-the-three-fields-in-your-r-devcontainer"><span class="header-section-number">22.3.6</span> Anatomy of the three fields in your R devcontainer</a></li>
+  <li><a href="#publishing-r-devcontainer-to-github-and-stopping-the-codespace" id="toc-publishing-r-devcontainer-to-github-and-stopping-the-codespace" class="nav-link" data-scroll-target="#publishing-r-devcontainer-to-github-and-stopping-the-codespace"><span class="header-section-number">22.3.7</span> Publishing <code>r-devcontainer</code> to GitHub and stopping the Codespace</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">22.4</span> Summary</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/devcontainers.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">22.1</span> Introduction</h2>
+<p>Every time you have opened a GitHub Codespace in this course, a complete data science workstation has been waiting for you: Ubuntu Linux, R, Python, Quarto, Git, <code>gh</code>, VS Code extensions for R and Quarto, custom plot rendering, auto-save, and terminal shortcuts — all pre-installed and tested together before your first prompt appeared. None of that happened by accident, and none of it is GitHub’s default setup. Behind the scenes sits a single plain-text configuration file named <code>devcontainer.json</code> that tells GitHub Codespaces <em>how to construct the computer itself</em>.</p>
+<p>This chapter opens the hood on <strong>devcontainers</strong> — portable configuration files that define how a cloud Codespace (or a local container on your own laptop) is built and customized. First, we will trace where the configuration of your current Codespace actually lives on disk. Next, we will spin up a second Codespace from GitHub’s official <strong>Jupyter Notebook</strong> template to dissect a Python data science <code>devcontainer.json</code> side by side with our R setup — inspecting its starting container image, VS Code extensions, package installation hooks, Git settings, and repository publishing workflow. Finally, we will open a completely <strong>Blank</strong> Codespace with zero configuration, build a minimal R <code>devcontainer.json</code> from scratch (comparing an AI-generated draft against a clean 12-line version), rebuild the container live, and watch a bare Linux machine transform into a ready-to-use R environment.</p>
+<section id="why-it-works-on-my-machine-breaks-and-how-containers-fix-it" class="level3" data-number="22.1.1">
+<h3 data-number="22.1.1" class="anchored" data-anchor-id="why-it-works-on-my-machine-breaks-and-how-containers-fix-it"><span class="header-section-number">22.1.1</span> Why “it works on my machine” breaks — and how containers fix it</h3>
+<p>Anyone who has ever collaborated on a data science project eventually hits the classic failure mode known across software engineering as <em>“it works on my machine.”</em> Your script runs cleanly on your laptop, yet when a classmate or colleague clones your GitHub repository, it crashes immediately: they have R 4.2 instead of R 4.6, macOS instead of Linux, a missing C++ system library needed by an R package, or a different version of Quarto. Even when a <code>README.md</code> lists twenty manual installation steps, operating systems drift over time and human instructions go stale.</p>
+<p>Modern cloud computing solves this problem by capturing <strong>infrastructure as code</strong> across two layers:</p>
+<ol type="1">
+<li><strong>Virtual machines (VMs):</strong> When you launch a GitHub Codespace, GitHub provisions a dedicated Linux virtual machine in the cloud — a slice of server hardware with its own CPU cores, memory (RAM), and persistent solid-state storage.</li>
+<li><strong>Linux containers and images:</strong> Rather than installing R or Python onto that virtual machine by hand, Docker starts a <strong>container</strong> inside the VM from a pre-built <strong>container image</strong>. Think of an <em>image</em> as a frozen, read-only snapshot of an entire filesystem (operating system files, programming languages, system libraries, and command-line utilities stacked in reusable layers), and a <em>container</em> as a live, running instance booted from that snapshot.</li>
+</ol>
+<p>How does GitHub know <em>which</em> container image to pull, <em>which</em> VS Code extensions to install inside it, and <em>which</em> startup commands to run? It reads <code>.devcontainer/devcontainer.json</code> — an open industry standard called the <a href="https://containers.dev/">Development Containers specification</a>. Because <code>devcontainer.json</code> is an ordinary JSON text file tracked by Git, your computing environment travels inside the repository right alongside your analysis scripts. Anyone who opens a Codespace from that repository tomorrow — or two years from now — gets an identical workstation.</p>
+</section>
+<section id="setting-up-your-devcontainers-repository-and-inspecting-its-urls" class="level3" data-number="22.1.2">
+<h3 data-number="22.1.2" class="anchored" data-anchor-id="setting-up-your-devcontainers-repository-and-inspecting-its-urls"><span class="header-section-number">22.1.2</span> Setting up your <code>devcontainers</code> repository and inspecting its URLs</h3>
+<p>To follow along with the exercises in the companion tutorial, start inside your usual <code>PPBDS/codespace-starter</code> Codespace and create a new GitHub repository named <code>devcontainers</code> by running <code>connect-repo devcontainers</code> in the <strong>bash Terminal</strong>. Because the repo is new, <code>connect-repo</code> also copies in its short <code>AGENTS.md</code> file of instructions for AI tools; the listings below assume you used it. Because you configured automatic authentication in the “Dotfiles” chapter, you could instead create, clone, and open the repo by hand with <code>gh</code>, which gives you the same repo without <code>AGENTS.md</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create devcontainers <span class="at">--public</span> <span class="at">--clone</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> devcontainers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Once the workspace reloads in <code>/workspaces/devcontainers</code>, your repository lives on GitHub at a URL matching your username:</p>
+<pre class="output"><code>https://github.com/your-username/devcontainers</code></pre>
+<p>Now glance at the address bar of your web browser, where your Codespace itself is open. You will see a completely different URL ending in <code>.github.dev</code>:</p>
+<pre class="output"><code>https://congenial-chainsaw-wv757pv4pp67cpw.github.dev/</code></pre>
+<p>Understanding the difference between those two URLs clarifies how GitHub separates <strong>your code</strong> from <strong>your cloud computer</strong>:</p>
+<ul>
+<li><strong><code>https://github.com/&lt;you&gt;/devcontainers</code></strong> is the permanent home of your <strong>Git repository</strong> — the files and commit history stored on GitHub.</li>
+<li><strong><code>https://&lt;random-name&gt;.github.dev/</code></strong> is the unique network address of <strong>your specific Codespace</strong> — the remote Linux virtual machine GitHub provisioned for you in the cloud (named with a playful random adjective-noun pair like <code>congenial-chainsaw</code> plus a unique identifier).</li>
+</ul>
+<p>Recall how <a href="https://github.com/PPBDS/codespace-starter"><code>PPBDS/codespace-starter</code></a> includes a <code>.devcontainer/devcontainer.json</code> file instructing GitHub exactly what software, extensions, and editor settings to install in any new Codespace. If two students both launch a Codespace from <code>PPBDS/codespace-starter</code>, they will receive <strong>two different <code>.github.dev</code> URLs</strong> (because each student gets their own isolated cloud machine), yet both machines will contain the <strong>exact same software environment</strong> defined by <code>devcontainer.json</code>.</p>
+</section>
+<section id="where-is-the-devcontainer-that-built-this-machine" class="level3" data-number="22.1.3">
+<h3 data-number="22.1.3" class="anchored" data-anchor-id="where-is-the-devcontainer-that-built-this-machine"><span class="header-section-number">22.1.3</span> Where is the devcontainer that built <em>this</em> machine?</h3>
+<p>Let’s check whether your new <code>devcontainers</code> repository contains a <code>.devcontainer</code> folder of its own. In the <strong>bash Terminal</strong>, print your current working directory with <code>pwd</code> and list all files — including hidden dot-entries — with <code>ls -a</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-a</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>devcontainers $ pwd
+/workspaces/devcontainers
+devcontainers $ ls -a
+.  ..  .git  AGENTS.md
+devcontainers $</code></pre>
+<p>Look closely at that listing. Inside <code>/workspaces/devcontainers</code>, the <code>.git</code> directory proves that Git is tracking this folder, and <code>AGENTS.md</code> is the file <code>connect-repo</code> adds for AI tools, <strong>but there is nothing else here — and in particular, there is no <code>.devcontainer</code> directory!</strong> That raises an immediate puzzle: if <code>/workspaces/devcontainers</code> has no <code>.devcontainer</code> directory, how does this Codespace know to run R, Quarto, <a href="https://ppbds.github.io/learnr2/"><strong>learnr2</strong></a>, and our custom short prompt?</p>
+<p>Remember how you launched this Codespace in the first place: you created the Codespace on <code>PPBDS/codespace-starter</code>, and only <em>afterward</em> cloned your <code>devcontainers</code> repository onto the same machine and switched VS Code’s open folder to <code>/workspaces/devcontainers</code>. Both repositories still sit side by side inside <code>/workspaces</code>!</p>
+<p>Let’s step out of <code>devcontainers</code> and into its neighbor <code>codespace-starter</code> to verify. Remember from “Files” that <code>..</code> always refers to the <strong>parent directory</strong> one level up (<code>/workspaces</code>). In the <strong>bash Terminal</strong>, run <code>cd ../codespace-starter</code> followed by <code>pwd</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../codespace-starter</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>devcontainers $ cd ../codespace-starter
+codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $</code></pre>
+<p>Notice two things at once:</p>
+<ol type="1">
+<li><code>cd ../codespace-starter</code> climbed up from <code>/workspaces/devcontainers</code> to <code>/workspaces</code>, then stepped down into <code>/workspaces/codespace-starter</code>. Both folders share the exact same Linux filesystem and container.</li>
+<li>The bash prompt automatically updated from <code>devcontainers $</code> to <code>codespace-starter $</code>, because our custom prompt always displays the name of whichever directory you are currently standing in.</li>
+</ol>
+<p>Here inside <code>/workspaces/codespace-starter</code> — <em>not</em> in your personal work repository — lives the <code>.devcontainer/devcontainer.json</code> file that GitHub read when it constructed this machine. Print its contents in the <strong>bash Terminal</strong> with <code>cat</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .devcontainer/devcontainer.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>{
+  "name": "Preceptor's Primer",
+  ...
+  "image": "ghcr.io/ppbds/devcontainer:1.4.7",
+  "portsAttributes": {
+    "7446": {
+      "label": "R tutorials",
+      "onAutoForward": "silent"
+    },
+    "5500-5510": {
+      "label": "Live Server",
+      "onAutoForward": "silent"
+    }
+  },
+  "onCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "reditorsupport.r@3.6.0",
+        "quarto.quarto",
+        "ritwickdey.LiveServer",
+        "tomoki1207.pdf",
+        "mechatroner.rainbow-csv"
+      ],
+      "settings": {
+        ...
+      }
+    }
+  }
+}</code></pre>
+<p>Scrolling through the full output in your <strong>bash Terminal</strong> reveals a richly commented configuration file (written in <strong>JSON with Comments</strong>, or JSONC, a superset of JSON supported by <code>devcontainer.json</code> that allows <code>//</code> explanatory comments). Every piece of your workspace — the pre-built <code>ghcr.io/ppbds/devcontainer</code> image, forwarded tutorial ports, <code>setup.sh</code> startup script, five VS Code extensions, and two dozen beginner-friendly VS Code settings — comes directly from this file. The very next chapter, “Our Codespace Starter,” walks through every block of this file line by line.</p>
+<p><strong>Keep this Codespace open in its browser tab.</strong> In the next section, you will open a <em>second</em> Codespace right beside it so you can compare two completely different container setups side by side.</p>
+<hr>
+</section>
+</section>
+<section id="jupyter-notebook-devcontainer" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="jupyter-notebook-devcontainer"><span class="header-section-number">22.2</span> Jupyter Notebook devcontainer</h2>
+<p>A <code>devcontainer.json</code> file captures an entire computing setup — base container image, language packages, editor extensions, and startup commands — so that every Codespace launched from a repository boots into an identical, ready-to-run state. Before writing our own configuration from scratch, let’s inspect a widely used real-world example maintained by GitHub itself: the <strong>Jupyter Notebook</strong> Codespace template, which configures a cloud workstation for Python data science and machine learning.</p>
+<section id="launching-a-second-codespace-from-a-github-template" class="level3" data-number="22.2.1">
+<h3 data-number="22.2.1" class="anchored" data-anchor-id="launching-a-second-codespace-from-a-github-template"><span class="header-section-number">22.2.1</span> Launching a second Codespace from a GitHub template</h3>
+<p>Open a new browser tab and visit GitHub’s official Codespace templates gallery at <a href="https://github.com/codespaces/templates" class="uri">https://github.com/codespaces/templates</a>. Locate the <strong>Jupyter Notebook</strong> card and click <strong>“Use this template”</strong>:</p>
+<p><img src="devcontainers/images/jupyter-template.png" class="img-fluid" style="width:90.0%"></p>
+<p>Clicking <strong>“Use this template”</strong> spins up a brand-new cloud virtual machine configured specifically for Python and Jupyter notebooks — doing for the Python ecosystem what <code>codespace-starter</code> does for R, Quarto, and interactive tutorials. When the editor finishes loading in your browser, look at its address bar: it has its own unique <code>.github.dev</code> address, completely separate from your first Codespace:</p>
+<pre class="output"><code>https://silver-space-adventure-97xrvw59xhx.github.dev/</code></pre>
+</section>
+<section id="managing-active-codespaces-and-monthly-compute-quotas" class="level3" data-number="22.2.2">
+<h3 data-number="22.2.2" class="anchored" data-anchor-id="managing-active-codespaces-and-monthly-compute-quotas"><span class="header-section-number">22.2.2</span> Managing active Codespaces and monthly compute quotas</h3>
+<p>You now have <strong>two independent Linux computers</strong> running simultaneously in the cloud — one in each browser tab. To see all of your Codespaces in one central dashboard, open <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a>:</p>
+<p><img src="devcontainers/images/open-codespaces.png" class="img-fluid" style="width:90.0%"></p>
+<p>You will see two <strong>Active</strong> rows corresponding to your two open workstations — one for your course Codespace, created from <code>PPBDS/codespace-starter</code>, and one created from <code>github/codespaces-jupyter</code> (which, once published to your account later in this section, will appear under <code>your-username/codespaces-jupyter</code>):</p>
+<pre class="output"><code>congenial chainsaw       PPBDS/codespace-starter                  main    Active
+silver space adventure   Created from github/codespaces-jupyter           Active</code></pre>
+<p>Bookmark <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a> mentally: it is mission control for your cloud machines, and it directly affects your GitHub account’s monthly usage limits. Every free GitHub account receives a generous — but finite — monthly quota of <strong>compute hours</strong> and <strong>storage</strong> (currently 120 core-hours of compute and 15 GB of storage per month on free personal accounts, and more with GitHub Education):</p>
+<ul>
+<li><strong>Compute hours</strong> are consumed <em>only</em> while a Codespace is <strong>Active</strong> — and bigger machines burn hours faster! Look closely at the right side of the screenshot above: the course Codespace, in the bottom row, uses a <strong>2-core</strong> machine (burning 2 core-hours per wall-clock hour), whereas the Jupyter template, in the top row, requested a <strong>4-core</strong> machine (burning <strong>4 core-hours</strong> per wall-clock hour — twice as fast!). Codespaces automatically pause after 30 minutes of inactivity by default, but stopping unused machines right away saves hours.</li>
+<li><strong>Storage</strong> (the size in GB shown next to the core count) is consumed by <em>both</em> <strong>Active</strong> and <strong>Stopped</strong> Codespaces until you permanently <strong>Delete</strong> them.</li>
+</ul>
+</section>
+<section id="inside-the-jupyter-templates-devcontainer.json" class="level3" data-number="22.2.3">
+<h3 data-number="22.2.3" class="anchored" data-anchor-id="inside-the-jupyter-templates-devcontainer.json"><span class="header-section-number">22.2.3</span> Inside the Jupyter template’s <code>devcontainer.json</code></h3>
+<p>Switch to the browser tab running your new Jupyter Notebook Codespace. In VS Code’s <strong>Explorer</strong> on the left, expand the <code>.devcontainer</code> folder and click <code>devcontainer.json</code> to open it in the Editor. Here is the entire configuration file you are looking at:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.devcontainer/devcontainer.json</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename=".devcontainer/devcontainer.json"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"image"</span><span class="fu">:</span> <span class="st">"mcr.microsoft.com/devcontainers/universal:2"</span><span class="fu">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"hostRequirements"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"cpus"</span><span class="fu">:</span> <span class="dv">4</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"waitFor"</span><span class="fu">:</span> <span class="st">"onCreateCommand"</span><span class="fu">,</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"updateContentCommand"</span><span class="fu">:</span> <span class="st">"python3 -m pip install -r requirements.txt"</span><span class="fu">,</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"postCreateCommand"</span><span class="fu">:</span> <span class="st">""</span><span class="fu">,</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"customizations"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"codespaces"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"openFiles"</span><span class="fu">:</span> <span class="ot">[]</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"vscode"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"extensions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ms-toolsai.jupyter"</span><span class="ot">,</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ms-python.python"</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Notice right away why this machine booted on 4 cores (<code>"hostRequirements": { "cpus": 4 }</code>) (the <code>"openFiles"</code> list, empty here, could name files to open at the start). Let’s examine the three most important building blocks of this file one by one.</p>
+<section id="the-starting-container-image-image" class="level4" data-number="22.2.3.1">
+<h4 data-number="22.2.3.1" class="anchored" data-anchor-id="the-starting-container-image-image"><span class="header-section-number">22.2.3.1</span> 1. The starting container image (<code>"image"</code>)</h4>
+<p>Look first at the <code>"image"</code> line near the top of <code>devcontainer.json</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="st">"image"</span><span class="er">:</span> <span class="st">"mcr.microsoft.com/devcontainers/universal:2"</span><span class="er">,</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>"image"</code> field tells GitHub which pre-built Linux snapshot to boot as the foundation of your container — like ordering a computer whose hard drive already comes pre-loaded with an operating system and core languages. Every container image address follows a standard three-part structure (<code>registry/repository:tag</code>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Value here</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Registry</strong></td>
+<td><code>mcr.microsoft.com</code></td>
+<td><strong>Microsoft Container Registry</strong> — the web server from which Docker downloads the image (just as <code>ghcr.io</code> is <strong>GitHub Container Registry</strong> and <code>docker.io</code> is <strong>Docker Hub</strong>).</td>
+</tr>
+<tr class="even">
+<td><strong>Repository</strong></td>
+<td><code>devcontainers/universal</code></td>
+<td>Microsoft’s general-purpose “kitchen sink” development image, which pre-installs Ubuntu Linux alongside Python, Conda, Node.js, Java, Go, Ruby, PHP, and Git so common templates can start quickly.</td>
+</tr>
+<tr class="odd">
+<td><strong>Tag</strong></td>
+<td><code>:2</code></td>
+<td>Pins major version <code>2</code> of that image so breaking changes in a future major release (<code>:3</code>) do not unexpectedly break existing projects.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pre-installed-vs-code-extensions-vscode" class="level4" data-number="22.2.3.2">
+<h4 data-number="22.2.3.2" class="anchored" data-anchor-id="pre-installed-vs-code-extensions-vscode"><span class="header-section-number">22.2.3.2</span> 2. Pre-installed VS Code extensions (<code>"vscode"</code>)</h4>
+<p>Next, look inside <code>"customizations"</code> at the chunk beginning with <code>"vscode": {</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="st">"vscode"</span><span class="er">:</span> <span class="fu">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"extensions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ms-toolsai.jupyter"</span><span class="ot">,</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ms-python.python"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When you use VS Code inside a Codespace, VS Code actually splits itself in half: your web browser renders only the lightweight visual user interface, while a remote <strong>VS Code Server</strong> runs inside the Linux container right next to your code and files. Language extensions must therefore be installed <em>inside the container</em>, and this <code>"extensions"</code> array lists the exact extension IDs VS Code installs automatically when building the Codespace:</p>
+<ul>
+<li><strong><code>ms-toolsai.jupyter</code></strong> enables interactive Jupyter notebook editing and cell execution right inside VS Code.</li>
+<li><strong><code>ms-python.python</code></strong> provides Python syntax coloring, IntelliSense code completion, debugger support, and live error highlighting.</li>
+</ul>
+</section>
+<section id="lifecycle-hooks-and-python-dependencies-updatecontentcommand-and-requirements.txt" class="level4" data-number="22.2.3.3">
+<h4 data-number="22.2.3.3" class="anchored" data-anchor-id="lifecycle-hooks-and-python-dependencies-updatecontentcommand-and-requirements.txt"><span class="header-section-number">22.2.3.3</span> 3. Lifecycle hooks and Python dependencies (<code>"updateContentCommand"</code> and <code>requirements.txt</code>)</h4>
+<p>Now find the line beginning with <code>"updateContentCommand"</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="st">"updateContentCommand"</span><span class="er">:</span> <span class="st">"python3 -m pip install -r requirements.txt"</span><span class="er">,</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>While <code>"image"</code> supplies the operating system and Python itself, individual projects almost always need specific data science libraries on top of the base image. The Development Containers specification provides a sequence of <strong>lifecycle command hooks</strong> that execute shell commands automatically at specific moments in a container’s life:</p>
+<ol type="1">
+<li><strong><code>onCreateCommand</code></strong> — runs <strong>once</strong>, the very first time the container is created from the image (for machine-wide setup that does not depend on frequent code edits).</li>
+<li><strong><code>updateContentCommand</code></strong> — runs right after <code>onCreateCommand</code> when the Codespace is created, <strong>and runs again automatically whenever new commits are pulled into the repository</strong> (including during GitHub Codespaces background prebuilds). That makes it the ideal place to install project dependencies that might change as collaborators update a dependency list!</li>
+<li><strong><code>postCreateCommand</code></strong> — runs once after content updates finish, as the final one-time setup step before handing control to the user.</li>
+<li><strong><code>postStartCommand</code> / <code>postAttachCommand</code></strong> — run every time a stopped container restarts or every time VS Code attaches to it.</li>
+</ol>
+<p>Here, <code>"updateContentCommand"</code> runs <code>python3 -m pip install -r requirements.txt</code>: it invokes <code>pip</code> (Python’s standard package installer) and passes <code>-r requirements.txt</code>, instructing <code>pip</code> to read and install every package listed in <code>requirements.txt</code>.</p>
+<p>Click <code>requirements.txt</code> in the <strong>Explorer</strong> to see the exact list of Python packages <code>pip</code> installed while your Codespace was starting:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>requirements.txt</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="requirements.txt"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ipywidgets==8.1.8</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>matplotlib==3.8.4</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>pandas==2.2.2</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>torch==2.13.0</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>torchvision==0.28.0</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>tqdm==4.66.4</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>pillow&gt;=12.1.1</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>fonttools&gt;=4.60.0</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>filelock&gt;=3.20.3</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>Pygments==2.20.0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Each line names one Python package along with a version constraint:</p>
+<ul>
+<li><strong><code>==</code> pins an exact version</strong> (<code>pandas==2.2.2</code>, <code>matplotlib==3.8.4</code>, <code>torch==2.13.0</code>), guaranteeing that every person who opens this Codespace runs the exact same library release rather than whichever version happened to come out yesterday.</li>
+<li><strong><code>&gt;=</code> sets a minimum version</strong> (<code>pillow&gt;=12.1.1</code>), typically added so supporting libraries include recent security fixes.</li>
+<li>If you come from R, <code>pandas</code> and <code>matplotlib</code> are the direct Python counterparts to the <a href="https://www.tidyverse.org/"><strong>tidyverse</strong></a> tools you have been using all term: <code>pandas</code> handles tabular data frames (like <strong>readr</strong>, <strong>dplyr</strong>, and <strong>tidyr</strong>), <code>matplotlib</code> draws static visualizations (like <strong>ggplot2</strong>), <code>torch</code> and <code>torchvision</code> power PyTorch deep learning models, <code>ipywidgets</code> adds interactive sliders to notebooks, and <code>tqdm</code> prints progress bars during long loops.</li>
+</ul>
+</section>
+</section>
+<section id="experimenting-with-ai-edits-and-reverting-uncommitted-changes" class="level3" data-number="22.2.4">
+<h3 data-number="22.2.4" class="anchored" data-anchor-id="experimenting-with-ai-edits-and-reverting-uncommitted-changes"><span class="header-section-number">22.2.4</span> Experimenting with AI edits — and reverting uncommitted changes</h3>
+<p>Configuration files like <code>devcontainer.json</code> are structured text, which means AI assistants can draft and edit them from plain-English instructions just as readily as they write R scripts. Suppose we asked GitHub Copilot (or another AI assistant) in this Jupyter Codespace to convert <code>devcontainer.json</code> from Python to R:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Edit .devcontainer/devcontainer.json so it installs and configures the environment for using R instead of Python.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here is what one AI gave us. Yours will differ:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.devcontainer/devcontainer.json (AI-edited)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename=".devcontainer/devcontainer.json (AI-edited)"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"image"</span><span class="fu">:</span> <span class="st">"mcr.microsoft.com/devcontainers/universal:2"</span><span class="fu">,</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"hostRequirements"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"cpus"</span><span class="fu">:</span> <span class="dv">4</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"waitFor"</span><span class="fu">:</span> <span class="st">"onCreateCommand"</span><span class="fu">,</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"updateContentCommand"</span><span class="fu">:</span> <span class="st">"Rscript -e </span><span class="ch">\"</span><span class="st">if (!requireNamespace('remotes', quietly=TRUE)) install.packages('remotes', repos='https://cloud.r-project.org')</span><span class="ch">\"</span><span class="st">"</span><span class="fu">,</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"postCreateCommand"</span><span class="fu">:</span> <span class="st">""</span><span class="fu">,</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"customizations"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"codespaces"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"openFiles"</span><span class="fu">:</span> <span class="ot">[]</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"vscode"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"extensions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ms-toolsai.jupyter"</span><span class="ot">,</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Ikuyadeu.r"</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Reading AI-generated configuration files with a critical eye is a superpower, so pause and inspect what the AI changed — and what it got subtly wrong:</p>
+<ol type="1">
+<li><strong>What makes sense:</strong> It replaced <code>pip install</code> in <code>"updateContentCommand"</code> with an <code>Rscript -e "..."</code> one-liner that checks <code>requireNamespace()</code> and calls <code>install.packages()</code> to install the <a href="https://remotes.r-lib.org/"><strong>remotes</strong></a> package from CRAN (<code>https://cloud.r-project.org</code>), and swapped <code>ms-python.python</code> for an R extension.</li>
+<li><strong>Why you must verify AI setup code:</strong> Notice that the AI kept <code>"image": "mcr.microsoft.com/devcontainers/universal:2"</code> — a base image that <strong>does not even include R</strong>! If you actually rebuilt the container with this file, <code>Rscript</code> would fail with <code>command not found</code>. In the <code>"extensions"</code> list, it left <code>"ms-toolsai.jupyter"</code>, the Jupyter notebook extension from the Python setup, which does not belong in a Codespace meant for R. And <code>"Ikuyadeu.r"</code> is the <em>legacy</em> publisher name of the VS Code R extension before it moved to <code>"REditorSupport.r"</code>. (In the next section, “New devcontainer,” we will fix both problems properly using an official Rocker R image and <code>"REditorSupport.r"</code>.)</li>
+</ol>
+<p>Note also a useful big-picture workflow idea: once you craft a <code>devcontainer.json</code> you love in one of your own GitHub repositories, you can enable <strong>Template repository</strong> in that repo’s GitHub Settings and reuse it as a one-click starter for all your future projects.</p>
+<p>For now, we want to keep this Jupyter Codespace as a clean Python workspace, so let’s undo our experimental edit to <code>devcontainer.json</code>. Open the <strong>Source Control</strong> Side Bar on the left (the branching icon showing a blue <code>1</code> badge), hover over <code>devcontainer.json</code> under <strong>Changes</strong>, and click the <strong>Discard Changes</strong> (curved left-arrow revert) icon on the right:</p>
+<p><img src="devcontainers/images/revert-devcontainer.png" class="img-fluid" style="width:90.0%"></p>
+<p>Confirm when prompted, then open a <strong>bash Terminal</strong> in the Panel and run <code>git status</code> to verify that the repository is back to its original state:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>@your-username ➜ /workspaces/codespaces-jupyter (main) $ git status
+On branch main
+nothing to commit, working tree clean
+@your-username ➜ /workspaces/codespaces-jupyter (main) $</code></pre>
+<p>Notice two important details in that output:</p>
+<ol type="1">
+<li><strong>GitHub’s stock bash prompt:</strong> Instead of our short <code>codespaces-jupyter $</code> prompt, this terminal prints <code>@your-username ➜ /workspaces/codespaces-jupyter (main) $</code> — GitHub’s built-in Codespaces prompt showing your GitHub handle, full path, and active Git branch <code>(main)</code>. That visual contrast is direct proof that our short <code>&lt;dir&gt; $</code> prompt is a custom feature added by <code>PPBDS/codespace-starter</code>’s devcontainer setup!</li>
+<li><strong>Why discarding worked cleanly:</strong> Until you run <code>git commit</code>, edits live only in your local working files on disk, so Git can restore <code>devcontainer.json</code> from the most recent commit (<code>HEAD</code>) in a single click, leaving <code>working tree clean</code>. Once a change <em>is</em> committed to Git history, undoing it requires recording a new commit rather than simply discarding local edits.</li>
+</ol>
+</section>
+<section id="committing-a-change-and-discovering-git.enablesmartcommit" class="level3" data-number="22.2.5">
+<h3 data-number="22.2.5" class="anchored" data-anchor-id="committing-a-change-and-discovering-git.enablesmartcommit"><span class="header-section-number">22.2.5</span> Committing a change and discovering <code>git.enableSmartCommit</code></h3>
+<p>Let’s make a small edit we <em>do</em> want to keep and commit it. In the <strong>Explorer</strong>, open <code>README.md</code> and replace its opening paragraph with a personalized line (substituting your own name):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>This is YOUR NAME's new Python Codespace!</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save <code>README.md</code> (<code>Cmd/Ctrl + S</code> — remember that outside <code>codespace-starter</code>, VS Code’s auto-save is turned <em>off</em> by default, so watch for the white unsaved-changes dot on the editor tab!). Next, go to the <strong>Source Control</strong> Side Bar, type a commit message such as <code>Updated README</code>, and click the green <strong>Commit</strong> button.</p>
+<p>Immediately, a warning dialog pops up that you have <em>never</em> seen inside <code>codespace-starter</code>:</p>
+<p><img src="devcontainers/images/commit-pop-up.png" class="img-fluid" style="width:90.0%"></p>
+<p>Why did VS Code pause and warn <em>“There are no staged changes to commit. Would you like to stage all your changes and commit them directly?”</em>?</p>
+<p>Recall from “Workflow” that Git commits happen in two steps: first you <strong>stage</strong> modified files into the staging area (<code>git add</code>), and then you <strong>commit</strong> the staged snapshot (<code>git commit</code>). By default, clicking <strong>Commit</strong> in VS Code when nothing has been staged triggers this confirmation prompt. In <code>PPBDS/codespace-starter</code>, we silenced that friction for you by including <code>"git.enableSmartCommit": true</code> inside <code>.devcontainer/devcontainer.json</code> — instructing VS Code to stage all modified files automatically whenever you press <strong>Commit</strong>. Because the Jupyter template’s <code>devcontainer.json</code> omits <code>"git.enableSmartCommit": true</code>, VS Code falls back to its stock behavior and asks first!</p>
+<p>Click <strong>Yes</strong> (or <strong>Always</strong>) to complete the commit, then check the commit history in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>@your-username ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
+bf71a79 (HEAD -&gt; main) Updated README
+7c6c35a Initial commit
+@your-username ➜ /workspaces/codespaces-jupyter (main) $</code></pre>
+<p>Your commit (<code>bf71a79</code>, though your exact seven-character commit hash will differ) sits right on top of <code>Initial commit</code>. Look closely at the label in parentheses: <code>(HEAD -&gt; main)</code> — <strong>there is no <code>origin/main</code> yet!</strong> We will see why in just a moment when we publish this repository.</p>
+</section>
+<section id="touring-.gitignore-dataatlantis.csv-and-population.ipynb" class="level3" data-number="22.2.6">
+<h3 data-number="22.2.6" class="anchored" data-anchor-id="touring-.gitignore-dataatlantis.csv-and-population.ipynb"><span class="header-section-number">22.2.6</span> Touring <code>.gitignore</code>, <code>data/atlantis.csv</code>, and <code>population.ipynb</code></h3>
+<p>Before publishing the project to GitHub, let’s inspect three key files in the <strong>Explorer</strong> to see how a Python notebook project organizes its ignored files, data, and code.</p>
+<p>First, click <code>.gitignore</code> at the root of the workspace:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>notebooks/data</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>notebooks/cifar_net.pth</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>.ipynb_checkpoints/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Just as <code>.Rproj.user/</code> or <code>.quarto/</code> stays out of Git in R projects, each line here tells Git to ignore files that do not belong in version control:</p>
+<ul>
+<li><strong><code>notebooks/data</code></strong> and <strong><code>notebooks/cifar_net.pth</code></strong> exclude large downloaded image datasets and trained PyTorch neural-network weight files (<code>.pth</code>), which can easily reach hundreds of megabytes and hit GitHub’s file-size limits.</li>
+<li><strong><code>.ipynb_checkpoints/</code></strong> excludes hidden scratch folders that Jupyter creates automatically to store temporary backup snapshots while you edit notebooks.</li>
+</ul>
+<p>Small, clean tabular datasets, on the other hand, <em>do</em> belong in Git. Expand the <code>data</code> folder in the <strong>Explorer</strong> and open <code>atlantis.csv</code>. Its first five lines look like this:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>data/atlantis.csv (lines 1–5)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="data/atlantis.csv (lines 1–5)"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>year,population</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>2000,12400</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>2001,12800</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>2002,13800</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>2003,13600</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>CSV</strong> (<em>comma-separated values</em>) is the universal plain-text lingua franca for rectangular data across R, Python, SQL, and spreadsheets: line 1 names the columns (<code>year,population</code>), and each subsequent line records one annual observation separated by a comma — here, simulated year-by-year population counts for the fictional city of Atlantis.</p>
+<p>Now expand the <code>notebooks</code> directory in the <strong>Explorer</strong> and click <code>population.ipynb</code>. Like a Quarto <code>.qmd</code> document, a <code>.ipynb</code> <strong>Jupyter notebook</strong> interleaves formatted Markdown prose, runnable code cells, and rendered plots in a single interactive document (<code>population.ipynb</code> reads <code>data/atlantis.csv</code> with <code>pandas</code> and plots population growth with <strong>matplotlib</strong>). If you double-click the top heading of <code>population.ipynb</code> in the Editor, the rendered header switches into raw Markdown editing mode, revealing the source text underneath:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Population Data from CSV</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>This notebooks reads sample population data from <span class="in">`data/atlantis.csv`</span> and plots it using Matplotlib. Edit <span class="in">`data/atlantis.csv`</span> and re-run this cell to see how the plots change!</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Jupyter <code>.ipynb</code> files vs.&nbsp;Quarto <code>.qmd</code> files under the hood
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Although Jupyter notebooks and Quarto documents look quite similar on screen, they store files very differently on disk. A Quarto <code>.qmd</code> file is pure, human-readable Markdown text containing <em>only</em> your prose and code chunks. A <code>.ipynb</code> file, by contrast, is stored on disk as a complex JSON file containing your prose, code, cell execution counters, <em>and</em> the base64-encoded image bytes of every plot output! That makes <code>.ipynb</code> convenient for sharing saved plot outputs without re-running code, but makes <code>git diff</code> much noisier than in plain-text <code>.qmd</code> files — one big reason Quarto works seamlessly with both R and Python in reproducible workflows.</p>
+</div>
+</div>
+</section>
+<section id="publishing-a-template-codespace-to-a-new-github-repository" class="level3" data-number="22.2.7">
+<h3 data-number="22.2.7" class="anchored" data-anchor-id="publishing-a-template-codespace-to-a-new-github-repository"><span class="header-section-number">22.2.7</span> Publishing a template Codespace to a new GitHub repository</h3>
+<p>Look back at the <strong>Source Control</strong> Side Bar. Instead of <strong>Commit</strong> or <strong>Sync Changes</strong>, the green button now says <strong>Publish Branch</strong>. Why?</p>
+<p>When you work in a Codespace launched from <code>codespace-starter</code> (after running <code>connect-repo</code> or <code>gh repo create</code>), your workspace is already connected to an existing remote repository on GitHub, so pushing simply uploads commits to <code>origin</code>. Here, however, we clicked <strong>“Use this template”</strong> directly on <a href="https://github.com/codespaces/templates" class="uri">https://github.com/codespaces/templates</a>. GitHub gave us a local <code>.git</code> repository inside the container’s <code>/workspaces/codespaces-jupyter</code> folder so we could start coding immediately, <strong>without cluttering our GitHub account with a repository until we ask for one</strong>.</p>
+<p>Let’s publish it now:</p>
+<ol type="1">
+<li>In the <strong>Source Control</strong> Side Bar, click <strong>Publish Branch</strong>.</li>
+<li>If VS Code asks permission to sign in with GitHub, click <strong>Allow</strong>, choose your GitHub account in the browser prompt, and — if the publish menu does not open right away — click <strong>Publish Branch</strong> a second time.</li>
+<li>A command input box opens at the top center of VS Code pre-filled with <code>codespaces-jupyter</code>, offering two visibility choices (<strong>private</strong> or <strong>public</strong>). Keep the name <code>codespaces-jupyter</code> and click <strong>“Publish to GitHub public repository”</strong>:</li>
+</ol>
+<p><img src="devcontainers/images/publish-cs.png" class="img-fluid" style="width:90.0%"></p>
+<p>Within a few seconds, VS Code creates <code>https://github.com/&lt;your-username&gt;/codespaces-jupyter</code> on GitHub, registers it as your <code>origin</code> remote, and pushes your <code>main</code> branch. Run <code>git log --oneline</code> in the <strong>bash Terminal</strong> to confirm:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>@your-username ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
+bf71a79 (HEAD -&gt; main, origin/main) Updated README
+7c6c35a Initial commit
+@your-username ➜ /workspaces/codespaces-jupyter (main) $</code></pre>
+<p>Compare that top line against our earlier <code>git log --oneline</code>: <code>(HEAD -&gt; main)</code> now reads <code>(HEAD -&gt; main, origin/main)</code>. Having <code>HEAD -&gt; main</code> and <code>origin/main</code> attached to the exact same commit (<code>bf71a79</code>) confirms that your local branch in the Codespace and the remote branch on GitHub are completely synchronized.</p>
+<p>Look at the <strong>Graph</strong> section at the bottom of the <strong>Source Control</strong> Side Bar as well — it displays the exact same history visually:</p>
+<p><img src="devcontainers/images/sc-graph.png" class="img-fluid" style="width:50.0%"></p>
+<p>In the Source Control Graph, the blue <code>main</code> pill marks your current local branch, and the <strong>purple cloud icon</strong> beside it indicates that this commit has been pushed to your remote repository on GitHub.</p>
+<p>To see the live repository on the web, open <a href="https://github.com" class="uri">https://github.com</a>, click your profile picture in the upper-right corner, select <strong>Repositories</strong>, and click <code>codespaces-jupyter</code>. Its URL will match your GitHub username:</p>
+<pre class="output"><code>https://github.com/your-username/codespaces-jupyter</code></pre>
+</section>
+<section id="stopping-the-jupyter-notebook-codespace" class="level3" data-number="22.2.8">
+<h3 data-number="22.2.8" class="anchored" data-anchor-id="stopping-the-jupyter-notebook-codespace"><span class="header-section-number">22.2.8</span> Stopping the Jupyter Notebook Codespace</h3>
+<p>Now that your work is safely pushed to <code>codespaces-jupyter</code> on GitHub, there is no reason to leave a 4-core Python machine burning your monthly compute quota in the background. Inside the Jupyter Notebook Codespace, open VS Code’s <strong>Command Palette</strong> by pressing <code>Cmd/Ctrl + Shift + P</code>. Notice that VS Code automatically places a <code>&gt;</code> character at the start of the Command Palette input box to indicate command mode — type <code>stop</code> (so the box reads <code>&gt;stop</code>) and select <strong>“Codespaces: Stop Current Codespace”</strong>.</p>
+<p>Once the Codespace shuts down, check <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a>. The row for this Codespace has changed in two ways. It names your repository rather than the template, because you published it, and instead of <code>Active</code> it says when you last used it:</p>
+<pre class="output"><code>silver space adventure   your-username/codespaces-jupyter   main   Last used 2 minutes ago</code></pre>
+<p>The Command Palette is one of two ways to stop a Codespace. The other is the three-dot menu beside its row on that page.</p>
+<p>Understanding the three lifecycle states on <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a> lets you manage your cloud budget with zero surprises:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Codespace state</th>
+<th>Uses compute hours?</th>
+<th>Uses storage quota?</th>
+<th>Can be reopened?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Active</strong></td>
+<td><strong>Yes</strong> (billed per core-hour while running)</td>
+<td><strong>Yes</strong></td>
+<td>Already open</td>
+</tr>
+<tr class="even">
+<td><strong>Stopped</strong></td>
+<td><strong>No</strong> (0 compute hours)</td>
+<td><strong>Yes</strong> (container disk is preserved)</td>
+<td><strong>Yes</strong> — restarts with all files (even uncommitted ones) intact</td>
+</tr>
+<tr class="odd">
+<td><strong>Deleted</strong></td>
+<td><strong>No</strong></td>
+<td><strong>No</strong> (frees all storage immediately)</td>
+<td><strong>No</strong> — permanent; only commits pushed to GitHub survive</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="new-devcontainer" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="new-devcontainer"><span class="header-section-number">22.3</span> New devcontainer</h2>
+<p>In the previous section you toured a <code>devcontainer.json</code> written by GitHub’s engineers. Now you will build one <strong>completely from scratch</strong>. You will open an unconfigured <strong>Blank</strong> Codespace, create the <code>.devcontainer/devcontainer.json</code> directory structure by hand, inspect what an AI chatbot suggests for an R project, pare that suggestion down to a clean 12-line configuration, and trigger a <strong>Full Rebuild</strong> to watch the container transform into an R data science workstation.</p>
+<section id="starting-from-a-blank-slate" class="level3" data-number="22.3.1">
+<h3 data-number="22.3.1" class="anchored" data-anchor-id="starting-from-a-blank-slate"><span class="header-section-number">22.3.1</span> Starting from a blank slate</h3>
+<p>Return to <a href="https://github.com/codespaces/templates" class="uri">https://github.com/codespaces/templates</a> and click <strong>“Use this template”</strong> on the <strong>Blank</strong> card (the top-left card in the templates gallery). A brand-new Codespace opens in your browser with its own <code>.github.dev</code> URL, leaving you with two open Codespaces once again: your course tutorial Codespace and this new Blank Codespace.</p>
+<p>Look around the Blank Codespace’s <strong>Explorer</strong>: there are almost no files, and <strong>there is no <code>.devcontainer</code> directory at all</strong>. Whenever you open a Codespace on a repository that has no <code>.devcontainer</code> configuration, GitHub does not error out — instead, it falls back to its generic default Linux container with stock VS Code settings and zero project-specific extensions. Every custom devcontainer you ever author from scratch begins right here.</p>
+</section>
+<section id="creating-.devcontainerdevcontainer.json" class="level3" data-number="22.3.2">
+<h3 data-number="22.3.2" class="anchored" data-anchor-id="creating-.devcontainerdevcontainer.json"><span class="header-section-number">22.3.2</span> Creating <code>.devcontainer/devcontainer.json</code></h3>
+<p>In the Blank Codespace, open the <strong>Explorer</strong> Side Bar on the left:</p>
+<ol type="1">
+<li>Right-click in the empty space of the file tree, select <strong>“New Folder…”</strong>, and name it <strong><code>.devcontainer</code></strong> (with the leading period!).</li>
+<li>Right-click the new <code>.devcontainer</code> folder, select <strong>“New File…”</strong>, and name it <strong><code>devcontainer.json</code></strong>.</li>
+</ol>
+<p>Verify the exact folder and file names in the Blank Codespace’s <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> .devcontainer/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>devcontainer.json</code></pre>
+<p>Pay close attention to both the <strong>exact spelling</strong> and the <strong>leading dot</strong>:</p>
+<ul>
+<li>GitHub Codespaces looks specifically for a file named <code>devcontainer.json</code> inside a directory named <code>.devcontainer</code> at the root of your repository (<code>.devcontainer/devcontainer.json</code>). A tiny typo — forgetting the leading period (<code>devcontainer/devcontainer.json</code>), capitalizing a letter (<code>Devcontainer.json</code>), or writing <code>.jsonc</code> — causes Codespaces to ignore the file silently and boot the generic default environment instead!</li>
+<li>As you learned in “Orientation,” the leading dot makes <code>.devcontainer</code> a <strong>hidden directory</strong> in Unix: plain <code>ls</code> at the root of the repo will not list <code>.devcontainer</code> without <code>-a</code>, whereas <code>ls .devcontainer/</code> lists the visible files <em>inside</em> it (<code>devcontainer.json</code>).</li>
+<li>Notice, however, that <code>.devcontainer</code> <strong>is</strong> visible right there in VS Code’s <strong>Explorer</strong>! VS Code shows dot-folders in the Explorer by default, as it does here in your own repo.</li>
+</ul>
+</section>
+<section id="drafting-with-ai-and-knowing-what-to-trim" class="level3" data-number="22.3.3">
+<h3 data-number="22.3.3" class="anchored" data-anchor-id="drafting-with-ai-and-knowing-what-to-trim"><span class="header-section-number">22.3.3</span> Drafting with AI — and knowing what to trim</h3>
+<p>Before writing our configuration, let’s see what happens when you ask a general-purpose AI chatbot (ChatGPT, Gemini, Claude, or Copilot Chat) to write one for you:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>Write a devcontainer.json for an R data science project.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Most AI models respond with a thoroughly padded configuration — typically 25 to 45 lines long — looking something like this:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Typical verbose AI draft</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-filename="Typical verbose AI draft"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"R Data Science Environment"</span><span class="fu">,</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"image"</span><span class="fu">:</span> <span class="st">"ghcr.io/rocker-org/devcontainer/tidyverse:4"</span><span class="fu">,</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"features"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ghcr.io/rocker-org/devcontainer-features/quarto-cli:1"</span><span class="fu">:</span> <span class="fu">{},</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ghcr.io/devcontainers/features/github-cli:1"</span><span class="fu">:</span> <span class="fu">{}</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"customizations"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"vscode"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"settings"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"r.bracketedPaste"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"r.plot.useHttpgd"</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">},</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"extensions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"REditorSupport.r"</span><span class="ot">,</span></span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"RDebugger.r-debugger"</span><span class="ot">,</span></span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"quarto.quarto"</span></span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"postCreateCommand"</span><span class="fu">:</span> <span class="st">"R -q -e 'install.packages(c(</span><span class="ch">\"</span><span class="st">here</span><span class="ch">\"</span><span class="st">, </span><span class="ch">\"</span><span class="st">janitor</span><span class="ch">\"</span><span class="st">), repos = </span><span class="ch">\"</span><span class="st">https://cloud.r-project.org</span><span class="ch">\"</span><span class="st">)'"</span><span class="fu">,</span></span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"remoteUser"</span><span class="fu">:</span> <span class="st">"rstudio"</span></span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Why do AI chatbots almost always produce longer <code>devcontainer.json</code> files than you actually need? Because the prompt <em>“for an R data science project”</em> doesn’t specify what is already baked into the base image or how fast you want the container to boot, the model hedges its bets by adding optional fields like <code>"features"</code> (modular add-on installers that run during container build) and <code>"postCreateCommand"</code> scripts that download and compile R packages on startup.</p>
+<p>In infrastructure configuration, <strong>every extra line has a real cost</strong>: extra <code>"features"</code> and <code>"postCreateCommand"</code> scripts can add several minutes to container creation and introduce network failure points if a package mirror is slow or an option name is deprecated. Using AI to see the menu of possibilities — and then stripping the output down to the smallest configuration that solves your problem — is normal, idiomatic engineering practice.</p>
+</section>
+<section id="writing-a-clean-minimal-r-devcontainer.json" class="level3" data-number="22.3.4">
+<h3 data-number="22.3.4" class="anchored" data-anchor-id="writing-a-clean-minimal-r-devcontainer.json"><span class="header-section-number">22.3.4</span> Writing a clean, minimal R <code>devcontainer.json</code></h3>
+<p>Open <code>.devcontainer/devcontainer.json</code> in the Editor, replace everything inside it with the following 12 lines of JSON, and <strong>save the file</strong> (<code>Cmd/Ctrl + S</code>):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.devcontainer/devcontainer.json</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-filename=".devcontainer/devcontainer.json"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"R Dev Container"</span><span class="fu">,</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"image"</span><span class="fu">:</span> <span class="st">"ghcr.io/rocker-org/devcontainer/tidyverse:4"</span><span class="fu">,</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"customizations"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"vscode"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"extensions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"REditorSupport.r"</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Confirm in the <strong>bash Terminal</strong> that the saved file on disk matches cleanly (checking with <code>cat</code> also verifies that you remembered to press <code>Cmd/Ctrl + S</code>!):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .devcontainer/devcontainer.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>{
+  "name": "R Dev Container",
+  "image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r"
+      ]
+    }
+  }
+}</code></pre>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Watch your commas and quotes in JSON
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Unlike R (where trailing commas in some functions or single quotes <code>'...'</code> are allowed), standard JSON has strict punctuation rules: every property name and string value <strong>must use double quotes (<code>"..."</code>)</strong>, every <code>{</code> and <code>[</code> must have a matching <code>}</code> and <code>]</code>, and <strong>no trailing comma</strong> should follow the final item inside <code>{}</code> or <code>[]</code> (notice there is a comma after <code>"name"</code> and <code>"image"</code>, because another field follows each, and <em>no</em> comma after <code>"REditorSupport.r"</code> or after the closing <code>}</code> of <code>"customizations"</code>). VS Code underlines JSON syntax errors with red squiggles immediately — always fix any red squiggle before rebuilding a container!</p>
+</div>
+</div>
+</section>
+<section id="rebuilding-the-container-to-bring-r-to-life" class="level3" data-number="22.3.5">
+<h3 data-number="22.3.5" class="anchored" data-anchor-id="rebuilding-the-container-to-bring-r-to-life"><span class="header-section-number">22.3.5</span> Rebuilding the container to bring R to life</h3>
+<p>Saving <code>.devcontainer/devcontainer.json</code> writes the blueprint onto disk, <strong>but you are still sitting inside the old Blank container!</strong> If you ran <code>R --version</code> right now, bash would say <code>R: command not found</code>, because GitHub only reads <code>devcontainer.json</code> when building a container.</p>
+<p>To instruct Codespaces to tear down the old container and construct a brand-new one from your <code>.devcontainer/devcontainer.json</code> blueprint:</p>
+<ol type="1">
+<li>Click the blue remote connection indicator in the <strong>bottom-left corner</strong> of the VS Code window (it displays text such as <strong><code>Codespaces: ...</code></strong>, where the rest is the name of your Codespace).</li>
+<li>In the menu that opens at the top center of VS Code, click <strong>“Rebuild Container”</strong>.</li>
+<li>Select <strong>“Full Rebuild”</strong> when asked to choose between a cached rebuild and a full rebuild.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="devcontainers/images/rebuild-container.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The blue indicator at the bottom left, and Rebuild Container in the menu it opens</figcaption>
+</figure>
+</div>
+<p>Wait a minute or two while GitHub pulls the Rocker image layers, creates the new container, installs the R extension, and automatically reloads your browser window. Don’t worry about your <code>.devcontainer/devcontainer.json</code> file disappearing during the rebuild: GitHub stores <code>/workspaces</code> on a persistent disk mount outside the container’s system directories, so your repository files survive rebuilds untouched while the operating system around them is replaced from scratch!</p>
+<p>Why choose <strong>Full Rebuild</strong> rather than regular <strong>Rebuild</strong>? A regular rebuild reuses cached image layers when possible for speed, whereas <strong>Full Rebuild</strong> discards any cached container layers and builds everything cleanly from your updated <code>devcontainer.json</code>, guaranteeing that what you test matches what a brand-new user will get.</p>
+<p>Once the browser window finishes reloading, open a <strong>bash Terminal</strong> and check whether R is installed:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="ex">R</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"</code></pre>
+<p><em>(Your exact version number and whimsical release nickname may be newer, since R publishes point releases several times a year.)</em> Because R comes pre-compiled inside the Rocker container image, R is ready to run the instant the rebuild finishes — with zero package compilation scripts needed at startup!</p>
+</section>
+<section id="anatomy-of-the-three-fields-in-your-r-devcontainer" class="level3" data-number="22.3.6">
+<h3 data-number="22.3.6" class="anchored" data-anchor-id="anatomy-of-the-three-fields-in-your-r-devcontainer"><span class="header-section-number">22.3.6</span> Anatomy of the three fields in your R devcontainer</h3>
+<p>Now that you have watched those 12 lines turn an empty Linux box into a working R environment, let’s zoom in on each piece of <code>.devcontainer/devcontainer.json</code> so every line is completely transparent.</p>
+<section id="the-rocker-base-image-image" class="level4" data-number="22.3.6.1">
+<h4 data-number="22.3.6.1" class="anchored" data-anchor-id="the-rocker-base-image-image"><span class="header-section-number">22.3.6.1</span> 1. The Rocker base image (<code>"image"</code>)</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="st">"image"</span><span class="er">:</span> <span class="st">"ghcr.io/rocker-org/devcontainer/tidyverse:4"</span><span class="er">,</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Instead of Microsoft’s Python-centric <code>universal:2</code> image, our configuration pulls <code>ghcr.io/rocker-org/devcontainer/tidyverse:4</code> from GitHub Container Registry (<code>ghcr.io</code>). This image is built and maintained by the <a href="https://rocker-project.org/">Rocker Project</a>, the community organization that produces the standard Docker images for the R ecosystem. Choosing <code>devcontainer/tidyverse:4</code> gives you R 4.x, the entire <strong>tidyverse</strong>, Quarto-ready system libraries, and common data science dependencies pre-installed as fast binary packages — eliminating any need for slow <code>install.packages()</code> startup commands.</p>
+</section>
+<section id="tool-specific-configuration-customizations" class="level4" data-number="22.3.6.2">
+<h4 data-number="22.3.6.2" class="anchored" data-anchor-id="tool-specific-configuration-customizations"><span class="header-section-number">22.3.6.2</span> 2. Tool-specific configuration (<code>"customizations"</code>)</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="st">"customizations"</span><span class="er">:</span> <span class="fu">{</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"vscode"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"extensions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"REditorSupport.r"</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why is <code>"vscode"</code> tucked inside <code>"customizations"</code> rather than placed directly at the top level of <code>devcontainer.json</code>? Because the Development Containers specification is <strong>editor-neutral</strong>: the exact same <code>.devcontainer/devcontainer.json</code> file can be opened in VS Code, GitHub Codespaces, Positron, RStudio, or JetBrains IDEs. Putting editor-specific settings under <code>"customizations"</code> gives each tool its own namespace (<code>"vscode"</code>, <code>"codespaces"</code>, <code>"jetbrains"</code>). VS Code reads <code>"vscode"</code> and ignores every other key, keeping a single <code>devcontainer.json</code> compatible across different tools on a team.</p>
+</section>
+<section id="marketplace-extension-ids-reditorsupport.r" class="level4" data-number="22.3.6.3">
+<h4 data-number="22.3.6.3" class="anchored" data-anchor-id="marketplace-extension-ids-reditorsupport.r"><span class="header-section-number">22.3.6.3</span> 3. Marketplace extension IDs (<code>"REditorSupport.r"</code>)</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="st">"REditorSupport.r"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every extension in VS Code’s <code>"extensions"</code> array is identified by its two-part Marketplace ID: <strong><code>publisher.extension-name</code></strong>. Here, <code>REditorSupport</code> is the publisher organization and <code>r</code> is the extension name (<code>REditorSupport.r</code>) — the exact extension that provides R syntax coloring, autocompletion, help pages, <code>Cmd/Ctrl + Enter</code> line execution, and inline plot viewing throughout this course. <em>(Tip: whenever you want to add another extension to a <code>devcontainer.json</code>, search for it in VS Code’s Extensions Side Bar, right-click it, and select <strong>Copy Extension ID</strong> to get its exact <code>publisher.extension-name</code> string.)</em></p>
+</section>
+</section>
+<section id="publishing-r-devcontainer-to-github-and-stopping-the-codespace" class="level3" data-number="22.3.7">
+<h3 data-number="22.3.7" class="anchored" data-anchor-id="publishing-r-devcontainer-to-github-and-stopping-the-codespace"><span class="header-section-number">22.3.7</span> Publishing <code>r-devcontainer</code> to GitHub and stopping the Codespace</h3>
+<p>Right now, your new R devcontainer exists only inside this single cloud machine. Publish it to a public GitHub repository named <code>r-devcontainer</code>, so that the configuration becomes permanent and shareable.</p>
+<p>The Source Control Side Bar looks different this time. There is no <strong>Commit</strong> button, because this folder is not a Git repo yet. The Jupyter template came with a repo and an “Initial commit.” The Blank template comes with nothing.</p>
+<ol type="1">
+<li>Press <strong>Publish to GitHub</strong>. If VS Code asks to sign in using GitHub, select <strong>Allow</strong> and your account, and then press <strong>Publish to GitHub</strong> again.</li>
+<li>Replace the suggested name with <code>r-devcontainer</code>, and choose the public repository, the second line in the list:</li>
+</ol>
+<p><img src="devcontainers/images/publish-r-devcontainer.png" class="img-fluid" style="width:90.0%"></p>
+<ol start="3" type="1">
+<li>VS Code then lists what will go into the repo. <code>.devcontainer</code> is already ticked. Press <strong>OK</strong>.</li>
+</ol>
+<p>Look at the history in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>@your-username ➜ /workspaces/codespaces-blank (main) $ git log --oneline
+abc1234 (HEAD -&gt; main, origin/main) first commit
+@your-username ➜ /workspaces/codespaces-blank (main) $</code></pre>
+<p>One button did four things. It made the folder a Git repo, committed your file with the message <code>first commit</code>, created the repo on GitHub, and pushed. You could have done the same with <code>git init</code>, <code>git add</code>, <code>git commit</code>, <code>gh repo create</code>, and <code>git push</code>. With the Jupyter template, you committed by hand, and only had to publish the branch.</p>
+<p>Open <a href="https://github.com" class="uri">https://github.com</a>, click your profile picture in the upper-right corner, select <strong>Repositories</strong>, and click <code>r-devcontainer</code> to inspect your published repository:</p>
+<pre class="output"><code>https://github.com/your-username/r-devcontainer</code></pre>
+<p>This Codespace was created directly from a template, so there was no GitHub repo until you pressed <strong>Publish to GitHub</strong>. The folder in the Codespace is still called <code>codespaces-blank</code>. A local folder and its GitHub repo do not need the same name. Now anyone — including future you — can click the green <strong><code>&lt;&gt; Code</code></strong> button on <code>r-devcontainer</code>, open a Codespace, and land straight inside a ready-to-run R + <strong>tidyverse</strong> workstation.</p>
+<p>Finally, stop this Codespace so it does not consume compute hours: press <code>Cmd/Ctrl + Shift + P</code> to open the <strong>Command Palette</strong>, type <code>&gt;stop</code>, and select <strong>“Codespaces: Stop Current Codespace”</strong>. Refreshing <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a> shows that the machine is no longer <strong>Active</strong>. It uses zero compute hours while keeping its storage intact until you either restart or delete it.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">22.4</span> Summary</h2>
+<p>This chapter introduced <strong>devcontainers</strong> — plain-text <code>.devcontainer/devcontainer.json</code> configurations that define reproducible cloud workstations from top to bottom:</p>
+<ul>
+<li><strong>How <code>codespace-starter</code> configures your workspace:</strong> Your personal tutorial repositories (<code>/workspaces/devcontainers</code>) do not need their own <code>.devcontainer</code> folder when opened inside <code>PPBDS/codespace-starter</code>, because the container was already built from <code>/workspaces/codespace-starter/.devcontainer/devcontainer.json</code>.</li>
+<li><strong>Dissecting a real-world Python devcontainer:</strong> Launching GitHub’s <strong>Jupyter Notebook</strong> template revealed how <code>"image"</code> (<code>mcr.microsoft.com/devcontainers/universal:2</code>), <code>"customizations.vscode.extensions"</code> (<code>ms-toolsai.jupyter</code> and <code>ms-python.python</code>), and <code>"updateContentCommand"</code> (<code>python3 -m pip install -r requirements.txt</code>) work together to deliver a ready-to-run Python environment, and highlighted how <code>codespace-starter</code> customizes details like <code>"git.enableSmartCommit": true</code> and our short terminal prompt.</li>
+<li><strong>Authoring and rebuilding a minimal R devcontainer from scratch:</strong> Starting from an unconfigured <strong>Blank</strong> Codespace, we created <code>.devcontainer/devcontainer.json</code>, trimmed a verbose AI-generated draft down to 12 clean lines built on the Rocker Project’s <code>ghcr.io/rocker-org/devcontainer/tidyverse:4</code> image and <code>REditorSupport.r</code>, and ran <strong>Rebuild Container → Full Rebuild</strong> to bring R 4.x online immediately.</li>
+<li><strong>Publishing templates and conserving compute quota:</strong> Both template-launched Codespaces started without remote repositories and were published to permanent GitHub repositories, one with <strong>Publish Branch</strong> and one with <strong>Publish to GitHub</strong>:
+<ul>
+<li><code>https://github.com/your-username/codespaces-jupyter</code></li>
+<li><code>https://github.com/your-username/r-devcontainer</code></li>
+</ul></li>
+</ul>
+<p>Before wrapping up, visit <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a> one final time and stop any Codespaces you are no longer actively using — either from inside VS Code via the Command Palette (<code>Cmd/Ctrl + Shift + P</code> → <strong>“Codespaces: Stop Current Codespace”</strong>) or directly on <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a> by clicking the three-dot menu (<code>...</code>) on the right side of a row and selecting <strong>“Stop codespace”</strong>. Stopping unused machines protects your free monthly compute hours while keeping your environments recoverable; deleting a Codespace reclaims storage too, though deletion cannot be undone.</p>
+<p>Most importantly, step back and appreciate the symmetry between <code>requirements.txt</code> and <code>.devcontainer/devcontainer.json</code>. Committing <code>requirements.txt</code> records which <em>packages</em> a project needs; committing <code>.devcontainer/devcontainer.json</code> into <code>r-devcontainer</code> records the <em>entire computer</em> the project runs on. Because that file travels with the repository in Git, reproducibility becomes automatic. In the next two chapters — “Our Codespace Starter” and “The Devcontainer Dockerfile” — you will examine the exact <code>devcontainer.json</code> and <code>Dockerfile</code> that power <code>PPBDS/codespace-starter</code> itself, and then build a personalized starter repository of your own.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./websites-2.html" class="pagination-link" aria-label="Websites 2">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./our-codespace-starter.html" class="pagination-link" aria-label="Our Codespace Starter">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/devcontainers.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

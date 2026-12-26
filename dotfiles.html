@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Dotfiles – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./github-3.html" rel="next">
+<link href="./github-2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./dotfiles.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">18.1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#what-is-a-dotfile-and-why-the-strange-names" id="toc-what-is-a-dotfile-and-why-the-strange-names" class="nav-link" data-scroll-target="#what-is-a-dotfile-and-why-the-strange-names"><span class="header-section-number">18.1.1</span> What is a dotfile, and why the strange names?</a></li>
+  <li><a href="#a-permanent-repository-and-a-four-part-plan" id="toc-a-permanent-repository-and-a-four-part-plan" class="nav-link" data-scroll-target="#a-permanent-repository-and-a-four-part-plan"><span class="header-section-number">18.1.2</span> A permanent repository and a four-part plan</a></li>
+  <li><a href="#checking-two-settings-that-do-not-exist-yet" id="toc-checking-two-settings-that-do-not-exist-yet" class="nav-link" data-scroll-target="#checking-two-settings-that-do-not-exist-yet"><span class="header-section-number">18.1.3</span> Checking two settings that do not exist yet</a></li>
+  </ul></li>
+  <li><a href="#your-dotfiles-repo" id="toc-your-dotfiles-repo" class="nav-link" data-scroll-target="#your-dotfiles-repo"><span class="header-section-number">18.2</span> Your dotfiles repo</a>
+  <ul class="collapse">
+  <li><a href="#the-three-local-crutches-left-behind-by-connect-repo" id="toc-the-three-local-crutches-left-behind-by-connect-repo" class="nav-link" data-scroll-target="#the-three-local-crutches-left-behind-by-connect-repo"><span class="header-section-number">18.2.1</span> The three local crutches left behind by <code>connect-repo</code></a></li>
+  <li><a href="#making-dotfiles-private-and-confirming-it-starts-empty" id="toc-making-dotfiles-private-and-confirming-it-starts-empty" class="nav-link" data-scroll-target="#making-dotfiles-private-and-confirming-it-starts-empty"><span class="header-section-number">18.2.2</span> Making <code>dotfiles</code> private and confirming it starts empty</a></li>
+  <li><a href="#how-github-installs-dotfiles-symlinks-vs.-install.sh" id="toc-how-github-installs-dotfiles-symlinks-vs.-install.sh" class="nav-link" data-scroll-target="#how-github-installs-dotfiles-symlinks-vs.-install.sh"><span class="header-section-number">18.2.3</span> How GitHub installs dotfiles: symlinks vs.&nbsp;<code>install.sh</code></a></li>
+  <li><a href="#writing-and-testing-the-bashrc-fragment" id="toc-writing-and-testing-the-bashrc-fragment" class="nav-link" data-scroll-target="#writing-and-testing-the-bashrc-fragment"><span class="header-section-number">18.2.4</span> Writing and testing the <code>bashrc</code> fragment</a></li>
+  <li><a href="#writing-and-validating-the-gitconfig-fragment" id="toc-writing-and-validating-the-gitconfig-fragment" class="nav-link" data-scroll-target="#writing-and-validating-the-gitconfig-fragment"><span class="header-section-number">18.2.5</span> Writing and validating the <code>gitconfig</code> fragment</a></li>
+  <li><a href="#writing-install.sh-and-understanding-appending" id="toc-writing-install.sh-and-understanding-appending" class="nav-link" data-scroll-target="#writing-install.sh-and-understanding-appending"><span class="header-section-number">18.2.6</span> Writing <code>install.sh</code> and understanding appending (<code>&gt;&gt;</code>)</a></li>
+  <li><a href="#making-install.sh-executable-chmod-x" id="toc-making-install.sh-executable-chmod-x" class="nav-link" data-scroll-target="#making-install.sh-executable-chmod-x"><span class="header-section-number">18.2.7</span> Making <code>install.sh</code> executable (<code>chmod +x</code>)</a></li>
+  <li><a href="#committing-and-pushing-your-dotfiles-repo" id="toc-committing-and-pushing-your-dotfiles-repo" class="nav-link" data-scroll-target="#committing-and-pushing-your-dotfiles-repo"><span class="header-section-number">18.2.8</span> Committing and pushing your <code>dotfiles</code> repo</a></li>
+  </ul></li>
+  <li><a href="#what-does-not-belong-in-a-repo" id="toc-what-does-not-belong-in-a-repo" class="nav-link" data-scroll-target="#what-does-not-belong-in-a-repo"><span class="header-section-number">18.3</span> What does not belong in a repo</a>
+  <ul class="collapse">
+  <li><a href="#creating-a-classic-github-personal-access-token" id="toc-creating-a-classic-github-personal-access-token" class="nav-link" data-scroll-target="#creating-a-classic-github-personal-access-token"><span class="header-section-number">18.3.1</span> Creating a classic GitHub personal access token</a></li>
+  <li><a href="#requesting-your-us-census-api-key" id="toc-requesting-your-us-census-api-key" class="nav-link" data-scroll-target="#requesting-your-us-census-api-key"><span class="header-section-number">18.3.2</span> Requesting your US Census API key</a></li>
+  <li><a href="#storing-gh_token-and-census_api_key-in-codespaces-secrets" id="toc-storing-gh_token-and-census_api_key-in-codespaces-secrets" class="nav-link" data-scroll-target="#storing-gh_token-and-census_api_key-in-codespaces-secrets"><span class="header-section-number">18.3.3</span> Storing <code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code> in Codespaces secrets</a></li>
+  </ul></li>
+  <li><a href="#turning-it-on" id="toc-turning-it-on" class="nav-link" data-scroll-target="#turning-it-on"><span class="header-section-number">18.4</span> Turning it on</a>
+  <ul class="collapse">
+  <li><a href="#enabling-automatic-dotfiles-on-github" id="toc-enabling-automatic-dotfiles-on-github" class="nav-link" data-scroll-target="#enabling-automatic-dotfiles-on-github"><span class="header-section-number">18.4.1</span> Enabling automatic dotfiles on GitHub</a></li>
+  <li><a href="#enabling-settings-sync-and-trusting-ppbdscodespace-starter" id="toc-enabling-settings-sync-and-trusting-ppbdscodespace-starter" class="nav-link" data-scroll-target="#enabling-settings-sync-and-trusting-ppbdscodespace-starter"><span class="header-section-number">18.4.2</span> Enabling Settings Sync and trusting <code>PPBDS/codespace-starter</code></a></li>
+  <li><a href="#why-your-current-codespace-has-not-changed" id="toc-why-your-current-codespace-has-not-changed" class="nav-link" data-scroll-target="#why-your-current-codespace-has-not-changed"><span class="header-section-number">18.4.3</span> Why your current Codespace has not changed</a></li>
+  <li><a href="#launching-and-inspecting-a-brand-new-codespace" id="toc-launching-and-inspecting-a-brand-new-codespace" class="nav-link" data-scroll-target="#launching-and-inspecting-a-brand-new-codespace"><span class="header-section-number">18.4.4</span> Launching and inspecting a brand-new Codespace</a></li>
+  <li><a href="#switching-off-the-workspace-trust-question" id="toc-switching-off-the-workspace-trust-question" class="nav-link" data-scroll-target="#switching-off-the-workspace-trust-question"><span class="header-section-number">18.4.5</span> Switching off the workspace-trust question</a></li>
+  <li><a href="#deleting-the-test-codespace" id="toc-deleting-the-test-codespace" class="nav-link" data-scroll-target="#deleting-the-test-codespace"><span class="header-section-number">18.4.6</span> Deleting the test Codespace</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">18.5</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#your-streamlined-workflow-from-here-on" id="toc-your-streamlined-workflow-from-here-on" class="nav-link" data-scroll-target="#your-streamlined-workflow-from-here-on"><span class="header-section-number">18.5.1</span> Your streamlined workflow from here on</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/dotfiles.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">18.1</span> Introduction</h2>
+<p>Every GitHub Codespace you have opened so far has started out identical to every other student’s Codespace. A fresh cloud machine built from <code>PPBDS/codespace-starter</code> knows how to run R, Quarto, Git, and bash, yet it knows nothing at all about <em>you</em> as an individual — not your name, not your GitHub credentials, not your shell shortcuts, and not your API keys. That blank-slate design is why “GitHub 2” ended with sign-in commands that you have to run once per machine, and why <code>connect-repo</code> existed in the earlier chapters to paper over that setup for beginners.</p>
+<p>This chapter retires those once-per-machine setup rituals permanently. When you finish, every brand-new Codespace you launch for the rest of this course — and in your future work on GitHub — will boot up already signed in to GitHub as you, configured with your Git identity and command shortcuts, equipped with your personal API keys, and carrying your VS Code settings before you type a single character.</p>
+<section id="what-is-a-dotfile-and-why-the-strange-names" class="level3" data-number="18.1.1">
+<h3 data-number="18.1.1" class="anchored" data-anchor-id="what-is-a-dotfile-and-why-the-strange-names"><span class="header-section-number">18.1.1</span> What is a dotfile, and why the strange names?</h3>
+<p>As you first saw with <code>ls -a</code> in “Orientation,” a <strong>dotfile</strong> is simply a plain-text configuration file whose name begins with a period (<code>.</code>), hiding it from an ordinary <code>ls</code> command so everyday project listings stay clean:</p>
+<ul>
+<li><code>~/.bashrc</code> configures the <strong>bash</strong> shell whenever an interactive terminal opens.</li>
+<li><code>~/.gitconfig</code> configures <strong>Git</strong> across all repositories on the machine.</li>
+<li><code>~/.Rprofile</code> and <code>~/.Renviron</code> configure <strong>R</strong> startup options and environment variables.</li>
+</ul>
+<p>Why do classic Unix configuration files end in letters like <code>rc</code> (<code>.bashrc</code>, <code>.vimrc</code>, <code>.zshrc</code>)? In 1965, an early time-sharing operating system at MIT called CTSS introduced a facility named <code>runcom</code> — short for <strong>“run commands”</strong> — that executed a short script of setup instructions automatically whenever a user logged in. Unix inherited that two-letter abbreviation (<code>rc</code>), combined it with the leading dot that hides housekeeping files from <code>ls</code>, and established a convention that has lasted more than half a century: programs look in your home directory (<code>~</code>, which expands to <code>/home/rstudio</code> inside our Codespace) for a dotted text file describing how <em>you</em> like your tools configured.</p>
+<p>Because dotfiles are just small plain-text files, developers realized decades ago that they belong in a Git repository on GitHub. Better still, <strong>GitHub Codespaces has built-in support for dotfiles</strong>: once you point GitHub at your personal <code>dotfiles</code> repository, GitHub automatically clones that repository into every new Codespace it builds for you and applies your customizations before handing you the prompt.</p>
+</section>
+<section id="a-permanent-repository-and-a-four-part-plan" class="level3" data-number="18.1.2">
+<h3 data-number="18.1.2" class="anchored" data-anchor-id="a-permanent-repository-and-a-four-part-plan"><span class="header-section-number">18.1.2</span> A permanent repository and a four-part plan</h3>
+<p>Every earlier repository you created in this course (<code>workflow</code>, <code>quarto</code>, <code>github-1</code>, <code>github-2</code>) was disposable practice work. <strong>The <code>dotfiles</code> repository you build in this chapter is permanent.</strong> Keep it on your GitHub account after the course ends; as you pick up new aliases, editor preferences, and Git shortcuts over the years, this single repository will carry them onto every cloud machine you open.</p>
+<p>Our plan unfolds in four clear stages:</p>
+<ol type="1">
+<li><strong>Inspect what a fresh Codespace lacks:</strong> Check two custom shell settings — an environment variable (<code>COOLEST_TEACHER</code>) and a command shortcut (<code>agyd</code>) — that do not exist yet.</li>
+<li><strong>Build your private <code>dotfiles</code> repository:</strong> Inspect the three machine-local authentication pieces <code>connect-repo</code> created on your current Codespace, switch your <code>dotfiles</code> repository to private, confirm that it starts out empty, write two configuration fragments (<code>bashrc</code> and <code>gitconfig</code>) plus an executable <code>install.sh</code> script that appends them cleanly, and push to GitHub.</li>
+<li><strong>Store secrets where secrets belong:</strong> Generate a classic GitHub personal access token and a free US Census API key, and store them as encrypted <strong>Codespaces secrets</strong> (<code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code>) rather than committing passwords into Git history.</li>
+<li><strong>Turn dotfiles and Settings Sync on and test a brand-new Codespace:</strong> Flip the automatic dotfiles switch and enable VS Code <strong>Settings Sync</strong> in your GitHub account settings, launch a fresh Codespace from <code>PPBDS/codespace-starter</code>, verify that every setting and secret arrived untouched, switch off VS Code’s “Do you trust the authors?” question for good, and delete the test machine.</li>
+</ol>
+</section>
+<section id="checking-two-settings-that-do-not-exist-yet" class="level3" data-number="18.1.3">
+<h3 data-number="18.1.3" class="anchored" data-anchor-id="checking-two-settings-that-do-not-exist-yet"><span class="header-section-number">18.1.3</span> Checking two settings that do not exist yet</h3>
+<p>To follow along step by step, start inside a repository named <code>dotfiles</code> (if you have not created it yet, run <code>connect-repo --clean dotfiles</code> in a <strong>bash Terminal</strong> inside <code>codespace-starter</code> — this is the very last time you will ever need <code>connect-repo</code> to log you in!).</p>
+<p>Why <code>--clean</code>? Normally, when <code>connect-repo</code> creates a repository, it also copies in a short <code>AGENTS.md</code> file, the instructions that tell AI tools such as Copilot and Antigravity how to work with a beginner. That file makes sense in a project repository, but <code>dotfiles</code> is different: GitHub copies this repository onto every Codespace you ever create, so it should hold only files you chose yourself. The <code>--clean</code> option (short form <code>-c</code>) tells <code>connect-repo</code> to skip <code>AGENTS.md</code>, and it prints <code>→ skipped: AGENTS.md — you asked for a repo without it (--clean)</code> to say so.</p>
+<p>Once your prompt reads <code>dotfiles $</code>, check the value of an environment variable named <code>COOLEST_TEACHER</code> in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$COOLEST_TEACHER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ echo $COOLEST_TEACHER
+
+dotfiles $</code></pre>
+<p>Look closely at what happened: <code>echo</code> printed a completely blank line and returned immediately to <code>dotfiles $</code>. <strong>The command did not fail or print an error.</strong> Unlike R — where typing an undefined object name stops execution with <code>Error: object 'COOLEST_TEACHER' not found</code> — bash silently treats any variable nobody has defined yet as the empty string (<code>""</code>). Passing an empty string to <code>echo</code> simply prints a newline. By the end of this chapter, running that exact <code>echo $COOLEST_TEACHER</code> command on a brand-new machine that does not even exist yet will print <code>Preceptor</code>.</p>
+<p>Next, recall from the “Antigravity” chapter that the <code>agy</code> terminal agent normally pauses to ask your permission before editing files or running shell commands, and that you ended the chapter by starting it with <code>agy --dangerously-skip-permissions</code>, an autonomous mode that does not stop to ask. Typing <code>--dangerously-skip-permissions</code> by hand is tedious and error-prone, so we will give that long command a short four-letter nickname: <code>agyd</code>.</p>
+<p>First, verify in the <strong>bash Terminal</strong> that no shortcut named <code>agyd</code> exists yet:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> agyd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ alias agyd
+bash: alias: agyd: not found</code></pre>
+<p>In bash, an <strong>alias</strong> is a custom shorthand name that expands into a longer command whenever you type it at the prompt. Right now <code>agyd</code> does not exist (<code>not found</code>). Where do permanent aliases live so they are waiting for you in every terminal session? Inside <code>~/.bashrc</code> — the startup file bash executes automatically every time you open an interactive <strong>bash Terminal</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="your-dotfiles-repo" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="your-dotfiles-repo"><span class="header-section-number">18.2</span> Your dotfiles repo</h2>
+<p>Before we write a single configuration file, let’s examine <em>why</em> <code>connect-repo</code> was necessary in the first place. When you ran <code>connect-repo dotfiles</code> to set up this workspace, the script quietly left <strong>three local artifacts</strong> inside this Codespace’s filesystem that a brand-new Codespace will <em>not</em> have. Inspecting all three makes clear what our <code>dotfiles</code> repository and Codespaces secrets need to replace.</p>
+<section id="the-three-local-crutches-left-behind-by-connect-repo" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="the-three-local-crutches-left-behind-by-connect-repo"><span class="header-section-number">18.2.1</span> The three local crutches left behind by <code>connect-repo</code></h3>
+<section id="your-gh-login-file-hosts.yml" class="level4" data-number="18.2.1.1">
+<h4 data-number="18.2.1.1" class="anchored" data-anchor-id="your-gh-login-file-hosts.yml"><span class="header-section-number">18.2.1.1</span> 1. Your <code>gh</code> login file (<code>hosts.yml</code>)</h4>
+<p>In the <strong>bash Terminal</strong>, check how GitHub’s command-line client (<code>gh</code>) is currently signed in:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'</code></pre>
+<p>Look at the path in parentheses on the second line: <code>(/home/rstudio/.config/gh/hosts.yml)</code>. That file was written by <code>gh auth login</code>, which <code>connect-repo</code> ran for you when you entered your eight-character device code in the browser. Before <code>gh auth login</code> ran, those parentheses said <code>(GITHUB_TOKEN)</code> — the restricted, built-in container token (<code>ghu_...</code>) that every Codespace starts with, which acts <em>as the Codespace</em> rather than <em>as you</em> and cannot create repositories or push to anything outside <code>codespace-starter</code>. Crucially, <code>/home/rstudio/.config/gh/hosts.yml</code> sits on <strong>this machine’s disk only</strong>; spin up a new Codespace tomorrow and <code>hosts.yml</code> is gone.</p>
+</section>
+<section id="the-shell-snippet-that-drops-github_token" class="level4" data-number="18.2.1.2">
+<h4 data-number="18.2.1.2" class="anchored" data-anchor-id="the-shell-snippet-that-drops-github_token"><span class="header-section-number">18.2.1.2</span> 2. The shell snippet that drops <code>GITHUB_TOKEN</code></h4>
+<p>Even when <code>hosts.yml</code> exists on disk, <code>gh</code> will ignore <code>hosts.yml</code> if the environment variable <code>GITHUB_TOKEN</code> is still set in your shell! Let’s inspect the startup snippet <code>connect-repo</code> wrote to clear that built-in variable. In the <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.config/codespace-starter/bashrc.d/30-github-token.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ cat ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+unset GITHUB_TOKEN</code></pre>
+<p><em>(Depending on your version of <code>codespace-starter</code>, <code>cat</code> may also display two explanatory <code>#</code> comment lines right above <code>unset GITHUB_TOKEN</code>.)</em></p>
+<p>How does a tiny one-line file tucked inside <code>~/.config/codespace-starter/bashrc.d/</code> run automatically in every terminal? Near the bottom of <code>~/.bashrc</code> inside <code>codespace-starter</code> sits a short loop:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> __f <span class="kw">in</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">"</span>/.config/codespace-starter/bashrc.d/<span class="pp">*</span>.sh<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">[[</span> <span class="ot">-r</span> <span class="va">$__f</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">.</span> <span class="st">"</span><span class="va">$__f</span><span class="st">"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">__f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every time you open a <strong>bash Terminal</strong>, <code>~/.bashrc</code> loops over all readable <code>*.sh</code> files inside <code>~/.config/codespace-starter/bashrc.d/</code> in alphabetical order (<code>10-prompt.sh</code> sets the short <code>dotfiles $</code> prompt, <code>20-banner.sh</code> prints the initial <code>READY</code> welcome banner once, and <code>30-github-token.sh</code> executes <code>unset GITHUB_TOKEN</code>). Because <code>30-github-token.sh</code> clears the built-in <code>GITHUB_TOKEN</code> before your prompt even appears, <code>gh</code> falls back to <code>hosts.yml</code>. In “GitHub 2,” you wrote <code>30-github-token.sh</code> by hand; here <code>connect-repo</code> wrote it for you — again, on <em>this</em> machine only.</p>
+</section>
+<section id="gits-plain-text-credential-store-.git-credentials" class="level4" data-number="18.2.1.3">
+<h4 data-number="18.2.1.3" class="anchored" data-anchor-id="gits-plain-text-credential-store-.git-credentials"><span class="header-section-number">18.2.1.3</span> 3. Git’s plain-text credential store (<code>~/.git-credentials</code>)</h4>
+<p>Signing in to <code>gh</code> does not automatically teach <code>git push</code> how to authenticate over HTTPS unless Git is explicitly wired to ask <code>gh</code> (or given a stored password file). Check the third artifact <code>connect-repo</code> created by running <code>ls -l ~/.git-credentials</code> in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> ~/.git-credentials</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ ls -l ~/.git-credentials
+-rw------- 1 rstudio rstudio 75 Oct 23 14:30 /home/rstudio/.git-credentials</code></pre>
+<p>Because <code>git push</code> (as well as the <strong>Sync Changes</strong> button in VS Code’s Source Control view) needed a password, <code>connect-repo</code> configured Git’s <code>store</code> helper and wrote your OAuth token into <code>/home/rstudio/.git-credentials</code> with strict <code>-rw-------</code> permissions (readable and writable by <code>rstudio</code> alone).</p>
+<p>Step back and tally all three pieces sitting on this single Codespace:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piece on this machine</th>
+<th>Created by <code>connect-repo</code></th>
+<th>Why a fresh Codespace lacks it</th>
+<th>How we will replace it permanently</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>~/.config/gh/hosts.yml</code></td>
+<td><code>gh auth login</code></td>
+<td>Lives only on this container’s disk</td>
+<td>Encrypted <code>GH_TOKEN</code> Codespaces secret</td>
+</tr>
+<tr class="even">
+<td><code>30-github-token.sh</code></td>
+<td><code>unset GITHUB_TOKEN</code> snippet</td>
+<td>Lives only on this container’s disk</td>
+<td>Unneeded because <code>gh</code> prefers <code>GH_TOKEN</code> over <code>GITHUB_TOKEN</code> automatically</td>
+</tr>
+<tr class="odd">
+<td><code>~/.git-credentials</code></td>
+<td><code>credential.helper store</code></td>
+<td>Lives only on this container’s disk</td>
+<td><code>credential.helper = !gh auth git-credential</code> in our <code>gitconfig</code> fragment</td>
+</tr>
+</tbody>
+</table>
+<p>Instead of recreating three fragile files on every machine, a single secret (<code>GH_TOKEN</code>) plus two lines in <code>gitconfig</code> will replace all three cleanly.</p>
+</section>
+</section>
+<section id="making-dotfiles-private-and-confirming-it-starts-empty" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="making-dotfiles-private-and-confirming-it-starts-empty"><span class="header-section-number">18.2.2</span> Making <code>dotfiles</code> private and confirming it starts empty</h3>
+<p>By default, <code>connect-repo</code> creates <strong>public</strong> repositories so instructors can view course exercises and GitHub Pages can host websites for free. Your <code>dotfiles</code> repository, however, stores your personal workstation preferences rather than public coursework. Even though we will never put passwords inside <code>dotfiles</code>, there is no reason to broadcast your personal setup to strangers on the internet — and because GitHub Codespaces clones your <code>dotfiles</code> repository using <em>your own account permissions</em>, a <strong>private</strong> <code>dotfiles</code> repository works identically to a public one.</p>
+<p>Notice also the name of this repository: <code>dotfiles</code>. Almost every developer’s configuration repository on GitHub is named <code>dotfiles</code>, and GitHub’s settings menu looks for it right away.</p>
+<p>In the <strong>bash Terminal</strong>, switch <code>dotfiles</code> from public to private and verify the change with these two commands, run one at a time:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo edit dotfiles <span class="at">--visibility</span> private <span class="at">--accept-visibility-change-consequences</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo view dotfiles <span class="at">--json</span> visibility <span class="at">--jq</span> .visibility</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ gh repo edit dotfiles --visibility private --accept-visibility-change-consequences
+✓ Edited repository your-username/dotfiles
+dotfiles $ gh repo view dotfiles --json visibility --jq .visibility
+PRIVATE</code></pre>
+<p>Two details in those flags are worth understanding:</p>
+<ul>
+<li><strong><code>--accept-visibility-change-consequences</code>:</strong> When a public GitHub repository is switched to private, GitHub permanently detaches any public stars or forks on that repository. Rather than pausing for an interactive confirmation prompt (or failing in non-interactive mode), <code>gh repo edit</code> requires this explicit flag so you confirm you understand that rule.</li>
+<li><strong><code>--json visibility --jq .visibility</code>:</strong> Instead of dumping a long human-oriented summary page, <code>--json visibility</code> asks GitHub’s API for a structured JSON object (<code>{"visibility":"PRIVATE"}</code>), and <code>--jq .visibility</code> extracts just the raw value <code>PRIVATE</code>.</li>
+</ul>
+<p>Next, see what the new repository holds so far. A plain <code>ls</code> would print nothing at all, so use <code>ls -a</code>, which also lists hidden entries whose names begin with a dot. In the <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-a</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ ls -a
+.  ..  .git</code></pre>
+<p>Nothing but <code>.git</code> (plus <code>.</code> for the current directory and <code>..</code> for <code>/workspaces</code>). With <code>--clean</code>, <code>connect-repo</code> creates the repository and puts no files in it; the hidden <code>.git</code> directory is simply where Git keeps the repository’s history and settings. That clean slate is exactly how a permanent <code>dotfiles</code> repository should begin: every single file inside it from this moment forward is something you deliberately chose to carry onto every future machine.</p>
+<p>If your listing also shows <code>AGENTS.md</code> (<code>.  ..  .git  AGENTS.md</code>), you ran plain <code>connect-repo dotfiles</code> without <code>--clean</code>. Nothing is broken, and the file is not yet committed, so simply delete it with <code>rm AGENTS.md</code> before going on.</p>
+</section>
+<section id="how-github-installs-dotfiles-symlinks-vs.-install.sh" class="level3" data-number="18.2.3">
+<h3 data-number="18.2.3" class="anchored" data-anchor-id="how-github-installs-dotfiles-symlinks-vs.-install.sh"><span class="header-section-number">18.2.3</span> How GitHub installs dotfiles: symlinks vs.&nbsp;<code>install.sh</code></h3>
+<p>When GitHub Codespaces builds a new container for you and sees that automatic dotfiles are enabled on your account, it clones your <code>dotfiles</code> repository into a hidden staging directory inside the container (<code>/workspaces/.codespaces/.persistedshare/dotfiles</code>) and follows <strong>one of two mutually exclusive rules</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Trigger condition in your <code>dotfiles</code> repo</th>
+<th>Exact action GitHub takes</th>
+<th>Risk in a configured starter container</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Install script mode</strong></td>
+<td>An executable install script (such as <code>install.sh</code>) exists in the repo root</td>
+<td>GitHub executes <code>./install.sh</code> once <strong>and stops</strong> (it does <em>not</em> symlink any files)</td>
+<td>Safe and surgical — your script can <strong>append</strong> lines to existing files without wiping out starter defaults</td>
+</tr>
+<tr class="even">
+<td><strong>2. Symlink fallback mode</strong></td>
+<td>No recognized executable install script is found in the repo root</td>
+<td>GitHub creates a symbolic link in <code>~</code> (<code>/home/rstudio/</code>) for every dotted file in the repo root (e.g., <code>.bashrc</code> <span class="math inline">\(\rightarrow\)</span> <code>~/.bashrc</code>)</td>
+<td><strong>Destructive</strong> — symlinking <code>.bashrc</code> <em>replaces</em> the container’s existing <code>~/.bashrc</code>, wiping out <code>codespace-starter</code>’s prompt and <code>bashrc.d</code> hooks!</td>
+</tr>
+</tbody>
+</table>
+<p>That table explains our entire design strategy in one glance:</p>
+<ol type="1">
+<li>We will write an executable <strong><code>install.sh</code></strong> script that <strong>appends</strong> small configuration <strong>fragments</strong> onto the end of <code>~/.bashrc</code> and <code>~/.gitconfig</code>.</li>
+<li>We will name those two fragments <strong><code>bashrc</code></strong> and <strong><code>gitconfig</code> — deliberately with NO leading dot!</strong> Why omit the dot? First, naming them without a dot reminds you (and anyone reading your repo) that these are <em>fragments to append</em>, not standalone replacement files. Second, it acts as a fail-safe: if you ever accidentally deleted <code>install.sh</code> or forgot to make it executable, GitHub would fall back to symlink mode — and because neither <code>bashrc</code> nor <code>gitconfig</code> starts with a dot, GitHub would harmlessly skip them instead of clobbering the real <code>~/.bashrc</code> and <code>~/.gitconfig</code>!</li>
+</ol>
+</section>
+<section id="writing-and-testing-the-bashrc-fragment" class="level3" data-number="18.2.4">
+<h3 data-number="18.2.4" class="anchored" data-anchor-id="writing-and-testing-the-bashrc-fragment"><span class="header-section-number">18.2.4</span> Writing and testing the <code>bashrc</code> fragment</h3>
+<p>Create the first fragment in <code>/workspaces/dotfiles</code>: a file named <code>bashrc</code> (no leading dot) containing <strong>exactly</strong> these two lines. You can create it in the VS Code Editor (<code>File -&gt; New Text File</code>, or ask Copilot) and save it as <code>/workspaces/dotfiles/bashrc</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bashrc</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="bashrc"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">COOLEST_TEACHER</span><span class="op">=</span>Preceptor</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> agyd=<span class="st">'agy --dangerously-skip-permissions'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Verify its exact contents in the <strong>bash Terminal</strong> with <code>cat bashrc</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ cat bashrc
+export COOLEST_TEACHER=Preceptor
+alias agyd='agy --dangerously-skip-permissions'</code></pre>
+<p>Let’s examine both lines so nothing is mysterious:</p>
+<ul>
+<li><strong><code>export COOLEST_TEACHER=Preceptor</code>:</strong> Notice there are <strong>no spaces around the <code>=</code> sign</strong> (in bash, <code>COOLEST_TEACHER = Preceptor</code> with spaces would try to run a command named <code>COOLEST_TEACHER</code>!). Why include <code>export</code> in front? Without <code>export</code>, <code>COOLEST_TEACHER=Preceptor</code> creates a local <em>shell variable</em> visible only to bash itself; adding <code>export</code> promotes it to an <strong>environment variable</strong> that bash passes down to any child program launched from that terminal (such as R, Python, or Quarto).</li>
+<li><strong><code>alias agyd='agy --dangerously-skip-permissions'</code>:</strong> Wraps the multi-word command in single quotes so bash binds all three words (<code>agy</code>, <code>--dangerously-skip-permissions</code>) to the short command <code>agyd</code>.</li>
+</ul>
+<p>Never ship a shell configuration file without testing it first! In the <strong>bash Terminal</strong>, load <code>bashrc</code> into your current shell with <code>source</code> and check <code>COOLEST_TEACHER</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> bashrc</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$COOLEST_TEACHER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ source bashrc
+dotfiles $ echo $COOLEST_TEACHER
+Preceptor</code></pre>
+<p>Why did we write <code>source bashrc</code> instead of <code>bash bashrc</code>? Recall from “Orientation” how separate R sessions stay isolated from one another — bash processes work the exact same way! Running <code>bash bashrc</code> would spawn a temporary child shell, define <code>COOLEST_TEACHER</code> and <code>agyd</code> inside that child shell, and immediately exit, leaving your current terminal unchanged. The built-in command <code>source</code> (also written as a single period <code>.</code>, as in <code>. ~/.bashrc</code>) instructs <em>your currently running shell</em> to read and execute every line of <code>bashrc</code> directly inside its own memory. That is in fact how bash runs <code>~/.bashrc</code> itself whenever a terminal opens.</p>
+<p>Notice too that <code>source bashrc</code> only affected <strong>this single open terminal</strong>. Because we have not modified <code>~/.bashrc</code> on this machine, opening a second terminal tab right now would still show <code>COOLEST_TEACHER</code> as empty.</p>
+</section>
+<section id="writing-and-validating-the-gitconfig-fragment" class="level3" data-number="18.2.5">
+<h3 data-number="18.2.5" class="anchored" data-anchor-id="writing-and-validating-the-gitconfig-fragment"><span class="header-section-number">18.2.5</span> Writing and validating the <code>gitconfig</code> fragment</h3>
+<p>Next, create the second fragment in <code>/workspaces/dotfiles</code>, named <code>gitconfig</code> (again, <strong>no leading dot</strong>). Replace <code>Your Name</code> after <code>name =</code> with your real full name, and replace <code>YOUR-USERNAME</code> in the email address with your actual GitHub username:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>gitconfig</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="gitconfig"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[user]</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="dt">    name </span><span class="ot">=</span><span class="st"> Your Name</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="dt">    email </span><span class="ot">=</span><span class="st"> YOUR-USERNAME@users.noreply.github.com</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="kw">[init]</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="dt">    defaultBranch </span><span class="ot">=</span><span class="st"> main</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="kw">[alias]</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="dt">    s </span><span class="ot">=</span><span class="st"> status --short --branch</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="dt">    l </span><span class="ot">=</span><span class="st"> log --oneline --graph --decorate -20</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="kw">[credential]</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="dt">    helper </span><span class="ot">=</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="dt">    helper </span><span class="ot">=</span><span class="st"> !gh auth git-credential</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Verify the saved file in the <strong>bash Terminal</strong> with <code>cat gitconfig</code> (shown here with <code>Your Name</code> and <code>your-username</code> where your own details go):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> gitconfig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ cat gitconfig
+[user]
+    name = Your Name
+    email = your-username@users.noreply.github.com
+[init]
+    defaultBranch = main
+[alias]
+    s = status --short --branch
+    l = log --oneline --graph --decorate -20
+[credential]
+    helper =
+    helper = !gh auth git-credential</code></pre>
+<p>Every section in this 11-line INI file solves a concrete annoyance you would otherwise face on fresh machines:</p>
+<ol type="1">
+<li><strong><code>[user]</code> (<code>name</code> and <code>email</code>):</strong> Git stamps an author name and email into every commit snapshot it creates, and on any standard computer outside a pre-configured Codespace, <code>git commit</code> refuses to run until both are set. Why use <code>YOUR-USERNAME@users.noreply.github.com</code> instead of your personal or university email address? Because <strong>Git commit metadata is permanent and public</strong>. Every time you push to a public repository, anyone on the internet can read the email address embedded in <code>git log</code>. GitHub provides <code>&lt;username&gt;@users.noreply.github.com</code> specifically so your commits link cleanly to your GitHub account and profile picture while keeping your private inbox hidden from scrapers and spam lists.</li>
+<li><strong><code>[init]</code> (<code>defaultBranch = main</code>):</strong> Tells <code>git init</code> on any machine to name the initial branch <code>main</code> rather than Git’s older historical default <code>master</code>, matching GitHub’s default everywhere.</li>
+<li><strong><code>[alias]</code> (<code>s</code> and <code>l</code>):</strong> Git supports its own subcommand shortcuts independent of bash aliases! Once installed, typing <code>git s</code> runs <code>git status --short --branch</code> (a crisp, one-line-per-file status summary with upstream tracking info), and <code>git l</code> runs <code>git log --oneline --graph --decorate -20</code> (a compact ASCII branch diagram of the 20 most recent commits).</li>
+<li><strong><code>[credential]</code> (the two <code>helper =</code> lines):</strong> Look closely at those final three lines — why does <code>helper =</code> appear <em>twice</em>, first blank and then set to <code>!gh auth git-credential</code>?
+<ul>
+<li>In Git’s configuration format, <code>credential.helper</code> is a <em>multi-valued</em> setting: if <code>/etc/gitconfig</code> or an earlier line in <code>~/.gitconfig</code> already defined a helper (for instance, a container’s built-in Codespaces helper), adding one <code>helper = ...</code> line merely appends a <em>second</em> helper to the list instead of replacing the first!</li>
+<li>Writing an empty <strong><code>helper =</code></strong> first tells Git: <em>“discard every credential helper configured before this line.”</em></li>
+<li>Writing <strong><code>helper = !gh auth git-credential</code></strong> immediately afterward tells Git: <em>“whenever <code>git push</code>, <code>git pull</code>, or VS Code’s Source Control <strong>Sync</strong> button needs a username and password for GitHub, run the shell command <code>gh auth git-credential</code> to get it.”</em> That single hook completely eliminates the <code>~/.git-credentials</code> file from earlier!</li>
+</ul></li>
+</ol>
+<p>Just as we tested <code>bashrc</code> with <code>source</code>, we can ask Git itself to parse <code>gitconfig</code> and confirm there are zero syntax typos before shipping it. In the <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--file</span> gitconfig <span class="at">--list</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ git config --file gitconfig --list
+user.name=Your Name
+user.email=your-username@users.noreply.github.com
+init.defaultbranch=main
+alias.s=status --short --branch
+alias.l=log --oneline --graph --decorate -20
+credential.helper=
+credential.helper=!gh auth git-credential</code></pre>
+<p>Git parsed all seven settings cleanly without complaint, proving your INI syntax is valid.</p>
+</section>
+<section id="writing-install.sh-and-understanding-appending" class="level3" data-number="18.2.6">
+<h3 data-number="18.2.6" class="anchored" data-anchor-id="writing-install.sh-and-understanding-appending"><span class="header-section-number">18.2.6</span> Writing <code>install.sh</code> and understanding appending (<code>&gt;&gt;</code>)</h3>
+<p>Now create the third and final file in <code>/workspaces/dotfiles</code>, named <code>install.sh</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>install.sh</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-filename="install.sh"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">"</span><span class="va">$0</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'\n%s\n'</span> <span class="st">"</span><span class="va">$(</span><span class="fu">cat</span> bashrc<span class="va">)</span><span class="st">"</span> <span class="op">&gt;&gt;</span> ~/.bashrc</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'\n%s\n'</span> <span class="st">"</span><span class="va">$(</span><span class="fu">cat</span> gitconfig<span class="va">)</span><span class="st">"</span> <span class="op">&gt;&gt;</span> ~/.gitconfig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Inspect <code>install.sh</code> in the <strong>bash Terminal</strong> to confirm every character matches:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> install.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ cat install.sh
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+printf '\n%s\n' "$(cat bashrc)" &gt;&gt; ~/.bashrc
+printf '\n%s\n' "$(cat gitconfig)" &gt;&gt; ~/.gitconfig</code></pre>
+<p><code>install.sh</code> is only six lines long, yet every single piece of those six lines reflects defensive shell engineering worth understanding thoroughly:</p>
+<ul>
+<li><strong><code>#!/bin/bash</code> (the shebang):</strong> When Linux runs an executable text file directly, the operating system reads the first two bytes (<code>#!</code>, pronounced <em>shebang</em>) to learn which interpreter program should run the file — here <code>/bin/bash</code>.</li>
+<li><strong><code>set -e</code> (exit on first error):</strong> Normally, if line 4 of a shell script fails (say because a filename was misspelled), bash prints an error and cheerfully runs line 5 anyway. <code>set -e</code> tells bash to stop the script immediately at the very first failing command so problems never snowball silently.</li>
+<li><strong><code>cd "$(dirname "$0")"</code> (move to the script’s own folder):</strong> When GitHub Codespaces invokes your install script during container creation, you cannot assume what directory its shell is currently standing in. Inside a script, <code>$0</code> holds the path used to invoke <code>install.sh</code> (for example, <code>/workspaces/.codespaces/.persistedshare/dotfiles/install.sh</code>), and <code>dirname "$0"</code> strips off <code>/install.sh</code> to return that folder path. Changing into <code>"$(dirname "$0")"</code> guarantees that <code>cat bashrc</code> and <code>cat gitconfig</code> always find your fragments sitting right next to <code>install.sh</code>.</li>
+<li><strong><code>&gt;&gt;</code> vs.&nbsp;<code>&gt;</code> (append, never overwrite!):</strong> A single <code>&gt;</code> overwrites the target file from scratch; a double <strong><code>&gt;&gt;</code></strong> appends new lines safely at the very end. Most dotfiles repositories you find on blogs ship a complete replacement <code>.bashrc</code> — which in our Codespace would wipe out the <code>~/.config/codespace-starter/bashrc.d/*.sh</code> loop inside <code>~/.bashrc</code>, destroying your clean <code>dotfiles $</code> prompt (<code>10-prompt.sh</code>) and PATH setup! Remember the golden rule of shared containers: <strong>when you do not own a system file, add to it rather than replace it.</strong></li>
+<li><strong><code>printf '\n%s\n' "$(cat bashrc)"</code> (defensive newline padding):</strong> Why not simply write <code>cat bashrc &gt;&gt; ~/.bashrc</code>? Suppose the existing <code>~/.bashrc</code> (or a file previously edited by an AI tool — AI editors frequently omit the final newline character at the end of a file!) ends right after the word <code>fi</code> with no newline. Raw <code>cat bashrc &gt;&gt; ~/.bashrc</code> would glue your first line directly onto <code>fi</code>, producing <code>fiexport COOLEST_TEACHER=Preceptor</code> — a broken command! Reading the fragment via <code>$(cat bashrc)</code> and printing it through <code>printf '\n%s\n'</code> guarantees a blank newline <em>before</em> your fragment and a clean trailing newline <em>after</em> it, every single time.</li>
+</ul>
+</section>
+<section id="making-install.sh-executable-chmod-x" class="level3" data-number="18.2.7">
+<h3 data-number="18.2.7" class="anchored" data-anchor-id="making-install.sh-executable-chmod-x"><span class="header-section-number">18.2.7</span> Making <code>install.sh</code> executable (<code>chmod +x</code>)</h3>
+<p>Check the Unix permissions on <code>install.sh</code> right now in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> install.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ ls -l install.sh
+-rw-rw-rw- 1 rstudio rstudio 137 Oct 23 14:22 install.sh</code></pre>
+<p><em>(Note: if you asked an AI agent to create <code>install.sh</code> for you, its permissions may already begin with <code>-rwxrwxrwx</code> — if so, the AI thoughtfully ran <code>chmod +x</code> on your behalf, though running <code>chmod +x</code> again below is completely harmless.)</em></p>
+<p>Let’s read the ten-character permission string <code>-rw-rw-rw-</code> at the far left of <code>ls -l</code>:</p>
+<ol type="1">
+<li><strong>Character 1 (<code>-</code>):</strong> File type (<code>-</code> means an ordinary file; <code>d</code> means a directory; <code>l</code> means a symbolic link).</li>
+<li><strong>Characters 2–4 (<code>rw-</code>):</strong> Permissions for the file’s <strong>owner</strong> (<code>rstudio</code>).</li>
+<li><strong>Characters 5–7 (<code>rw-</code>):</strong> Permissions for the owner’s <strong>group</strong> (<code>rstudio</code>).</li>
+<li><strong>Characters 8–10 (<code>rw-</code>):</strong> Permissions for <strong>everyone else</strong> on the system.</li>
+</ol>
+<p>Within each three-character slot, <code>r</code> grants <strong>read</strong> permission, <code>w</code> grants <strong>write</strong> permission, and <code>x</code> grants <strong>execute</strong> (run-as-a-program) permission; a hyphen <code>-</code> means that permission is turned off. Right now <code>-rw-rw-rw-</code> says anyone may read or edit <code>install.sh</code>, <strong>and nobody may execute it as a program</strong>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>The #1 reason a <code>dotfiles</code> repo silently does nothing
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>GitHub Codespaces runs <code>install.sh</code> <strong>only if its execute permission bit (<code>x</code>) is set</strong>. If <code>install.sh</code> lacks <code>+x</code>, GitHub ignores <code>install.sh</code>, falls back to symlink mode, sees zero dotted files in your repo (<code>bashrc</code> and <code>gitconfig</code> have no leading dots), and finishes without changing a single line on your new Codespace — with no error popup at all!</p>
+</div>
+</div>
+<p>Turn on the execute bit with <code>chmod +x install.sh</code> and inspect <code>ls -l install.sh</code> again in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x install.sh</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> install.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ chmod +x install.sh
+dotfiles $ ls -l install.sh
+-rwxrwxrwx 1 rstudio rstudio 137 Oct 23 14:22 install.sh</code></pre>
+<p>All three <code>x</code> slots are now active (<code>-rwxrwxrwx</code>). Better yet, <strong>Git records the executable bit inside every commit</strong> (<code>mode 100755</code> instead of <code>100644</code>), so once you commit and push <code>install.sh</code>, that <code>+x</code> permission travels automatically to GitHub and onto every Codespace GitHub ever builds for you.</p>
+</section>
+<section id="committing-and-pushing-your-dotfiles-repo" class="level3" data-number="18.2.8">
+<h3 data-number="18.2.8" class="anchored" data-anchor-id="committing-and-pushing-your-dotfiles-repo"><span class="header-section-number">18.2.8</span> Committing and pushing your <code>dotfiles</code> repo</h3>
+<p>Stage all three files (<code>bashrc</code>, <code>gitconfig</code>, and <code>install.sh</code>), commit them with the message <code>"Add install script and fragments"</code>, push to GitHub, and check <code>git log --oneline</code> in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add bashrc gitconfig install.sh</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add install script and fragments"</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ git log --oneline
+4c1e2a9 (HEAD -&gt; main, origin/main) Add install script and fragments</code></pre>
+<p><em>(Your seven-character commit hash at the left will differ from <code>4c1e2a9</code>, which is unique to your commit timestamp and author metadata.)</em></p>
+<p>Always check for <strong><code>origin/main</code></strong> right beside <code>HEAD -&gt; main</code> in <code>git log --oneline</code>! When GitHub provisions a brand-new Codespace, it reads your <code>dotfiles</code> repository from <strong>GitHub’s servers (<code>origin/main</code>)</strong>, never from your current Codespace’s local folder. A commit that was never pushed to <code>origin/main</code> might as well not exist. With <code>origin/main</code> confirmed, your <code>dotfiles</code> repository is complete.</p>
+<hr>
+</section>
+</section>
+<section id="what-does-not-belong-in-a-repo" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="what-does-not-belong-in-a-repo"><span class="header-section-number">18.3</span> What does not belong in a repo</h2>
+<p>Pause and review everything sitting inside your <code>dotfiles</code> repository right now: your name, your GitHub <code>noreply</code> email, <code>defaultBranch = main</code>, a couple of Git and bash aliases, <code>COOLEST_TEACHER=Preceptor</code>, and <code>!gh auth git-credential</code>. Every one of those items is a <strong>setting</strong>: it stays true for years, and even if the entire internet read it tomorrow, nobody could impersonate you or spend a penny in your name.</p>
+<p>Your GitHub token and API keys are fundamentally different: they are <strong>secrets</strong> (passwords). Why must a secret <em>never</em> go inside <code>dotfiles</code> — even now that <code>dotfiles</code> is a private repository?</p>
+<ol type="1">
+<li><strong>Git history is permanent:</strong> Even if you delete a leaked token in a later commit, the secret remains in <code>.git</code> commit history forever unless you rewrite history and revoke the key.</li>
+<li><strong>Copies multiply everywhere:</strong> Every laptop, cloud VM, or Codespace that clones <code>dotfiles</code> writes a plain-text copy onto disk, where any script, package, or AI coding agent inspecting files can read it.</li>
+<li><strong>One visibility change exposes everything:</strong> A single mistaken <code>--visibility public</code> command later would expose every commit ever made in that repository to automated internet scanners within seconds.</li>
+</ol>
+<p>GitHub provides a dedicated, encrypted vault specifically for credentials like these: <strong>Codespaces secrets</strong>. Let’s create the two credentials you need for data science in R and store both safely there.</p>
+<section id="creating-a-classic-github-personal-access-token" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="creating-a-classic-github-personal-access-token"><span class="header-section-number">18.3.1</span> Creating a classic GitHub personal access token</h3>
+<p>First, open <a href="https://github.com/settings/tokens" class="uri">https://github.com/settings/tokens</a> in your browser. This settings page lists all <strong>Personal access tokens (classic)</strong> on your GitHub account.</p>
+<p>If you have never created one before, the token list will be completely empty. What is a <strong>personal access token</strong> (PAT), and why not use your regular GitHub account password?</p>
+<ul>
+<li>Your account password (plus two-factor authentication) is designed for <strong>a human signing in through a web browser</strong>. GitHub disabled password authentication for command-line <code>git</code> and <code>gh</code> years ago because an account password unlocks <em>everything</em> — changing your email, deleting repositories, altering billing — and cannot be restricted.</li>
+<li>A <strong>token</strong> is a machine-friendly password generated specifically for programs (<code>gh</code>, <code>git</code>, R scripts). You attach three guardrails to every token at birth:
+<ol type="1">
+<li><strong>Scopes (a narrow job description):</strong> The exact permissions the token is allowed to exercise — and nothing else.</li>
+<li><strong>An expiration date:</strong> A built-in self-destruct timer so an old forgotten token automatically stops working after the date you choose.</li>
+<li><strong>Instant revocation:</strong> If a token is ever exposed, you click <strong>Delete</strong> next to that single token on <a href="https://github.com/settings/tokens" class="uri">https://github.com/settings/tokens</a> without changing your GitHub password or disrupting anything else on your account.</li>
+</ol></li>
+</ul>
+<p>Now open this pre-filled link in your browser to create your token:</p>
+<p><a href="https://github.com/settings/tokens/new?scopes=repo,read:org,workflow&amp;description=Codespaces" class="uri">https://github.com/settings/tokens/new?scopes=repo,read:org,workflow&amp;description=Codespaces</a></p>
+<p>Notice what the query parameters at the end of that URL already filled in for you:</p>
+<ul>
+<li><strong>Note (<code>Codespaces</code>):</strong> Names the token so you remember six months from now what uses it.</li>
+<li><strong>Selected scopes (<code>repo</code>, <code>read:org</code>, <code>workflow</code>):</strong> The exact three operational scopes <code>gh auth login</code> requested in “GitHub 1” and “GitHub 2.” Together, they allow <code>gh</code> and <code>git</code> to create, read, and push to your repositories, check organization membership (such as <code>PPBDS</code>), and push GitHub Actions workflow files — while deliberately <strong>leaving <code>delete_repo</code> unchecked</strong> so neither a typo nor a rogue AI command can ever delete one of your GitHub repositories from the terminal!</li>
+</ul>
+<p>Complete the token creation carefully:</p>
+<ol type="1">
+<li>Under <strong>Expiration</strong>, choose a date safely <em>after</em> the end of your course (for example, <strong>90 days</strong> or a custom date right after finals).</li>
+<li>Scroll to the bottom and click <strong>Generate token</strong>.</li>
+<li><strong>Copy the <code>ghp_...</code> string immediately!</strong> GitHub displays a newly generated token <strong>once, on this confirmation screen only</strong>, and never stores a readable copy for you to view again. Keep it in your clipboard (or a temporary local scratch note you will erase in two minutes) for the Codespaces secret step right ahead.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Never paste a raw token into any saved file, chat box, or submission
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A string beginning with <code>ghp_</code> is a live key to your GitHub repositories. Never paste it into a file inside a Git workspace, an AI chat prompt, or a tutorial text box. If you ever accidentally expose a token, go straight to <a href="https://github.com/settings/tokens" class="uri">https://github.com/settings/tokens</a>, delete it immediately, and generate a replacement.</p>
+</div>
+</div>
+<p>If you go back to <a href="https://github.com/settings/tokens" class="uri">https://github.com/settings/tokens</a> after copying your token, the list has one entry:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dotfiles/images/tokens-one.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The list of classic tokens, with one named Codespaces</figcaption>
+</figure>
+</div>
+<p>It shows the token’s name, <strong>Codespaces</strong>, its scopes (<code>read:org, repo, workflow</code>), and the date it expires. “Never used” changes once a Codespace signs in with it. No <code>ghp_</code> characters are visible anywhere, so this page is safe to show to someone. The <strong>Delete</strong> button beside the entry is how you revoke a token: anything still using it stops working at once.</p>
+<p>A leaked token works until someone revokes it. That is what the expiration date is for. It revokes the token whether you remember to or not.</p>
+</section>
+<section id="requesting-your-us-census-api-key" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="requesting-your-us-census-api-key"><span class="header-section-number">18.3.2</span> Requesting your US Census API key</h3>
+<p>Your second secret is a free API key from the US Census Bureau, used by the <a href="https://walker-data.com/tidycensus/"><strong>tidycensus</strong></a> R package whenever you download decennial Census or American Community Survey (ACS) data directly into R.</p>
+<ol type="1">
+<li>Open <a href="https://api.census.gov/data/key_signup.html" class="uri">https://api.census.gov/data/key_signup.html</a> in your browser.</li>
+<li>Enter your university or organization name and your email address, agree to the terms of service, and submit the form.</li>
+<li>Open the email that arrives from the Census Bureau within a minute or two and <strong>click the activation link</strong> inside that email (the key will reject requests until activated!). Your <strong>40-character hexadecimal API key</strong> (a string of digits <code>0–9</code> and letters <code>a–f</code>, beginning with characters like <code>3f9a2c7e1b...</code>) appears right inside that same email.</li>
+</ol>
+<p>How do most single-laptop R tutorials tell students to save a Census API key? Typically they tell you to run <code>tidycensus::census_api_key("...", install = TRUE)</code> in R, which writes <code>CENSUS_API_KEY=...</code> into a dotfile named <code>~/.Renviron</code> inside your home directory. (In R’s startup sequence, R reads environment variable pairs from <code>~/.Renviron</code> and executes R startup expressions from <code>~/.Rprofile</code> every time a session launches.)</p>
+<p>Think about what happens to <code>~/.Renviron</code> in a cloud Codespace workflow, though: <code>~/.Renviron</code> lives on <strong>one disposable container’s disk</strong> — the moment you delete that Codespace, <code>~/.Renviron</code> vanishes with it! Worse, putting <code>.Renviron</code> inside your <code>dotfiles</code> repository would violate our core rule against committing API keys into Git. Storing <code>CENSUS_API_KEY</code> as a Codespaces secret solves both problems at once: GitHub injects it straight into every new Codespace’s environment at boot time, so R sees it automatically with <strong>no <code>~/.Renviron</code> file needed at all</strong>.</p>
+</section>
+<section id="storing-gh_token-and-census_api_key-in-codespaces-secrets" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="storing-gh_token-and-census_api_key-in-codespaces-secrets"><span class="header-section-number">18.3.3</span> Storing <code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code> in Codespaces secrets</h3>
+<p>Open <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> in your browser and find the <strong>Codespace user secrets</strong> section.</p>
+<section id="add-gh_token" class="level4" data-number="18.3.3.1">
+<h4 data-number="18.3.3.1" class="anchored" data-anchor-id="add-gh_token"><span class="header-section-number">18.3.3.1</span> 1. Add <code>GH_TOKEN</code></h4>
+<ol type="1">
+<li>Click <strong>New secret</strong>.</li>
+<li>Under <strong>Name</strong>, enter <code>GH_TOKEN</code> (all uppercase, with an underscore).</li>
+<li>Under <strong>Value</strong>, paste your entire <code>ghp_...</code> GitHub personal access token.</li>
+<li>Under <strong>Repository access</strong>, click the dropdown, search for and select <code>PPBDS/codespace-starter</code>, and confirm the selection.</li>
+<li>Click <strong>Add secret</strong>.</li>
+</ol>
+<p>The list under <strong>Codespace user secrets</strong> now has its first row:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dotfiles/images/secrets-one.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>One secret, available to one repository</figcaption>
+</figure>
+</div>
+<p>The list shows names only, never values. It says “1 repository” rather than which one. Click the pencil to see its name, <code>PPBDS/codespace-starter</code>.</p>
+<p>Why must the secret be named <strong><code>GH_TOKEN</code></strong> rather than <code>GITHUB_TOKEN</code> or <code>MY_TOKEN</code>? Two reasons make <code>GH_TOKEN</code> work seamlessly out of the box:</p>
+<ol type="1">
+<li>GitHub actually prohibits users from naming custom secrets <code>GITHUB_*</code> because <code>GITHUB_TOKEN</code> is reserved for the automatic container token GitHub injects itself.</li>
+<li>GitHub’s <code>gh</code> CLI checks environment variables in a built-in priority order: <strong><code>GH_TOKEN</code> takes precedence over <code>GITHUB_TOKEN</code>!</strong> Even though every new Codespace still boots with the restricted <code>GITHUB_TOKEN</code> in the background, <code>gh</code> spots <code>GH_TOKEN</code> first and immediately authenticates <em>as you</em> with your <code>ghp_...</code> token — meaning you don’t even need <code>unset GITHUB_TOKEN</code> (<code>30-github-token.sh</code>) anymore! And because your <code>gitconfig</code> fragment sets <code>credential.helper = !gh auth git-credential</code>, <code>git</code> asks <code>gh</code>, which hands over <code>GH_TOKEN</code>.</li>
+</ol>
+<p>Why did we select <code>PPBDS/codespace-starter</code> under <strong>Repository access</strong>? As a security safeguard against malicious third-party repositories, GitHub never injects your personal Codespaces secrets into arbitrary repositories you happen to open; it injects a secret <em>only</em> into Codespaces launched from repositories you explicitly authorize. Right now all your Codespaces launch from <code>PPBDS/codespace-starter</code>. <em>(Later in the book — such as in “Our Codespace Starter” and “Your Starter” — whenever you launch Codespaces from a new template repository of your own, remember to visit <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> and check that repository under <strong>Repository access</strong> for <code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code> too!)</em></p>
+</section>
+<section id="add-census_api_key" class="level4" data-number="18.3.3.2">
+<h4 data-number="18.3.3.2" class="anchored" data-anchor-id="add-census_api_key"><span class="header-section-number">18.3.3.2</span> 2. Add <code>CENSUS_API_KEY</code></h4>
+<p>Still at <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a>, click <strong>New secret</strong> a second time:</p>
+<ol type="1">
+<li>Under <strong>Name</strong>, enter <code>CENSUS_API_KEY</code>.</li>
+<li>Under <strong>Value</strong>, paste your full 40-character activated Census API key.</li>
+<li>Under <strong>Repository access</strong>, select <code>PPBDS/codespace-starter</code>.</li>
+<li>Click <strong>Add secret</strong>.</li>
+</ol>
+<p>The list now has two rows:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dotfiles/images/secrets-two.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Both secrets, stored</figcaption>
+</figure>
+</div>
+<p><code>CENSUS_API_KEY</code> and <code>GH_TOKEN</code> are each available to one repository, <code>PPBDS/codespace-starter</code>. GitHub <strong>never</strong> displays the values, not even to you. It encrypts them, and decrypts them only inside the Codespaces you authorized. If you lose track of a value, you do not look it up. You make a new one and use the pencil to replace it.</p>
+<p>Why that exact spelling <code>CENSUS_API_KEY</code>? Because <strong>tidycensus</strong> functions such as <code>get_acs()</code> and <code>get_decennial()</code> call <code>Sys.getenv("CENSUS_API_KEY")</code> automatically whenever you omit the <code>key =</code> argument. Because Codespaces injects every authorized secret as a standard Linux environment variable, every program on the machine — bash, R, Python, and Quarto renders alike — can read <code>CENSUS_API_KEY</code> immediately!</p>
+<p>Look at how cleanly the two halves of <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> divide your workstation identity:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>What belongs here</th>
+<th>Examples from this chapter</th>
+<th>Storage &amp; visibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dotfiles repo</strong> (<code>your-username/dotfiles</code>)</td>
+<td>Non-secret settings, aliases, prompt tweaks, Git preferences, R options (<code>.Rprofile</code>)</td>
+<td><code>COOLEST_TEACHER=Preceptor</code>, <code>alias agyd=...</code>, <code>user.name</code>, <code>user.email</code>, <code>!gh auth git-credential</code></td>
+<td>Version-controlled text files in your private Git repo; appended by <code>install.sh</code></td>
+</tr>
+<tr class="even">
+<td><strong>Codespaces secrets</strong></td>
+<td>Passwords, personal access tokens, API keys — anything you might ever need to revoke</td>
+<td><code>GH_TOKEN</code> (<code>ghp_...</code>), <code>CENSUS_API_KEY</code></td>
+<td>Encrypted by GitHub; injected into the OS environment of authorized Codespaces</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+</section>
+<section id="turning-it-on" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="turning-it-on"><span class="header-section-number">18.4</span> Turning it on</h2>
+<p>Your private <code>dotfiles</code> repository is pushed to GitHub, and both encrypted secrets are stored. One switch remains: GitHub does not clone or run a <code>dotfiles</code> repository until you explicitly opt in on your Codespaces settings page.</p>
+<section id="enabling-automatic-dotfiles-on-github" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="enabling-automatic-dotfiles-on-github"><span class="header-section-number">18.4.1</span> Enabling automatic dotfiles on GitHub</h3>
+<p>Stay on (or return to) <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> and find the <strong>Dotfiles</strong> section:</p>
+<ol type="1">
+<li>Tick the checkbox labeled <strong>Automatically install dotfiles</strong>.</li>
+<li>In the repository dropdown that appears right underneath, select <code>your-username/dotfiles</code>. GitHub saves this selection automatically as soon as you pick the repository.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dotfiles/images/dotfiles-switch.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The Dotfiles section, with the box ticked and the repository chosen</figcaption>
+</figure>
+</div>
+<p>Notice an important architectural fact: <strong>both Dotfiles and Codespaces secrets are account-level settings on GitHub</strong>, not settings tucked inside one repository’s folder. From this moment forward, your <code>dotfiles</code> repository will be cloned and executed automatically on <em>every</em> new Codespace you ever create under your GitHub account, from any repository in the world.</p>
+</section>
+<section id="enabling-settings-sync-and-trusting-ppbdscodespace-starter" class="level3" data-number="18.4.2">
+<h3 data-number="18.4.2" class="anchored" data-anchor-id="enabling-settings-sync-and-trusting-ppbdscodespace-starter"><span class="header-section-number">18.4.2</span> Enabling Settings Sync and trusting <code>PPBDS/codespace-starter</code></h3>
+<p>One more switch sits on the same page, <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a>:</p>
+<ol type="1">
+<li>Under <strong>Settings Sync</strong>, tick <strong>Enable</strong>.</li>
+<li>Under <strong>Trusted repositories</strong>, choose <strong>Selected repositories</strong> and add <code>PPBDS/codespace-starter</code>.</li>
+</ol>
+<p>When you are done, the page looks like this:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dotfiles/images/settings-sync.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Settings Sync enabled, with one trusted repository</figcaption>
+</figure>
+</div>
+<p>(Between the two sections is a box for <strong>Notifications</strong>. It is about something else: an email from GitHub when one of your Codespaces is about to be deleted because you have not used it. Leave it on.)</p>
+<p>Why a second switch, when you already have dotfiles? Because the two features carry different kinds of settings:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>What it carries</th>
+<th>Where those settings live</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dotfiles</strong></td>
+<td>Your <strong>shell</strong> settings: environment variables, aliases, Git configuration</td>
+<td>Files in your <code>dotfiles</code> repo, appended by <code>install.sh</code></td>
+</tr>
+<tr class="even">
+<td><strong>Settings Sync</strong></td>
+<td>Your <strong>VS Code</strong> settings</td>
+<td>A copy GitHub keeps for you and hands to each new Codespace</td>
+</tr>
+</tbody>
+</table>
+<p>Your <code>dotfiles</code> repository configures bash and Git, the programs that run <em>inside</em> the container. It does nothing for VS Code, the editor wrapped around them. Settings Sync fills that gap: GitHub stores a copy of your VS Code settings and hands it to every new Codespace as it opens.</p>
+<p>The <strong>Trusted repositories</strong> list controls the direction of that flow. Every Codespace <em>receives</em> your synced settings, but only a Codespace built from a trusted repository also <em>sends changes back</em>. Because you trusted <code>PPBDS/codespace-starter</code> — the repository all your Codespaces are built from — a setting you change inside one of those Codespaces is sent to GitHub and reaches every Codespace you create after it. You will put that to use shortly.</p>
+<p>If you also use VS Code on your own computer with Settings Sync turned on, these are the very same settings, extensions included. A preference you set in one place follows you to the other.</p>
+</section>
+<section id="why-your-current-codespace-has-not-changed" class="level3" data-number="18.4.3">
+<h3 data-number="18.4.3" class="anchored" data-anchor-id="why-your-current-codespace-has-not-changed"><span class="header-section-number">18.4.3</span> Why your current Codespace has not changed</h3>
+<p>Let’s test a natural beginner expectation right away. Back inside your <strong>current</strong> <code>dotfiles</code> Codespace, click the <code>+</code> button on the right side of the <strong>Panel</strong> to open a brand-new <strong>bash Terminal</strong> tab, and run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$COOLEST_TEACHER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>dotfiles $ echo $COOLEST_TEACHER
+</code></pre>
+<p>Still completely blank! Even though you turned on <strong>Automatically install dotfiles</strong>, pushed <code>dotfiles</code>, and opened a fresh terminal tab, <code>COOLEST_TEACHER</code> is empty here — and it will stay empty in this Codespace forever.</p>
+<p>Why? Because <strong>GitHub installs dotfiles at the moment a Codespace is created</strong>. Your current Codespace was created <em>before</em> you had any, and nothing goes back to revisit it. Memorize this rule. It will save you hours of confusion whenever you add a new alias to <code>dotfiles</code>:</p>
+<blockquote class="blockquote">
+<p><strong>Settings that apply at creation do not reach a machine that already exists.</strong></p>
+</blockquote>
+<p>Secrets are a little more forgiving. GitHub hands them over each time a Codespace <em>starts</em>, not only when it is created. So stopping this Codespace and starting it again would bring in <code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code>, although it would still not bring in your dotfiles.</p>
+<p>To see both in action, we need a brand-new Codespace.</p>
+</section>
+<section id="launching-and-inspecting-a-brand-new-codespace" class="level3" data-number="18.4.4">
+<h3 data-number="18.4.4" class="anchored" data-anchor-id="launching-and-inspecting-a-brand-new-codespace"><span class="header-section-number">18.4.4</span> Launching and inspecting a brand-new Codespace</h3>
+<p>Open a <strong>second browser tab</strong> (if you are actively working through the companion interactive tutorial in your current Codespace, <strong>leave your original Codespace tab open</strong> so your tutorial session and saved browser answers stay right where they are!) and go to <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a>:</p>
+<ol type="1">
+<li>Click <strong>New codespace</strong>.</li>
+<li>Choose repository <code>PPBDS/codespace-starter</code> and branch <code>main</code>, then click <strong>Create codespace</strong>.</li>
+<li>Wait half a minute while GitHub builds the container and opens VS Code in your browser.</li>
+</ol>
+<p>Behind that loading screen, watch the exact sequence GitHub just executed on your behalf without a single click from you:</p>
+<ol type="1">
+<li><strong>Container boot &amp; secret injection:</strong> GitHub started a fresh Linux container from <code>PPBDS/codespace-starter</code> and injected your two authorized secrets (<code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code>) directly into the container’s environment.</li>
+<li><strong>Dotfiles clone:</strong> Using your account permissions, GitHub cloned your private <code>your-username/dotfiles</code> repository into <code>/workspaces/.codespaces/.persistedshare/dotfiles</code>.</li>
+<li><strong><code>install.sh</code> execution:</strong> GitHub spotted <code>install.sh</code> in the root of <code>dotfiles</code>, verified that its executable bit (<code>+x</code>) was set, and ran <code>./install.sh</code>.</li>
+<li><strong>Fragment appending:</strong> <code>install.sh</code> appended your two <code>bashrc</code> lines onto the end of <code>~/.bashrc</code> and your eleven <code>gitconfig</code> lines onto the end of <code>~/.gitconfig</code>.</li>
+</ol>
+<p>Let’s verify all six pieces on this brand-new untouched machine, one command at a time!</p>
+<section id="your-custom-environment-variable-coolest_teacher" class="level4" data-number="18.4.4.1">
+<h4 data-number="18.4.4.1" class="anchored" data-anchor-id="your-custom-environment-variable-coolest_teacher"><span class="header-section-number">18.4.4.1</span> 1. Your custom environment variable (<code>COOLEST_TEACHER</code>)</h4>
+<p>In the <strong>new</strong> Codespace’s <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$COOLEST_TEACHER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ echo $COOLEST_TEACHER
+Preceptor</code></pre>
+<p><code>Preceptor</code> appears immediately on a brand-new machine where you have never run <code>connect-repo</code>, <code>source</code>, or edited a single file!</p>
+</section>
+<section id="automatic-github-cli-sign-in-gh-auth-status" class="level4" data-number="18.4.4.2">
+<h4 data-number="18.4.4.2" class="anchored" data-anchor-id="automatic-github-cli-sign-in-gh-auth-status"><span class="header-section-number">18.4.4.2</span> 2. Automatic GitHub CLI sign-in (<code>gh auth status</code>)</h4>
+<p>Still in the <strong>new</strong> Codespace’s <strong>bash Terminal</strong>, check <code>gh auth status</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: ghp_************************************
+  - Token scopes: 'read:org', 'repo', 'workflow'</code></pre>
+<p>Look at the second line: <code>✓ Logged in to github.com account your-username (GH_TOKEN)</code>, using your <code>ghp_****</code> token with scopes <code>'read:org', 'repo', 'workflow'</code>. Compare the three <code>gh auth status</code> states you have now mastered across “GitHub 1,” “GitHub 2,” and “Dotfiles”:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parentheses in <code>gh auth status</code></th>
+<th>Token prefix</th>
+<th>Where it came from</th>
+<th>Can create &amp; push your repos?</th>
+<th>Survives onto new Codespaces?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>(GITHUB_TOKEN)</code></td>
+<td><code>ghu_...</code></td>
+<td>Built-in Codespace container token</td>
+<td><strong>No</strong> (restricted to <code>codespace-starter</code>)</td>
+<td>Always present, but powerless</td>
+</tr>
+<tr class="even">
+<td><code>(.../gh/hosts.yml)</code></td>
+<td><code>gho_...</code></td>
+<td>Manual <code>gh auth login</code> (or <code>connect-repo</code>)</td>
+<td>Yes</td>
+<td><strong>No</strong> — stuck on one machine</td>
+</tr>
+<tr class="odd">
+<td><strong><code>(GH_TOKEN)</code></strong></td>
+<td><strong><code>ghp_...</code></strong></td>
+<td><strong>Encrypted Codespaces secret</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes — automatic on every new Codespace!</strong></td>
+</tr>
+</tbody>
+</table>
+<p>No device code, no browser login tab, no <code>30-github-token.sh</code>, and no <code>~/.git-credentials</code> — the once-per-machine login ceremony just happened automatically at boot.</p>
+</section>
+<section id="your-git-author-identity-git-config---get-user.name" class="level4" data-number="18.4.4.3">
+<h4 data-number="18.4.4.3" class="anchored" data-anchor-id="your-git-author-identity-git-config---get-user.name"><span class="header-section-number">18.4.4.3</span> 3. Your Git author identity (<code>git config --get user.name</code>)</h4>
+<p>Still in the <strong>new</strong> Codespace’s <strong>bash Terminal</strong>, verify that Git already knows your name:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> user.name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ git config --get user.name
+Your Name</code></pre>
+<p><em>(Your own name from <code>gitconfig</code> prints here.)</em> Because <code>install.sh</code> appended <code>gitconfig</code> onto <code>~/.gitconfig</code>, Git knows your name, your <code>noreply</code> email, your <code>git s</code> and <code>git l</code> aliases, and <code>!gh auth git-credential</code> from second zero.</p>
+</section>
+<section id="your-antigravity-alias-alias-agyd" class="level4" data-number="18.4.4.4">
+<h4 data-number="18.4.4.4" class="anchored" data-anchor-id="your-antigravity-alias-alias-agyd"><span class="header-section-number">18.4.4.4</span> 4. Your Antigravity alias (<code>alias agyd</code>)</h4>
+<p>Still in the <strong>new</strong> Codespace’s <strong>bash Terminal</strong>, check <code>alias agyd</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> agyd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ alias agyd
+alias agyd='agy --dangerously-skip-permissions'</code></pre>
+<p>The <code>agyd</code> shortcut is active in every terminal tab on this machine.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Only use <code>agyd</code> inside disposable cloud containers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Running an AI agent with <code>--dangerously-skip-permissions</code> (<code>agyd</code>) skips confirmation prompts before shell commands and file deletions execute. That tradeoff is wonderfully fast inside a disposable cloud Codespace whose real work is pushed safely to GitHub — if an agent ever makes a mess, you simply delete the Codespace and open a fresh one! <strong>Never</strong> alias or run <code>--dangerously-skip-permissions</code> on your personal laptop or any computer holding unbacked-up personal files.</p>
+</div>
+</div>
+</section>
+<section id="appending-in-action-tail--2-.bashrc" class="level4" data-number="18.4.4.5">
+<h4 data-number="18.4.4.5" class="anchored" data-anchor-id="appending-in-action-tail--2-.bashrc"><span class="header-section-number">18.4.4.5</span> 5. Appending in action (<code>tail -2 ~/.bashrc</code>)</h4>
+<p>Still in the <strong>new</strong> Codespace’s <strong>bash Terminal</strong>, inspect the final two lines of <code>~/.bashrc</code> using <code>tail -2 ~/.bashrc</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-2</span> ~/.bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ tail -2 ~/.bashrc
+export COOLEST_TEACHER=Preceptor
+alias agyd='agy --dangerously-skip-permissions'</code></pre>
+<p>Look simultaneously at the output <em>and</em> at the prompt (<code>codespace-starter $</code>) right beside it:</p>
+<ul>
+<li>Everything <code>codespace-starter</code> placed earlier inside <code>~/.bashrc</code> — including the <code>~/.config/codespace-starter/bashrc.d/*.sh</code> loop that sets the clean <code>codespace-starter $</code> prompt — is still intact above your lines.</li>
+<li>Your two lines sit neatly at the very bottom, appended safely by <code>&gt;&gt;</code>.</li>
+</ul>
+<p>As you customize your workflow over time — adding more shell aliases, configuring a global <code>.gitignore_global</code> file for OS clutter like <code>.DS_Store</code>, or placing preferred R options inside <code>~/.Rprofile</code> — you follow this exact pattern: add a small fragment to your <code>dotfiles</code> repo, append it in <code>install.sh</code>, commit, and push.</p>
+</section>
+<section id="your-census-api-key-inside-r-census_api_key-with-no-.renviron" class="level4" data-number="18.4.4.6">
+<h4 data-number="18.4.4.6" class="anchored" data-anchor-id="your-census-api-key-inside-r-census_api_key-with-no-.renviron"><span class="header-section-number">18.4.4.6</span> 6. Your Census API key inside R (<code>CENSUS_API_KEY</code> with no <code>~/.Renviron</code>)</h4>
+<p>Finally, still inside the <strong>new</strong> Codespace, open an <strong>R Terminal</strong> (clicking the <code>⌄</code> dropdown next to <code>+</code> in the Panel toolbar and choosing <strong>R Terminal</strong>) and run these two expressions:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-filename="R Terminal"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nzchar</span>(<span class="fu">Sys.getenv</span>(<span class="st">"CENSUS_API_KEY"</span>))</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"~/.Renviron"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; nzchar(Sys.getenv("CENSUS_API_KEY"))
+[1] TRUE
+R 4.6.1&gt; file.exists("~/.Renviron")
+[1] FALSE
+R 4.6.1&gt;</code></pre>
+<p>Look how cleanly those two functions verify the secret without printing sensitive credentials onto your screen:</p>
+<ul>
+<li><code>Sys.getenv("CENSUS_API_KEY")</code> asks R to read the <code>CENSUS_API_KEY</code> environment variable from the Linux container (returning <code>""</code> if missing), and <code>nzchar()</code> (<em>non-zero characters</em>) returns <code>TRUE</code> when the string contains at least one character — proving your key reached R intact while keeping the actual 40-character key off the terminal transcript!</li>
+<li><code>file.exists("~/.Renviron")</code> returns <code>FALSE</code>, proving there is no <code>.Renviron</code> file anywhere on disk. The key traveled straight from GitHub’s encrypted Codespaces secrets vault into the operating system environment, so every <strong>tidycensus</strong> call like <code>get_acs()</code> on this machine works out of the box.</li>
+</ul>
+</section>
+</section>
+<section id="switching-off-the-workspace-trust-question" class="level3" data-number="18.4.5">
+<h3 data-number="18.4.5" class="anchored" data-anchor-id="switching-off-the-workspace-trust-question"><span class="header-section-number">18.4.5</span> Switching off the workspace-trust question</h3>
+<p>When the new Codespace started, VS Code asked <strong>“Do you trust the authors of the files in this folder?”</strong>, just as it has in every Codespace so far. VS Code asks because a folder can contain settings and tasks that run code, and it wants your permission before treating a folder’s contents as safe. You can turn the question off, and with Settings Sync enabled you only need to do it once.</p>
+<p>Still in the <strong>new</strong> Codespace, open the Command Palette with <code>Cmd/Ctrl + Shift + P</code>, type <code>&gt;user settings json</code>, and select <strong>“Preferences: Open User Settings (JSON)”</strong>. VS Code opens your user settings file. Add this line between the braces:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="st">"security.workspace.trust.enabled"</span><span class="er">:</span> <span class="kw">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save the file. Its contents now read:</p>
+<pre class="output"><code>{
+    "security.workspace.trust.enabled": false
+}</code></pre>
+<p>Your file may already hold other settings as well. If it does, separate each setting from the next with a comma, because the file is a single JSON object and JSON requires commas between its entries.</p>
+<p>Why do this here, in user settings, rather than in <code>codespace-starter</code> itself? This is a <strong>user</strong> setting — the kind Settings Sync carries — and it cannot come from <code>codespace-starter</code>, because VS Code does not let a repository declare itself trusted. (If it did, any repository could switch off the very question meant to protect you from it.) Because this Codespace was built from <code>PPBDS/codespace-starter</code>, a trusted repository, Settings Sync now sends the change to GitHub, and every Codespace you create from here on opens straight into your work without the question.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Trusting everything is a choice for disposable machines
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The setting follows you to any VS Code where you turn on Settings Sync, your own computer included. A Codespace is disposable, so trusting everything in it costs little. On a computer you care about, think before you open a folder you did not write.</p>
+</div>
+</div>
+</section>
+<section id="deleting-the-test-codespace" class="level3" data-number="18.4.6">
+<h3 data-number="18.4.6" class="anchored" data-anchor-id="deleting-the-test-codespace"><span class="header-section-number">18.4.6</span> Deleting the test Codespace</h3>
+<p>Now that the test Codespace has proved every piece of your setup works, throw it away — just as you practiced in “GitHub 2”:</p>
+<ol type="1">
+<li>Go to <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a>.</li>
+<li>Locate the test Codespace you just created (be careful to pick the newer <code>codespace-starter</code> machine from a few minutes ago, <strong>not</strong> the older Codespace if you are still running an interactive tutorial inside it!).</li>
+<li>Click its <code>...</code> menu on the right, select <strong>Delete</strong>, and confirm.</li>
+</ol>
+<p>Afterwards, the page shows only the Codespace you are working in:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dotfiles/images/codespaces-list.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>One Codespace left</figcaption>
+</figure>
+</div>
+<p>Deleting that test machine cost you <strong>zero setup effort</strong>: everything that made it yours lives permanently on GitHub inside your private <code>dotfiles</code> repository and your two Codespaces secrets (and the VS Code settings, including the workspace-trust change, that Settings Sync now keeps for you there).</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Download tutorial answers before deleting a Codespace running a tutorial
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Remember from “Orientation” that <a href="https://ppbds.github.io/learnr2/"><strong>learnr2</strong></a> auto-saves your submitted tutorial answers in your browser’s local storage <strong>keyed to the specific web address (URL) of the Codespace running that tutorial</strong>. Whenever you finish an interactive tutorial, always click its <strong>Download answers</strong> button to save your file <em>before</em> deleting the Codespace in which you completed it!</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">18.5</span> Summary</h2>
+<p>You began this chapter with <code>echo $COOLEST_TEACHER</code> printing an empty line and <code>alias agyd</code> reporting <code>not found</code>. You finished with a brand-new cloud machine — built from scratch while you watched — arriving with <code>COOLEST_TEACHER</code> set to <code>Preceptor</code>, <code>agyd</code> ready to run, Git configured with your real name, <code>noreply</code> email, aliases, and credential helper, <code>gh</code> already authenticated as you via <code>(GH_TOKEN)</code>, and R holding your <code>CENSUS_API_KEY</code> in memory with no <code>.Renviron</code> file on disk. You also turned on Settings Sync and used it to switch off VS Code’s “Do you trust the authors?” question, so every new Codespace opens straight into your work.</p>
+<p>Here is the permanent architecture you now own on GitHub:</p>
+<ol type="1">
+<li><strong>A private, permanent <code>dotfiles</code> repository (<code>your-username/dotfiles</code>):</strong> Contains two non-dotted fragments (<code>bashrc</code> and <code>gitconfig</code>) and an executable <code>install.sh</code> (<code>chmod +x install.sh</code>) that <strong>appends</strong> (<code>&gt;&gt;</code>) your fragments safely onto <code>~/.bashrc</code> and <code>~/.gitconfig</code> without overwriting starter configuration.</li>
+<li><strong>Two encrypted Codespaces secrets (<code>GH_TOKEN</code> and <code>CENSUS_API_KEY</code>):</strong> Stored at <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> with repository access granted to <code>PPBDS/codespace-starter</code>, keeping revocable credentials completely out of Git history while injecting them automatically into the environment of every new Codespace.</li>
+<li><strong>Automatic dotfiles installation enabled:</strong> Ticked under <strong>Dotfiles</strong> at <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a> so GitHub clones and executes <code>your-username/dotfiles</code> on every Codespace you create.</li>
+<li><strong>Settings Sync enabled, with <code>PPBDS/codespace-starter</code> trusted:</strong> Also at <a href="https://github.com/settings/codespaces" class="uri">https://github.com/settings/codespaces</a>, so GitHub hands your VS Code settings to every new Codespace and accepts changes back from Codespaces built from <code>PPBDS/codespace-starter</code> — including <code>"security.workspace.trust.enabled": false</code>, which retires the workspace-trust question.</li>
+</ol>
+<section id="your-streamlined-workflow-from-here-on" class="level3" data-number="18.5.1">
+<h3 data-number="18.5.1" class="anchored" data-anchor-id="your-streamlined-workflow-from-here-on"><span class="header-section-number">18.5.1</span> Your streamlined workflow from here on</h3>
+<p>Starting with the very next chapter, “GitHub 3,” whenever instructions say <em>“create a repository called <code>whatever</code> and connect to it,”</em> <strong>you no longer need any login step at all</strong>. On any fresh or existing Codespace, creating a project repository by hand takes three short commands in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create whatever <span class="at">--public</span> <span class="at">--clone</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> whatever</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Followed by <strong><code>File -&gt; Open Folder...</code></strong> on <code>/workspaces/whatever</code>. Even <code>connect-repo</code> benefits if you still choose to run it: <code>connect-repo</code> checks whether you are already signed in, immediately sees <code>(GH_TOKEN)</code>, skips the entire browser login ceremony, and goes straight to creating the repository, adding <code>AGENTS.md</code> unless you use <code>--clean</code>.</p>
+<p>Carry one rule forward: <strong>settings that apply at creation do not reach a machine that already exists.</strong> That is dotfiles. After you push a change to <code>dotfiles</code>, open a fresh Codespace, and the change will be waiting for you at the prompt. Secrets arrive each time a Codespace starts, so for a new secret a restart is enough.</p>
+<p>The next chapter, “GitHub 3,” returns to Git: seeing what changed, undoing it, branches, and pull requests.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./github-2.html" class="pagination-link" aria-label="GitHub 2">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./github-3.html" class="pagination-link" aria-label="GitHub 3">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/dotfiles.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

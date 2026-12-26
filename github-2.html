@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>17&nbsp; GitHub 2 – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./dotfiles.html" rel="next">
+<link href="./analysis-5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./github-2.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">17.1</span> Introduction</a></li>
+  <li>
+<a href="#a-repo-by-hand" id="toc-a-repo-by-hand" class="nav-link" data-scroll-target="#a-repo-by-hand"><span class="header-section-number">17.2</span> A repo by hand</a>
+  <ul class="collapse">
+<li><a href="#checking-who-you-are" id="toc-checking-who-you-are" class="nav-link" data-scroll-target="#checking-who-you-are"><span class="header-section-number">17.2.1</span> Checking who you are</a></li>
+  <li><a href="#creating-the-repo" id="toc-creating-the-repo" class="nav-link" data-scroll-target="#creating-the-repo"><span class="header-section-number">17.2.2</span> Creating the repo</a></li>
+  <li><a href="#pointing-vs-code-at-it" id="toc-pointing-vs-code-at-it" class="nav-link" data-scroll-target="#pointing-vs-code-at-it"><span class="header-section-number">17.2.3</span> Pointing VS Code at it</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#staging-and-committing" id="toc-staging-and-committing" class="nav-link" data-scroll-target="#staging-and-committing"><span class="header-section-number">17.3</span> Staging and committing</a>
+  <ul class="collapse">
+<li><a href="#something-to-commit" id="toc-something-to-commit" class="nav-link" data-scroll-target="#something-to-commit"><span class="header-section-number">17.3.1</span> Something to commit</a></li>
+  <li><a href="#staging" id="toc-staging" class="nav-link" data-scroll-target="#staging"><span class="header-section-number">17.3.2</span> Staging</a></li>
+  <li><a href="#committing" id="toc-committing" class="nav-link" data-scroll-target="#committing"><span class="header-section-number">17.3.3</span> Committing</a></li>
+  <li><a href="#changing-a-tracked-file" id="toc-changing-a-tracked-file" class="nav-link" data-scroll-target="#changing-a-tracked-file"><span class="header-section-number">17.3.4</span> Changing a tracked file</a></li>
+  <li><a href="#staging-one-file-of-two" id="toc-staging-one-file-of-two" class="nav-link" data-scroll-target="#staging-one-file-of-two"><span class="header-section-number">17.3.5</span> Staging one file of two</a></li>
+  <li><a href="#what-the-button-does" id="toc-what-the-button-does" class="nav-link" data-scroll-target="#what-the-button-does"><span class="header-section-number">17.3.6</span> What the button does</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#pushing" id="toc-pushing" class="nav-link" data-scroll-target="#pushing"><span class="header-section-number">17.4</span> Pushing</a>
+  <ul class="collapse">
+<li><a href="#the-first-push" id="toc-the-first-push" class="nav-link" data-scroll-target="#the-first-push"><span class="header-section-number">17.4.1</span> The first push</a></li>
+  <li><a href="#the-history-on-github" id="toc-the-history-on-github" class="nav-link" data-scroll-target="#the-history-on-github"><span class="header-section-number">17.4.2</span> The history on GitHub</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#the-gh-pages-branch" id="toc-the-gh-pages-branch" class="nav-link" data-scroll-target="#the-gh-pages-branch"><span class="header-section-number">17.5</span> The gh-pages branch</a>
+  <ul class="collapse">
+<li><a href="#something-worth-publishing" id="toc-something-worth-publishing" class="nav-link" data-scroll-target="#something-worth-publishing"><span class="header-section-number">17.5.1</span> Something worth publishing</a></li>
+  <li><a href="#ahead-and-level-again" id="toc-ahead-and-level-again" class="nav-link" data-scroll-target="#ahead-and-level-again"><span class="header-section-number">17.5.2</span> Ahead, and level again</a></li>
+  <li><a href="#a-second-branch" id="toc-a-second-branch" class="nav-link" data-scroll-target="#a-second-branch"><span class="header-section-number">17.5.3</span> A second branch</a></li>
+  <li><a href="#deployments" id="toc-deployments" class="nav-link" data-scroll-target="#deployments"><span class="header-section-number">17.5.4</span> Deployments</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#a-second-desk" id="toc-a-second-desk" class="nav-link" data-scroll-target="#a-second-desk"><span class="header-section-number">17.6</span> A second desk</a>
+  <ul class="collapse">
+<li><a href="#launching-it" id="toc-launching-it" class="nav-link" data-scroll-target="#launching-it"><span class="header-section-number">17.6.1</span> Launching it</a></li>
+  <li><a href="#signing-in" id="toc-signing-in" class="nav-link" data-scroll-target="#signing-in"><span class="header-section-number">17.6.2</span> Signing in</a></li>
+  <li><a href="#cloning-the-repo" id="toc-cloning-the-repo" class="nav-link" data-scroll-target="#cloning-the-repo"><span class="header-section-number">17.6.3</span> Cloning the repo</a></li>
+  <li><a href="#changing-something-from-here" id="toc-changing-something-from-here" class="nav-link" data-scroll-target="#changing-something-from-here"><span class="header-section-number">17.6.4</span> Changing something from here</a></li>
+  <li><a href="#what-the-first-desk-knows" id="toc-what-the-first-desk-knows" class="nav-link" data-scroll-target="#what-the-first-desk-knows"><span class="header-section-number">17.6.5</span> What the first desk knows</a></li>
+  <li><a href="#bringing-the-commit-in" id="toc-bringing-the-commit-in" class="nav-link" data-scroll-target="#bringing-the-commit-in"><span class="header-section-number">17.6.6</span> Bringing the commit in</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#disposable-desks" id="toc-disposable-desks" class="nav-link" data-scroll-target="#disposable-desks"><span class="header-section-number">17.7</span> Disposable desks</a>
+  <ul class="collapse">
+<li><a href="#two-codespaces-in-the-list" id="toc-two-codespaces-in-the-list" class="nav-link" data-scroll-target="#two-codespaces-in-the-list"><span class="header-section-number">17.7.1</span> Two Codespaces in the list</a></li>
+  <li><a href="#deleting-the-machine-keeping-the-work" id="toc-deleting-the-machine-keeping-the-work" class="nav-link" data-scroll-target="#deleting-the-machine-keeping-the-work"><span class="header-section-number">17.7.2</span> Deleting the machine, keeping the work</a></li>
+  </ul>
+</li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">17.8</span> Summary</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/github-2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="17.1"><h2 data-number="17.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">17.1</span> Introduction</h2>
+<p>In “GitHub 1,” you reproduced each of <code>connect-repo</code>’s GitHub steps by hand. This chapter is about what happens in a repo after that. You have pressed <strong>Commit</strong>, <strong>Publish Branch</strong>, and <strong>Sync Changes</strong> dozens of times. Here you will see the Git commands behind those buttons, and what each one changes. Then we open a second Codespace, work on the same repo from there, and bring the changes back.</p>
+<p><strong>Do not run <code>connect-repo</code> for this chapter’s repo</strong>, even though the READY banner in a new Codespace tells you to. We create this chapter’s repo, <code>github-2</code>, by hand in the next section.</p>
+<p>One idea explains almost everything that follows. <a href="https://git-scm.com/">Git</a> is a <strong>distributed</strong> version control system. A document in Google Docs lives in one place, and everybody looks at that one copy. A Git repo is different. Every folder you clone contains the complete history, in its own <code>.git</code> directory. So there can be many full copies of a repo at once, and any two of them can disagree until somebody sends commits from one to the other. By convention, the copy on <a href="https://github.com/">GitHub</a> is the one that everybody else compares themselves with:</p>
+<ul>
+<li>
+<strong>GitHub</strong> is the filing cabinet. It is there whether zero, one, or ten computers are turned on.</li>
+<li>
+<strong>Codespaces and laptops</strong> are desks. At a desk you have a copy of the repo, you change it, you record the change, and you send it to the filing cabinet. When a desk is no longer needed, you throw it away.</li>
+</ul>
+<p>If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer. The most useful reference for Git and GitHub is <a href="https://happygitwithr.com/"><em>Happy Git and GitHub for the useR</em></a>.</p>
+<hr></section><section id="a-repo-by-hand" class="level2" data-number="17.2"><h2 data-number="17.2" class="anchored" data-anchor-id="a-repo-by-hand">
+<span class="header-section-number">17.2</span> A repo by hand</h2>
+<p>Everything in this section happens in your current Codespace. We make the repo this chapter is named for, <code>github-2</code>, using only <code>gh</code> and <code>git</code>.</p>
+<section id="checking-who-you-are" class="level3" data-number="17.2.1"><h3 data-number="17.2.1" class="anchored" data-anchor-id="checking-who-you-are">
+<span class="header-section-number">17.2.1</span> Checking who you are</h3>
+<p>Open a new bash Terminal, and move to the folder that holds all your repos. Then ask <code>gh</code> who is signed in:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>VS Code opens new terminals in whatever folder the Explorer shows, so yours may start inside a repo from an earlier chapter. <code>connect-repo</code> used to take care of that. From now on, we <code>cd</code> ourselves.</p>
+<pre class="output"><code>workspaces $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'</code></pre>
+<p>You are probably already signed in, as here. <code>connect-repo</code> did it once, in some earlier session, and <code>gh</code> keeps the login in the file named in parentheses, <code>~/.config/gh/hosts.yml</code>. That file lives in <em>this</em> Codespace only.</p>
+<p>If nobody has signed in on this machine yet, you see the Codespace’s built-in token instead:</p>
+<pre class="output"><code>workspaces $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (GITHUB_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: ghu_*****</code></pre>
+<p>As you saw in “GitHub 1,” that token acts as the Codespace rather than as you, and it cannot create a repo. In that case, run the seven sign-in commands from “GitHub 1,” and then <code>gh auth status</code> again:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">GITHUB_TOKEN</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'unset GITHUB_TOKEN'</span> <span class="op">&gt;</span> ~/.config/codespace-starter/bashrc.d/30-github-token.sh</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span> <span class="at">--clipboard</span><span class="op">=</span>false <span class="at">--no-expiring</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--replace-all</span> credential.helper <span class="st">""</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--add</span> credential.helper store</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'https://x-access-token:%s@github.com\n'</span> <span class="st">"</span><span class="va">$(</span><span class="ex">gh</span> auth token<span class="va">)</span><span class="st">"</span> <span class="op">&gt;</span> ~/.git-credentials</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.git-credentials</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For the login, <code>gh</code> first asks <code>Authenticate Git with your GitHub credentials? (Y/n)</code>. Press <code>Enter</code>. It then shows a one-time code and says <code>Press Enter to open https://github.com/login/device in your browser...</code>. Press <code>Enter</code>, paste the code into the GitHub tab that opens, and come back to the bash Terminal.</p>
+<p>Every <code>git</code> and <code>gh</code> command you run uses exactly these credentials. So does every AI agent that pushes code on your behalf.</p>
+</section><section id="creating-the-repo" class="level3" data-number="17.2.2"><h3 data-number="17.2.2" class="anchored" data-anchor-id="creating-the-repo">
+<span class="header-section-number">17.2.2</span> Creating the repo</h3>
+<p>From <code>/workspaces</code>, one command at a time:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create github-2 <span class="at">--public</span> <span class="at">--clone</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> github-2</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>workspaces $ gh repo create github-2 --public --clone
+✓ Created repository your-username/github-2 on github.com
+  https://github.com/your-username/github-2
+workspaces $ cd github-2
+github-2 $ git remote -v
+origin  https://github.com/your-username/github-2.git (fetch)
+origin  https://github.com/your-username/github-2.git (push)
+github-2 $</code></pre>
+<p>This is the same wiring you inspected in “GitHub 1.” <code>origin</code> is the nickname for the copy on GitHub, and <code>--clone</code> made the folder and connected it to that copy. If GitHub says that a repository by that name already exists, from an earlier attempt, say, run <code>gh repo clone github-2</code> in place of the first command.</p>
+<p>Why <code>--public</code>? A public repo is visible to anyone on the internet. A private repo is visible only to you and to the collaborators you explicitly invite. We use public repos in this course, which is also what lets GitHub Pages host your work for free. For work that should stay private, <code>gh repo create &lt;name&gt; --private --clone</code> is the only change you need.</p>
+</section><section id="pointing-vs-code-at-it" class="level3" data-number="17.2.3"><h3 data-number="17.2.3" class="anchored" data-anchor-id="pointing-vs-code-at-it">
+<span class="header-section-number">17.2.3</span> Pointing VS Code at it</h3>
+<p>The bash Terminal is in the new folder, but the Explorer and the Source Control view still show the old one. Choose <code>File -&gt; Open Folder...</code>, type <code>/workspaces/github-2</code> in the box, and press <strong>OK</strong>. The window reloads, and VS Code asks whether you trust the authors of the files in this folder. Click <strong>Trust Folder &amp; Continue</strong>.</p>
+<p>A tutorial that is open in its own browser tab keeps working through this, just as it does when <code>connect-repo</code> switches folders. If it ever stops responding, reload the tab. Your answers are saved in your browser.</p>
+<p>The reload opens a fresh bash Terminal, already in <code>/workspaces/github-2</code>. Look around:</p>
+<pre class="output"><code>github-2 $ ls -a
+.  ..  .git
+github-2 $</code></pre>
+<p>There is nothing but <code>.git</code>. A repo made by <code>gh repo create</code> is empty. A repo made by <code>connect-repo</code> also holds the <code>AGENTS.md</code> it copies in, unless you run <code>connect-repo --clean</code>.</p>
+<hr></section></section><section id="staging-and-committing" class="level2" data-number="17.3"><h2 data-number="17.3" class="anchored" data-anchor-id="staging-and-committing">
+<span class="header-section-number">17.3</span> Staging and committing</h2>
+<p>A <strong>commit</strong> is a snapshot of your files. Before Git takes the snapshot, you choose what goes into it. That choice is called <strong>staging</strong>, and the <strong>Commit</strong> button has been doing it for you.</p>
+<p>It helps to picture three places. There are the files on disk, which you edit. There is the <strong>staging area</strong>, a list of the changes that will go into the next snapshot. And there is the history, which holds the snapshots already taken. <code>git add</code> moves a change from the first place to the second. <code>git commit</code> moves everything in the second place to the third.</p>
+<section id="something-to-commit" class="level3" data-number="17.3.1"><h3 data-number="17.3.1" class="anchored" data-anchor-id="something-to-commit">
+<span class="header-section-number">17.3.1</span> Something to commit</h3>
+<p>Create <code>work.qmd</code> with this content, using your own name:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="work.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "GitHub Practice"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>This document is for practicing Git.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Also create a <code>.gitignore</code> with one line:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>work_files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then run <code>quarto render work.qmd</code> in the bash Terminal, and, before committing anything, see what Git sees:</p>
+<pre class="output"><code>github-2 $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+        .gitignore
+        work.html
+        work.qmd
+
+nothing added to commit but untracked files present (use "git add" to track)
+github-2 $</code></pre>
+<p><code>git status</code> shows the same information as the Source Control view, in text form. Open that view, and you find the same three files, each with a “U” for <strong>U</strong>ntracked. That means the file is on disk, but Git is not keeping a history of it.</p>
+<p>Why learn the text version, when the view is prettier? Because it tells you what the buttons actually do, because it works on machines without VS Code, and because it is how you check up on an AI agent’s work in your repo. Notice, too, how helpful it is. In parentheses, it names the command for the most likely next step.</p>
+</section><section id="staging" class="level3" data-number="17.3.2"><h3 data-number="17.3.2" class="anchored" data-anchor-id="staging">
+<span class="header-section-number">17.3.2</span> Staging</h3>
+<p>Stage all three files, and look again:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>github-2 $ git add -A
+github-2 $ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached &lt;file&gt;..." to unstage)
+        new file:   .gitignore
+        new file:   work.html
+        new file:   work.qmd
+
+github-2 $</code></pre>
+<p><code>git add</code> prints nothing, but the files have moved from “Untracked files” to “Changes to be committed.” They are now <strong>staged</strong>, which means they will be in the next commit. Nothing has been committed yet.</p>
+<p>The <code>-A</code> means <strong>a</strong>ll: every new, changed, or deleted file, except the ones that <code>.gitignore</code> lists. To stage a single file, name it, as in <code>git add work.qmd</code>.</p>
+</section><section id="committing" class="level3" data-number="17.3.3"><h3 data-number="17.3.3" class="anchored" data-anchor-id="committing">
+<span class="header-section-number">17.3.3</span> Committing</h3>
+<p>Now take the snapshot, and look at the history:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial version"</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>github-2 $ git commit -m "Initial version"
+[main (root-commit) 3948a46] Initial version
+ 3 files changed, 493 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 work.html
+ create mode 100644 work.qmd
+github-2 $ git log
+commit 3948a465d067663310bdf6d581519309deaf3f80 (HEAD -&gt; main)
+Author: Your Name &lt;your-username@users.noreply.github.com&gt;
+Date:   Tue Oct 13 00:05:06 2026 +0000
+
+    Initial version
+github-2 $</code></pre>
+<p><code>-m</code> stands for <strong>m</strong>essage, the same message you type in the box above the <strong>Commit</strong> button. (The 493 lines are nearly all in <code>work.html</code>. A web page contains a lot more than the words you see.)</p>
+<p>The long string after <code>commit</code> is the commit’s address, and yours will differ. Git computes it from the contents of the snapshot, the author, the date, and the message, so no two different commits share one. It is often shortened to its first seven characters, as in the output of <code>git commit</code>. <code>root-commit</code> marks the first commit in the repo’s entire history. Every later commit records which commit it came after. This one came after nothing.</p>
+<p>The words in parentheses say where things stand. <code>HEAD</code> is Git’s name for where you are now, and you are on the <code>main</code> branch, which is at this commit. There is no <code>origin/main</code>, because nothing has been pushed. A commit stays in your Codespace until you push it.</p>
+</section><section id="changing-a-tracked-file" class="level3" data-number="17.3.4"><h3 data-number="17.3.4" class="anchored" data-anchor-id="changing-a-tracked-file">
+<span class="header-section-number">17.3.4</span> Changing a tracked file</h3>
+<p>Git is now tracking <code>work.qmd</code>. Change it. At the bottom, leave a blank line, and then add this sentence, with your actual name:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Your Name is a data maestro!</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save, run <code>quarto render work.qmd</code> again, and open the Source Control view. Hover over <code>work.qmd</code> in the list of changes, and three symbols appear to the right of its name:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="github-2/images/analysis-git-4.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Two modified files, with three symbols beside the one under the cursor</figcaption></figure>
+</div>
+<p>The letter beside each file is now an “M” instead of a “U.” Git is tracking the file, and it has been <strong>M</strong>odified since the last commit. The list has two files, <code>work.qmd</code> and <code>work.html</code>, because rendering rewrote the HTML. At the bottom, the Graph shows the one commit so far, with <code>main</code> beside it.</p>
+<p>The three symbols are buttons for that one file:</p>
+<ul>
+<li>The first opens the file.</li>
+<li>The second, the curved arrow, is <strong>Discard Changes</strong>. It throws away every change you have made to the file since the last commit. Be careful with it. Git never had a copy of those changes, so it cannot bring them back.</li>
+<li>The third, the plus sign, is <strong>Stage Changes</strong>. It does for one file what <code>git add -A</code> does for all of them.</li>
+</ul></section><section id="staging-one-file-of-two" class="level3" data-number="17.3.5"><h3 data-number="17.3.5" class="anchored" data-anchor-id="staging-one-file-of-two">
+<span class="header-section-number">17.3.5</span> Staging one file of two</h3>
+<p>Click the <code>+</code> for <code>work.qmd</code> only, leave <code>work.html</code> alone, and look at the result:</p>
+<pre class="output"><code>github-2 $ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged &lt;file&gt;..." to unstage)
+        modified:   work.qmd
+
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+        modified:   work.html
+
+github-2 $</code></pre>
+<p>There are two modified files on the <code>main</code> branch, in two separate groups. <code>work.qmd</code> is under “Changes to be committed,” and <code>work.html</code> is under “Changes not staged for commit.” A commit made now would include the new version of <code>work.qmd</code> but not the new version of <code>work.html</code>. The Source Control view shows the same split, with <code>work.qmd</code> under <strong>Staged Changes</strong> and <code>work.html</code> under <strong>Changes</strong>.</p>
+</section><section id="what-the-button-does" class="level3" data-number="17.3.6"><h3 data-number="17.3.6" class="anchored" data-anchor-id="what-the-button-does">
+<span class="header-section-number">17.3.6</span> What the button does</h3>
+<p>Now make two commits with the button. Type <code>Add sentence</code> as the message, and press <strong>Commit</strong>. Only <code>work.qmd</code> leaves the list. Then type <code>Update rendered page</code> as the message, and press <strong>Commit</strong> again. Now <code>work.html</code> leaves the list too, even though you never staged it. (Do not press <strong>Publish Branch</strong> yet.)</p>
+<pre class="output"><code>github-2 $ git log --oneline
+abeb5cf (HEAD -&gt; main) Update rendered page
+886ff96 Add sentence
+3948a46 Initial version
+github-2 $</code></pre>
+<p><code>--oneline</code> squeezes each commit into one line, with the newest on top.</p>
+<p>Why did the second commit work? When something is staged, the <strong>Commit</strong> button commits only that. When nothing is staged, the button stages everything and then commits it. That is why you have never needed to stage anything by hand. Staging matters when you have changed several files and want only some of them in a commit: the finished fix, say, but not the half-written draft beside it. Most of the time you want all of them, and the button is right.</p>
+<hr></section></section><section id="pushing" class="level2" data-number="17.4"><h2 data-number="17.4" class="anchored" data-anchor-id="pushing">
+<span class="header-section-number">17.4</span> Pushing</h2>
+<p>Your three commits exist only in this Codespace. If you deleted it now, they would be gone.</p>
+<section id="the-first-push" class="level3" data-number="17.4.1"><h3 data-number="17.4.1" class="anchored" data-anchor-id="the-first-push">
+<span class="header-section-number">17.4.1</span> The first push</h3>
+<p>Look at the Source Control view:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="github-2/images/analysis-1-post-commit.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Everything is committed, and nothing has been pushed</figcaption></figure>
+</div>
+<p>The list of changes is empty. The big button now says <strong>Publish Branch</strong>, and the Graph at the bottom lists your commits, newest on top. You have pressed this button once in every repo. This time, do its work with a command:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here is ours, with some lines replaced by <code>...</code>:</p>
+<pre class="output"><code>github-2 $ git push -u origin main
+Enumerating objects: 11, done.
+...
+To https://github.com/your-username/github-2.git
+ * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.
+github-2 $ git log --oneline
+abeb5cf (HEAD -&gt; main, origin/main) Update rendered page
+886ff96 Add sentence
+3948a46 Initial version
+github-2 $</code></pre>
+<p>The new piece is <code>-u</code>, short for <code>--set-upstream</code>. A brand-new repo’s <code>main</code> branch does not yet know which branch on GitHub it corresponds to, so the very first push must say so. <code>-u origin main</code> means “push to <code>origin</code>, and remember this pairing.” After that, plain <code>git push</code> works forever.</p>
+<p>This is also why the button changes its name. <strong>Publish Branch</strong> means that <code>main</code> has no partner on GitHub yet. Once it has one, the button says <strong>Sync Changes</strong> whenever there are commits to send or receive.</p>
+<p><code>git log</code> now says <code>(HEAD -&gt; main, origin/main)</code>. <code>origin/main</code> is your Codespace’s record of where the <code>main</code> branch is on GitHub. When both names are on the same commit, GitHub has everything you have committed. In the Source Control view, the purple cloud beside <code>main</code> means the same thing:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="github-2/images/analysis-1-post-sync.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>The purple cloud: GitHub has this commit too</figcaption></figure>
+</div>
+</section><section id="the-history-on-github" class="level3" data-number="17.4.2"><h3 data-number="17.4.2" class="anchored" data-anchor-id="the-history-on-github">
+<span class="header-section-number">17.4.2</span> The history on GitHub</h3>
+<p>In your browser, go to your <code>github-2</code> repository page. At the top right of the file list there is a link that reads <strong>3 Commits</strong>. Click it, and you see the history of the commits you have pushed:</p>
+<pre class="output"><code>Commits
+
+Commits on Oct 13, 2026
+
+    Update rendered page
+    your-username committed 3 minutes ago
+
+    Add sentence
+    your-username committed 4 minutes ago
+
+    Initial version
+    your-username committed 9 minutes ago</code></pre>
+<p>Three commits, newest first, matching your <code>git log</code>. GitHub has exactly the history you pushed.</p>
+<p>Click the title of any commit on that page, and GitHub shows which lines it added, in green, and which it removed, in red. When an AI agent commits to your repo, that is the page to read to see what it changed.</p>
+<hr></section></section><section id="the-gh-pages-branch" class="level2" data-number="17.5"><h2 data-number="17.5" class="anchored" data-anchor-id="the-gh-pages-branch">
+<span class="header-section-number">17.5</span> The gh-pages branch</h2>
+<p>You have put pages on the web with <code>quarto publish gh-pages</code> since “Publishing.” The command does its work through Git. In this section we publish again, and look at what changes in the repo.</p>
+<section id="something-worth-publishing" class="level3" data-number="17.5.1"><h3 data-number="17.5.1" class="anchored" data-anchor-id="something-worth-publishing">
+<span class="header-section-number">17.5.1</span> Something worth publishing</h3>
+<p>A single sentence about data maestros is a thin website. Give the repo a graphic instead. An AI such as Copilot can do all of it, given a prompt like this one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>In work.qmd, change the title to "A Beautiful Graphic" and add "execute: echo: false" to the YAML header. Replace the text with a setup chunk that loads tidyverse, with #| message: false, and a second chunk that makes a scatterplot of highway miles per gallon against engine displacement, colored by class, from the built-in mpg data set. Give the plot a title and readable axis labels.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The file should come out like this:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="work.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "A Beautiful Graphic"</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: mpg-plot</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> hwy, <span class="at">color =</span> class)) <span class="sc">+</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Engine Displacement vs. Highway MPG"</span>,</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Engine Displacement (L)"</span>,</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Highway MPG"</span>,</span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Car Class"</span>)</span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>All of this is familiar. <code>echo: false</code>, indented under <code>execute:</code>, keeps the code out of the rendered page. The <code>setup</code> chunk loads <a href="https://www.tidyverse.org/"><strong>tidyverse</strong></a>, and <code>#| message: false</code> hides its startup messages. In the plot, <code>aes()</code> maps engine size to the horizontal axis, highway mileage to the vertical one, and the type of car to color. <code>alpha = 0.7</code> makes the points slightly transparent, so that overlapping cars show. Run <code>quarto render work.qmd</code>, look at <code>work.html</code> with Live Server, and you see the title, your name, and this:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="github-2_files/figure-html/github-2-mpg-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Bigger engines go less far on a gallon. The exception is the handful of two-seaters at the right: sports cars, with large engines in light bodies.</p>
+</section><section id="ahead-and-level-again" class="level3" data-number="17.5.2"><h3 data-number="17.5.2" class="anchored" data-anchor-id="ahead-and-level-again">
+<span class="header-section-number">17.5.2</span> Ahead, and level again</h3>
+<p>Commit with the button, with <code>Add graphic</code> as the message, and run <code>git status</code>. Then press <strong>Sync Changes</strong>, and run it again:</p>
+<pre class="output"><code>github-2 $ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+github-2 $ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+github-2 $</code></pre>
+<p>After the commit, your <code>main</code> was one commit <strong>ahead</strong> of GitHub’s. The button said so too. It read <strong>Sync Changes</strong>, with a 1 beside it. After the push, the two are level. “Working tree clean” means that the files on disk are the same as the last snapshot.</p>
+<p><strong>Sync Changes</strong> does two things. It pulls any commits on GitHub that you do not have, and then it pushes yours. Here there was nothing to pull, so syncing came to the same thing as <code>git push</code>.</p>
+</section><section id="a-second-branch" class="level3" data-number="17.5.3"><h3 data-number="17.5.3" class="anchored" data-anchor-id="a-second-branch">
+<span class="header-section-number">17.5.3</span> A second branch</h3>
+<p>Publish the document the way you have published the others:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>When it asks whether to publish, press <code>Enter</code>. When it finishes, list the branches:</p>
+<pre class="output"><code>github-2 $ git branch -a
+  gh-pages
+* main
+  remotes/origin/gh-pages
+  remotes/origin/main
+github-2 $</code></pre>
+<p>A <strong>branch</strong> is a separate line of commits inside one repo. Until now you had one, <code>main</code>. <code>quarto publish</code> made a second, <code>gh-pages</code>, and pushed it to GitHub. The <code>*</code> marks the branch you are on, and the names that begin with <code>remotes/origin/</code> are the copies on GitHub. (Yours may also have a line for <code>remotes/origin/HEAD</code>, which only records that <code>main</code> is the default branch on GitHub.)</p>
+<p>Scroll up to the first lines that <code>quarto publish</code> printed. You have probably scrolled past them before. They show the branch being created:</p>
+<pre class="output"><code>Switched to a new branch 'gh-pages'
+[gh-pages (root-commit) 08825ec] Initializing gh-pages branch
+...
+To https://github.com/your-username/github-2.git
+ * [new branch]      HEAD -&gt; gh-pages</code></pre>
+<p>It says <code>root-commit</code>, like your own first commit, because this branch shares no history with <code>main</code>. It holds only the published page and its support files, including the <code>work_files</code> that <code>.gitignore</code> keeps off <code>main</code>. Your own files on <code>main</code> have not changed.</p>
+<p>Why two branches? Because the two have different readers. <code>main</code> holds what you write, for people who want to see how the work was done. <code>gh-pages</code> holds what a web server needs, and nobody edits it by hand. Keeping them apart means that a stream of generated files never clutters the history of your work.</p>
+</section><section id="deployments" class="level3" data-number="17.5.4"><h3 data-number="17.5.4" class="anchored" data-anchor-id="deployments">
+<span class="header-section-number">17.5.4</span> Deployments</h3>
+<p>Go to your <code>github-2</code> page on GitHub, and refresh it:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="github-2/images/gh-pages-published.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The repo page after publishing: 2 Branches, and a Deployments section at the lower right</figcaption></figure>
+</div>
+<p>There are now 2 branches, and a <strong>Deployments</strong> section with <strong>github-pages</strong> has appeared in the right-hand column. Look also at the middle column of the file list. Beside each file is the message of the last commit that touched it: <code>.gitignore</code> has not changed since “Initial version,” while the other two files changed in “Add graphic.” Good messages make this page readable.</p>
+<p>Click <strong>github-pages</strong>, and you reach the Deployments page, which shows the address of your live site:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="github-2/images/gh-pages-deployments.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The Deployments page, with the address of the site</figcaption></figure>
+</div>
+<p>A <strong>deployment</strong> is one act of putting the site on the web. <a href="https://pages.github.com/">GitHub Pages</a> watches the <code>gh-pages</code> branch, and each time that branch gets a new commit, GitHub deploys it. That is what the row at the bottom says: a built site, deployed from the <code>gh-pages</code> branch a minute ago.</p>
+<p>Pushing to <code>main</code> does not change the site. That is why you must run <code>quarto publish</code> again after you change a document, and it is the first thing to check when a published page looks out of date.</p>
+<hr></section></section><section id="a-second-desk" class="level2" data-number="17.6"><h2 data-number="17.6" class="anchored" data-anchor-id="a-second-desk">
+<span class="header-section-number">17.6</span> A second desk</h2>
+<p>A machine you have never touched has no <code>connect-repo</code> and no credentials. It might be your own laptop, a colleague’s Codespace, or a server in the cloud. Codespaces make fresh machines cheap, so this section uses one.</p>
+<section id="launching-it" class="level3" data-number="17.6.1"><h3 data-number="17.6.1" class="anchored" data-anchor-id="launching-it">
+<span class="header-section-number">17.6.1</span> Launching it</h3>
+<p>In a <strong>new browser tab</strong>, go to <a href="https://github.com/codespaces">github.com/codespaces</a>. Click the green <strong>New codespace</strong> button, choose the repository <code>PPBDS/codespace-starter</code>, leave the branch as <code>main</code>, and click <strong>Create codespace</strong>. When the new window asks whether you trust the authors of the files in this folder, click <strong>Trust Folder &amp; Continue</strong>.</p>
+<p>Keep your first tab open. You now have two Codespaces, and the new one has an address of its own, ending in <code>.github.dev</code>:</p>
+<pre class="output"><code>https://zany-computing-machine-vpvrv9p59jxpc66v6.github.dev/</code></pre>
+<p>The boot takes a minute or so. When it finishes, the Panel holds one bash terminal showing the READY banner, which tells you to run <code>connect-repo</code>. Ignore that today.</p>
+<p>While you waited, GitHub built a computer from the instructions in <code>.devcontainer/devcontainer.json</code>, inside <code>codespace-starter</code>. The key line there names a pre-built image, <code>ghcr.io/ppbds/devcontainer:1.4.7</code>, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup. The image is downloaded and switched on. That is why every Codespace boots quickly, and arrives identical to every other. It is also why this one knows nothing about you.</p>
+</section><section id="signing-in" class="level3" data-number="17.6.2"><h3 data-number="17.6.2" class="anchored" data-anchor-id="signing-in">
+<span class="header-section-number">17.6.2</span> Signing in</h3>
+<p>In the <strong>new</strong> Codespace, use the bash Terminal that is already open, with the short prompt, <code>codespace-starter $</code>. This machine has never met you, so this time you do need the seven sign-in commands. Run them one at a time, and then check:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">GITHUB_TOKEN</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'unset GITHUB_TOKEN'</span> <span class="op">&gt;</span> ~/.config/codespace-starter/bashrc.d/30-github-token.sh</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span> <span class="at">--clipboard</span><span class="op">=</span>false <span class="at">--no-expiring</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--replace-all</span> credential.helper <span class="st">""</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--add</span> credential.helper store</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'https://x-access-token:%s@github.com\n'</span> <span class="st">"</span><span class="va">$(</span><span class="ex">gh</span> auth token<span class="va">)</span><span class="st">"</span> <span class="op">&gt;</span> ~/.git-credentials</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.git-credentials</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The login asks the same questions as before. Press <code>Enter</code>, copy the one-time code, press <code>Enter</code> again, paste the code into the GitHub tab that opens, and return. It ends like this:</p>
+<pre class="output"><code>codespace-starter $ gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
+? Authenticate Git with your GitHub credentials? Yes
+
+! First copy your one-time code: 5076-D3B6
+Press Enter to open https://github.com/login/device in your browser...
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+! Authentication credentials saved in plain text
+✓ Logged in as your-username
+codespace-starter $</code></pre>
+<p>And the final <code>gh auth status</code>:</p>
+<pre class="output"><code>codespace-starter $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'</code></pre>
+<p>This is the state your original Codespace was already in: <code>hosts.yml</code> in the parentheses, and the <code>repo</code> scope in the last line. You met each of the seven commands in “GitHub 1.” Here they are together:</p>
+<ul>
+<li>
+<code>unset</code> clears the Codespace’s built-in token from this terminal, and the <code>echo</code> line clears it from every new one. That token acts as the Codespace rather than as you.</li>
+<li>
+<code>gh auth login</code> signs <code>gh</code> in as you.</li>
+<li>The two <code>git config</code> lines tell Git to look for your token in one place, the file <code>~/.git-credentials</code>.</li>
+<li>
+<code>printf</code> writes the token into that file, and <code>chmod 600</code> makes the file readable by you alone.</li>
+</ul>
+<p>The seven commands are needed once per machine. On your own laptop, the equivalent is installing <code>gh</code> and running <code>gh auth login</code>, with no <code>unset</code> needed, because nobody put a built-in token there. Typing all this for every new Codespace is a chore, and the next chapter, “Dotfiles,” gets rid of it.</p>
+</section><section id="cloning-the-repo" class="level3" data-number="17.6.3"><h3 data-number="17.6.3" class="anchored" data-anchor-id="cloning-the-repo">
+<span class="header-section-number">17.6.3</span> Cloning the repo</h3>
+<p>Still in the new Codespace, connect to your existing repo:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo clone github-2</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> github-2</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here is ours, with some lines replaced by <code>...</code>:</p>
+<pre class="output"><code>codespace-starter $ cd /workspaces
+workspaces $ gh repo clone github-2
+Cloning into 'github-2'...
+...
+workspaces $ cd github-2
+github-2 $ ls
+work.html  work.qmd
+github-2 $</code></pre>
+<p>This is the connect-to-an-existing-repo case. Nothing is created on GitHub. The files, and their whole history, are copied to this machine. <code>gh repo clone github-2</code> is shorthand for the plain Git command, which works on any machine, even one without <code>gh</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/your-username/github-2.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The clone does <em>not</em> contain <code>work_files</code>. It was ignored, so it was never committed to <code>main</code>. The <code>.gitignore</code> file itself <em>was</em> committed, so your decision from the first desk travels with the repo, and applies here too.</p>
+</section><section id="changing-something-from-here" class="level3" data-number="17.6.4"><h3 data-number="17.6.4" class="anchored" data-anchor-id="changing-something-from-here">
+<span class="header-section-number">17.6.4</span> Changing something from here</h3>
+<p>Make a change on this second desk. The Explorer here still shows <code>codespace-starter</code>, not your repo, so open the file from the bash Terminal, with <code>pwd</code> reading <code>/workspaces/github-2</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>(If you prefer a full window, use <code>File -&gt; Open Folder...</code> on <code>/workspaces/github-2</code>, click <strong>Trust Folder &amp; Continue</strong>, and open the file from the Explorer.) Below the last chunk, add a sentence, and save:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>This line was written on a second machine.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then stage, commit, and push:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add a line from the second machine"</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>github-2 $ git add -A
+github-2 $ git commit -m "Add a line from the second machine"
+[main 36e4ea2] Add a line from the second machine
+ 1 file changed, 2 insertions(+)
+github-2 $ git push
+...
+To https://github.com/your-username/github-2.git
+   de6c0b4..36e4ea2  main -&gt; main
+github-2 $</code></pre>
+<p>(Two insertions, for one sentence, because the blank line above it counts.) The last line says that <code>main</code> on GitHub moved from commit <code>de6c0b4</code> to commit <code>36e4ea2</code>.</p>
+<p>Plain <code>git push</code> worked, with no <code>-u</code> needed. When you clone a repo that already has commits, Git pairs the branches automatically. The <code>-u</code> flag is only for a branch’s very first push, as in “Pushing” above.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>If <code>git commit</code> stops with <code>Author identity unknown</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every commit records an author, and this is separate from your GitHub login. On a new machine, Git may not know your name yet. Tell it, and then commit again:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">"Your Name"</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">"your-username@users.noreply.github.com"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The address in the second line is one that GitHub provides, so that your real one does not appear in a public history.</p>
+</div>
+</div>
+</section><section id="what-the-first-desk-knows" class="level3" data-number="17.6.5"><h3 data-number="17.6.5" class="anchored" data-anchor-id="what-the-first-desk-knows">
+<span class="header-section-number">17.6.5</span> What the first desk knows</h3>
+<p>Return to your <strong>original</strong> Codespace. Its copy of <code>github-2</code> does not have the new commit. Does it know that there is one? In a bash Terminal there (make sure <code>pwd</code> says <code>/workspaces/github-2</code>):</p>
+<pre class="output"><code>github-2 $ git status
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working tree clean
+github-2 $</code></pre>
+<p>You may see <code>Your branch is up to date with 'origin/main'</code> instead. That is normal too, and the reason is worth knowing, because it misleads everybody once.</p>
+<p><code>git status</code> never contacts GitHub. It compares your branch with <code>origin/main</code>, and <code>origin/main</code> is only this Codespace’s <em>note</em> of where GitHub was the last time it looked. Looking is called <strong>fetching</strong>. VS Code fetches in the background every few minutes, which is why <code>git status</code> could report that you were behind. Left to itself, it would have said “up to date” and been wrong. So “up to date” means “as far as I know.”</p>
+</section><section id="bringing-the-commit-in" class="level3" data-number="17.6.6"><h3 data-number="17.6.6" class="anchored" data-anchor-id="bringing-the-commit-in">
+<span class="header-section-number">17.6.6</span> Bringing the commit in</h3>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>github-2 $ git pull
+Updating de6c0b4..36e4ea2
+Fast-forward
+ work.qmd | 2 ++
+ 1 file changed, 2 insertions(+)
+github-2 $</code></pre>
+<p>If your <code>git status</code> said that you were up to date, <code>git pull</code> also prints a few <code>remote:</code> lines as it downloads the commit. Open <code>work.qmd</code>, and the sentence you wrote on the other machine is there.</p>
+<p><code>git pull</code> asks GitHub, fetches anything new, and merges it into your branch. “Fast-forward” is the easy kind of merge. You had made no commits of your own here in the meantime, so Git only had to move <code>main</code> forward along the line. (When both sides have new commits, there is more to do, and that is a subject for “GitHub 3.”)</p>
+<p><strong>Push sends, pull receives.</strong> The <strong>Sync Changes</strong> button does both at once. Whenever more than one desk touches a repo, whether that is a second machine, a collaborator, or an AI agent working in the cloud, pull before you work.</p>
+<hr></section></section><section id="disposable-desks" class="level2" data-number="17.7"><h2 data-number="17.7" class="anchored" data-anchor-id="disposable-desks">
+<span class="header-section-number">17.7</span> Disposable desks</h2>
+<p>Two Codespaces now hold copies of <code>github-2</code>, and GitHub holds a third. The GitHub copy is the one that matters.</p>
+<section id="two-codespaces-in-the-list" class="level3" data-number="17.7.1"><h3 data-number="17.7.1" class="anchored" data-anchor-id="two-codespaces-in-the-list">
+<span class="header-section-number">17.7.1</span> Two Codespaces in the list</h3>
+<p>Go to <a href="https://github.com/codespaces">github.com/codespaces</a>. The list has at least two entries, something like this:</p>
+<pre class="output"><code>your-username
+PPBDS/codespace-starter
+automatic funicular
+main
+Active
+
+your-username
+PPBDS/codespace-starter
+zany computing machine
+main
+Active</code></pre>
+<p>Every active Codespace counts against your free Codespace hours, so two at once use them up twice as fast. A stopped Codespace uses no hours, but its disk still takes up storage, which is also limited. A deleted one costs nothing. Get in the habit of visiting this page and cleaning up.</p>
+</section><section id="deleting-the-machine-keeping-the-work" class="level3" data-number="17.7.2"><h3 data-number="17.7.2" class="anchored" data-anchor-id="deleting-the-machine-keeping-the-work">
+<span class="header-section-number">17.7.2</span> Deleting the machine, keeping the work</h3>
+<p>Delete the second Codespace, the fresh machine from the last section. Click the <code>...</code> next to it, and select <strong>Delete</strong>. Be sure you are deleting the right one. The made-up name is also the first part of the address in that Codespace’s browser tab.</p>
+<p>Then, back in your original Codespace:</p>
+<pre class="output"><code>github-2 $ git log --oneline
+36e4ea2 (HEAD -&gt; main, origin/main) Add a line from the second machine
+de6c0b4 Add graphic
+abeb5cf Update rendered page
+886ff96 Add sentence
+3948a46 Initial version
+github-2 $</code></pre>
+<p>The log shows five commits, one per line, with the newest at the top and the first version at the bottom. The messages tell the story in order: an initial version, a sentence, an updated page, a graphic, and a line from the second machine. <code>main</code> and <code>origin/main</code> are both on the newest commit, so this Codespace and GitHub have the same history.</p>
+<p>The machine that wrote the newest commit no longer exists, and the commit survives. It lives on GitHub, and on every machine that has pulled it. This is why we commit and push so often. We do not save work <em>to</em> a Codespace. We save it <em>through</em> the Codespace, to GitHub.</p>
+<hr></section></section><section id="summary" class="level2" data-number="17.8"><h2 data-number="17.8" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">17.8</span> Summary</h2>
+<p>You have followed the whole life of a repo without <code>connect-repo</code>: creating it, committing to it, pushing it, publishing from it, cloning it onto a second machine, and pulling the changes back. Then the machine was deleted, and nothing was lost.</p>
+<p>These are the commands you now own:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>gh repo create &lt;name&gt; --public --clone</code></td>
+<td>Makes a repo on GitHub and a folder connected to it</td>
+</tr>
+<tr class="even">
+<td><code>gh repo clone &lt;name&gt;</code></td>
+<td>Copies an existing repo onto this machine</td>
+</tr>
+<tr class="odd">
+<td><code>git remote -v</code></td>
+<td>Shows which GitHub repo this folder is connected to</td>
+</tr>
+<tr class="even">
+<td><code>git status</code></td>
+<td>Shows what is untracked, modified, or staged, and whether you are ahead or behind</td>
+</tr>
+<tr class="odd">
+<td><code>git add -A</code></td>
+<td>Stages every change for the next commit</td>
+</tr>
+<tr class="even">
+<td><code>git commit -m "message"</code></td>
+<td>Saves the staged changes as a commit</td>
+</tr>
+<tr class="odd">
+<td><code>git log --oneline</code></td>
+<td>Lists the commits, newest first</td>
+</tr>
+<tr class="even">
+<td><code>git push -u origin main</code></td>
+<td>Makes the first push and pairs <code>main</code> with <code>origin/main</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>git push</code></td>
+<td>Sends your commits, every time after that</td>
+</tr>
+<tr class="even">
+<td><code>git pull</code></td>
+<td>Brings in commits made somewhere else</td>
+</tr>
+<tr class="odd">
+<td><code>git branch -a</code></td>
+<td>Lists the branches, here and on GitHub</td>
+</tr>
+</tbody>
+</table>
+<p>The buttons run the same commands. <strong>Commit</strong> is <code>git add</code> and <code>git commit</code>, unless you staged something yourself. <strong>Publish Branch</strong> is <code>git push -u origin main</code>. <strong>Sync Changes</strong> is <code>git pull</code> and then <code>git push</code>.</p>
+<p>Your repo is at <code>https://github.com/your-username/github-2</code>, and it stays there.</p>
+<p>The next chapter, “Dotfiles,” retires the sign-in commands you ran on the second desk. A brand-new Codespace will arrive already signed in as you. After it comes “GitHub 3,” where you undo changes, make branches of your own, and work with other people. Whenever you have a problem with Git, look in <a href="https://happygitwithr.com/"><em>Happy Git and GitHub for the useR</em></a>, or ask AI, whose Git knowledge is excellent.</p>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./analysis-5.html" class="pagination-link" aria-label="Analysis 5">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./dotfiles.html" class="pagination-link" aria-label="Dotfiles">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/github-2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

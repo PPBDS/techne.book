@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>24&nbsp; The Devcontainer Dockerfile – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./your-starter.html" rel="next">
+<link href="./our-codespace-starter.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./docker.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">24.1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#a-reading-tour-not-a-building-exercise" id="toc-a-reading-tour-not-a-building-exercise" class="nav-link" data-scroll-target="#a-reading-tour-not-a-building-exercise"><span class="header-section-number">24.1.1</span> A reading tour, not a building exercise</a></li>
+  <li><a href="#setting-up-your-repository" id="toc-setting-up-your-repository" class="nav-link" data-scroll-target="#setting-up-your-repository"><span class="header-section-number">24.1.2</span> Setting up your repository</a></li>
+  <li><a href="#dockerfiles-images-layers-and-containers" id="toc-dockerfiles-images-layers-and-containers" class="nav-link" data-scroll-target="#dockerfiles-images-layers-and-containers"><span class="header-section-number">24.1.3</span> Dockerfiles, images, layers, and containers</a></li>
+  </ul></li>
+  <li><a href="#the-devcontainer-image" id="toc-the-devcontainer-image" class="nav-link" data-scroll-target="#the-devcontainer-image"><span class="header-section-number">24.2</span> The devcontainer image</a>
+  <ul class="collapse">
+  <li><a href="#pinning-the-base-image-by-digest" id="toc-pinning-the-base-image-by-digest" class="nav-link" data-scroll-target="#pinning-the-base-image-by-digest"><span class="header-section-number">24.2.1</span> Pinning the base image by digest</a></li>
+  <li><a href="#writing-a-minimal-dockerfile-of-your-own" id="toc-writing-a-minimal-dockerfile-of-your-own" class="nav-link" data-scroll-target="#writing-a-minimal-dockerfile-of-your-own"><span class="header-section-number">24.2.2</span> Writing a minimal Dockerfile of your own</a></li>
+  <li><a href="#automating-builds-and-tags-with-github-actions" id="toc-automating-builds-and-tags-with-github-actions" class="nav-link" data-scroll-target="#automating-builds-and-tags-with-github-actions"><span class="header-section-number">24.2.3</span> Automating builds and tags with GitHub Actions</a></li>
+  <li><a href="#three-rules-for-fast-builds-and-small-images" id="toc-three-rules-for-fast-builds-and-small-images" class="nav-link" data-scroll-target="#three-rules-for-fast-builds-and-small-images"><span class="header-section-number">24.2.4</span> Three rules for fast builds and small images</a></li>
+  <li><a href="#version-pinning-args-and-cryptographic-checksums" id="toc-version-pinning-args-and-cryptographic-checksums" class="nav-link" data-scroll-target="#version-pinning-args-and-cryptographic-checksums"><span class="header-section-number">24.2.5</span> Version pinning, ARGs, and cryptographic checksums</a></li>
+  <li><a href="#system-libraries-apt-get-cleanup-and-virtual-debian-packages" id="toc-system-libraries-apt-get-cleanup-and-virtual-debian-packages" class="nav-link" data-scroll-target="#system-libraries-apt-get-cleanup-and-virtual-debian-packages"><span class="header-section-number">24.2.6</span> System libraries, apt-get cleanup, and virtual Debian packages</a></li>
+  <li><a href="#permissions-environment-variables-and-r-package-installation" id="toc-permissions-environment-variables-and-r-package-installation" class="nav-link" data-scroll-target="#permissions-environment-variables-and-r-package-installation"><span class="header-section-number">24.2.7</span> Permissions, environment variables, and R package installation</a></li>
+  <li><a href="#python-virtual-environments-observable-framework-and-vs-code-extensions" id="toc-python-virtual-environments-observable-framework-and-vs-code-extensions" class="nav-link" data-scroll-target="#python-virtual-environments-observable-framework-and-vs-code-extensions"><span class="header-section-number">24.2.8</span> Python virtual environments, Observable Framework, and VS Code extensions</a></li>
+  <li><a href="#smoke-tests-and-the-image-size-guard" id="toc-smoke-tests-and-the-image-size-guard" class="nav-link" data-scroll-target="#smoke-tests-and-the-image-size-guard"><span class="header-section-number">24.2.9</span> Smoke tests and the image-size guard</a></li>
+  <li><a href="#committing-and-pushing-your-own-dockerfile" id="toc-committing-and-pushing-your-own-dockerfile" class="nav-link" data-scroll-target="#committing-and-pushing-your-own-dockerfile"><span class="header-section-number">24.2.10</span> Committing and pushing your own Dockerfile</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">24.3</span> Summary</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/docker.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">24.1</span> Introduction</h2>
+<p>In “Our Codespace Starter,” you opened <code>codespace-starter</code>’s <code>.devcontainer/devcontainer.json</code> and saw a single <code>"image"</code> line doing almost all the heavy lifting: <code>ghcr.io/ppbds/devcontainer</code>, pinned to an exact semantic version such as <code>1.4.7</code>. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.</p>
+<p>Where does <code>ghcr.io/ppbds/devcontainer</code> actually come from? It is built from a real, production <code>Dockerfile</code> maintained by PPBDS in the <a href="https://github.com/PPBDS/devcontainers"><code>PPBDS/devcontainers</code></a> repository. This chapter walks through that <code>Dockerfile</code> line by line — alongside the GitHub Actions workflow that builds and publishes it — so you can read any container recipe with confidence and understand <em>why</em> every block is engineered the way it is.</p>
+<section id="a-reading-tour-not-a-building-exercise" class="level3" data-number="24.1.1">
+<h3 data-number="24.1.1" class="anchored" data-anchor-id="a-reading-tour-not-a-building-exercise"><span class="header-section-number">24.1.1</span> A reading tour, not a building exercise</h3>
+<p>Unlike chapters where you spend your time running data analyses, <strong>this chapter is primarily a reading tour, not a building exercise</strong>. You will write one tiny two-line <code>Dockerfile</code> of your own to see the basic shape of a container recipe, and you will trace how an automated workflow turns recipes like it into published images, <strong>but you will not run <code>docker build</code> on the PPBDS devcontainer image inside your Codespace</strong>.</p>
+<p>Why not build it right inside the course Codespace? For two practical reasons:</p>
+<ol type="1">
+<li><strong>Course Codespaces intentionally omit a nested Docker engine:</strong> Running Docker <em>inside</em> another Docker container (“Docker-in-Docker”) requires elevated container privileges and gigabytes of scratch disk space for intermediate build layers. Leaving the Docker daemon out keeps your everyday Codespace smaller, faster to start, and more secure.</li>
+<li><strong>Real teams let cloud runners build images:</strong> Even engineers with Docker installed on their laptops rarely build and push multi-gigabyte production images by hand. Instead, pushing a commit to GitHub triggers a clean, disposable <strong>GitHub Actions</strong> machine that builds, tests, and publishes the image automatically.</li>
+</ol>
+</section>
+<section id="setting-up-your-repository" class="level3" data-number="24.1.2">
+<h3 data-number="24.1.2" class="anchored" data-anchor-id="setting-up-your-repository"><span class="header-section-number">24.1.2</span> Setting up your repository</h3>
+<p>When working through the corresponding tutorial, you work inside a dedicated repository named <code>the-devcontainer-dockerfile</code> (<code>/workspaces/the-devcontainer-dockerfile</code>). With the automatic authentication you configured in “Dotfiles,” creating and entering that workspace from a <strong>bash Terminal</strong> takes just a few commands:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create the-devcontainer-dockerfile <span class="at">--public</span> <span class="at">--clone</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> the-devcontainer-dockerfile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><em>(If you open the folder in VS Code with <code>code /workspaces/the-devcontainer-dockerfile</code> or previously created it via <code>connect-repo the-devcontainer-dockerfile</code>, your <strong>bash Terminal</strong> prompt will read <code>the-devcontainer-dockerfile $</code>. A repo created by <code>connect-repo</code> also holds the short <code>AGENTS.md</code> file of instructions for AI tools that <code>connect-repo</code> adds to every new repo, so your <code>ls</code> below will show <code>AGENTS.md  Dockerfile</code>, and you can include <code>AGENTS.md</code> in the <code>git add</code> at the end of the chapter.)</em></p>
+</section>
+<section id="dockerfiles-images-layers-and-containers" class="level3" data-number="24.1.3">
+<h3 data-number="24.1.3" class="anchored" data-anchor-id="dockerfiles-images-layers-and-containers"><span class="header-section-number">24.1.3</span> Dockerfiles, images, layers, and containers</h3>
+<p>Before reading a 280-line <code>Dockerfile</code>, it helps to hold one clear mental model of how Docker stores and runs software. Three terms show up everywhere:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it is</th>
+<th>Kitchen analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>Dockerfile</code></strong></td>
+<td>A plain-text recipe listing sequential setup commands (<code>FROM</code>, <code>ARG</code>, <code>ENV</code>, <code>RUN</code>, <code>COPY</code>, <code>USER</code>, <code>LABEL</code>, <code>CMD</code>).</td>
+<td>The printed recipe card</td>
+</tr>
+<tr class="even">
+<td><strong>Container image</strong></td>
+<td>A frozen, read-only snapshot of a complete Linux filesystem produced by running <code>docker build</code> on a <code>Dockerfile</code> and stored on a registry like <code>ghcr.io</code>.</td>
+<td>A vacuum-sealed meal kit</td>
+</tr>
+<tr class="odd">
+<td><strong>Container</strong></td>
+<td>A live, isolated set of processes booted from an image, with a thin, temporary writable space placed on top for your current work (<code>/workspaces</code> and <code>/home/rstudio</code>).</td>
+<td>The meal plated and served</td>
+</tr>
+</tbody>
+</table>
+<p>Under the hood, a container image is <strong>not</strong> one giant monolithic file. Instead, it is a <strong>stack of immutable, read-only layers</strong> glued together by a Linux <em>union filesystem</em> (such as <code>OverlayFS</code>):</p>
+<ol type="1">
+<li>The <code>FROM</code> line pulls the bottom stack of layers (the base Linux distribution and R installation).</li>
+<li>Each <code>RUN</code> or <code>COPY</code> instruction starts a temporary container from the layer just above it, executes its command, records <em>only the files that were added or modified</em> into a brand-new read-only layer, and seals that layer permanently with a cryptographic hash.</li>
+<li>When your Codespace boots, Linux stacks all of those read-only layers one on top of another so they look like a single ordinary <code>/</code> directory tree, and places one thin writable layer at the very top where your own files live.</li>
+</ol>
+<p>Two fundamental laws of <code>Dockerfile</code> design fall straight out of this layered architecture — and between them, they explain almost every unusual line you are about to read:</p>
+<ul>
+<li><strong>Law 1 — Cache invalidation flows downward (build speed):</strong> Docker caches every layer it builds. On the next build, Docker walks down the <code>Dockerfile</code> from top to bottom, reusing cached layers instantaneously <em>until</em> it hits the first instruction (or <code>ARG</code> variable, or <code>COPY</code> source file) that changed. From that line downward, <strong>every subsequent layer must be rebuilt from scratch</strong>. Put slow, rarely changing steps at the top; put fast, frequently changing steps at the bottom.</li>
+<li><strong>Law 2 — Layers are strictly additive (image size):</strong> Once a <code>RUN</code> instruction finishes, its layer is sealed forever. If Step 5 downloads a 500 MB installer into <code>/tmp</code> and finishes, and Step 6 runs <code>rm /tmp/installer</code>, Step 6 only writes a tiny union-filesystem “whiteout” marker hiding <code>/tmp/installer</code> from view. <strong>The 500 MB file is still physically inside Step 5’s layer</strong>, and every machine that pulls the image still has to download those 500 MB across the network! Temporary files and caches <em>must</em> be deleted inside the exact same <code>RUN</code> instruction that created them.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="the-devcontainer-image" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="the-devcontainer-image"><span class="header-section-number">24.2</span> The devcontainer image</h2>
+<p>Here is the complete, real <code>Dockerfile</code> that builds <code>ghcr.io/ppbds/devcontainer</code>. A few longer lists and helper scripts live in companion files inside the same repository — notably in a folder named <code>image/</code> (<code>image/r-packages.txt</code> for the R package list, <code>image/bake-extensions.sh</code> for pre-installing VS Code extensions, <code>image/xdg-open</code> for forwarding browser links, and <code>image/smoke.sh</code>, <code>image/smoke.R</code>, and <code>image/smoke.py</code> for end-of-build tests) alongside <code>requirements.txt</code> and <code>requirements.lock</code> for Python.</p>
+<p>Skim the full file once from top to bottom to see its rhythm before we dissect each piece in detail:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Dockerfile</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="Dockerfile"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="cv">syntax=docker/dockerfile:1.7</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ghcr.io/ppbds/devcontainer: the image behind PPBDS/codespace-starter.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Order: system libraries and command-line tools, R packages, Python, VS Code</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># extensions, and last the course packages, the one part that changes often.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Three rules keep the build fast and the image small:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#  - Each version ARG sits just above the step that uses it. An ARG</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#    invalidates the cache of every RUN below it.</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#  - A RUN deletes its own caches and temporary files. A file deleted in a</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#    later RUN still ships in the earlier layer.</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#  - R packages come from one dated snapshot, so nothing compiles from source.</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># The lists and the tests live in image/.</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Rocker's R-only devcontainer base, pinned by digest because the :4.6 tag</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># floats. To bump, copy the new index digest of :4.6 from GHCR.</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ghcr.io/rocker-org/devcontainer/r-ver:4.6@sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># OTEL: stop R printing an OpenTelemetry error on every render.</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># PKG_SYSREQS: pak must not try to apt-get system libraries; students cannot</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#   sudo. New system libraries go in the apt list below.</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># BROWSER: there is no desktop. VS Code replaces this inside its terminals.</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> OTEL_R_TRACES_EXPORTER=none <span class="op">\</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    PKG_SYSREQS=false <span class="op">\</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    BROWSER=/usr/bin/true</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># System libraries for the R packages: geospatial (sf), fonts and text</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co"># shaping (ragg), image and video (magick, av, and the ffmpeg command),</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"># database clients, and what the tidyverse set links against.</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">apt-get</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="at">--no-install-recommends</span> <span class="dt">\</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        cmake <span class="dt">\</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        default-libmysqlclient-dev <span class="dt">\</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        ffmpeg <span class="dt">\</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        gsfonts <span class="dt">\</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        libavfilter-dev <span class="dt">\</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        libcairo2-dev <span class="dt">\</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        libcurl4-openssl-dev <span class="dt">\</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        libfontconfig1-dev <span class="dt">\</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        libfreetype6-dev <span class="dt">\</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        libfribidi-dev <span class="dt">\</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        libgdal-dev <span class="dt">\</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        libgeos-dev <span class="dt">\</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        libgit2-dev <span class="dt">\</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        libharfbuzz-dev <span class="dt">\</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        libjpeg-dev <span class="dt">\</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        libmagick++-dev <span class="dt">\</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        libpng-dev <span class="dt">\</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        libpq-dev <span class="dt">\</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>        libproj-dev <span class="dt">\</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        librsvg2-dev <span class="dt">\</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>        libsasl2-dev <span class="dt">\</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>        libsqlite3-dev <span class="dt">\</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>        libssh2-1-dev <span class="dt">\</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>        libtiff-dev <span class="dt">\</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>        libudunits2-dev <span class="dt">\</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>        libuv1-dev <span class="dt">\</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>        libwebp-dev <span class="dt">\</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>        libxml2-dev <span class="dt">\</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>        libxtst6 <span class="dt">\</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>        qpdf <span class="dt">\</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>        unixodbc-dev <span class="dt">\</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>        xz-utils <span class="dt">\</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /var/lib/apt/lists/<span class="pp">*</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="co"># GitHub CLI, from its release .deb: the apt repository serves only the</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="co"># newest version, so it cannot be pinned there.</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> GH_VERSION=2.108.0</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">set</span> <span class="at">-eu</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>    <span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">--retry</span> 5 <span class="at">--retry-all-errors</span> <span class="at">--retry-delay</span> 10 <span class="at">-o</span> /tmp/gh.deb <span class="dt">\</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>        <span class="st">"https://github.com/cli/cli/releases/download/v</span><span class="va">${GH_VERSION}</span><span class="st">/gh_</span><span class="va">${GH_VERSION}</span><span class="st">_linux_</span><span class="va">$(</span><span class="ex">dpkg</span> <span class="at">--print-architecture</span><span class="va">)</span><span class="st">.deb"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>    <span class="ex">dpkg</span> <span class="at">-i</span> /tmp/gh.deb<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> /tmp/gh.deb<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    <span class="ex">gh</span> <span class="at">--version</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-F</span> <span class="st">"gh version </span><span class="va">${GH_VERSION}</span><span class="st">"</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="co"># Node, for the npm-installed tools below.</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> NODE_MAJOR=26</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">--retry</span> 5 <span class="at">--retry-all-errors</span> <span class="at">--retry-delay</span> 10 <span class="st">"https://deb.nodesource.com/setup_</span><span class="va">${NODE_MAJOR}</span><span class="st">.x"</span> <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-</span> <span class="dt">\</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="at">--no-install-recommends</span> nodejs <span class="dt">\</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /var/lib/apt/lists/<span class="pp">*</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co"># pak believes the V8 R package needs Debian's libnode-dev. It does not (the</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="co"># binary bundles its own), and the real libnode-dev conflicts with the Node</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="co"># just installed. This empty package claims to provide it, so pak stops</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="co"># warning students that a system package is missing. smoke.R checks that.</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">mkdir</span> <span class="at">-p</span> /tmp/libnode-dev-virtual/DEBIAN <span class="dt">\</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="dt">\</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Package: libnode-dev-virtual'</span> <span class="dt">\</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Version: 1.0'</span> <span class="dt">\</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Architecture: all'</span> <span class="dt">\</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Maintainer: PPBDS &lt;noreply@ppbds.invalid&gt;'</span> <span class="dt">\</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Provides: libnode-dev, libv8-dev'</span> <span class="dt">\</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Description: Empty package that provides libnode-dev and libv8-dev'</span> <span class="dt">\</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>        <span class="op">&gt;</span> /tmp/libnode-dev-virtual/DEBIAN/control <span class="dt">\</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="ex">dpkg-deb</span> <span class="at">--build</span> /tmp/libnode-dev-virtual /tmp/libnode-dev-virtual.deb <span class="dt">\</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="ex">dpkg</span> <span class="at">-i</span> /tmp/libnode-dev-virtual.deb <span class="dt">\</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /tmp/libnode-dev-virtual /tmp/libnode-dev-virtual.deb <span class="dt">\</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="ex">dpkg-query</span> <span class="at">-W</span> <span class="at">-f</span><span class="op">=</span><span class="st">'${Provides}\n'</span> libnode-dev-virtual <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-q</span> libnode-dev</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="co"># uv, and a uv-managed Python 3.12 for aider and the data-science environment</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="co"># below. Ubuntu's own Python is 3.14, which the pinned Python packages were</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="co"># not built for.</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> <span class="op">--from=ghcr.io/astral-sh/uv:0.14.0</span> /uv /usr/local/bin/uv</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> PYTHON_VERSION=3.12</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="va">UV_PYTHON_INSTALL_DIR</span><span class="op">=</span>/opt/uv/python <span class="ex">uv</span> python install <span class="at">--no-cache</span> <span class="st">"</span><span class="va">${PYTHON_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /root/.cache/uv</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="co"># AI coding tools: claude, codex and grok from npm, aider in its own Python</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="co"># environment. None ships with credentials; students sign in on first use.</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="co"># /root/.grok is a second copy of the grok binary that its installer leaves.</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> CLAUDE_CODE_VERSION=2.1.354</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> CODEX_VERSION=0.179.0</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> GROK_VERSION=1.0.116</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AIDER_VERSION=0.86.2</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> install <span class="at">-g</span> <span class="dt">\</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>        <span class="st">"@anthropic-ai/claude-code@</span><span class="va">${CLAUDE_CODE_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>        <span class="st">"@openai/codex@</span><span class="va">${CODEX_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>        <span class="st">"@xai-official/grok@</span><span class="va">${GROK_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="va">UV_PYTHON_INSTALL_DIR</span><span class="op">=</span>/opt/uv/python <span class="va">UV_TOOL_DIR</span><span class="op">=</span>/opt/uv/tools <span class="va">UV_TOOL_BIN_DIR</span><span class="op">=</span>/usr/local/bin <span class="dt">\</span></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>       <span class="ex">uv</span> tool install <span class="at">--no-cache</span> <span class="at">--python</span> <span class="st">"</span><span class="va">${PYTHON_VERSION}</span><span class="st">"</span> <span class="st">"aider-chat==</span><span class="va">${AIDER_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="co"># codex: no update check at startup; students cannot update a baked tool.</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">install</span> <span class="at">-d</span> <span class="at">-o</span> rstudio <span class="at">-g</span> rstudio /home/rstudio/.codex <span class="dt">\</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="bu">printf</span> <span class="st">'%s\n'</span> <span class="st">'check_for_update_on_startup = false'</span> <span class="op">&gt;</span> /home/rstudio/.codex/config.toml <span class="dt">\</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">chown</span> rstudio:rstudio /home/rstudio/.codex/config.toml</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> QUARTO_VERSION=1.11.10</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">set</span> <span class="at">-eu</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>    <span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">--retry</span> 5 <span class="at">--retry-all-errors</span> <span class="at">--retry-delay</span> 10 <span class="at">-o</span> /tmp/quarto.deb <span class="dt">\</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>        <span class="st">"https://github.com/quarto-dev/quarto-cli/releases/download/v</span><span class="va">${QUARTO_VERSION}</span><span class="st">/quarto-</span><span class="va">${QUARTO_VERSION}</span><span class="st">-linux-</span><span class="va">$(</span><span class="ex">dpkg</span> <span class="at">--print-architecture</span><span class="va">)</span><span class="st">.deb"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>    <span class="ex">dpkg</span> <span class="at">-i</span> /tmp/quarto.deb<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> /tmp/quarto.deb<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>    <span class="ex">quarto</span> <span class="at">--version</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="co"># arf (the R console) and agy (Google's Antigravity CLI) install into the</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="co"># rstudio user's home; the symlinks give them a path that names no user.</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="co"># agy has no package registry and its installer always fetches the newest</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="co"># build, so the file is pinned by version, build id and checksum. All three</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="co"># values come from the installer's manifest; scripts/check-pins.sh reads it.</span></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a><span class="co"># agy goes where the Antigravity VS Code extension looks for it, so a student</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="co"># who installs that extension does not download a second copy.</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> ARF_VERSION=0.7.4</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AGY_VERSION=1.6.1</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AGY_BUILD=5833254750781440</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="kw">USER</span> rstudio</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">set</span> <span class="at">-eu</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a>    <span class="ex">curl</span> <span class="at">--proto</span> <span class="st">'=https'</span> <span class="at">--tlsv1.2</span> <span class="at">-fsSL</span> <span class="at">--retry</span> 5 <span class="at">--retry-all-errors</span> <span class="at">--retry-delay</span> 10 <span class="dt">\</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>        <span class="st">"https://github.com/eitsupi/arf/releases/download/v</span><span class="va">${ARF_VERSION}</span><span class="st">/arf-console-installer.sh"</span> <span class="kw">|</span> <span class="fu">sh</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/.gemini/bin"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>    <span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">--retry</span> 5 <span class="at">--retry-all-errors</span> <span class="at">--retry-delay</span> 10 <span class="at">-o</span> /tmp/agy.tar.gz <span class="dt">\</span></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>        <span class="st">"https://storage.googleapis.com/antigravity-public/antigravity-cli/</span><span class="va">${AGY_VERSION}</span><span class="st">-</span><span class="va">${AGY_BUILD}</span><span class="st">/linux-x64/cli_linux_x64.tar.gz"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">${AGY_SHA512}</span><span class="st">  /tmp/agy.tar.gz"</span> <span class="kw">|</span> <span class="fu">sha512sum</span> <span class="at">-c</span> <span class="at">-</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tar</span> <span class="at">-xzf</span> /tmp/agy.tar.gz <span class="at">-C</span> /tmp antigravity<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>    <span class="fu">install</span> <span class="at">-m</span> 755 /tmp/antigravity <span class="st">"</span><span class="va">$HOME</span><span class="st">/.gemini/bin/agy"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> <span class="at">-f</span> /tmp/agy.tar.gz /tmp/antigravity<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$HOME</span><span class="st">/.gemini/bin/agy"</span> install <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="kw">USER</span> root</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">ln</span> <span class="at">-sf</span> /home/rstudio/.cargo/bin/arf /usr/local/bin/arf <span class="dt">\</span></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">ln</span> <span class="at">-s</span> /home/rstudio/.gemini/bin/agy /usr/local/bin/agy</span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="co"># An SSH server, so `gh codespace ssh` works: the launcher's Codespace check</span></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="co"># runs its commands that way. Nothing starts it until gh asks.</span></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">apt-get</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="at">--no-install-recommends</span> openssh-server <span class="dt">\</span></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /var/lib/apt/lists/<span class="pp">*</span></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="co"># Small fixes for a container with no desktop:</span></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="co">#  - xdg-open forwards URLs to the VS Code client (Live Server needs it).</span></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="co">#  - An empty first-run notice replaces GitHub's "Welcome to Codespaces" text.</span></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> <span class="op">--chmod=755</span> image/xdg-open /usr/local/bin/xdg-open</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">:</span> <span class="op">&gt;</span> /usr/local/etc/vscode-dev-containers/first-run-notice.txt</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="co"># One R repository for the whole build: a dated snapshot of Posit Package</span></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a><span class="co"># Manager, which serves ready-built binaries. The entry must stay named</span></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="co"># CRAN, or pak adds a live CRAN mirror and compiles newer versions from</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="co"># source. The end of this file points R back at "latest" for students.</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> P3M_SNAPSHOT=2026-12-22</span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">sed</span> <span class="at">-i</span> <span class="st">"s#https://p3m.dev/cran/__linux__/resolute/latest#https://packagemanager.posit.co/cran/__linux__/resolute/</span><span class="va">${P3M_SNAPSHOT}</span><span class="st">#"</span> /usr/local/lib/R/etc/Rprofile.site <span class="dt">\</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">'r &lt;- getOption("repos"); print(r); stopifnot(identical(names(r), "CRAN"), grepl("/resolute/[0-9]{4}-[0-9]{2}-[0-9]{2}$", r[["CRAN"]]))'</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co"># R packages: everything in image/r-packages.txt, in one step. The chmod</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="co"># lets the rstudio user (in group staff) install and update packages later;</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="co"># _cache holds lock files that root would leave unreadable to that user.</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> image/r-packages.txt /tmp/r-packages.txt</span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">'p &lt;- trimws(readLines("/tmp/r-packages.txt")); pak::pkg_install(p[nzchar(p) &amp; !startsWith(p, "#")], upgrade = TRUE)'</span> <span class="dt">\</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /usr/local/lib/R/site-library/_cache <span class="dt">\</span></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="fu">chmod</span> <span class="at">-R</span> g+rwX /usr/local/lib/R/site-library <span class="dt">\</span></span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /tmp/r-packages.txt /tmp/Rtmp<span class="pp">*</span> /root/.cache/R/pkgcache</span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a><span class="co"># Python data-science environment at /opt/venv, from the pinned</span></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="co"># requirements.lock (regenerate with `uv pip compile requirements.txt`). The</span></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a><span class="co"># loop fails the build if requirements.txt names a package the lock lacks.</span></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a><span class="co"># --seed adds pip, and the venv is group-writable, so students can pip</span></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="co"># install. The ffmpeg bundled with imageio duplicates the system one.</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> requirements.txt requirements.lock /tmp/</span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">set</span> <span class="at">-eu</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>    <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'^[A-Za-z]'</span> /tmp/requirements.txt <span class="kw">|</span> <span class="cf">while</span> <span class="va">IFS</span><span class="op">=</span> <span class="bu">read</span> <span class="at">-r</span> <span class="va">line</span><span class="kw">;</span> <span class="cf">do</span> <span class="dt">\</span></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>        <span class="va">pkg</span><span class="op">=</span><span class="st">"</span><span class="va">${line</span><span class="op">%%</span>[=&lt;&gt;!~ ]<span class="pp">*</span><span class="va">}</span><span class="st">"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>        <span class="fu">grep</span> <span class="at">-qiE</span> <span class="st">"^</span><span class="va">${pkg}</span><span class="st">=="</span> /tmp/requirements.lock <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"requirements.lock is stale: </span><span class="va">${pkg}</span><span class="st"> is missing"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="kw">};</span> <span class="dt">\</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>    <span class="cf">done</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>    <span class="va">UV_PYTHON_INSTALL_DIR</span><span class="op">=</span>/opt/uv/python <span class="ex">uv</span> venv <span class="at">--seed</span> <span class="at">--python</span> <span class="st">"</span><span class="va">${PYTHON_VERSION}</span><span class="st">"</span> /opt/venv<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>    <span class="ex">uv</span> pip install <span class="at">--python</span> /opt/venv/bin/python <span class="at">--no-cache</span> <span class="at">-r</span> /tmp/requirements.lock<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>    <span class="ex">/opt/venv/bin/python</span> <span class="at">-m</span> ipykernel install <span class="at">--prefix</span> /usr/local <span class="at">--name</span> python3 <span class="at">--display-name</span> <span class="st">"Python (data science)"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> <span class="at">-f</span> /opt/venv/lib/python3.<span class="pp">*</span>/site-packages/imageio_ffmpeg/binaries/ffmpeg-<span class="pp">*</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>    <span class="fu">chgrp</span> <span class="at">-R</span> staff /opt/venv<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>    <span class="fu">chmod</span> <span class="at">-R</span> g+w /opt/venv<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> <span class="at">-rf</span> /tmp/requirements.txt /tmp/requirements.lock /root/.cache/uv</span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> PATH=/opt/venv/bin:$PATH <span class="op">\</span></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>    RETICULATE_PYTHON=/opt/venv/bin/python <span class="op">\</span></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a>    IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg</span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="co"># Observable Framework, for standalone data apps. Quarto's own {ojs} cells</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="co"># need nothing extra.</span></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> install <span class="at">-g</span> @observablehq/framework@1.13.4 <span class="kw">&amp;&amp;</span> <span class="ex">observable</span> <span class="at">--version</span> <span class="dt">\</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /root/.npm</span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="co"># VS Code extensions, baked and pinned so nothing installs or updates when a</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="co"># Codespace starts. Updating one means bumping its ARG here; vscode-R must</span></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="co"># also match the launcher's pin. See image/bake-extensions.sh.</span></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> RT_EXT_VERSION=1.3.0</span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> VSCODE_R_VERSION=3.6.0</span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="co"># vscode-R is not the 3.6.0 release but its project's own build of a later</span></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="co"># commit, which focuses a terminal opened from the "R Terminal" profile</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a><span class="co"># (REditorSupport/vscode-R#1839). The build still calls itself 3.6.0 and</span></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="co"># needs jdv &gt;= 0.1.2. When a release contains that fix, set</span></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="co"># VSCODE_R_VERSION to it and empty these two.</span></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> VSCODE_R_VSIX_URL=https://github.com/PPBDS/devcontainers/releases/download/mirror-vscode-r-44998f7/r-3.6.0-44998f7.vsix</span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> VSCODE_R_VSIX_SHA256=4fd1485bbec8c49c18845594faa931729375fcc01a748a2fa21826d42eaa847e</span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> R_SYNTAX_EXT_VERSION=0.1.5</span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> QUARTO_EXT_VERSION=1.141.0</span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> LIVESERVER_EXT_VERSION=5.7.10</span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> PDF_EXT_VERSION=1.2.2</span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> RAINBOW_CSV_EXT_VERSION=3.24.1</span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> image/bake-extensions.sh /tmp/bake-extensions.sh</span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a><span class="kw">USER</span> rstudio</span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">bash</span> /tmp/bake-extensions.sh <span class="dt">\</span></span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a>        <span class="st">"PPBDS/vscode-r-tutorials/</span><span class="va">${RT_EXT_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a>        <span class="st">"REditorSupport/r/</span><span class="va">${VSCODE_R_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a>        <span class="st">"REditorSupport/r-syntax/</span><span class="va">${R_SYNTAX_EXT_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a>        <span class="st">"quarto/quarto/</span><span class="va">${QUARTO_EXT_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ritwickdey/LiveServer/</span><span class="va">${LIVESERVER_EXT_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a>        <span class="st">"tomoki1207/pdf/</span><span class="va">${PDF_EXT_VERSION}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mechatroner/rainbow-csv/</span><span class="va">${RAINBOW_CSV_EXT_VERSION}</span><span class="st">"</span></span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="co"># The base image's label asks Codespaces to install an unpinned vscode-R at</span></span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a><span class="co"># attach. This replaces it: no extensions, and the user stays rstudio.</span></span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="co"># build.yml checks the label on the pushed image.</span></span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a><span class="kw">LABEL</span> devcontainer.metadata=<span class="st">"[{\"</span>id\<span class="st">":\"</span>ghcr.io/devcontainers/features/common-utils:2\<span class="st">"},{\"</span>id\<span class="st">":\"</span>ghcr.io/rocker-org/devcontainer-features/pandoc:1\<span class="st">"},{\"</span>id\<span class="st">":\"</span>ghcr.io/rocker-org/devcontainer-features/r-rig:2\<span class="st">"},{\"</span>id\<span class="st">":\"</span>ghcr.io/rocker-org/devcontainer-features/r-packages:2\<span class="st">"},{\"</span>remoteUser\<span class="st">":\"</span>rstudio\<span class="st">"}]"</span></span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a><span class="co"># Course packages, from GitHub, with the packages they suggest</span></span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="co"># (dependencies = TRUE): a tutorial package's Suggests are what its tutorials</span></span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="co"># load. learnr2 comes from the snapshot as an ordinary dependency. Docker</span></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="co"># reuses this layer until its text changes, so change COURSE_PKG_REFRESH to</span></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a><span class="co"># pick up new commits. Then pre-render every tutorial, so a student's first</span></span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a><span class="co"># launch of one is instant.</span></span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> COURSE_PKG_REFRESH=2026-12-21</span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">echo</span> <span class="st">"course-package refresh: </span><span class="va">${COURSE_PKG_REFRESH}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">'pak::pkg_install(c("PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)'</span> <span class="dt">\</span></span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="va">HOME</span><span class="op">=</span>/home/rstudio <span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">'learnr2::prerender_tutorials()'</span> <span class="dt">\</span></span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /tmp/Rtmp<span class="pp">*</span> /home/rstudio/.cache/R/pkgcache</span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a><span class="kw">USER</span> root</span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="co"># Students install from "latest", not the build's snapshot.</span></span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">sed</span> <span class="at">-i</span> <span class="st">"s#https://packagemanager.posit.co/cran/__linux__/resolute/</span><span class="va">${P3M_SNAPSHOT}</span><span class="st">#https://p3m.dev/cran/__linux__/resolute/latest#"</span> /usr/local/lib/R/etc/Rprofile.site</span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="co"># Tests of the finished image, run as the user a student is.</span></span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/</span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="kw">USER</span> rstudio</span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">bash</span> /tmp/smoke/smoke.sh</span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a><span class="kw">USER</span> root</span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a><span class="co"># Image-size guard: fail the build if a step left its caches behind.</span></span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">set</span> <span class="at">-eu</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> <span class="at">-rf</span> /tmp/smoke /tmp/bake-extensions.sh<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp<span class="kw">;</span> <span class="cf">do</span> <span class="dt">\</span></span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a>        <span class="bu">[</span> <span class="ot">-e</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="cf">continue</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a>        <span class="va">mb</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="fu">du</span> <span class="at">-sm</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">"</span><span class="kw">;</span> <span class="va">limit</span><span class="op">=</span>10<span class="kw">;</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span> <span class="ot">=</span> /tmp <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="va">limit</span><span class="op">=</span>50<span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"image-size guard: </span><span class="va">$d</span><span class="st"> is </span><span class="va">${mb}</span><span class="st"> MB (limit </span><span class="va">${limit}</span><span class="st">)"</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$mb</span><span class="st">"</span> <span class="ot">-gt</span> <span class="st">"</span><span class="va">$limit</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span> <span class="bu">echo</span> <span class="st">"image-size guard: </span><span class="va">$d</span><span class="st"> holds install debris; delete it in the RUN that created it"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span><span class="kw">;</span> <span class="fu">ls</span> <span class="at">-A</span> <span class="st">"</span><span class="va">$d</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="cf">fi</span><span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a>    <span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Notice line 1 right away: <code># syntax=docker/dockerfile:1.7</code>. Even though it starts with <code>#</code>, Docker’s BuildKit engine treats <code># syntax=</code> on the very first line as a <strong>parser directive</strong> rather than an ignored comment. It pins the <code>Dockerfile</code> grammar itself to version <code>1.7</code>, ensuring features like <code>COPY --chmod=755</code> behave identically regardless of which Docker client version initiates the build.</p>
+<hr>
+<section id="pinning-the-base-image-by-digest" class="level3" data-number="24.2.1">
+<h3 data-number="24.2.1" class="anchored" data-anchor-id="pinning-the-base-image-by-digest"><span class="header-section-number">24.2.1</span> Pinning the base image by digest</h3>
+<p>Every <code>Dockerfile</code> must begin its instructions with <code>FROM</code>, declaring the starting image upon which all subsequent layers are stacked. Near the top of the file sits this <code>FROM</code> line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ghcr.io/rocker-org/devcontainer/r-ver:4.6@sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Let’s break down every part of that address:</p>
+<ul>
+<li><strong><code>ghcr.io</code></strong> — GitHub Container Registry (GHCR), where container images hosted on GitHub live alongside repositories.</li>
+<li><strong><code>rocker-org/devcontainer/r-ver</code></strong> — An R-only devcontainer base image maintained by the <a href="https://rocker-project.org/">Rocker Project</a>, the standard community supplier of Docker images for R on Ubuntu Linux. <code>r-ver</code> contains R itself, a C/C++/Fortran compiler toolchain, the <code>rstudio</code> Linux user account, and basic devcontainer metadata — and very little else.</li>
+<li><strong><code>:4.6</code></strong> — A human-readable <strong>tag</strong> naming the R <code>4.6</code> series.</li>
+<li><strong><code>@sha256:e9ebf611...</code></strong> — A 64-character hexadecimal <strong>digest</strong> (a SHA-256 cryptographic hash of the image manifest).</li>
+</ul>
+<p>Why specify <em>both</em> <code>:4.6</code> and <code>@sha256:...</code> instead of stopping at <code>r-ver:4.6</code>? Because <strong>tags float, while digests are immutable</strong>:</p>
+<ul>
+<li>A tag like <code>:4.6</code> (or worse, <code>:latest</code>) is just a movable label. Next Tuesday, Rocker can build a refreshed image — say, upgrading Ubuntu packages or bumping R from <code>4.6.1</code> to <code>4.6.2</code> — and push it under the exact same <code>:4.6</code> tag. If our <code>Dockerfile</code> only said <code>FROM ghcr.io/rocker-org/devcontainer/r-ver:4.6</code>, rebuilding our image tomorrow could silently pull in a different base operating system or R release without a single line of our repository changing!</li>
+<li>A <strong>digest</strong> (<code>sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f</code>) is computed directly from the image’s exact bytes. Change even one bit inside the base image and the SHA-256 hash changes completely. When both <code>:4.6</code> and <code>@sha256:...</code> are present, Docker ignores the tag at pull time and fetches <em>only</em> the exact build matching that hash; <code>:4.6</code> stays right next to it purely so human readers can see which R series the hash corresponds to.</li>
+</ul>
+<p>Upgrading the base image is therefore always a deliberate, auditable Git commit: a maintainer pulls <code>:4.6</code> fresh from GHCR, copies the new index digest into <code>FROM</code>, and opens a commit. Better still, because the digest determines the exact R version inside the base image, one of the smoke tests at the end of the build checks R’s minor version and fails immediately if a digest update ever bumps R across a version boundary unnoticed.</p>
+</section>
+<section id="writing-a-minimal-dockerfile-of-your-own" class="level3" data-number="24.2.2">
+<h3 data-number="24.2.2" class="anchored" data-anchor-id="writing-a-minimal-dockerfile-of-your-own"><span class="header-section-number">24.2.2</span> Writing a minimal Dockerfile of your own</h3>
+<p>Even though <code>ghcr.io/ppbds/devcontainer</code> is over two hundred lines long, a working <code>Dockerfile</code> only needs two lines: a base image (<code>FROM</code>) and something to do (<code>RUN</code> or <code>CMD</code>).</p>
+<p>At the top level of your <code>the-devcontainer-dockerfile</code> repository (<code>/workspaces/the-devcontainer-dockerfile</code>), create a plain-text file named <code>Dockerfile</code> — spelled with a capital <code>D</code> and <strong>no file extension</strong> (never <code>Dockerfile.txt</code>). In the Editor, use <code>File -&gt; New File...</code>, type these two lines, and save the file as <code>Dockerfile</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Dockerfile</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="Dockerfile"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> alpine:3.20</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">"echo"</span>, <span class="st">"Hello from my first Docker image!"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then, in the <strong>bash Terminal</strong>, check the file’s exact name and contents:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> Dockerfile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>the-devcontainer-dockerfile $ ls
+Dockerfile
+the-devcontainer-dockerfile $ cat Dockerfile
+FROM alpine:3.20
+CMD ["echo", "Hello from my first Docker image!"]</code></pre>
+<p>Compare those two lines with the PPBDS devcontainer <code>Dockerfile</code>:</p>
+<ul>
+<li><strong><code>FROM alpine:3.20</code></strong> selects <a href="https://www.alpinelinux.org/">Alpine Linux</a> <code>3.20</code> — a tiny (~5 MB) Linux distribution widely used as a lightweight starting layer when you do not need Ubuntu’s full library ecosystem.</li>
+<li><strong><code>CMD ["echo", "Hello from my first Docker image!"]</code></strong> defines the default command executed <em>when a container starts</em> from the built image (<code>docker run</code>). Notice the contrast between <code>RUN</code> and <code>CMD</code>: <code>RUN</code> executes <em>once during <code>docker build</code></em> to install software into a new image layer, whereas <code>CMD</code> does nothing during the build and runs <em>when the finished container boots</em>.</li>
+</ul>
+<p>Every <code>Dockerfile</code> in the world — whether two lines or two hundred — has this exact skeleton: pick a <code>FROM</code> starting point, then layer instructions on top.</p>
+<hr>
+</section>
+<section id="automating-builds-and-tags-with-github-actions" class="level3" data-number="24.2.3">
+<h3 data-number="24.2.3" class="anchored" data-anchor-id="automating-builds-and-tags-with-github-actions"><span class="header-section-number">24.2.3</span> Automating builds and tags with GitHub Actions</h3>
+<p>A <code>Dockerfile</code> sitting in a repository does nothing by itself until something builds it into an image and pushes that image to a container registry. For <code>ghcr.io/ppbds/devcontainer</code>, nobody at PPBDS ever sits at a laptop typing <code>docker build</code>. Instead, a <strong>GitHub Actions workflow</strong> inside the same repository (<code>.github/workflows/build.yml</code>) handles every build and release automatically.</p>
+<p>Here is the core of <code>.github/workflows/build.yml</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.github/workflows/build.yml</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename=".github/workflows/build.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> build-and-push</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">'v*'</span><span class="kw">]</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">REGISTRY</span><span class="kw">:</span><span class="at"> ghcr.io</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">IMAGE</span><span class="kw">:</span><span class="at"> ppbds/devcontainer</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">packages</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v5</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/setup-buildx-action@v4</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Login to GHCR</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/login-action@v4</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">registry</span><span class="kw">:</span><span class="at"> ${{ env.REGISTRY }}</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">username</span><span class="kw">:</span><span class="at"> ${{ github.actor }}</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${{ secrets.GITHUB_TOKEN }}</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Extract metadata</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">id</span><span class="kw">:</span><span class="at"> meta</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/metadata-action@v6</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">images</span><span class="kw">:</span><span class="at"> ${{ env.REGISTRY }}/${{ env.IMAGE }}</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a><span class="fu">          tags</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>            type=raw,value=latest,enable={{is_default_branch}}</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>            type=semver,pattern={{version}}</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>            type=semver,pattern={{major}}.{{minor}}</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>            type=sha</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Candidate tag</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">id</span><span class="kw">:</span><span class="at"> candidate</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> echo "tag=${REGISTRY}/${IMAGE}:sha-${GITHUB_SHA::7}" &gt;&gt; "$GITHUB_OUTPUT"</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build and push the candidate</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/build-push-action@v7</span></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">context</span><span class="kw">:</span><span class="at"> .</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">push</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">tags</span><span class="kw">:</span><span class="at"> ${{ steps.candidate.outputs.tag }}</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">labels</span><span class="kw">:</span><span class="at"> ${{ steps.meta.outputs.labels }}</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">cache-from</span><span class="kw">:</span><span class="at"> type=gha</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">cache-to</span><span class="kw">:</span><span class="at"> type=gha,mode=max</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="co">      # (Two check steps are omitted here. They inspect the candidate:</span></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a><span class="co">      # its labels, and its total size against a budget.)</span></span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Promote the candidate to the release tags</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">CANDIDATE</span><span class="kw">:</span><span class="at"> ${{ steps.candidate.outputs.tag }}</span></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">TAGS</span><span class="kw">:</span><span class="at"> ${{ steps.meta.outputs.tags }}</span></span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>          set -euo pipefail</span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>          while IFS= read -r t; do</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>            [ -n "$t" ] || continue</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>            if [ "$t" = "$CANDIDATE" ]; then echo "candidate: $t"; continue; fi</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>            docker buildx imagetools create -t "$t" "$CANDIDATE"</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>            echo "promoted: $t"</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>          done &lt;&lt;&lt; "$TAGS"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Look first at the <code>on:</code> trigger block near the top: GitHub spins up a fresh <code>ubuntu-latest</code> virtual machine automatically on every push to <code>main</code>, on every version tag starting with <code>v</code> (such as <code>v1.3.9</code>), or whenever a maintainer clicks “Run workflow” manually (<code>workflow_dispatch</code>). Essentially every real container image in modern software engineering is built this way — by a cloud runner, from a <code>Dockerfile</code> in Git, on an automated trigger. If you ever wanted your two-line Alpine <code>Dockerfile</code> built and published to <code>ghcr.io/&lt;your-username&gt;/the-devcontainer-dockerfile</code>, you would simply ask an AI assistant to add a GitHub Actions workflow modeled on this file!</p>
+<section id="building-and-caching-with-dockerbuild-push-action" class="level4" data-number="24.2.3.1">
+<h4 data-number="24.2.3.1" class="anchored" data-anchor-id="building-and-caching-with-dockerbuild-push-action"><span class="header-section-number">24.2.3.1</span> Building and caching with <code>docker/build-push-action</code></h4>
+<p>Look closely at the <code>with:</code> configuration inside the step named <code>Build and push the candidate</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">context</span><span class="kw">:</span><span class="at"> .</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tags</span><span class="kw">:</span><span class="at"> ${{ steps.candidate.outputs.tag }}</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">labels</span><span class="kw">:</span><span class="at"> ${{ steps.meta.outputs.labels }}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cache-from</span><span class="kw">:</span><span class="at"> type=gha</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cache-to</span><span class="kw">:</span><span class="at"> type=gha,mode=max</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Behind the scenes, that single workflow step runs the two core <code>docker</code> commands that create and publish images (alongside two smaller everyday companions):</p>
+<ul>
+<li><strong><code>docker build -t NAME .</code></strong> reads the <code>Dockerfile</code> in the current directory (<code>context: .</code>), executes every instruction in sequence, and saves the resulting layered snapshot locally under <code>NAME</code>.</li>
+<li><strong><code>docker push</code></strong> uploads those layers to a container registry (<code>push: true</code>) — here pushing <em>only</em> to a temporary <strong>candidate</strong> tag derived from the first seven characters of the commit hash (<code>${GITHUB_SHA::7}</code>), such as <code>ghcr.io/ppbds/devcontainer:sha-1a2b3c4</code>.</li>
+<li><strong><code>docker images</code></strong> lists all images stored on the current machine.</li>
+<li><strong><code>docker tag</code></strong> attaches a new name to an existing local image instantaneously without rebuilding anything.</li>
+</ul>
+<p>Pay special attention to the last two lines of that <code>with:</code> block:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cache-from</span><span class="kw">:</span><span class="at"> type=gha</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cache-to</span><span class="kw">:</span><span class="at"> type=gha,mode=max</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Remember that every GitHub Actions run boots on a brand-new, wiped-clean virtual machine. Without external caching, every commit would have zero cached layers locally and take nearly an hour to rebuild from the base image up. Setting <code>type=gha</code> tells BuildKit to pull previously built layers <em>from</em> GitHub Actions’ cloud cache (<code>cache-from</code>) and save all intermediate layers <em>back to</em> that cache (<code>cache-to</code> with <code>mode=max</code>). When a commit only touches a line near the bottom of the <code>Dockerfile</code>, every unchanged earlier layer is restored from cache, shrinking an hour-long build down to a few minutes.</p>
+</section>
+<section id="candidate-tags-release-promotion-and-tokenless-login" class="level4" data-number="24.2.3.2">
+<h4 data-number="24.2.3.2" class="anchored" data-anchor-id="candidate-tags-release-promotion-and-tokenless-login"><span class="header-section-number">24.2.3.2</span> Candidate tags, release promotion, and tokenless login</h4>
+<p>Next, inspect the four <code>type=</code> rules inside the <code>tags: |</code> block of the <code>Extract metadata</code> step:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">type=raw,value=latest,enable={{is_default_branch}}</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">type=semver,pattern={{version}}</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">type=semver,pattern={{major}}.{{minor}}</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">type=sha</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Those four patterns tell <code>docker/metadata-action</code> which <strong>tag names</strong> this build <em>should</em> eventually receive on <code>ghcr.io</code>:</p>
+<ol type="1">
+<li><strong><code>type=raw,value=latest,enable={{is_default_branch}}</code></strong> — Every push to the default branch (<code>main</code>) refreshes <code>:latest</code>.</li>
+<li><strong><code>type=semver,pattern={{version}}</code></strong> — Pushing a semantic-version Git tag like <code>v1.3.9</code> produces the exact version tag <code>:1.3.9</code>.</li>
+<li><strong><code>type=semver,pattern={{major}}.{{minor}}</code></strong> — That same <code>v1.3.9</code> release also updates the minor-series tag <code>:1.3</code>.</li>
+<li><strong><code>type=sha</code></strong> — Every build receives a <code>sha-</code> tag recording the exact Git commit it came from.</li>
+</ol>
+<p>Crucially, <strong>the workflow does not hand out those public names right away!</strong> Trace the three-stage safety gate at the bottom of <code>build.yml</code>:</p>
+<ol type="1">
+<li><strong>Push as a candidate only:</strong> <code>Build and push the candidate</code> uploads the image under the commit’s <code>sha-</code> candidate tag alone.</li>
+<li><strong>Inspect the candidate:</strong> Two check steps (summarized by the comment in <code>build.yml</code>) inspect the pushed candidate on GHCR, verifying that its <code>devcontainer.metadata</code> label matches expectations and that its total size stays under a strict gigabyte budget.</li>
+<li><strong>Promote on success:</strong> Only if every check passes does <code>Promote the candidate to the release tags</code> run <code>docker buildx imagetools create -t "$t" "$CANDIDATE"</code> for each target tag. <code>imagetools create</code> is the <strong>registry-side</strong> version of <code>docker tag</code>: it tells GHCR <em>“point <code>:1.3.9</code>, <code>:1.3</code>, and <code>:latest</code> at this exact candidate digest”</em> with zero rebuilding and zero re-uploading. If any check fails, the workflow stops before promotion — a broken or bloated build <strong>never</strong> becomes <code>:latest</code> or <code>:1.3.9</code>.</li>
+</ol>
+<p>This also explains why <code>codespace-starter</code>’s <code>devcontainer.json</code> always pins <code>ghcr.io/ppbds/devcontainer</code> to an exact <code>X.Y.Z</code> tag (like <code>1.4.6</code>) and <strong>never</strong> <code>:latest</code>: <code>:latest</code> moves every single time <code>build.yml</code> runs on <code>main</code>. Pointing students at <code>:latest</code> would silently alter every student’s Codespace mid-week without anyone choosing to upgrade.</p>
+<p>Finally, look at how <code>Login to GHCR</code> authenticates: <code>permissions: packages: write</code> paired with <code>${{ secrets.GITHUB_TOKEN }}</code> hands the workflow runner a temporary, single-run token that expires the moment the job finishes. No human password and no long-lived Personal Access Token (<code>PAT</code>) ever exist to leak or expire — one more reason publishing images is a job for a workflow rather than a person.</p>
+<hr>
+</section>
+</section>
+<section id="three-rules-for-fast-builds-and-small-images" class="level3" data-number="24.2.4">
+<h3 data-number="24.2.4" class="anchored" data-anchor-id="three-rules-for-fast-builds-and-small-images"><span class="header-section-number">24.2.4</span> Three rules for fast builds and small images</h3>
+<p>Return now to the comment block at the very top of the <code>Dockerfile</code>. Its header states three engineering rules that govern the entire file:</p>
+<ol type="1">
+<li><strong>Each version <code>ARG</code> sits just above the step that uses it</strong>, because changing an <code>ARG</code> invalidates the cache of every <code>RUN</code> below it.</li>
+<li><strong>A <code>RUN</code> deletes its own caches and temporary files</strong>, because a file deleted in a later <code>RUN</code> still ships inside the earlier layer.</li>
+<li><strong>R packages come from one dated snapshot, so nothing compiles from source:</strong></li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#  - R packages come from one dated snapshot, so nothing compiles from source.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why does that third rule matter so much on Linux? When you install an R package, it can arrive in one of two forms:</p>
+<ul>
+<li>A <strong>source package</strong> (<code>.tar.gz</code>) contains raw R code alongside uncompiled C, C++, Fortran, or Rust source files. Installing from source runs compilers (<code>gcc</code>, <code>g++</code>, <code>gfortran</code>) right on the machine, which can take several minutes <em>per package</em> (and up to an hour for heavy C++ packages) while failing immediately if any header file is missing. Standard CRAN mirrors serve source packages to Linux machines by default.</li>
+<li>A <strong>binary package</strong> has already been compiled for your exact Linux version (<code>Ubuntu resolute</code>) on a build server. Installing a binary just downloads and unpacks a pre-built archive in a fraction of a second.</li>
+</ul>
+<p>A <strong>dated snapshot</strong> is a frozen copy of the entire CRAN repository as it stood on one specific calendar day, complete with pre-built Linux binaries for every package. Pulling every R package from a single snapshot accomplishes two goals at once: installing 200+ packages finishes in minutes instead of hours, and rebuilding the image next month produces the <em>exact same</em> package versions as rebuilding it today.</p>
+<p>Right above those three rules, the header comment also summarizes the <code>Dockerfile</code>’s top-to-bottom <strong>layer order</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Order: system libraries and command-line tools, R packages, Python, VS Code</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># extensions, and last the course packages, the one part that changes often.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>That sequence is Law 1 (Docker’s downward cache invalidation) put directly into practice:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Position in <code>Dockerfile</code></th>
+<th>Layer contents</th>
+<th>How often it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Top (earliest layers)</strong></td>
+<td>Base R image (<code>FROM</code>), <code>apt-get</code> system libraries, <code>gh</code>, <code>nodejs</code>, <code>uv</code>, AI CLIs, <code>quarto</code>, <code>arf</code>, <code>agy</code>, <code>openssh-server</code></td>
+<td>Rarely (weeks or months)</td>
+</tr>
+<tr class="even">
+<td><strong>Middle layers</strong></td>
+<td>CRAN R packages (<code>r-packages.txt</code>), Python <code>/opt/venv</code>, Observable Framework, VS Code extensions</td>
+<td>Occasionally (new snapshot or tool bump)</td>
+</tr>
+<tr class="odd">
+<td><strong>Bottom (final install layer)</strong></td>
+<td>PPBDS course packages (<code>techne.tutorials</code>, <code>openintro.modern</code>) and pre-rendered tutorials</td>
+<td>Frequently (every tutorial edit or fix)</td>
+</tr>
+</tbody>
+</table>
+<p>Because Docker reuses every cached layer from the top down until the first instruction that changed, putting the course packages <em>last</em> means a tutorial update only re-runs the final few lines of the <code>Dockerfile</code>. Flip that order — put course packages near the top — and fixing a single typo in a tutorial would throw away the entire build cache, forcing Ubuntu libraries, Node, Python, VS Code extensions, and hundreds of R packages to reinstall from scratch!</p>
+<hr>
+</section>
+<section id="version-pinning-args-and-cryptographic-checksums" class="level3" data-number="24.2.5">
+<h3 data-number="24.2.5" class="anchored" data-anchor-id="version-pinning-args-and-cryptographic-checksums"><span class="header-section-number">24.2.5</span> Version pinning, ARGs, and cryptographic checksums</h3>
+<p>To make builds reproducible, almost every external tool in the <code>Dockerfile</code> has its exact version stored in an <code>ARG</code> instruction (a build-time variable available to <code>RUN</code> commands during <code>docker build</code>). For instance, partway down the file, four <code>ARG</code> lines pin four AI command-line coding assistants right above the <code>RUN</code> step that installs them:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> CLAUDE_CODE_VERSION=2.1.354</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> CODEX_VERSION=0.179.0</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> GROK_VERSION=1.0.116</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AIDER_VERSION=0.86.2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Because those exact version numbers are passed to <code>npm install -g</code> (<code>@anthropic-ai/claude-code@2.1.354</code>, <code>@openai/codex@0.179.0</code>, <code>@xai-official/grok@1.0.116</code>) and <code>uv tool install</code> (<code>aider-chat==0.86.2</code>), every build installs the <em>exact same</em> releases until a maintainer deliberately edits a number. None of these tools ships with API keys or credentials baked into the image — each student signs in on first use — and a tiny follow-up <code>RUN</code> writes <code>check_for_update_on_startup = false</code> into <code>/home/rstudio/.codex/config.toml</code> so Codex does not nag students to update a root-owned binary they cannot overwrite anyway.</p>
+<p>Notice <em>where</em> <code>ARG</code> instructions live throughout the <code>Dockerfile</code>: <code>ARG GH_VERSION=2.108.0</code> sits immediately above the GitHub CLI install, <code>ARG NODE_MAJOR=26</code> sits right above Node.js, <code>ARG PYTHON_VERSION=3.12</code> sits right above <code>uv python install</code>, <code>ARG QUARTO_VERSION=1.11.10</code> sits right above Quarto, and the AI <code>ARG</code>s sit right above <code>npm install -g</code>. Beginners often tidy up a <code>Dockerfile</code> by moving all <code>ARG</code> lines to the very top of the file like constants in a script. <strong>In Docker, grouping <code>ARG</code>s at the top is a performance trap!</strong> Remember Rule 1 from the header comment: changing an <code>ARG</code>’s value invalidates the build cache for every <code>RUN</code> instruction below it that has that <code>ARG</code> in scope. Keeping each <code>ARG</code> tucked right above the single step that uses it ensures bumping <code>QUARTO_VERSION</code> never forces <code>apt-get</code>, <code>gh</code>, <code>nodejs</code>, or <code>uv</code> to rebuild.</p>
+<p><em>(Notice also why <code>gh</code> and <code>quarto</code> are downloaded directly as <code>.deb</code> archives from GitHub Releases and installed via <code>dpkg -i</code> rather than <code>apt-get install</code>: GitHub CLI’s official <code>apt</code> repository deletes older versions whenever a new release ships, making <code>apt-get</code> impossible to pin reproducibly!)</em></p>
+<section id="pinning-without-a-registry-agy-and-sha-512-checksums" class="level4" data-number="24.2.5.1">
+<h4 data-number="24.2.5.1" class="anchored" data-anchor-id="pinning-without-a-registry-agy-and-sha-512-checksums"><span class="header-section-number">24.2.5.1</span> Pinning without a registry: <code>agy</code> and SHA-512 checksums</h4>
+<p>A little further down, right next to <code>ARG ARF_VERSION=0.7.4</code> (which pins <code>arf</code>, the Rust-powered interactive R console used in your <strong>R Terminal</strong>), sits a fifth AI tool — Google’s Antigravity CLI (<code>agy</code>), which you used in “Antigravity.” Unlike Claude Code or Codex, <code>agy</code> is pinned with <strong>three</strong> <code>ARG</code> lines instead of one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AGY_VERSION=1.6.1</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AGY_BUILD=5833254750781440</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why does <code>agy</code> need a version, a build ID, <em>and</em> a 128-character <code>AGY_SHA512</code> string?</p>
+<p><code>agy</code> is not published on a package registry like npm or PyPI, and its official installer script always fetches whatever build happens to be newest at that second. To keep the image reproducible, the <code>Dockerfile</code> skips the installer script and downloads one exact archive URL (<code>${AGY_VERSION}-${AGY_BUILD}</code>) straight from Google Cloud Storage (using values extracted from the upstream manifest by <code>scripts/check-pins.sh</code>). Then the <code>RUN</code> block runs a cryptographic verification step:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">${AGY_SHA512}</span><span class="st">  /tmp/agy.tar.gz"</span> <span class="kw">|</span> <span class="fu">sha512sum</span> <span class="at">-c</span> <span class="at">-</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>sha512sum -c -</code> hashes every byte of the downloaded <code>/tmp/agy.tar.gz</code> file and compares the result against <code>AGY_SHA512</code>. If even a single bit differs — because of a truncated download, an upstream file replacement, or tampering in transit — <code>sha512sum</code> fails and <code>set -eu</code> aborts the entire image build immediately. <strong>A version number says which file you asked for; a checksum proves which file you actually got.</strong></p>
+<p>Notice also the <code>USER rstudio</code> / <code>USER root</code> pair around <code>arf</code> and <code>agy</code>: both tools expect to install into a normal user’s home directory (<code>/home/rstudio/.cargo/bin/arf</code> and <code>/home/rstudio/.gemini/bin/agy</code>), so Docker switches temporarily to <code>USER rstudio</code> to install them cleanly, then switches back to <code>USER root</code> to create system-wide symbolic links in <code>/usr/local/bin/</code> (<code>ln -sf</code> for <code>arf</code>, <code>ln -s</code> for <code>agy</code>) so any process can run <code>arf</code> or <code>agy</code> without hardcoding <code>/home/rstudio</code> in its <code>PATH</code>.</p>
+<p>Why <code>~/.gemini/bin</code> for <code>agy</code>, rather than the more conventional <code>~/.local/bin</code>? The comment just above the <code>agy</code> <code>ARG</code>s explains: <code>agy</code> goes where the Antigravity VS Code extension looks for it, so a student who installs that extension does not download a second copy. Putting the baked-in binary at the extension’s expected path means the extension finds it already present.</p>
+<hr>
+</section>
+</section>
+<section id="system-libraries-apt-get-cleanup-and-virtual-debian-packages" class="level3" data-number="24.2.6">
+<h3 data-number="24.2.6" class="anchored" data-anchor-id="system-libraries-apt-get-cleanup-and-virtual-debian-packages"><span class="header-section-number">24.2.6</span> System libraries, apt-get cleanup, and virtual Debian packages</h3>
+<section id="why-r-needs-ubuntu-cc-libraries-and-why-apt-lists-are-deleted-immediately" class="level4" data-number="24.2.6.1">
+<h4 data-number="24.2.6.1" class="anchored" data-anchor-id="why-r-needs-ubuntu-cc-libraries-and-why-apt-lists-are-deleted-immediately"><span class="header-section-number">24.2.6.1</span> Why R needs Ubuntu C/C++ libraries — and why <code>apt</code> lists are deleted immediately</h4>
+<p>Look back near the top of the <code>Dockerfile</code> at the very first <code>RUN</code> instruction, which runs <code>apt-get update &amp;&amp; apt-get install -y --no-install-recommends</code> across thirty-two Ubuntu packages and ends with this line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>    &amp;&amp; rm -rf /var/lib/apt/lists/*</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why install thirty-two Ubuntu packages before touching R? Many of the most capable R packages are actually thin R interfaces wrapped around mature, high-performance C and C++ system libraries:</p>
+<ul>
+<li>Geospatial data packages like <a href="https://r-spatial.github.io/sf/"><strong>sf</strong></a> link against <code>libgdal-dev</code>, <code>libgeos-dev</code>, <code>libproj-dev</code>, and <code>libudunits2-dev</code>.</li>
+<li>Image and video packages like <a href="https://docs.ropensci.org/magick/"><strong>magick</strong></a> and <a href="https://docs.ropensci.org/av/"><strong>av</strong></a> rely on <code>libmagick++-dev</code>, <code>libavfilter-dev</code>, and the <code>ffmpeg</code> command-line tool.</li>
+<li>High-quality graphics and font shaping via <a href="https://ragg.r-lib.org/"><strong>ragg</strong></a> depend on <code>libfreetype6-dev</code>, <code>libharfbuzz-dev</code>, <code>libfribidi-dev</code>, and <code>libfontconfig1-dev</code>.</li>
+<li>Database connectors and <a href="https://www.tidyverse.org/"><strong>tidyverse</strong></a> web/XML packages link against <code>libpq-dev</code>, <code>default-libmysqlclient-dev</code>, <code>libsqlite3-dev</code>, <code>unixodbc-dev</code>, <code>libcurl4-openssl-dev</code>, <code>libxml2-dev</code>, and <code>libgit2-dev</code>.</li>
+</ul>
+<p>Even pre-compiled R binary packages dynamically link against these shared <code>.so</code> libraries at runtime when you call <code>library(sf)</code> or <code>library(magick)</code>, so Ubuntu must have them installed first. Passing <code>--no-install-recommends</code> stops <code>apt-get</code> from pulling in optional manuals or desktop utilities.</p>
+<p>And why chain <code>&amp;&amp; rm -rf /var/lib/apt/lists/*</code> onto the end of that exact <code>RUN</code>? To know which <code>.deb</code> URLs to fetch, <code>apt-get update</code> downloads tens of megabytes of index files listing every package Ubuntu offers and stores them in <code>/var/lib/apt/lists/</code>. The moment <code>apt-get install</code> finishes, that index is dead weight. Deleting <code>/var/lib/apt/lists/*</code> before the <code>RUN</code> exits ensures those megabytes are never written into the sealed layer (Law 2 in action) — a cleanup pattern you see repeated at the end of nearly every <code>RUN</code> in the file.</p>
+</section>
+<section id="fooling-pak-cleanly-the-libnode-dev-virtual-package" class="level4" data-number="24.2.6.2">
+<h4 data-number="24.2.6.2" class="anchored" data-anchor-id="fooling-pak-cleanly-the-libnode-dev-virtual-package"><span class="header-section-number">24.2.6.2</span> Fooling <strong>pak</strong> cleanly: the <code>libnode-dev-virtual</code> package</h4>
+<p>Right below the NodeSource Node.js 26 installation sits one of the cleverest blocks in the entire <code>Dockerfile</code>. It builds a tiny Debian package control file on the fly containing this <code>Provides:</code> line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Provides: libnode-dev, libv8-dev'</span> <span class="op">\</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why go to the trouble of manufacturing an empty <code>.deb</code> package named <code>libnode-dev-virtual</code> during the image build? Look at the three-way collision it resolves:</p>
+<ol type="1">
+<li><a href="https://pak.r-lib.org/"><strong>pak</strong></a> (the fast R package installer used throughout this image) consults a system-requirements catalog that believes the <a href="https://jeroen.r-universe.dev/V8"><strong>V8</strong></a> R package requires Debian’s <code>libnode-dev</code> library.</li>
+<li>In reality, the pre-built <strong>V8</strong> R binary is <strong>statically linked</strong> — it bundles its own JavaScript engine inside the R package binary and needs no external system library at all!</li>
+<li>Worse yet, installing Ubuntu/Debian’s real <code>libnode-dev</code> package <strong>conflicts directly</strong> with the modern <code>nodejs</code> 26 package installed from NodeSource on the step right above (<code>dpkg</code> refuses to let both exist on the same machine).</li>
+</ol>
+<p>Without a workaround, every time a student installed an R package that depended on <strong>V8</strong> (such as the table-formatting package <a href="https://gt.rstudio.com/"><strong>gt</strong></a>), <strong>pak</strong> printed a confusing false warning: <code>"Missing 1 system package: libnode-dev"</code>.</p>
+<p>Debian’s <code>Provides:</code> field is the official mechanism for one package to declare that it satisfies dependencies on another package name. By building an empty package (<code>dpkg-deb --build</code>) that ships <strong>zero files</strong> while declaring <code>Provides: libnode-dev, libv8-dev</code>, the <code>Dockerfile</code> leaves NodeSource’s <code>nodejs</code> completely untouched while recording in <code>dpkg</code>’s database that <code>libnode-dev</code> is present. Look at the final line of that <code>RUN</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&amp;&amp;</span> <span class="ex">dpkg-query</span> <span class="at">-W</span> <span class="at">-f</span><span class="op">=</span><span class="st">'${Provides}\n'</span> libnode-dev-virtual <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-q</span> libnode-dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>That inline check asks <code>dpkg-query</code> what <code>libnode-dev-virtual</code> provides and immediately aborts the build if <code>libnode-dev</code> failed to register — a miniature build-time smoke test right inside the <code>RUN</code>. And as the final sentence of that block’s comment notes (<code>smoke.R checks that.</code>), the end-of-build R tests in <code>image/smoke.R</code> confirm that the trick actually works, checking that <strong>pak</strong> has stopped warning students that a system package is missing.</p>
+<p><em>(Just below <code>arf</code>/<code>agy</code> and before the R installs come two more short blocks. The first installs <code>openssh-server</code>, with the same <code>apt-get update</code> / <code>--no-install-recommends</code> / <code>rm -rf /var/lib/apt/lists/*</code> pattern as the big system-library <code>RUN</code>. As its comment explains, an SSH server makes <code>gh codespace ssh</code> work, because the launcher’s Codespace check runs its commands that way; nothing starts the server until <code>gh</code> asks for it. The second block holds two small polish steps that smooth out life in a desktop-free container: <code>image/xdg-open</code> forwards URLs back to your laptop’s browser (Live Server needs it), and truncating <code>first-run-notice.txt</code> replaces GitHub’s boilerplate “Welcome to Codespaces” text with an empty notice.)</em></p>
+<hr>
+</section>
+</section>
+<section id="permissions-environment-variables-and-r-package-installation" class="level3" data-number="24.2.7">
+<h3 data-number="24.2.7" class="anchored" data-anchor-id="permissions-environment-variables-and-r-package-installation"><span class="header-section-number">24.2.7</span> Permissions, environment variables, and R package installation</h3>
+<p>A subtle tension runs through every container image built for students: <strong><code>docker build</code> runs as <code>root</code> (the all-powerful Linux superuser), whereas inside a running Codespace you are the ordinary, unprivileged user <code>rstudio</code></strong>, who cannot run <code>sudo</code>. Four blocks of the <code>Dockerfile</code> work together so <code>root</code> can bake everything in cleanly at build time while <code>rstudio</code> can still install R packages smoothly at runtime.</p>
+<section id="making-the-r-site-library-writable-by-rstudio" class="level4" data-number="24.2.7.1">
+<h4 data-number="24.2.7.1" class="anchored" data-anchor-id="making-the-r-site-library-writable-by-rstudio"><span class="header-section-number">24.2.7.1</span> 1. Making the R site-library writable by <code>rstudio</code></h4>
+<p>Look at the <code>RUN</code> instruction that reads <code>image/r-packages.txt</code> and installs hundreds of CRAN packages in one call with <code>pak::pkg_install()</code>. Right after <code>pak::pkg_install()</code> finishes, it runs <code>rm -rf /usr/local/lib/R/site-library/_cache</code> followed by this <code>chmod</code> command:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a> &amp;&amp; chmod -R g+rwX /usr/local/lib/R/site-library <span class="op">\</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why is that <code>chmod</code> line essential? Because <code>RUN</code> executes as <code>root</code>, every package folder <strong>pak</strong> unpacks inside <code>/usr/local/lib/R/site-library</code> belongs to <code>root</code>. Without changing permissions, the first time a student ran <code>install.packages()</code> or <code>pak::pkg_install()</code> inside their Codespace, R would fail to write into <code>/usr/local/lib/R/site-library</code> because <code>rstudio</code> is not <code>root</code>!</p>
+<p>On Rocker images, <code>/usr/local/lib/R/site-library</code> belongs to the <code>staff</code> group, and <code>rstudio</code> is a member of <code>staff</code>. Running <code>chmod -R g+rwX</code> recursively (<code>-R</code>) grants the <strong>group</strong> (<code>g</code>) permission to <strong>r</strong>ead (<code>r</code>), <strong>w</strong>rite (<code>w</code>), and traverse directories (<code>X</code>), allowing <code>rstudio</code> to install and update packages directly in the shared library later. And deleting <code>_cache</code> on the line right above removes lock files created by <code>root</code> that <code>rstudio</code> would otherwise be unable to overwrite.</p>
+</section>
+<section id="stopping-pak-from-attempting-sudo-with-env" class="level4" data-number="24.2.7.2">
+<h4 data-number="24.2.7.2" class="anchored" data-anchor-id="stopping-pak-from-attempting-sudo-with-env"><span class="header-section-number">24.2.7.2</span> 2. Stopping <strong>pak</strong> from attempting <code>sudo</code> with <code>ENV</code></h4>
+<p>Now look back near the very top of the <code>Dockerfile</code>, right beneath <code>FROM</code>, at the first <code>ENV</code> instruction:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> OTEL_R_TRACES_EXPORTER=none <span class="op">\</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    PKG_SYSREQS=false <span class="op">\</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    BROWSER=/usr/bin/true</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Unlike <code>ARG</code> (which exists only during <code>docker build</code>), <code>ENV</code> sets environment variables both for every remaining step of the build <strong>and permanently inside every container started from the image</strong>. Each of those three settings prevents an annoying failure in a headless student container:</p>
+<ul>
+<li><strong><code>PKG_SYSREQS=false</code></strong> — By default, whenever <strong>pak</strong> thinks an Ubuntu system library is missing during a package install, it tries to run <code>sudo apt-get install</code> automatically. Because <code>rstudio</code> cannot <code>sudo</code> (and because, just as with <strong>V8</strong>/<code>libnode-dev</code>, <strong>pak</strong> occasionally mis-detects an already-satisfied library as missing), leaving automatic system-requirement installs turned on would cause student package installs to error out! With <code>PKG_SYSREQS=false</code>, <strong>pak</strong> still prints any system notes it detects, but never tries to touch <code>apt-get</code> at the operating-system level.</li>
+<li><strong><code>OTEL_R_TRACES_EXPORTER=none</code></strong> — Silences harmless OpenTelemetry exporter errors that R packages would otherwise print during Quarto renders when no telemetry server exists.</li>
+<li><strong><code>BROWSER=/usr/bin/true</code></strong> — Tells Linux programs inside a container with no desktop screen not to crash hunting for Firefox or Chrome (<code>/usr/bin/true</code> simply exits with success; inside interactive VS Code terminals, VS Code dynamically overrides <code>BROWSER</code> with its own port-forwarding helper).</li>
+</ul>
+</section>
+<section id="course-packages-from-github-cache-busting-and-pre-rendering" class="level4" data-number="24.2.7.3">
+<h4 data-number="24.2.7.3" class="anchored" data-anchor-id="course-packages-from-github-cache-busting-and-pre-rendering"><span class="header-section-number">24.2.7.3</span> 3. Course packages from GitHub, cache-busting, and pre-rendering</h4>
+<p>Near the bottom of the <code>Dockerfile</code> sits the last software-installation step in the entire build — the block that installs the PPBDS course tutorial packages straight from GitHub:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="bu">echo</span> <span class="st">"course-package refresh: </span><span class="va">${COURSE_PKG_REFRESH}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">'pak::pkg_install(c("PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)'</span> <span class="dt">\</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="va">HOME</span><span class="op">=</span>/home/rstudio <span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">'learnr2::prerender_tutorials()'</span> <span class="dt">\</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /tmp/Rtmp<span class="pp">*</span> /home/rstudio/.cache/R/pkgcache</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notice first what is <em>not</em> listed inside <code>c(...)</code>: <a href="https://ppbds.github.io/learnr2/"><strong>learnr2</strong></a>, the R package that actually serves and runs interactive tutorials! Why doesn’t <strong>learnr2</strong> need to be named explicitly? Because both <code>PPBDS/techne.tutorials</code> and <code>learnr2-tutorials/openintro.modern</code> list <strong>learnr2</strong> in their <code>DESCRIPTION</code> imports, so <strong>pak</strong> pulls <strong>learnr2</strong> automatically as an ordinary binary dependency from the dated snapshot. Meanwhile, the two tutorial packages themselves are installed straight from their GitHub default branches (<code>owner/repo</code>) rather than CRAN because course tutorials evolve continuously throughout the semester, and the PPBDS ecosystem expects the development version. Their dependencies are another matter: they come from the dated snapshot, so a rebuild gets exactly the same versions.</p>
+<p>Every single line of that four-line <code>RUN</code> solves a real problem:</p>
+<ol type="1">
+<li><strong>Cache-busting GitHub commits (<code>echo "course-package refresh: ${COURSE_PKG_REFRESH}"</code>):</strong> Remember that Docker decides whether to reuse a cached layer strictly by checking whether the instruction <em>text</em> changed — Docker does not query GitHub to ask whether <code>PPBDS/techne.tutorials</code> has new commits! If the <code>RUN</code> block contained no variable, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. Changing <code>ARG COURSE_PKG_REFRESH=2026-12-21</code> on the line right above alters the string echoed on line 1, forcing Docker to rebuild <em>only</em> this final layer and the quick checks below it.</li>
+<li><strong><code>dependencies = TRUE</code> inside <code>pak::pkg_install()</code>:</strong> Beyond the vector of package names, <code>pak::pkg_install()</code> receives exactly one other argument, and it does critical work. <strong><code>dependencies = TRUE</code></strong> tells <strong>pak</strong> to install not only <code>Depends</code> and <code>Imports</code>, but also every package listed under <strong><code>Suggests</code></strong> in each tutorial package’s <code>DESCRIPTION</code>. In PPBDS tutorial packages, <code>Suggests</code> is an explicit contract: it lists every package that tutorials load with <code>library()</code> or name as <a href="https://www.tidymodels.org/"><strong>tidymodels</strong></a> engine strings when students run exercises. At the end of the build, <code>image/smoke.R</code> reads those installed <code>Suggests</code> lists back out and loads every single package to verify that nothing was missed.</li>
+<li><strong>Pre-rendering tutorials (<code>learnr2::prerender_tutorials()</code>):</strong> Compiling interactive Quarto tutorials to HTML the first time a student clicks one would leave them staring at a spinner. Calling <code>learnr2::prerender_tutorials()</code> during the image build renders every tutorial ahead of time so opening a tutorial in a Codespace feels instant.</li>
+<li><strong>Cleaning up (<code>rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache</code>):</strong> Deletes R’s temporary directories and <strong>pak</strong>’s download cache inside the same <code>RUN</code> (which ran as <code>USER rstudio</code>) before sealing the layer.</li>
+</ol>
+</section>
+<section id="the-posit-package-manager-snapshot-p3m_snapshot-and-why-its-name-must-stay-cran" class="level4" data-number="24.2.7.4">
+<h4 data-number="24.2.7.4" class="anchored" data-anchor-id="the-posit-package-manager-snapshot-p3m_snapshot-and-why-its-name-must-stay-cran"><span class="header-section-number">24.2.7.4</span> 4. The Posit Package Manager snapshot (<code>P3M_SNAPSHOT</code>) — and why its name must stay <code>CRAN</code></h4>
+<p>How did <strong>pak</strong> know which dated binary snapshot to pull all those R packages from? Look just above the <code>image/r-packages.txt</code> step at this <code>ARG</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ARG</span> P3M_SNAPSHOT=2026-12-22</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>P3M</strong> stands for <a href="https://packagemanager.posit.co/">Posit Package Manager</a> (<code>packagemanager.posit.co</code> / <code>p3m.dev</code>), a public repository service that archives a complete daily snapshot of CRAN and compiles ready-to-unpack Linux binary packages for each Ubuntu release (<code>resolute</code>).</p>
+<p>Right beneath <code>ARG P3M_SNAPSHOT=2026-12-22</code>, a <code>sed -i</code> command edits one line of R’s system-wide startup file (<code>/usr/local/lib/R/etc/Rprofile.site</code>), replacing <code>/resolute/latest</code> with <code>/resolute/2026-12-22</code> so every <code>R</code> command during the build pulls binaries frozen on December 22, 2026. Advancing every CRAN package in the entire image to a newer set of binaries is a one-line edit to that date! Then, right after the course packages finish installing near the bottom of the <code>Dockerfile</code>, a matching <code>sed -i</code> flips <code>Rprofile.site</code> <em>back</em> to <code>https://p3m.dev/cran/__linux__/resolute/latest</code> so students installing brand-new packages months later get current binaries instead of being stuck in December.</p>
+<p>Look closely at the assertion chained onto the first <code>sed</code> command:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">getOption</span>(<span class="st">"repos"</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">names</span>(r), <span class="st">"CRAN"</span>), <span class="fu">grepl</span>(<span class="st">"/resolute/[0-9]{4}-[0-9]{2}-[0-9]{2}$"</span>, r[[<span class="st">"CRAN"</span>]]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why does the comment warn that <strong>the repository entry in <code>options("repos")</code> must stay named <code>"CRAN"</code></strong>?</p>
+<p>Because if no repository entry is named <code>"CRAN"</code>, <strong>pak</strong> silently adds a live CRAN mirror of its own, discovers package versions newer than the dated snapshot, and <strong>compiles them from source</strong>!</p>
+<p>That failure is not theoretical — it actually happened in an earlier version of this image. When <code>Rprofile.site</code> once named the snapshot entry something other than <code>"CRAN"</code>, <strong>pak</strong> quietly appended a live CRAN mirror alongside the snapshot, noticed newer source releases published <em>after</em> the snapshot date (for which the snapshot obviously had no binaries), and compiled them from C++ source code. <strong>One package alone took an entire hour to compile and came out over a gigabyte on disk.</strong> Today, <code>stopifnot(identical(names(r), "CRAN"))</code> checks the name before a single package installs, and a test in <code>image/smoke.R</code> verifies the compiled size of that library at the end of the build so that mistake can never sneak back in.</p>
+<hr>
+</section>
+</section>
+<section id="python-virtual-environments-observable-framework-and-vs-code-extensions" class="level3" data-number="24.2.8">
+<h3 data-number="24.2.8" class="anchored" data-anchor-id="python-virtual-environments-observable-framework-and-vs-code-extensions"><span class="header-section-number">24.2.8</span> Python virtual environments, Observable Framework, and VS Code extensions</h3>
+<section id="a-pinned-python-3.12-environment-at-optvenv" class="level4" data-number="24.2.8.1">
+<h4 data-number="24.2.8.1" class="anchored" data-anchor-id="a-pinned-python-3.12-environment-at-optvenv"><span class="header-section-number">24.2.8.1</span> A pinned Python 3.12 environment at <code>/opt/venv</code></h4>
+<p>Although our courses work primarily in R, data science workflows frequently mix R and Python (or call Python tools like <code>aider</code>). Ubuntu <code>resolute</code> ships Python <code>3.14</code> as its operating-system Python — too new for many pre-built scientific Python wheels (<code>numpy</code>, <code>scipy</code>, <code>pandas</code>, <code>scikit-learn</code>).</p>
+<p>Instead of fighting Ubuntu’s system Python, the <code>Dockerfile</code> copies Astral’s ultra-fast <a href="https://docs.astral.sh/uv/"><code>uv</code></a> binary directly out of its official container image (<code>COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /usr/local/bin/uv</code>), installs a standalone Python <code>3.12</code> under <code>/opt/uv/python</code>, creates a virtual environment at <code>/opt/venv</code> (<code>--seed</code> includes <code>pip</code>), installs exact pinned versions from <code>requirements.lock</code> (checking first with a <code>while</code> loop that every package listed in <code>requirements.txt</code> actually appears in <code>requirements.lock</code>), registers <code>/opt/venv</code> as a Jupyter kernel (<code>ipykernel install</code>), and makes <code>/opt/venv</code> writable by the <code>staff</code> group (<code>chgrp -R staff /opt/venv &amp;&amp; chmod -R g+w /opt/venv</code>) so students can <code>pip install</code> additional packages just like they can in R.</p>
+<p>Right after building <code>/opt/venv</code>, an <code>ENV</code> instruction wires three environment variables into the container:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> PATH=/opt/venv/bin:$PATH <span class="op">\</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    RETICULATE_PYTHON=/opt/venv/bin/python <span class="op">\</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each variable plays a distinct role:</p>
+<ol type="1">
+<li><strong><code>PATH=/opt/venv/bin:$PATH</code></strong> puts <code>/opt/venv/bin</code> at the front of <code>PATH</code>, so running <code>python</code> or <code>pip</code> in a <strong>bash Terminal</strong> uses the data-science virtual environment automatically.</li>
+<li><strong><code>RETICULATE_PYTHON=/opt/venv/bin/python</code></strong> is set purely as a thoughtful convenience for students. When Quarto renders <code>{python}</code> chunks in a <code>.qmd</code> file, it talks directly to the Jupyter engine (<code>ipykernel</code>) and needs no R bridge at all — so nothing baked into the image requires <a href="https://rstudio.github.io/reticulate/"><strong>reticulate</strong></a>. However, <em>if</em> a student later installs R’s <strong>reticulate</strong> package to call Python functions from inside R, <code>RETICULATE_PYTHON</code> points it straight at <code>/opt/venv/bin/python</code> instead of letting it hunt around or create a duplicate environment.</li>
+<li><strong><code>IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg</code></strong> points Python’s <code>imageio</code> video package at the system <code>/usr/bin/ffmpeg</code> installed earlier via <code>apt-get</code>, allowing the <code>RUN</code> step above to delete the duplicate <code>ffmpeg</code> binary bundled inside <code>imageio_ffmpeg</code>.</li>
+</ol>
+</section>
+<section id="observable-framework-vs.-quartos-built-in-ojs-cells" class="level4" data-number="24.2.8.2">
+<h4 data-number="24.2.8.2" class="anchored" data-anchor-id="observable-framework-vs.-quartos-built-in-ojs-cells"><span class="header-section-number">24.2.8.2</span> Observable Framework vs.&nbsp;Quarto’s built-in <code>{ojs}</code> cells</h4>
+<p>Immediately after the Python setup sits a compact one-line <code>RUN</code> that installs <a href="https://observablehq.com/framework/">Observable Framework</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> install <span class="at">-g</span> @observablehq/framework@1.13.4 <span class="kw">&amp;&amp;</span> <span class="ex">observable</span> <span class="at">--version</span> <span class="dt">\</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> /root/.npm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notice how cleanly that single instruction combines three habits you have seen throughout the file:</p>
+<ol type="1">
+<li><strong>Exact version pin (<code>@1.13.4</code>)</strong> for reproducibility.</li>
+<li><strong>Inline smoke test (<code>&amp;&amp; observable --version</code>)</strong> — if <code>npm</code> failed to place a working <code>observable</code> executable on <code>PATH</code>, the version check returns a non-zero exit code and halts the build right on this layer.</li>
+<li><strong>Same-layer cache cleanup (<code>&amp;&amp; rm -rf /root/.npm</code>)</strong> — deletes npm’s downloaded tarball cache before the layer closes.</li>
+</ol>
+<p>When would you actually run the <code>observable</code> command-line tool versus just writing Quarto?</p>
+<ul>
+<li><strong>Inside an existing Quarto document or website:</strong> You need <strong>nothing extra at all</strong> — Quarto already bundles native support for interactive Observable JavaScript (<code>{ojs}</code>) code cells right out of the box!</li>
+<li><strong>Standalone data apps and dashboards:</strong> You only need the <code>observable</code> CLI (<code>observable create</code>, <code>observable preview</code>, <code>observable build</code>) when creating a standalone <strong>Observable Framework</strong> project, which is its own dedicated project format separate from a Quarto site.</li>
+</ul>
+<p><em>(Right below Observable Framework, <code>image/bake-extensions.sh</code> pre-installs seven pinned VS Code extensions as <code>USER rstudio</code> — including <code>PPBDS/vscode-r-tutorials</code>, <code>REditorSupport/r</code>, <code>quarto/quarto</code>, and <code>ritwickdey/LiveServer</code> — so zero extensions have to download while you wait for a Codespace to start, and <code>LABEL devcontainer.metadata=...</code> overrides Rocker’s inherited image label so Codespaces does not overwrite <code>vscode-R</code> with an unpinned version at attach time.)</em></p>
+<p><em>(One of those seven pins needs extra care. <code>ARG VSCODE_R_VERSION=3.6.0</code> is followed by two more <code>ARG</code>s, <code>VSCODE_R_VSIX_URL</code> and <code>VSCODE_R_VSIX_SHA256</code>. As the comment between them explains, the <code>vscode-R</code> extension baked into the image is not the <code>3.6.0</code> release but the project’s own build of a later commit, which focuses a terminal opened from the “R Terminal” profile (REditorSupport/vscode-R#1839). That build still calls itself <code>3.6.0</code> and needs <code>jdv &gt;= 0.1.2</code>. The URL names that build’s <code>.vsix</code> file, mirrored in a release of <code>PPBDS/devcontainers</code>, and <code>VSCODE_R_VSIX_SHA256</code> is its SHA-256 checksum: the same version-plus-checksum idea you saw with <code>agy</code>. When a <code>vscode-R</code> release contains the fix, a maintainer sets <code>VSCODE_R_VERSION</code> to it and empties the two extra <code>ARG</code>s.)</em></p>
+<hr>
+</section>
+</section>
+<section id="smoke-tests-and-the-image-size-guard" class="level3" data-number="24.2.9">
+<h3 data-number="24.2.9" class="anchored" data-anchor-id="smoke-tests-and-the-image-size-guard"><span class="header-section-number">24.2.9</span> Smoke tests and the image-size guard</h3>
+<p>Before an image built from this <code>Dockerfile</code> is allowed to finish, two final <code>RUN</code> instructions put the finished filesystem on trial.</p>
+<p>First, <code>COPY image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/</code> copies in the test suite, switches to <strong><code>USER rstudio</code></strong>, and runs <code>bash /tmp/smoke/smoke.sh</code>. Running the tests as <code>rstudio</code> rather than <code>root</code> is crucial: a file accidentally left readable only by <code>root</code> would pass every test run by <code>root</code> and then fail the moment a real student opened a Codespace! As <code>rstudio</code>, the smoke tests check the R minor version, verify repository settings, load R packages (including every tutorial package’s <code>Suggests</code>), import Python libraries, test CLI tools, and verify compiled library sizes.</p>
+<p>Second, switching back to <code>USER root</code>, the very last <code>RUN</code> instruction in the <code>Dockerfile</code> acts as an <strong>image-size guard</strong>. Look at the <code>for d in</code> loop that inspects seven directories where package managers like to leave hidden baggage behind:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>    for d in /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do <span class="op">\</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Walk through what those seven paths represent:</p>
+<ul>
+<li><code>/root/.cache/R/pkgcache</code> and <code>/home/rstudio/.cache/R/pkgcache</code> — download caches created by <strong>pak</strong> when run as <code>root</code> or <code>rstudio</code>.</li>
+<li><code>/root/.npm</code> — npm’s global package cache.</li>
+<li><code>/root/.cache/pip</code> and <code>/root/.cache/uv</code> — Python wheel and package caches.</li>
+<li><code>/root/.grok</code> — a duplicate copy of the <code>grok</code> binary left behind by its installer.</li>
+<li><code>/tmp</code> — temporary <code>.deb</code> archives, scratch folders, and R session directories.</li>
+</ul>
+<p>After removing <code>/tmp/smoke</code> and <code>/tmp/bake-extensions.sh</code>, the loop measures each remaining directory in megabytes (<code>du -sm "$d" | cut -f1</code>) and enforces a strict ceiling: <strong>10 MB</strong> for any cache directory (<code>50 MB</code> for <code>/tmp</code>). If any directory exceeds its limit, the script prints:</p>
+<pre class="output"><code>image-size guard: &lt;dir&gt; holds install debris; delete it in the RUN that created it</code></pre>
+<p>lists the offending files, and exits with status <code>1</code> — failing the entire build!</p>
+<section id="why-one-big-rm--rf-at-the-end-of-the-dockerfile-cannot-shrink-an-image" class="level4" data-number="24.2.9.1">
+<h4 data-number="24.2.9.1" class="anchored" data-anchor-id="why-one-big-rm--rf-at-the-end-of-the-dockerfile-cannot-shrink-an-image"><span class="header-section-number">24.2.9.1</span> Why one big <code>rm -rf</code> at the end of the Dockerfile cannot shrink an image</h4>
+<p>Pause on the exact wording of that error message: <em>“delete it in the RUN that created it.”</em> Suppose a future contributor forgets <code>&amp;&amp; rm -rf /root/.npm</code> when adding a new <code>npm install -g</code> step halfway up the file. Why doesn’t the image-size guard just quietly run <code>rm -rf /root/.npm</code> at the bottom of the <code>Dockerfile</code> to clean up after them?</p>
+<p>Because <strong>every <code>RUN</code> instruction is sealed as its own immutable layer, and layers only add — they never subtract!</strong></p>
+<p>If Layer 12 writes 600 MB into <code>/root/.npm</code> and finishes, those 600 MB are permanently baked into Layer 12’s compressed archive on <code>ghcr.io</code>. Deleting <code>/root/.npm</code> in Layer 28 at the bottom of the <code>Dockerfile</code> makes <code>/root/.npm</code> <em>disappear</em> when you run <code>ls</code> inside a live container, <strong>but Layer 12 still ships inside the image in full, and every Codespace host pulling the image still has to download those 600 MB!</strong> If the guard silently deleted <code>/root/.npm</code> at the end, the file would vanish from <code>du</code> while the bloated gigabytes remained trapped inside the earlier layer forever. Failing the build forces the author to put <code>rm -rf</code> back into the exact <code>RUN</code> that created the debris, before that layer is sealed.</p>
+<p>This lesson was learned the hard way: <strong>version <code>1.3.7</code> of <code>ghcr.io/ppbds/devcontainer</code> ballooned to 8.2 GB to download</strong>, and most of that bulk was installer cache debris sitting invisibly inside earlier layers that later steps could not shrink. Cleaning up inside every <code>RUN</code> and adding the image-size guard brought the image <strong>under 3 GB</strong> — catching bloat during the cloud build rather than making every student wait at Codespace startup.</p>
+<hr>
+</section>
+</section>
+<section id="committing-and-pushing-your-own-dockerfile" class="level3" data-number="24.2.10">
+<h3 data-number="24.2.10" class="anchored" data-anchor-id="committing-and-pushing-your-own-dockerfile"><span class="header-section-number">24.2.10</span> Committing and pushing your own Dockerfile</h3>
+<p>Before wrapping up, commit and push the minimal <code>Dockerfile</code> you created in <code>/workspaces/the-devcontainer-dockerfile</code> so your repository is clean on GitHub. In the <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add Dockerfile</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add minimal Alpine Dockerfile"</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>the-devcontainer-dockerfile $ git add Dockerfile
+the-devcontainer-dockerfile $ git commit -m "Add minimal Alpine Dockerfile"
+[main (root-commit) 4a8c1e2] Add minimal Alpine Dockerfile
+ 1 file changed, 2 insertions(+)
+ create mode 100644 Dockerfile
+the-devcontainer-dockerfile $ git push
+To https://github.com/your-username/the-devcontainer-dockerfile.git
+ * [new branch]      main -&gt; main</code></pre>
+<p>In the next chapter, “Your Starter,” you will put these container building blocks together to customize a starter environment of your own.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="summary"><span class="header-section-number">24.3</span> Summary</h2>
+<p>Reading the real <code>Dockerfile</code> and GitHub Actions workflow behind <code>ghcr.io/ppbds/devcontainer</code> reveals how every piece of your Codespace is assembled, tested, and kept fast:</p>
+<ul>
+<li><strong>Digest pinning vs.&nbsp;floating tags:</strong> The <code>FROM</code> line locks Rocker’s <code>r-ver</code> base image to an immutable <code>@sha256:...</code> digest rather than relying on the floating <code>:4.6</code> tag alone, ensuring base-image updates only happen through deliberate commits.</li>
+<li><strong>Layer ordering and <code>ARG</code> placement:</strong> Because Docker caches each instruction as a layer and rebuilds everything below the first line that changes, stable Ubuntu libraries and CLI tools sit near the top, each version <code>ARG</code> sits immediately above the step that uses it, and frequently updated PPBDS course packages (<code>COURSE_PKG_REFRESH</code>) sit at the very end.</li>
+<li><strong>Reproducible pins and checksums:</strong> CLI tools, AI coding agents, and VS Code extensions are pinned to exact versions via <code>ARG</code>s; tools without a package registry like <code>agy</code> go one step further with a SHA-512 checksum (<code>sha512sum -c</code>) that proves the exact bytes downloaded.</li>
+<li><strong>Dated binary snapshots (<code>P3M_SNAPSHOT</code>):</strong> Pointing R’s <code>"CRAN"</code> repository option at a single Posit Package Manager snapshot date installs pre-compiled Linux binaries in minutes without compiling C/C++ code from source — and keeping the entry named <code>"CRAN"</code> prevents <strong>pak</strong> from injecting a live mirror behind the scenes.</li>
+<li><strong>Build-as-<code>root</code>, run-as-<code>rstudio</code> permissions:</strong> System libraries (<code>apt-get</code>) and virtual dependency shims (<code>libnode-dev-virtual</code>) are baked in as <code>root</code>, <code>PKG_SYSREQS=false</code> stops <strong>pak</strong> from attempting <code>sudo</code> at runtime, <code>chmod -R g+rwX</code> on <code>/usr/local/lib/R/site-library</code> (and <code>chmod -R g+w</code> on <code>/opt/venv</code>) lets <code>rstudio</code> install R and Python packages freely, and <code>learnr2::prerender_tutorials()</code> renders tutorials ahead of time.</li>
+<li><strong>Same-layer cleanup, smoke tests, and the image-size guard:</strong> Because files deleted in a later layer remain trapped inside earlier layers, every <code>RUN</code> deletes its own caches immediately; <code>smoke.sh</code> tests the finished image as <code>USER rstudio</code>, and the image-size guard fails the build if any installer left cache debris behind.</li>
+<li><strong>Automated candidate-and-promote publishing:</strong> On GitHub Actions (<code>.github/workflows/build.yml</code>), <code>docker/build-push-action</code> builds with cloud layer caching (<code>type=gha</code>) and pushes a <code>sha-</code> candidate tag using short-lived <code>GITHUB_TOKEN</code> credentials, promoting the image to release tags (<code>1.3.9</code>, <code>1.3</code>, <code>latest</code>) via <code>docker buildx imagetools create</code> only after automated checks pass.</li>
+</ul>
+<p>In the next chapter, “Your Starter,” you build the whole chain yourself: your own Dockerfile, your own workflow, and a <code>devcontainer.json</code> that uses the image they produce.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./our-codespace-starter.html" class="pagination-link" aria-label="Our Codespace Starter">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./your-starter.html" class="pagination-link" aria-label="Your Starter">
+        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/docker.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>16&nbsp; Analysis 5 – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./github-2.html" rel="next">
+<link href="./github-1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./analysis-5.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">16.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#setting-up-the-project" id="toc-setting-up-the-project" class="nav-link" data-scroll-target="#setting-up-the-project"><span class="header-section-number">16.1.1</span> Setting up the project</a></li>
+  <li><a href="#what-a-database-is" id="toc-what-a-database-is" class="nav-link" data-scroll-target="#what-a-database-is"><span class="header-section-number">16.1.2</span> What a database is</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#us-education" id="toc-us-education" class="nav-link" data-scroll-target="#us-education"><span class="header-section-number">16.2</span> US education</a>
+  <ul class="collapse">
+<li><a href="#getting-the-file-into-the-codespace" id="toc-getting-the-file-into-the-codespace" class="nav-link" data-scroll-target="#getting-the-file-into-the-codespace"><span class="header-section-number">16.2.1</span> Getting the file into the Codespace</a></li>
+  <li><a href="#too-big-to-commit" id="toc-too-big-to-commit" class="nav-link" data-scroll-target="#too-big-to-commit"><span class="header-section-number">16.2.2</span> Too big to commit</a></li>
+  <li><a href="#connecting" id="toc-connecting" class="nav-link" data-scroll-target="#connecting"><span class="header-section-number">16.2.3</span> Connecting</a></li>
+  <li><a href="#a-lazy-reference" id="toc-a-lazy-reference" class="nav-link" data-scroll-target="#a-lazy-reference"><span class="header-section-number">16.2.4</span> A lazy reference</a></li>
+  <li><a href="#counting-rows-by-year" id="toc-counting-rows-by-year" class="nav-link" data-scroll-target="#counting-rows-by-year"><span class="header-section-number">16.2.5</span> Counting rows by year</a></li>
+  <li><a href="#averages-by-year" id="toc-averages-by-year" class="nav-link" data-scroll-target="#averages-by-year"><span class="header-section-number">16.2.6</span> Averages by year</a></li>
+  <li><a href="#what-the-database-is-really-told" id="toc-what-the-database-is-really-told" class="nav-link" data-scroll-target="#what-the-database-is-really-told"><span class="header-section-number">16.2.7</span> What the database is really told</a></li>
+  <li><a href="#change-from-2015-to-2023" id="toc-change-from-2015-to-2023" class="nav-link" data-scroll-target="#change-from-2015-to-2023"><span class="header-section-number">16.2.8</span> Change from 2015 to 2023</a></li>
+  <li><a href="#splitting-the-chunk" id="toc-splitting-the-chunk" class="nav-link" data-scroll-target="#splitting-the-chunk"><span class="header-section-number">16.2.9</span> Splitting the chunk</a></li>
+  <li><a href="#how-many-districts-lost-ground" id="toc-how-many-districts-lost-ground" class="nav-link" data-scroll-target="#how-many-districts-lost-ground"><span class="header-section-number">16.2.10</span> How many districts lost ground?</a></li>
+  <li><a href="#the-arrow-chart" id="toc-the-arrow-chart" class="nav-link" data-scroll-target="#the-arrow-chart"><span class="header-section-number">16.2.11</span> The arrow chart</a></li>
+  <li><a href="#committing-the-work" id="toc-committing-the-work" class="nav-link" data-scroll-target="#committing-the-work"><span class="header-section-number">16.2.12</span> Committing the work</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">16.3</span> Summary</a>
+  <ul class="collapse">
+<li><a href="#finishing-and-publishing" id="toc-finishing-and-publishing" class="nav-link" data-scroll-target="#finishing-and-publishing"><span class="header-section-number">16.3.1</span> Finishing and publishing</a></li>
+  <li><a href="#what-to-take-away" id="toc-what-to-take-away" class="nav-link" data-scroll-target="#what-to-take-away"><span class="header-section-number">16.3.2</span> What to take away</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/analysis-5.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="16.1"><h2 data-number="16.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">16.1</span> Introduction</h2>
+<p>So far, every analysis has started the same way: read the whole file into R, and then work on it. That stops being possible when the data is large enough. A company’s sales records might fill a thousand times more space than your computer has memory. Such data lives in a <strong>database</strong>, and you do not read a database. You ask it questions.</p>
+<p>This chapter is practice with the basic tools (Quarto documents, the Terminal, Git, and an AI agent) in the course of a small data analysis. The R ideas involved are databases, logical vectors, and numbers. All three have chapters of their own in <a href="https://r4ds.hadley.nz/"><em>R for Data Science (2e)</em></a>.</p>
+<p>You will use the <a href="https://dbi.r-dbi.org/"><strong>DBI</strong></a>, <a href="https://duckdb.org/docs/api/r"><strong>duckdb</strong></a>, and <a href="https://dbplyr.tidyverse.org/"><strong>dbplyr</strong></a> packages to query the Stanford Education Data Archive (SEDA), recently featured in the <em>New York Times</em>. It holds reading scores from about 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years. The question is one that many parents have been asking: are American children reading worse than they used to?</p>
+<p>Use AI however you like.</p>
+<section id="setting-up-the-project" class="level3" data-number="16.1.1"><h3 data-number="16.1.1" class="anchored" data-anchor-id="setting-up-the-project">
+<span class="header-section-number">16.1.1</span> Setting up the project</h3>
+<p>Create and connect to a repo named <code>analysis-5</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> analysis-5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Create <code>work.qmd</code> with the title <code>"Analyzing School District Reading Scores"</code> and your name as the author. This time, load four packages:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="work.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Analyzing School District Reading Scores"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(duckdb)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dbplyr)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Create a <code>.gitignore</code> with <code>work_files</code> followed by a blank line, and commit and push. Then render in the bash Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Open <code>work.html</code> with Live Server (right-click it in the Explorer, then <strong>Open with Live Server</strong>), and keep the tab open. From here on, “Render” means to do both.</p>
+<p>Then make a <code>data</code> directory at the top level of the repo:</p>
+<pre class="output"><code>analysis-5 $ ls
+AGENTS.md  data  work_files  work.html  work.qmd
+analysis-5 $</code></pre>
+</section><section id="what-a-database-is" class="level3" data-number="16.1.2"><h3 data-number="16.1.2" class="anchored" data-anchor-id="what-a-database-is">
+<span class="header-section-number">16.1.2</span> What a database is</h3>
+<p>At the simplest level, a database is a collection of data frames, which are called <strong>tables</strong>. Like a data frame, a table is a set of named columns, and every value in a column has the same type. If you can picture a tibble, you can picture a database table.</p>
+<p>There are two differences that matter:</p>
+<ol type="1">
+<li>
+<strong>A data frame lives in memory. A database table lives on disk</strong>, and so it can be far larger than your computer’s memory.</li>
+<li>
+<strong>A database table almost always has indexes</strong>, and a data frame does not. An index works like the one at the back of a book. It lets the database find the rows it needs without reading all the others.</li>
+</ol>
+<p>The software that looks after the tables and answers questions about them is called a <em>database management system</em>. There are dozens. Most organizations run one of the <strong>client-server</strong> kind: a big, shared program on a central computer, to which everyone connects over the network. <strong>DuckDB</strong>, which we use, is of a different kind, called <strong>in-process</strong>. It runs inside your own R session, and the whole database is one ordinary file. There is no server to install or look after, which makes it ideal for data analysis, and for learning.</p>
+<p>R talks to all of them in the same way. <strong>DBI</strong> is the common interface, and each database has a <em>driver</em> package that plugs into it. <strong>duckdb</strong> is one such driver. Others are <a href="https://rsqlite.r-dbi.org/"><strong>RSQLite</strong></a>, for the other common in-process database; <a href="https://rpostgres.r-dbi.org/"><strong>RPostgres</strong></a> and <a href="https://rmariadb.r-dbi.org/"><strong>RMariaDB</strong></a>, for two popular client-server ones; and <a href="https://odbc.r-dbi.org/"><strong>odbc</strong></a>, a generic fallback for nearly anything else. The point is that what you learn here with a file will still hold when you meet a company’s real database. Only the line that connects will be different.</p>
+<hr></section></section><section id="us-education" class="level2" data-number="16.2"><h2 data-number="16.2" class="anchored" data-anchor-id="us-education">
+<span class="header-section-number">16.2</span> US education</h2>
+<p>Every state gives its own reading test, and the raw scores cannot be compared. If 70% of children pass in one state and 50% in another, perhaps the first state has better readers. Or perhaps it has an easier test. The <a href="https://edopportunity.org/">Stanford Education Data Archive (SEDA)</a> solves that problem. A sample of students in every state also takes one and the same national test, the National Assessment of Educational Progress. SEDA uses it as an anchor to put every state’s results on a common scale. That is what makes a district in Mississippi comparable to one in Vermont.</p>
+<p>In May of 2026, the <em>New York Times</em> <a href="https://www.nytimes.com/2026/05/13/upshot/test-scores-school-districts-us.html">reported on this data</a>. This was one of its charts:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="analysis-5/images/us-ed-state-reading-change-nyt.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The <em>New York Times</em> chart of state reading scores, 2015 to 2025</figcaption></figure>
+</div>
+<p>Each arrow is a state. It starts at the state’s reading score in 2015 and points to its score in 2025. Nearly all the arrows are orange and point left, which means that scores fell. A few short green ones point right: Hawaii, Mississippi, Louisiana, and the District of Columbia. By the end of this chapter you will have made a chart very much like it.</p>
+<section id="getting-the-file-into-the-codespace" class="level3" data-number="16.2.1"><h3 data-number="16.2.1" class="anchored" data-anchor-id="getting-the-file-into-the-codespace">
+<span class="header-section-number">16.2.1</span> Getting the file into the Codespace</h3>
+<p>The database is one file, <code>seda_2025.duckdb</code>. Until now, a command has fetched each data file straight into the Codespace. This time, do it by hand. Open this address in your browser, and the file lands in the Downloads folder of your own computer:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-5/data/seda_2025.duckdb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now move it into the Codespace. Put your Downloads folder next to the browser window, and drag <code>seda_2025.duckdb</code> onto the <code>data</code> folder in the VS Code Explorer. Copy and paste works too: copy the file in your Downloads folder, click the <code>data</code> folder in the Explorer, and paste. The upload takes a moment, because the file is 27 MB.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>total 27M
+-rw-r--r-- 1 rstudio rstudio 27M Nov  1 14:02 seda_2025.duckdb</code></pre>
+<p>The <code>-l</code> asks for a long listing, with details, and the <code>-h</code> asks for sizes that humans can read (<code>27M</code> rather than a long number of bytes). Check that size. If it is much smaller, the upload was not finished or went wrong.</p>
+<p>Why bother doing it by hand, when a command is faster? Because it shows something that is easy to forget. Your Codespace is a different computer from the one in front of you. The address put the file on your laptop, where your R code cannot see it. The drag sent a <em>copy</em> across the network into <code>/workspaces/analysis-5/data</code>, which is the only place where your code can. For a file with a public address, <code><a href="https://rdrr.io/r/utils/download.file.html">download.file()</a></code> is simpler. For a file that you already have, or that someone sent you by email, this is how it gets in.</p>
+</section><section id="too-big-to-commit" class="level3" data-number="16.2.2"><h3 data-number="16.2.2" class="anchored" data-anchor-id="too-big-to-commit">
+<span class="header-section-number">16.2.2</span> Too big to commit</h3>
+<p>27 MB is far too big to commit. Add a line to <code>.gitignore</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>work_files</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>data/*.duckdb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The star matches any name, so the line means “every file in <code>data</code> that ends in <code>.duckdb</code>.”</p>
+<p>In the earlier analyses, you did commit the data, because the files were small and someone else would need them to rebuild your page. Why not now? Git keeps every version of every file it has ever tracked. A 27 MB database that is committed once travels with every clone of the repo forever, even if you delete it the next day. (GitHub also refuses any file over 100 MB.) Do this <em>before</em> your next commit. Keeping a file out of the history is easy, and getting it out afterwards is not.</p>
+</section><section id="connecting" class="level3" data-number="16.2.3"><h3 data-number="16.2.3" class="anchored" data-anchor-id="connecting">
+<span class="header-section-number">16.2.3</span> Connecting</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>In a new chunk in work.qmd, connect to the DuckDB database in data/seda_2025.duckdb, read-only, and list the tables it contains.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://dbi.r-dbi.org">DBI</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r.duckdb.org/">duckdb</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://dbplyr.tidyverse.org/">dbplyr</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">con_seda</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dbi.r-dbi.org/reference/dbConnect.html">dbConnect</a></span><span class="op">(</span><span class="fu">duckdb</span><span class="fu">::</span><span class="fu"><a href="https://r.duckdb.org/reference/duckdb.html">duckdb</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>                      dbdir <span class="op">=</span> <span class="st">"data/seda_2025.duckdb"</span>,</span>
+<span>                      read_only <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbListTables.html">dbListTables</a></span><span class="op">(</span><span class="va">con_seda</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "district_demographics" "district_scores"       "state_scores"         </code></pre>
+</div>
+</div>
+<p><code><a href="https://dbi.r-dbi.org/reference/dbConnect.html">dbConnect()</a></code> opens a connection. Think of it as a telephone line. <code>con_seda</code> is not data. It is your end of the line, and everything that follows goes through it. <code>read_only = TRUE</code> promises that you will only ask questions and never change anything. This protects the file from you and from your AI. It also matters because a DuckDB file that is open for writing can be opened by only one program at a time. If your R Terminal had it open for writing, your render would fail with an error about a lock.</p>
+<p>There are three tables:</p>
+<ul>
+<li>
+<code>district_scores</code>, with one row per district per year</li>
+<li>
+<code>district_demographics</code>, with the same districts broken out by race, gender, and income</li>
+<li>
+<code>state_scores</code>, with one row per state per year</li>
+</ul>
+<p>When you connect, <strong>duckdb</strong> may also print a note about keeping its extensions and secrets in a temporary directory. Ignore it. It does not affect your work. To keep it out of your document, add <code>#| message: false</code> as the first line of the chunk.</p>
+</section><section id="a-lazy-reference" class="level3" data-number="16.2.4"><h3 data-number="16.2.4" class="anchored" data-anchor-id="a-lazy-reference">
+<span class="header-section-number">16.2.4</span> A lazy reference</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>In that chunk, create a reference to the district_scores table, assign it to dbplyr_dist, and print it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dbplyr_dist</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/tbl.html">tbl</a></span><span class="op">(</span><span class="va">con_seda</span>, <span class="st">"district_scores"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dbplyr_dist</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A query:  ?? x 8
+# Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1021-aws:R 4.6.2//home/runner/work/techne.book/techne.book/book/analysis-5/data/seda_2025.duckdb]
+   district_id district_name    state  year rla_score mth_score rla_se mth_se
+         &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt; &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+ 1      100005 Albertville City AL     2009    -0.230    -0.435 0.0264 0.0243
+ 2      100005 Albertville City AL     2010    -0.166    -0.210 0.0258 0.0275
+ 3      100005 Albertville City AL     2011    -0.127    -0.193 0.0242 0.0279
+ 4      100005 Albertville City AL     2012    -0.139    -0.129 0.0266 0.0298
+ 5      100005 Albertville City AL     2013    -0.232    -0.312 0.0257 0.0228
+ 6      100005 Albertville City AL     2014    -0.246    -0.380 0.0223 0.0202
+ 7      100005 Albertville City AL     2015    -0.239    -0.416 0.0219 0.0186
+ 8      100005 Albertville City AL     2016    -0.186    -0.316 0.0225 0.0185
+ 9      100005 Albertville City AL     2017    -0.350    -0.478 0.0222 0.0203
+10      100005 Albertville City AL     2018    -0.323    -0.335 0.0230 0.0182
+# ℹ more rows</code></pre>
+</div>
+</div>
+<p>It looks like a tibble, but look at the lines at the top. The number of rows is given as <code>??</code>. R does not know how many there are, because it has not looked. The next line names the database that the rows come from.</p>
+<p><code>dbplyr_dist</code> is a <strong>lazy reference</strong>. It points to a table, and it holds no data. R fetched just enough rows to show you what the table looks like. This is deliberate. If the table had a billion rows, you would not want R to load it because you typed its name. Everything you do with a lazy reference is only noted down, until you say <code><a href="https://dplyr.tidyverse.org/reference/compute.html">collect()</a></code>. That is the moment when the database does the work and sends the result to R.</p>
+<p><code>rla_score</code> is the reading score. (RLA stands for “reading and language arts,” and <code>mth_score</code> is math.) What are its units? This takes some care, and it is worth the trouble. A score of 0 is about the national average. For the size of one unit, look at SEDA’s own documentation. SEDA publishes its data on several scales, and the one in this file is called the YS scale, on which 1 is one <em>standard deviation</em> of students’ scores across the country in 2019. That is a very large difference, worth about three grade levels. SEDA has a separate scale, GYS, on which 1 is one grade level.</p>
+<p>The tutorial and the notes that come with the file call these numbers “grade-equivalents,” which would be the GYS scale. You can see for yourself that they are not. In the <em>New York Times</em> chart, Massachusetts in 2015 is a little more than one grade level above average. In our file, its score for 2015 is 0.36. Both are right, on different scales. So in this chapter, read a change of −0.2 as something like half a grade level or a bit more, not as a fifth of one. The comparisons between places and years are the same on either scale.</p>
+</section><section id="counting-rows-by-year" class="level3" data-number="16.2.5"><h3 data-number="16.2.5" class="anchored" data-anchor-id="counting-rows-by-year">
+<span class="header-section-number">16.2.5</span> Counting rows by year</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Count the rows in dbplyr_dist for each year. Collect the result and arrange it by year.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dbplyr_dist</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html">collect</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 2
+    year     n
+   &lt;dbl&gt; &lt;dbl&gt;
+ 1  2009 13660
+ 2  2010 13986
+ 3  2011 14148
+ 4  2012 14299
+ 5  2013 14322
+ 6  2014 10855
+ 7  2015 12064
+ 8  2016 13199
+ 9  2017 13452
+10  2018 13450
+11  2019 13604
+12  2022 11631
+13  2023 11679
+14  2024 11363
+15  2025  9835</code></pre>
+</div>
+</div>
+<p>This is ordinary <strong>dplyr</strong> code, the same as for a tibble. The database counted 191,547 rows and sent 15 back.</p>
+<p>Look down the list of years. There is no 2020 and no 2021. Most states suspended testing during the COVID-19 pandemic. If you drew a line through these years without thinking, it would run straight across the gap, as if nothing had happened there.</p>
+<p>The other years are not all alike either. 2014 has 10,855 districts, against 14,322 the year before. Ten states, California and Ohio among them, have no rows for that year. So if the national average moves between 2013 and 2014, part of the reason may be that different places are being averaged. Always count before you average.</p>
+</section><section id="averages-by-year" class="level3" data-number="16.2.6"><h3 data-number="16.2.6" class="anchored" data-anchor-id="averages-by-year">
+<span class="header-section-number">16.2.6</span> Averages by year</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Compute the mean rla_score for each year, for districts whose score is not missing. Arrange by year, and collect.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dbplyr_dist</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_score</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_rla <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rla_score</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html">collect</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 2
+    year mean_rla
+   &lt;dbl&gt;    &lt;dbl&gt;
+ 1  2009 -0.0156 
+ 2  2010 -0.00963
+ 3  2011 -0.00498
+ 4  2012  0.0144 
+ 5  2013  0.0493 
+ 6  2014  0.0642 
+ 7  2015  0.0211 
+ 8  2016  0.0432 
+ 9  2017  0.0439 
+10  2018  0.0208 
+11  2019 -0.0112 
+12  2022 -0.0691 
+13  2023 -0.0985 
+14  2024 -0.122  
+15  2025 -0.124  </code></pre>
+</div>
+</div>
+<p>From 2012 through 2018, scores sit slightly above zero, with a peak of 0.064 in 2014. (Remember what we just learned about 2014.) They turn negative in 2019, <em>before</em> the pandemic. The four years after it are far worse, and they get worse every year: −0.069 in 2022, −0.099 in 2023, −0.122 in 2024, and −0.124 in 2025. There has been no recovery.</p>
+<p>One caution. This is an average of <em>districts</em>, not of students. A one-room district in Montana counts exactly as much as Los Angeles Unified, with its hundreds of thousands of children. The average for students could be different. The file has no column with the number of students, so it cannot tell us.</p>
+</section><section id="what-the-database-is-really-told" class="level3" data-number="16.2.7"><h3 data-number="16.2.7" class="anchored" data-anchor-id="what-the-database-is-really-told">
+<span class="header-section-number">16.2.7</span> What the database is really told</h3>
+<p>Databases do not run R. They have a language of their own, called <strong>SQL</strong>, which is about fifty years old and used nearly everywhere. (People say either “S-Q-L” or “sequel.”) So who wrote the SQL?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Instead of the result, show me the SQL query that the database runs for that last computation.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dbplyr_dist</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_score</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_rla <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rla_score</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/explain.html">show_query</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;SQL&gt;
+SELECT "year", AVG(rla_score) AS mean_rla
+FROM district_scores
+WHERE (NOT((rla_score IS NULL)))
+GROUP BY "year"
+ORDER BY "year"</code></pre>
+</div>
+</div>
+<p><strong>dbplyr</strong> did. It turned your pipeline into a query, a piece of text, and handed that text to the database. The parts match up neatly:</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>In R</th>
+<th>In SQL</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>filter(!is.na(rla_score))</code></td>
+<td><code>WHERE (NOT((rla_score IS NULL)))</code></td>
+</tr>
+<tr class="even">
+<td><code>group_by(year)</code></td>
+<td><code>GROUP BY "year"</code></td>
+</tr>
+<tr class="odd">
+<td><code>mean(rla_score)</code></td>
+<td><code>AVG(rla_score)</code></td>
+</tr>
+<tr class="even">
+<td><code>arrange(year)</code></td>
+<td><code>ORDER BY "year"</code></td>
+</tr>
+</tbody>
+</table>
+<p>SQL has its own word for a missing value, <code>NULL</code>. You never wrote any SQL, but SQL is what ran. This is also a good way to learn some: write what you know in R, and look at the translation.</p>
+</section><section id="change-from-2015-to-2023" class="level3" data-number="16.2.8"><h3 data-number="16.2.8" class="anchored" data-anchor-id="change-from-2015-to-2023">
+<span class="header-section-number">16.2.8</span> Change from 2015 to 2023</h3>
+<p>Now for the real question. For each district, compare its score in 2015 with its score in 2023.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>For each district, compute the change in rla_score from 2015 to 2023, so that a positive number means improvement. Keep only districts with scores in both years. Assign the result to score_change. Then build state_change in the same way from the state_scores table, and print it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">score_change</span> <span class="op">&lt;-</span> <span class="va">dbplyr_dist</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2023</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_score</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">district_id</span>, <span class="va">district_name</span>, <span class="va">state</span>, <span class="va">year</span>, <span class="va">rla_score</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html">collect</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">year</span>, values_from <span class="op">=</span> <span class="va">rla_score</span>, names_prefix <span class="op">=</span> <span class="st">"rla_"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_2015</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_2023</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>rla_change <span class="op">=</span> <span class="va">rla_2023</span> <span class="op">-</span> <span class="va">rla_2015</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">state_change</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/tbl.html">tbl</a></span><span class="op">(</span><span class="va">con_seda</span>, <span class="st">"state_scores"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2023</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_score</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">stateabb</span>, <span class="va">state_name</span>, <span class="va">year</span>, <span class="va">rla_score</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html">collect</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">year</span>, values_from <span class="op">=</span> <span class="va">rla_score</span>, names_prefix <span class="op">=</span> <span class="st">"rla_"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_2015</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_2023</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>rla_change <span class="op">=</span> <span class="va">rla_2023</span> <span class="op">-</span> <span class="va">rla_2015</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">state_change</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 51 × 5
+   stateabb state_name           rla_2015 rla_2023 rla_change
+   &lt;chr&gt;    &lt;chr&gt;                   &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;
+ 1 AL       Alabama               -0.0521  -0.196     -0.144 
+ 2 AK       Alaska                -0.110   -0.368     -0.258 
+ 3 AZ       Arizona               -0.0492  -0.165     -0.116 
+ 4 AR       Arkansas              -0.0440  -0.197     -0.153 
+ 5 CA       California            -0.128   -0.150     -0.0212
+ 6 CO       Colorado               0.137    0.0599    -0.0775
+ 7 CT       Connecticut            0.257    0.0142    -0.243 
+ 8 DE       Delaware               0.0755  -0.259     -0.334 
+ 9 DC       District Of Columbia  -0.245   -0.293     -0.0478
+10 FL       Florida                0.142   -0.0174    -0.160 
+# ℹ 41 more rows</code></pre>
+</div>
+</div>
+<p>Look at where <code><a href="https://dplyr.tidyverse.org/reference/compute.html">collect()</a></code> sits. Everything above it, the choice of two years and a few columns, happens in the database. Everything below it happens in R. Only the rows that survived the filter ever cross over.</p>
+<p>The step after it is the reverse of what you did in “Analysis 1.” There, <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> turned many columns into many rows. Here, each district has two rows, one for 2015 and one for 2023, and to subtract one from the other they need to be side by side. <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> puts them in two columns, <code>rla_2015</code> and <code>rla_2023</code>. The last <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code> keeps the districts that have both.</p>
+<p>Compare the two tables. In 2015, the district scores ran from −1.69 to +1.76, with a standard deviation of 0.36. The state scores ran only from −0.27 to +0.36, with a standard deviation of 0.14. When you average hundreds of districts, the very high and the very low cancel out. This is why a chart of states looks calm even when the districts inside them do not. It is also a reason to be careful with sentences like “Massachusetts reads well.” The gaps <em>within</em> a state are larger than the gaps between states.</p>
+</section><section id="splitting-the-chunk" class="level3" data-number="16.2.9"><h3 data-number="16.2.9" class="anchored" data-anchor-id="splitting-the-chunk">
+<span class="header-section-number">16.2.9</span> Splitting the chunk</h3>
+<p>It is time to clean up. In the earlier analyses, there was one data chunk, with a cache. Here you need two, and the reason is instructive.</p>
+<p><code>score_change</code> and <code>state_change</code> are ordinary tibbles. Once computed, they can be saved to disk and loaded again. A database connection cannot. It is a live handle to a running database, what R calls an <em>external pointer</em>. You can write down a telephone number, but you cannot write down a telephone call. If you cached the chunk with <code><a href="https://dbi.r-dbi.org/reference/dbConnect.html">dbConnect()</a></code>, the next render would load back a dead line, and the first question you asked would fail with a confusing error.</p>
+<p>So put the connection in its own chunk, without a cache:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd (connection chunk)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="work.qmd (connection chunk)"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>con_seda <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(duckdb<span class="sc">::</span><span class="fu">duckdb</span>(),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">dbdir =</span> <span class="st">"data/seda_2025.duckdb"</span>,</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">read_only =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>dbplyr_dist <span class="ot">&lt;-</span> <span class="fu">tbl</span>(con_seda, <span class="st">"district_scores"</span>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>And put the two computations in a second chunk, with one:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>work.qmd (data chunk)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="work.qmd (data chunk)"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache.extra: !expr file.mtime("data/seda_2025.duckdb")</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>score_change <span class="ot">&lt;-</span> dbplyr_dist <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2015</span>, <span class="dv">2023</span>), <span class="sc">!</span><span class="fu">is.na</span>(rla_score)) <span class="sc">|&gt;</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(district_id, district_name, state, year, rla_score) <span class="sc">|&gt;</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>() <span class="sc">|&gt;</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> rla_score, <span class="at">names_prefix =</span> <span class="st">"rla_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(rla_2015), <span class="sc">!</span><span class="fu">is.na</span>(rla_2023)) <span class="sc">|&gt;</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rla_change =</span> rla_2023 <span class="sc">-</span> rla_2015)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>state_change <span class="ot">&lt;-</span> <span class="fu">tbl</span>(con_seda, <span class="st">"state_scores"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2015</span>, <span class="dv">2023</span>), <span class="sc">!</span><span class="fu">is.na</span>(rla_score)) <span class="sc">|&gt;</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(stateabb, state_name, year, rla_score) <span class="sc">|&gt;</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>() <span class="sc">|&gt;</span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> rla_score, <span class="at">names_prefix =</span> <span class="st">"rla_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(rla_2015), <span class="sc">!</span><span class="fu">is.na</span>(rla_2023)) <span class="sc">|&gt;</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rla_change =</span> rla_2023 <span class="sc">-</span> rla_2015)</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Delete everything exploratory: the counts, the averages, and the SQL.</p>
+<p>The second line in the data chunk is new. A cached chunk runs again when its <em>code</em> changes. It has no idea whether a <em>file</em> has changed. If you put a newer <code>seda_2025.duckdb</code> into <code>data/</code>, your page would go on showing the old numbers, and nothing would warn you. <code>cache.extra</code> adds something else to watch. <code><a href="https://rdrr.io/r/base/file.info.html">file.mtime()</a></code> gives the time when a file was last modified, and <code>!expr</code> tells Quarto to run that as R code rather than to read it as text. Now a new database file makes the cache expire.</p>
+<p>Render:</p>
+<pre class="output"><code>analysis-5 $ ls
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-5 $</code></pre>
+<p>And add <code>work_cache</code> to <code>.gitignore</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.gitignore</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-filename=".gitignore"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>work_files</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>data/*.duckdb</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>work_cache</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The two tibbles in the cache are small: 9,644 rows for districts, and 51 for states. That is the central discipline of working with a database. <em>Push the work to the database, and <code><a href="https://dplyr.tidyverse.org/reference/compute.html">collect()</a></code> only what you need.</em> With 191,547 rows you could have been careless and got away with it. With two billion, you could not.</p>
+</section><section id="how-many-districts-lost-ground" class="level3" data-number="16.2.10"><h3 data-number="16.2.10" class="anchored" data-anchor-id="how-many-districts-lost-ground">
+<span class="header-section-number">16.2.10</span> How many districts lost ground?</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>In a new chunk, make a histogram of rla_change from score_change, with different colors for positive and negative changes and a dashed vertical line at 0. Put the number of districts in the subtitle, along with the share that scored lower. Add a title and a caption.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">score_change</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">rla_change</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">rla_change</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">)</span>, show.legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"TRUE"</span> <span class="op">=</span> <span class="st">"tomato"</span>, <span class="st">"FALSE"</span> <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Change in District Reading Scores, 2015 to 2023"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"n = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">score_change</span><span class="op">)</span>, <span class="st">" districts; about 79% scored lower in 2023 than in 2015"</span><span class="op">)</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Score change (national standard deviations)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Number of districts"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: Reardon et al. (2026). Stanford Education Data Archive (SEDA 2025.1)."</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-5_files/figure-html/analysis-5-histogram-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>rla_change &lt; 0</code> is a question with a yes-or-no answer for each district, and using it as the fill gives two colors. <code><a href="https://rdrr.io/r/base/paste.html">paste0()</a></code> glues pieces of text together, so the number of districts in the subtitle comes from the data itself and cannot be wrong. The 79% was typed in by hand. It can be wrong, and it would be if the data changed, so check it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">score_change</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>share_lower <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rla_change</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  share_lower
+        &lt;dbl&gt;
+1       0.789</code></pre>
+</div>
+</div>
+<p>79% of the 9,644 districts are to the left of the dashed line. This is not a story about a few failing schools. The whole hump has moved to the left.</p>
+<p>The <em>New York Times</em> made the same chart, with a longer window, 2015 to 2025, and with math as well:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="analysis-5/images/us-ed-district-score-change-nyt.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The <em>New York Times</em> version, for districts, in reading and math</figcaption></figure>
+</div>
+<p>They found that 83% lost ground in reading. The figures are close, and there are good reasons why they are not the same. The years differ. So do the rows. Their caption limits the chart to “traditional public school districts,” while SEDA’s file has everything, as ordinary rows. Look at the lowest scores for 2023:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dbplyr_dist</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">==</span> <span class="fl">2023</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">rla_score</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">district_name</span>, <span class="va">state</span>, <span class="va">rla_score</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">rla_score</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html">collect</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  district_name                               state rla_score
+  &lt;chr&gt;                                       &lt;chr&gt;     &lt;dbl&gt;
+1 Mo Schools For The Sev Disabled             MO        -2.44
+2 Specl. School Dst. St. Louis County         MO        -1.85
+3 Benton Harbor Area Schools                  MI        -1.63
+4 Arizona Autism Charter Schools Inc. (91958) AZ        -1.62</code></pre>
+</div>
+</div>
+<p>The first is Missouri’s schools for the severely disabled, and the second is a special-education district in St.&nbsp;Louis County. A low average there says nothing about how well those schools do their work. These two do not appear in our histogram, since the file has no 2015 score for either of them. Others like them, and many charter schools, do. Which rows belong in the analysis is a decision. The <em>Times</em> made it one way and told its readers. You should tell yours.</p>
+<p>Now look back at their chart. There is a tall bar at the far left. The newspaper put every district that lost more than about two and a half grades into that one bar, so that a few extreme cases would not stretch the whole chart. That is a common solution, and a reader who does not know about it will wonder what happened to all those places.</p>
+</section><section id="the-arrow-chart" class="level3" data-number="16.2.11"><h3 data-number="16.2.11" class="anchored" data-anchor-id="the-arrow-chart">
+<span class="header-section-number">16.2.11</span> The arrow chart</h3>
+<p>Finally, the chart from the beginning of the section:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="analysis-5/images/us-ed-state-reading-change-nyt.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The original again</figcaption></figure>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>Make a chart from state_change with one row per state, sorted by the 2023 reading score. For each state, draw an arrow from its 2015 score to its 2023 score, colored by whether it went up or down, with a gray dot at the 2015 score. Add a title, a subtitle with the main finding, and a caption. No y-axis label. Make the figure tall enough that the state names do not overlap.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">state_change</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">rla_2023</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>state_name <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">state_name</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">state_name</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">rla_2015</span>, xend <span class="op">=</span> <span class="va">rla_2023</span>, yend <span class="op">=</span> <span class="va">state_name</span>,</span>
+<span>        color <span class="op">=</span> <span class="va">rla_change</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span>,</span>
+<span>    arrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/arrow.html">arrow</a></span><span class="op">(</span>length <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html">unit</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="st">"cm"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"closed"</span><span class="op">)</span>,</span>
+<span>    linewidth <span class="op">=</span> <span class="fl">0.7</span>,</span>
+<span>    show.legend <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">rla_2015</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"gray60"</span>, size <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"TRUE"</span> <span class="op">=</span> <span class="st">"steelblue"</span>, <span class="st">"FALSE"</span> <span class="op">=</span> <span class="st">"tomato"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"State Reading Score Changes, 2015 to 2023"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"49 of 51 arrows point left (decline); only Mississippi and Hawaii gained"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Reading score (national standard deviations)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Source: Reardon et al. (2026). Stanford Education Data Archive (SEDA 2025.1)."</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>axis.text.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="analysis-5_files/figure-html/analysis-5-arrows-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment()</a></code> draws a line from one point to another, and <code><a href="https://rdrr.io/r/grid/arrow.html">arrow()</a></code> puts a head on it. <code><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder()</a></code> does something you have met before. Without it, the states would be in alphabetical order. It makes <code>state_name</code> a factor whose levels are in the order of the rows, which <code><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange()</a></code> has just sorted. <code>fig-height: 10</code> makes the picture tall enough for 51 names.</p>
+<p>There are 51 rows, because SEDA reports the District of Columbia along with the 50 states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones. Everyone else lost ground. Massachusetts is still at the top in 2023, and it reads less well than it did. Vermont fell furthest of all, from third place to the middle.</p>
+<p>In the newspaper’s version, which ends in 2025, Louisiana and the District of Columbia also point right. In ours, both have very short arrows to the left. With two more years, they crossed over.</p>
+<p>Mississippi has drawn a lot of attention. In 2013, its Literacy-Based Promotion Act required reading to be taught with phonics, put literacy coaches in low-performing schools, and held back third graders who failed a reading test. Is that why its scores rose?</p>
+<p>Perhaps. But be careful. A decline this broad has exactly two exceptions in our chart. One has a famous reading law behind it, and the other does not. That is not enough evidence to credit laws for the pattern. The chart raises the question. It cannot answer it.</p>
+</section><section id="committing-the-work" class="level3" data-number="16.2.12"><h3 data-number="16.2.12" class="anchored" data-anchor-id="committing-the-work">
+<span class="header-section-number">16.2.12</span> Committing the work</h3>
+<p>Commit and push <code>work.qmd</code> with the message <code>Add SEDA district reading analysis</code>. Use your AI agent, the Source Control view, or the bash Terminal, whichever you like.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>abc1234 (HEAD -&gt; main, origin/main) Add SEDA district reading analysis
+def5678 Add .gitignore</code></pre>
+<hr></section></section><section id="summary" class="level2" data-number="16.3"><h2 data-number="16.3" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">16.3</span> Summary</h2>
+<p>This chapter used <strong>DBI</strong>, <strong>duckdb</strong>, and <strong>dbplyr</strong> to query the Stanford Education Data Archive, and produced a state-level arrow chart of changes in reading scores, a reconstruction of one featured in the <em>New York Times</em>.</p>
+<section id="finishing-and-publishing" class="level3" data-number="16.3.1"><h3 data-number="16.3.1" class="anchored" data-anchor-id="finishing-and-publishing">
+<span class="header-section-number">16.3.1</span> Finishing and publishing</h3>
+<p>Render one last time. The page should show your arrow chart and nothing else, so delete the histogram chunk if you still have it. Your document now has four chunks: one that loads packages, one that connects, one that computes, and one that draws. Only the third is cached. Commit and push. Your source is at an address like this:</p>
+<pre class="output"><code>https://github.com/your-username/analysis-5/blob/main/work.qmd</code></pre>
+<p>Then publish:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages work.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>? Publish site to https://your-username.github.io/analysis-5/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+...
+Output created: work.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/analysis-5.git
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/analysis-5/</code></pre>
+<p>Neither the cache nor the database file went to GitHub. A reader of your page gets the chart without needing 27 MB of DuckDB. And the chart itself was made without ever loading a full SEDA table into R. The database did the filtering, and <code><a href="https://dplyr.tidyverse.org/reference/compute.html">collect()</a></code> brought back 9,644 district rows and 51 state rows.</p>
+<p>SEDA is maintained by Stanford’s Educational Opportunity Project, which issues a new version regularly. This is why the cache watches the file’s modification time as well as the code. Put next year’s file into <code>data/</code>, render, and the numbers update themselves.</p>
+</section><section id="what-to-take-away" class="level3" data-number="16.3.2"><h3 data-number="16.3.2" class="anchored" data-anchor-id="what-to-take-away">
+<span class="header-section-number">16.3.2</span> What to take away</h3>
+<ul>
+<li>A database table is like a data frame that stays on disk. You ask it questions rather than load it.</li>
+<li>Nothing happens until <code><a href="https://dplyr.tidyverse.org/reference/compute.html">collect()</a></code>. Filter first, and collect what is left.</li>
+<li>A connection cannot be cached. The results that came through it can.</li>
+<li>Keep large files out of Git from the start.</li>
+<li>Find out what the units are from the people who made the data.</li>
+<li>Count the rows in each group before you compare averages.</li>
+</ul>
+<p>This is the last of the five analyses. The rest of the book is about the machinery underneath them, beginning with “GitHub 2,” which looks at what <code>connect-repo</code>, the Source Control buttons, and <code>quarto publish</code> have been doing for you all along.</p>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./github-1.html" class="pagination-link" aria-label="GitHub 1">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./github-2.html" class="pagination-link" aria-label="GitHub 2">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/analysis-5.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

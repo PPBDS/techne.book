@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; GitHub 1 – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./analysis-5.html" rel="next">
+<link href="./terminal-3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./github-1.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">15.1</span> Introduction</a></li>
+  <li><a href="#two-codespaces" id="toc-two-codespaces" class="nav-link" data-scroll-target="#two-codespaces"><span class="header-section-number">15.2</span> Two Codespaces</a>
+  <ul class="collapse">
+  <li><a href="#the-filing-cabinet" id="toc-the-filing-cabinet" class="nav-link" data-scroll-target="#the-filing-cabinet"><span class="header-section-number">15.2.1</span> The filing cabinet</a></li>
+  <li><a href="#the-desk" id="toc-the-desk" class="nav-link" data-scroll-target="#the-desk"><span class="header-section-number">15.2.2</span> The desk</a></li>
+  <li><a href="#where-each-one-starts" id="toc-where-each-one-starts" class="nav-link" data-scroll-target="#where-each-one-starts"><span class="header-section-number">15.2.3</span> Where each one starts</a></li>
+  </ul></li>
+  <li><a href="#signing-in" id="toc-signing-in" class="nav-link" data-scroll-target="#signing-in"><span class="header-section-number">15.3</span> Signing in</a>
+  <ul class="collapse">
+  <li><a href="#the-built-in-token" id="toc-the-built-in-token" class="nav-link" data-scroll-target="#the-built-in-token"><span class="header-section-number">15.3.1</span> The built-in token</a></li>
+  <li><a href="#your-own-login" id="toc-your-own-login" class="nav-link" data-scroll-target="#your-own-login"><span class="header-section-number">15.3.2</span> Your own login</a></li>
+  <li><a href="#dropping-the-built-in-token" id="toc-dropping-the-built-in-token" class="nav-link" data-scroll-target="#dropping-the-built-in-token"><span class="header-section-number">15.3.3</span> Dropping the built-in token</a></li>
+  <li><a href="#making-it-stick" id="toc-making-it-stick" class="nav-link" data-scroll-target="#making-it-stick"><span class="header-section-number">15.3.4</span> Making it stick</a></li>
+  <li><a href="#signing-in-as-yourself" id="toc-signing-in-as-yourself" class="nav-link" data-scroll-target="#signing-in-as-yourself"><span class="header-section-number">15.3.5</span> Signing in as yourself</a></li>
+  <li><a href="#checking" id="toc-checking" class="nav-link" data-scroll-target="#checking"><span class="header-section-number">15.3.6</span> Checking</a></li>
+  </ul></li>
+  <li><a href="#saving-the-token" id="toc-saving-the-token" class="nav-link" data-scroll-target="#saving-the-token"><span class="header-section-number">15.4</span> Saving the token</a>
+  <ul class="collapse">
+  <li><a href="#the-missing-file" id="toc-the-missing-file" class="nav-link" data-scroll-target="#the-missing-file"><span class="header-section-number">15.4.1</span> The missing file</a></li>
+  <li><a href="#telling-git-where-to-look" id="toc-telling-git-where-to-look" class="nav-link" data-scroll-target="#telling-git-where-to-look"><span class="header-section-number">15.4.2</span> Telling Git where to look</a></li>
+  <li><a href="#writing-the-file" id="toc-writing-the-file" class="nav-link" data-scroll-target="#writing-the-file"><span class="header-section-number">15.4.3</span> Writing the file</a></li>
+  <li><a href="#locking-the-file" id="toc-locking-the-file" class="nav-link" data-scroll-target="#locking-the-file"><span class="header-section-number">15.4.4</span> Locking the file</a></li>
+  </ul></li>
+  <li><a href="#a-repo-by-hand" id="toc-a-repo-by-hand" class="nav-link" data-scroll-target="#a-repo-by-hand"><span class="header-section-number">15.5</span> A repo by hand</a>
+  <ul class="collapse">
+  <li><a href="#creating-and-cloning" id="toc-creating-and-cloning" class="nav-link" data-scroll-target="#creating-and-cloning"><span class="header-section-number">15.5.1</span> Creating and cloning</a></li>
+  <li><a href="#how-the-folder-knows" id="toc-how-the-folder-knows" class="nav-link" data-scroll-target="#how-the-folder-knows"><span class="header-section-number">15.5.2</span> How the folder knows</a></li>
+  <li><a href="#looking-inside" id="toc-looking-inside" class="nav-link" data-scroll-target="#looking-inside"><span class="header-section-number">15.5.3</span> Looking inside</a></li>
+  <li><a href="#the-fifth-job" id="toc-the-fifth-job" class="nav-link" data-scroll-target="#the-fifth-job"><span class="header-section-number">15.5.4</span> The fifth job</a></li>
+  </ul></li>
+  <li><a href="#cleaning-up" id="toc-cleaning-up" class="nav-link" data-scroll-target="#cleaning-up"><span class="header-section-number">15.6</span> Cleaning up</a>
+  <ul class="collapse">
+  <li><a href="#github-says-no" id="toc-github-says-no" class="nav-link" data-scroll-target="#github-says-no"><span class="header-section-number">15.6.1</span> GitHub says no</a></li>
+  <li><a href="#the-danger-zone" id="toc-the-danger-zone" class="nav-link" data-scroll-target="#the-danger-zone"><span class="header-section-number">15.6.2</span> The Danger Zone</a></li>
+  <li><a href="#the-folder-is-still-there" id="toc-the-folder-is-still-there" class="nav-link" data-scroll-target="#the-folder-is-still-there"><span class="header-section-number">15.6.3</span> The folder is still there</a></li>
+  <li><a href="#deleting-the-codespace" id="toc-deleting-the-codespace" class="nav-link" data-scroll-target="#deleting-the-codespace"><span class="header-section-number">15.6.4</span> Deleting the Codespace</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.7</span> Summary</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/github-1.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">15.1</span> Introduction</h2>
+<p><a href="https://git-scm.com/">Git</a> is a program for keeping track of changes in your code, and <a href="https://github.com/">GitHub</a> is the leading platform for storing your code in the cloud. You have used both many times by now. Each time, <code>connect-repo</code> did the setup for you, and you never had to ask what it did.</p>
+<p>This chapter opens it up. It shows what <code>connect-repo</code> does, one setting at a time, by comparing two Codespaces. In one, your usual one, <code>connect-repo</code> has run. In the other, it has not. For each setting, we look at the raw Codespace, look at the usual one, and then make the raw one match by hand.</p>
+<p>Why bother, when the command works? For two reasons. The first is that one day you will sit at a computer that has no <code>connect-repo</code>: a laptop, a server at work, a colleague’s machine. The second is that when something goes wrong with Git and GitHub, it is nearly always in this setup. An error such as <code>403</code> or <code>Permission denied</code> is easy to fix if you know what the pieces are, and maddening if you do not.</p>
+<p>Keep two names apart from the start, because people constantly blur them:</p>
+<ul>
+<li><strong>Git</strong> is a program that runs on whatever computer you are using. It stores snapshots of your project in a hidden folder named <code>.git</code>, right beside your files. It works without an internet connection, and it belongs to no company.</li>
+<li><strong>GitHub</strong> is a website and a cloud service. It holds copies of Git repositories on its own servers, and adds everything around them: user accounts, web pages that show your files, permissions, and website hosting.</li>
+</ul>
+<p>The most useful references for Git and GitHub are <a href="https://happygitwithr.com/"><em>Happy Git and GitHub for the useR</em></a> by Jenny Bryan and <a href="https://git-scm.com/book/en/v2"><em>Pro Git</em></a> by Scott Chacon and Ben Straub. Turn to these for questions and further learning. Or use AI. If you do the matching tutorial, open it in Chrome or Edge, because some of its exercises ask for a spoken answer.</p>
+<hr>
+</section>
+<section id="two-codespaces" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="two-codespaces"><span class="header-section-number">15.2</span> Two Codespaces</h2>
+<p>We need two Codespaces to compare: the usual one, and a new one that <code>connect-repo</code> has never touched.</p>
+<section id="the-filing-cabinet" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="the-filing-cabinet"><span class="header-section-number">15.2.1</span> The filing cabinet</h3>
+<p>The usual Codespace is one in which you have connected to a repo named <code>github-1</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> github-1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>That repo has a page on GitHub. To find it, go to <a href="https://github.com" class="uri">https://github.com</a>, click your profile picture at the top right, choose <strong>Repositories</strong>, and click <code>github-1</code>, as you did in “Workflow.” The address looks like this:</p>
+<pre class="output"><code>https://github.com/your-username/github-1</code></pre>
+<p>Your repo’s address is where your code lives. Think of it as a filing cabinet. It exists permanently on GitHub, whether or not any Codespace is running.</p>
+</section>
+<section id="the-desk" class="level3" data-number="15.2.2">
+<h3 data-number="15.2.2" class="anchored" data-anchor-id="the-desk"><span class="header-section-number">15.2.2</span> The desk</h3>
+<p>Now open a <strong>second browser tab</strong>, and go to <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a>. Click <strong>New codespace</strong>, choose the repository <code>PPBDS/codespace-starter</code> and the branch <code>main</code>, and create it. Wait for it to start, and <em>do not run <code>connect-repo</code> in it</em>, whatever its welcome banner says. This second Codespace has an address of its own, which ends in <code>.github.dev</code>:</p>
+<pre class="output"><code>https://fuzzy-space-doodle-7q9v4wpx.github.dev/</code></pre>
+<p>(GitHub makes up the names at random.) A Codespace is a desk. You sit at it to open, edit, and run files. It is set up on demand and cleared away when you are done, while the filing cabinet stays.</p>
+<p>You now have two desks, built from the same image. We will call the new one the <strong>raw Codespace</strong>, and the other one your <strong><code>github-1</code> Codespace</strong>. Keep both tabs open. It is easy to type a command into the wrong one, so look at the prompt before you press <code>Enter</code>.</p>
+</section>
+<section id="where-each-one-starts" class="level3" data-number="15.2.3">
+<h3 data-number="15.2.3" class="anchored" data-anchor-id="where-each-one-starts"><span class="header-section-number">15.2.3</span> Where each one starts</h3>
+<p>In the raw Codespace, run <code>pwd</code> in the bash Terminal:</p>
+<pre class="output"><code>codespace-starter $ pwd
+/workspaces/codespace-starter</code></pre>
+<p>A new Codespace opens inside the repo it was built from. <code>codespace-starter</code> is the launcher. It holds the instructions for building the machine, and it is not a place to keep your work. Nothing on this machine has anything to do with a repo of yours yet.</p>
+<p>Then do the same in your <code>github-1</code> Codespace:</p>
+<pre class="output"><code>github-1 $ pwd
+/workspaces/github-1</code></pre>
+<p><code>connect-repo</code> cloned your repo beside the launcher and switched the Explorer to it. VS Code opens new terminals in whatever folder the Explorer shows. That is why the two prompts differ, and in this chapter the prompt always tells you which Codespace a command was run in.</p>
+<hr>
+</section>
+</section>
+<section id="signing-in" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="signing-in"><span class="header-section-number">15.3</span> Signing in</h2>
+<p>The first difference is <em>who each Codespace thinks you are</em>. GitHub does not ask for your password at each step. It uses a <strong>token</strong>, a long string of characters that stands in for a password and carries a list of what its holder may do. A hotel key card is a good comparison. It opens your room and the gym but not the other rooms, it can be canceled without changing any locks, and whoever holds it can use it.</p>
+<section id="the-built-in-token" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="the-built-in-token"><span class="header-section-number">15.3.1</span> The built-in token</h3>
+<p>In the raw Codespace, ask who is signed in:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (GITHUB_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: ghu_*****</code></pre>
+<p><code>gh</code> is GitHub’s own command-line program. Do not confuse it with <code>git</code>. <code>git</code> tracks changes, and has never heard of GitHub. <code>gh</code> talks to github.com. You need both.</p>
+<p>At first sight this looks fine. There is a check mark and your username. The catch is in the parentheses, which say where the login came from: <code>GITHUB_TOKEN</code>. That is a token that GitHub placed in the environment when it built the machine. It acts <em>as the Codespace</em>, and not as you. It can read <code>codespace-starter</code> and nothing else, and it cannot create a repo.</p>
+</section>
+<section id="your-own-login" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="your-own-login"><span class="header-section-number">15.3.2</span> Your own login</h3>
+<p>Compare your <code>github-1</code> Codespace:</p>
+<pre class="output"><code>github-1 $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'</code></pre>
+<p><code>connect-repo</code> signed you in as yourself. Read the output from the top:</p>
+<ul>
+<li>You are logged in to github.com under your own username, and the login is stored in a file named <code>hosts.yml</code>. That file is inside this Codespace only. Another machine knows nothing about it.</li>
+<li>The login is active, and Git talks to GitHub over <code>https</code>.</li>
+<li>The token itself is hidden behind asterisks. It begins with <code>gho_</code>, where the built-in one began with <code>ghu_</code>.</li>
+<li>The last line lists the <strong>scopes</strong>, which are what the login may do. <code>repo</code> is the one that matters: create repositories, and push to them.</li>
+</ul>
+<p>So <code>gh</code> in this Codespace acts as you, and it has permission to work with your repos.</p>
+</section>
+<section id="dropping-the-built-in-token" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="dropping-the-built-in-token"><span class="header-section-number">15.3.3</span> Dropping the built-in token</h3>
+<p>Now make the raw Codespace match, one step at a time. First, get rid of the built-in token. In the raw Codespace:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">GITHUB_TOKEN</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ unset GITHUB_TOKEN
+codespace-starter $ gh auth status
+You are not logged into any GitHub hosts. To log in, run: gh auth login</code></pre>
+<p><code>GITHUB_TOKEN</code> is an environment variable, like the ones in “Terminal 2.” There you created one with <code>export</code>. <code>unset</code> does the opposite, and removes a variable from the current terminal.</p>
+<p>With the built-in token gone, <code>gh</code> has no login at all. That looks like a step backward, and it is exactly what we want. As long as <code>GITHUB_TOKEN</code> is there, <code>gh</code> uses it and ignores any other login, so signing in would have no effect.</p>
+<p>(Use the same bash Terminal in the raw Codespace from here to the end of the chapter.)</p>
+</section>
+<section id="making-it-stick" class="level3" data-number="15.3.4">
+<h3 data-number="15.3.4" class="anchored" data-anchor-id="making-it-stick"><span class="header-section-number">15.3.4</span> Making it stick</h3>
+<p><code>unset</code> works in one terminal only. The next terminal you open starts with the built-in token again. To fix that, put the command in a file that every new terminal reads:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'unset GITHUB_TOKEN'</span> <span class="op">&gt;</span> ~/.config/codespace-starter/bashrc.d/30-github-token.sh</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> ~/.config/codespace-starter/bashrc.d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ echo 'unset GITHUB_TOKEN' &gt; ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+codespace-starter $ ls ~/.config/codespace-starter/bashrc.d
+10-prompt.sh  20-banner.sh  30-github-token.sh</code></pre>
+<p>You know every piece of the first command from the Terminal chapters: <code>echo</code> prints a line, <code>&gt;</code> sends it into a file, and <code>~</code> is your home directory.</p>
+<p>Each new bash Terminal runs every file in this <code>bashrc.d</code> folder, in order of name. That is why the names start with numbers. The first two came with the Codespace: <code>10-prompt.sh</code> gives you the short prompt, and <code>20-banner.sh</code> prints the welcome message. Yours is the third. <code>connect-repo</code> wrote a file with the same name and the same <code>unset</code> command in your <code>github-1</code> Codespace.</p>
+</section>
+<section id="signing-in-as-yourself" class="level3" data-number="15.3.5">
+<h3 data-number="15.3.5" class="anchored" data-anchor-id="signing-in-as-yourself"><span class="header-section-number">15.3.5</span> Signing in as yourself</h3>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span> <span class="at">--clipboard</span><span class="op">=</span>false <span class="at">--no-expiring</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This is the sign-in you went through in “Workflow”:</p>
+<ol type="1">
+<li><code>gh</code> asks <code>Authenticate Git with your GitHub credentials? (Y/n)</code>. Press <code>Enter</code>.</li>
+<li>It shows a one-time code. Copy the code.</li>
+<li>It says <code>Press Enter to open https://github.com/login/device in your browser...</code>. Press <code>Enter</code>.</li>
+<li>Paste the code into the GitHub tab that opens, authorize, and come back to the raw Codespace.</li>
+</ol>
+<p>The last few lines look like this:</p>
+<pre class="output"><code>✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+! Authentication credentials saved in plain text
+✓ Logged in as your-username</code></pre>
+<p>Why the dance with a code? The program in the terminal must prove to GitHub that it acts for you, without ever seeing your password. You are already signed in to GitHub in your browser. By typing the code there, you tell GitHub, “the program that is showing this code is mine.” GitHub then hands that program a token.</p>
+<p>The long tail of options answers, in advance, questions that <code>gh</code> would otherwise ask: which site, <code>https</code> or <code>ssh</code>, and whether to sign in with the browser. The last one, <code>--no-expiring</code>, asks for a token that stays valid, because a later step saves that token in a file, and a saved copy is no use once it has expired.</p>
+<p>“Saved in plain text” is a fair warning. The token is not encrypted. Anyone who can read the files on this machine can read the token.</p>
+</section>
+<section id="checking" class="level3" data-number="15.3.6">
+<h3 data-number="15.3.6" class="anchored" data-anchor-id="checking"><span class="header-section-number">15.3.6</span> Checking</h3>
+<pre class="output"><code>codespace-starter $ gh auth status
+github.com
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'</code></pre>
+<p>Compare this with the first <code>gh auth status</code> in the raw Codespace. The parentheses name a file instead of <code>GITHUB_TOKEN</code>, and there is a line of scopes. <code>gh</code> now acts as you and not as the Codespace. On this setting, the raw Codespace matches your usual one.</p>
+<hr>
+</section>
+</section>
+<section id="saving-the-token" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="saving-the-token"><span class="header-section-number">15.4</span> Saving the token</h2>
+<p><code>gh</code> is signed in. <strong>Git is a separate program</strong>, and it needs the token too, every time you push. It does not ask <code>gh</code> for it. This section puts the token where Git looks.</p>
+<section id="the-missing-file" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="the-missing-file"><span class="header-section-number">15.4.1</span> The missing file</h3>
+<p>In the raw Codespace, look for a hidden file in your home directory:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> ~/.git-credentials</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ ls -l ~/.git-credentials
+ls: cannot access '/home/rstudio/.git-credentials': No such file or directory</code></pre>
+<p>When <code>git push</code> needs a password, it looks in its own places, and this file is the one that matters. Without it, a push from this Codespace either goes out as the built-in token, and GitHub refuses it, or stops at <code>Username for 'https://github.com':</code> and waits. (If you ever see that question, do not type your password. GitHub has not accepted passwords there for years. Press <code>Ctrl + C</code>, and fix the setup.)</p>
+<p>In your <code>github-1</code> Codespace, the file exists:</p>
+<pre class="output"><code>github-1 $ ls -l ~/.git-credentials
+-rw------- 1 rstudio rstudio 75 Oct 23 09:12 /home/rstudio/.git-credentials</code></pre>
+<p><code>connect-repo</code> wrote your token into this file. The listing shows the long format you know from “Terminal 2”: the permissions, the owner, <code>rstudio</code>, the size, 75 bytes, and the date the file was last changed. The permissions, <code>-rw-------</code>, have letters only in the first group. The owner may read and write the file, and nobody else may do either.</p>
+<p>Every push from this Codespace, whether from the bash Terminal or from the Source Control view, reads this file and goes out as you.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Never show what is inside
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Never <code>cat</code> this file where anyone can see your screen, and never paste its contents into a chat, an email, or a tutorial. It holds your token, and whoever has the token can do what you can do. <code>ls -l</code> is safe, because it shows facts <em>about</em> the file and not what is in it.</p>
+</div>
+</div>
+</section>
+<section id="telling-git-where-to-look" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="telling-git-where-to-look"><span class="header-section-number">15.4.2</span> Telling Git where to look</h3>
+<p>Make the raw Codespace match, again in small steps. First, tell Git to look for passwords in that file:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--replace-all</span> credential.helper <span class="st">""</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--add</span> credential.helper store</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> credential.helper</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ git config --global --replace-all credential.helper ""
+codespace-starter $ git config --global --add credential.helper store
+codespace-starter $ git config --get credential.helper
+store</code></pre>
+<p>A <strong>credential helper</strong> is the program that Git asks when it needs a password. Every Codespace comes with one, and it hands out the built-in token. The first command, with its empty quotes, clears that helper from the list. The second names a new one, <code>store</code>, which ships with Git and does one simple thing: read <code>~/.git-credentials</code>. The third prints the helper that is now in use. <code>--global</code> means that the setting is for every repo on this machine, and not only for one.</p>
+</section>
+<section id="writing-the-file" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="writing-the-file"><span class="header-section-number">15.4.3</span> Writing the file</h3>
+<p>Next, put the token in it. Copy the first command rather than typing it, because every character matters:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'https://x-access-token:%s@github.com\n'</span> <span class="st">"</span><span class="va">$(</span><span class="ex">gh</span> auth token<span class="va">)</span><span class="st">"</span> <span class="op">&gt;</span> ~/.git-credentials</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> ~/.git-credentials</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" &gt; ~/.git-credentials
+codespace-starter $ ls -l ~/.git-credentials
+-rw-r--r-- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials</code></pre>
+<p>The first command looks forbidding. Read it from the inside out:</p>
+<ol type="1">
+<li><code>gh auth token</code> prints the token you got when you signed in.</li>
+<li><code>$( )</code> runs a command and puts its output in its place. So <code>printf</code> receives the token itself. (You saw <code>$HOME</code> stand for a value in “Terminal 2.” This is the same idea, for the output of a whole command.)</li>
+<li><code>printf</code> is a more precise <code>echo</code>. It puts the token where the <code>%s</code> is, and ends the line at <code>\n</code>.</li>
+<li><code>&gt;</code> sends the finished line into the file.</li>
+</ol>
+<p>The token never appears on your screen, which is the reason for doing it in one step. Do not run <code>gh auth token</code> by itself where anyone can see it, for the same reason that you would not say your password out loud.</p>
+</section>
+<section id="locking-the-file" class="level3" data-number="15.4.4">
+<h3 data-number="15.4.4" class="anchored" data-anchor-id="locking-the-file"><span class="header-section-number">15.4.4</span> Locking the file</h3>
+<p>Look at the permissions again: <code>-rw-r--r--</code>. The second and third <code>r</code> mean that other users of this machine can read your token. In a Codespace there are no other people, but on a shared server there would be. Lock the file:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.git-credentials</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> ~/.git-credentials</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ chmod 600 ~/.git-credentials
+codespace-starter $ ls -l ~/.git-credentials
+-rw------- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials</code></pre>
+<p>You used <code>chmod +x</code> in “Terminal 2” to make a script executable. Here the permissions are given as three digits: one for you, one for your group, and one for everyone else. Each digit is a sum: 4 for reading, 2 for writing, and 1 for executing. So <code>6</code> means read and write, and <code>0</code> means nothing.</p>
+<p>The line now has the same permissions as the one in your <code>github-1</code> Codespace. A push from this machine would go out as you.</p>
+<hr>
+</section>
+</section>
+<section id="a-repo-by-hand" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="a-repo-by-hand"><span class="header-section-number">15.5</span> A repo by hand</h2>
+<p>The raw Codespace can now act as you. Use it to make a repo.</p>
+<section id="creating-and-cloning" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="creating-and-cloning"><span class="header-section-number">15.5.1</span> Creating and cloning</h3>
+<p>This is the part of <code>connect-repo</code> that you can see:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create scratch-repo <span class="at">--public</span> <span class="at">--clone</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>codespace-starter $ cd /workspaces
+workspaces $ gh repo create scratch-repo --public --clone
+✓ Created repository your-username/scratch-repo on github.com
+  https://github.com/your-username/scratch-repo
+workspaces $ ls
+codespace-starter  scratch-repo
+workspaces $</code></pre>
+<p>One command did two jobs. It created the repo on GitHub, and <code>--clone</code> made a local folder that is wired to it. Every repo you have made in this course was born this way, which is why <code>ls /workspaces</code> in your <code>github-1</code> Codespace shows <code>github-1</code> beside the launcher.</p>
+<p>(Why the <code>cd</code> first? Because the folder is made wherever you are standing. Without it, <code>scratch-repo</code> would land inside <code>codespace-starter</code>, one repo inside another, which confuses both Git and people.)</p>
+</section>
+<section id="how-the-folder-knows" class="level3" data-number="15.5.2">
+<h3 data-number="15.5.2" class="anchored" data-anchor-id="how-the-folder-knows"><span class="header-section-number">15.5.2</span> How the folder knows</h3>
+<p>How does the local folder know which GitHub repo it belongs to? Ask it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scratch-repo</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>workspaces $ cd scratch-repo
+scratch-repo $ git remote -v
+origin  https://github.com/your-username/scratch-repo.git (fetch)
+origin  https://github.com/your-username/scratch-repo.git (push)
+scratch-repo $ git log
+fatal: your current branch 'main' does not have any commits yet
+scratch-repo $</code></pre>
+<p><code>origin</code> is Git’s nickname for the copy of your repo on GitHub. Pushes go to <code>origin</code>, and pulls come from it. When a push goes wrong, <code>git remote -v</code> is the first thing to check, because it shows where Git thinks your work is going. The address ends in <code>.git</code>. Drop that, and you have the repo’s web page.</p>
+<p><code>git log</code>, which lists the commits in a repo, refuses outright, because <code>main</code> has no commits yet. Git says “fatal” whenever a command cannot do what you asked. It does not mean that anything is broken.</p>
+</section>
+<section id="looking-inside" class="level3" data-number="15.5.3">
+<h3 data-number="15.5.3" class="anchored" data-anchor-id="looking-inside"><span class="header-section-number">15.5.3</span> Looking inside</h3>
+<p>An empty repo is not quite empty. The <code>-a</code> option shows hidden files, whose names start with a dot:</p>
+<pre class="output"><code>scratch-repo $ ls -a
+.  ..  .git
+scratch-repo $</code></pre>
+<p><code>.</code> is this directory, and <code>..</code> is its parent. <code>.git</code> is the hidden directory where Git keeps every version of every file. A repo made by <code>gh repo create</code> holds nothing else. Never edit anything inside <code>.git</code>. If you delete it, the folder turns back into an ordinary folder, and its history is gone from this machine.</p>
+<p>You may look, though. <code>git remote -v</code> got its answer from a file in there:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .git/config</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>scratch-repo $ cat .git/config
+[core]
+    repositoryformatversion = 0
+    filemode = true
+    bare = false
+    logallrefupdates = true
+[remote "origin"]
+    url = https://github.com/your-username/scratch-repo.git
+    fetch = +refs/heads/*:refs/remotes/origin/*
+scratch-repo $</code></pre>
+<p>The <code>[remote "origin"]</code> lines are the whole connection between this folder and GitHub: a nickname and an address, in a text file. There is no deeper magic. Reading the file does no harm. To change it, use <code>git</code> commands rather than the Editor.</p>
+</section>
+<section id="the-fifth-job" class="level3" data-number="15.5.4">
+<h3 data-number="15.5.4" class="anchored" data-anchor-id="the-fifth-job"><span class="header-section-number">15.5.4</span> The fifth job</h3>
+<p>Now look at the same thing in your <code>github-1</code> Codespace:</p>
+<pre class="output"><code>github-1 $ ls -a
+.  ..  .git  AGENTS.md
+github-1 $</code></pre>
+<p>There are four entries. All but one of the names start with a dot. The one visible file is <code>AGENTS.md</code>, which <code>scratch-repo</code> does not have.</p>
+<p>When <code>connect-repo</code> creates a repo, it copies this file in, and that copy is its fifth and last job. AI tools such as Copilot and Antigravity read a file named <code>AGENTS.md</code> before they do anything, and treat it as standing instructions. Left to themselves, they tend to choose whatever language they like, write pages of explanation, and do more than you asked. This file tells them how to work with a beginner:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="an">Unless I tell you otherwise:</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Use R.</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Use Quarto for documents, web pages, and websites.</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Publish with GitHub Pages.</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Use Quarto's own commands, like <span class="in">`quarto create project website`</span> and <span class="in">`quarto publish gh-pages`</span>, rather than creating those files by hand. Show me the commands you run.</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Do only what I ask, and keep explanations short.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It is your file, to edit or delete. <code>connect-repo --clean</code> makes a repo without it. Apart from that file, the raw Codespace now matches yours. Here are all five jobs:</p>
+<ol type="1">
+<li>Drop the built-in token.</li>
+<li>Sign in.</li>
+<li>Store the credential.</li>
+<li>Create the repo.</li>
+<li>Add <code>AGENTS.md</code>.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="cleaning-up" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="cleaning-up"><span class="header-section-number">15.6</span> Cleaning up</h2>
+<p><code>scratch-repo</code> and the raw Codespace were only for practice. This section deletes both, and shows along the way how separate they are.</p>
+<section id="github-says-no" class="level3" data-number="15.6.1">
+<h3 data-number="15.6.1" class="anchored" data-anchor-id="github-says-no"><span class="header-section-number">15.6.1</span> GitHub says no</h3>
+<p>Try to delete the repo from the command line, in the raw Codespace:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo delete scratch-repo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>scratch-repo $ gh repo delete scratch-repo
+? Type your-username/scratch-repo to confirm deletion: your-username/scratch-repo
+HTTP 403: Must have admin rights to Repository. (https://api.github.com/repos/your-username/scratch-repo)
+This API operation needs the "delete_repo" scope. To request it, run:  gh auth refresh -h github.com -s delete_repo
+scratch-repo $</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="github-1/images/gh-repo-delete.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Typing the full name is not enough: GitHub refuses</figcaption>
+</figure>
+</div>
+<p><code>gh</code> first makes you type the repo’s full name. Only after you confirm does GitHub refuse. (Your exact message may differ.) You own this repo. Why may you not delete it?</p>
+<p>Look back at the token scopes that <code>gh auth status</code> listed: <code>gist</code>, <code>read:org</code>, <code>repo</code>, and <code>workflow</code>. <code>delete_repo</code> was not among them. Your <em>account</em> may delete the repo. Your <em>token</em> may not. Deleting a repository destroys its history, its issues, and its published site, so your everyday credentials deliberately lack the power. The same protection holds for an AI agent, which works with the same token.</p>
+<p>You could grant the power with the <code>gh auth refresh</code> command shown. Don’t. The normal way to delete a repo is the website, which forces you to slow down.</p>
+</section>
+<section id="the-danger-zone" class="level3" data-number="15.6.2">
+<h3 data-number="15.6.2" class="anchored" data-anchor-id="the-danger-zone"><span class="header-section-number">15.6.2</span> The Danger Zone</h3>
+<p>Go to the repo’s page on GitHub, <code>https://github.com/your-username/scratch-repo</code>. Click <strong>Settings</strong> in the top menu, and scroll to the bottom, to the <strong>Danger Zone</strong>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="github-1/images/danger-zone.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The Danger Zone, at the bottom of a repo’s Settings page</figcaption>
+</figure>
+</div>
+<p>Everything in this box is hard to undo, or impossible: changing who can see the repo, transferring it to someone else, archiving it, and, last of all, <strong>Delete this repository</strong>. Click that button and follow the prompts. GitHub makes you type the repository’s full name to confirm. That friction is by design. You will delete practice repos fairly often, and the control is always in this same place.</p>
+<p>Then confirm, in the raw Codespace, that it is gone:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /workspaces</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo view scratch-repo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>scratch-repo $ cd /workspaces
+workspaces $ gh repo view scratch-repo
+GraphQL: Could not resolve to a Repository with the name 'your-username/scratch-repo'. (repository)
+workspaces $</code></pre>
+<p>“Could not resolve” is GitHub’s way of saying that there is no such repo.</p>
+</section>
+<section id="the-folder-is-still-there" class="level3" data-number="15.6.3">
+<h3 data-number="15.6.3" class="anchored" data-anchor-id="the-folder-is-still-there"><span class="header-section-number">15.6.3</span> The folder is still there</h3>
+<p>The repo is gone from GitHub, but not from the raw Codespace:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> scratch-repo</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>workspaces $ ls
+codespace-starter  scratch-repo
+workspaces $ rm -rf scratch-repo
+workspaces $ ls
+codespace-starter
+workspaces $</code></pre>
+<p>Deleting the repo on GitHub did not delete the local clone. The filing cabinet and the desk are separate, so you removed the folder yourself. The same is true in reverse. Deleting a local folder never touches GitHub. This is a comfort when a clone gets into a hopeless tangle: push what you care about, delete the folder, and clone it again.</p>
+</section>
+<section id="deleting-the-codespace" class="level3" data-number="15.6.4">
+<h3 data-number="15.6.4" class="anchored" data-anchor-id="deleting-the-codespace"><span class="header-section-number">15.6.4</span> Deleting the Codespace</h3>
+<p>The raw Codespace has done its job. Go to <a href="https://github.com/codespaces" class="uri">https://github.com/codespaces</a>, find it in the list, and click the <code>...</code> at the end of its row. <strong>Delete</strong> is at the bottom of the menu:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="github-1/images/codespace-delete-menu.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The menu for one Codespace, with Delete at the bottom</figcaption>
+</figure>
+</div>
+<p>Be careful to choose the right row. In the picture there are two Codespaces, both created from <code>PPBDS/codespace-starter</code>, and only the made-up names, <code>symmetrical goggles</code> and <code>refactored fishstick</code>, tell them apart. The name is also the first part of a Codespace’s address, so check it against the browser tab of the one you mean to delete.</p>
+<p>Afterwards, the list still shows the Codespace you are working in, but no longer the raw one. Everything you set up by hand on that machine went with it: the login, the credential file, and the snippet in <code>bashrc.d</code>. Your <code>github-1</code> repo on GitHub is untouched, because nothing in it lived there.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.7</span> Summary</h2>
+<p><code>connect-repo</code> does five things. You have now seen the result of each, and you know how to do them by hand:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Job</th>
+<th>By hand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Drop the built-in token</td>
+<td><code>unset GITHUB_TOKEN</code>, and the same line in a file in <code>~/.config/codespace-starter/bashrc.d</code></td>
+</tr>
+<tr class="even">
+<td>Sign in as yourself</td>
+<td><code>gh auth login</code></td>
+</tr>
+<tr class="odd">
+<td>Save the token where <code>git push</code> looks</td>
+<td><code>git config --global --add credential.helper store</code>, <code>gh auth token</code> written to <code>~/.git-credentials</code>, and <code>chmod 600</code></td>
+</tr>
+<tr class="even">
+<td>Create the repo and the folder wired to it</td>
+<td><code>gh repo create &lt;name&gt; --public --clone</code></td>
+</tr>
+<tr class="odd">
+<td>Add <code>AGENTS.md</code></td>
+<td><code>cp</code> from the <code>.devcontainer</code> folder in <code>codespace-starter</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three commands show how things stand:</p>
+<ul>
+<li><code>gh auth status</code> says who you are.</li>
+<li><code>git remote -v</code> says where your work goes.</li>
+<li><code>ls -a</code> shows whether a folder is a repo.</li>
+</ul>
+<p>If <code>connect-repo</code> ever fails, <code>connect-repo --help</code> prints these same steps.</p>
+<p>You also deleted a repo and a Codespace. A repo on GitHub, its local clone, and the Codespace around it are separate things. Deleting one leaves the others alone, except that a Codespace takes its local clones with it.</p>
+<p>The next chapter about GitHub, “GitHub 2,” comes after “Analysis 5.” It turns from the setup to Git itself: what happens each time you stage, commit, push, and pull.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./terminal-3.html" class="pagination-link" aria-label="Terminal 3">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./analysis-5.html" class="pagination-link" aria-label="Analysis 5">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/github-1.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

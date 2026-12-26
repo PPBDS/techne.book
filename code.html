@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>4&nbsp; Code – Techne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./quarto.html" rel="next">
+<link href="./files.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6cbc55e6458c2f0122ea0d67885595d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./code.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Techne</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/PPBDS/techne.book/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./orientation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Orientation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./code.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./antigravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Antigravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Analysis 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Analysis 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Analysis 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Terminal 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Analysis 4</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Terminal 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./terminal-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Terminal 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">GitHub 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Analysis 5</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">GitHub 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dotfiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Dotfiles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./github-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">GitHub 3</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Websites 1</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./websites-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Websites 2</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./devcontainers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Devcontainers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./our-codespace-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Our Codespace Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The Devcontainer Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./your-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Your Starter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./openrouter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">OpenRouter</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Models And Money</span></span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">4.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#connecting-to-the-code-repository" id="toc-connecting-to-the-code-repository" class="nav-link" data-scroll-target="#connecting-to-the-code-repository"><span class="header-section-number">4.1.1</span> Connecting to the code repository</a></li>
+  <li><a href="#opening-a-dedicated-r-terminal" id="toc-opening-a-dedicated-r-terminal" class="nav-link" data-scroll-target="#opening-a-dedicated-r-terminal"><span class="header-section-number">4.1.2</span> Opening a dedicated R terminal</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages"><span class="header-section-number">4.2</span> Packages</a>
+  <ul class="collapse">
+<li><a href="#installed-vs.-loaded-packages" id="toc-installed-vs.-loaded-packages" class="nav-link" data-scroll-target="#installed-vs.-loaded-packages"><span class="header-section-number">4.2.1</span> Installed vs.&nbsp;loaded packages</a></li>
+  <li><a href="#attaching-packages-and-inspecting-the-search-path" id="toc-attaching-packages-and-inspecting-the-search-path" class="nav-link" data-scroll-target="#attaching-packages-and-inspecting-the-search-path"><span class="header-section-number">4.2.2</span> Attaching packages and inspecting the search path</a></li>
+  <li><a href="#restarting-r-for-a-clean-slate" id="toc-restarting-r-for-a-clean-slate" class="nav-link" data-scroll-target="#restarting-r-for-a-clean-slate"><span class="header-section-number">4.2.3</span> Restarting R for a clean slate</a></li>
+  <li><a href="#meta-packages-and-namespace-conflicts" id="toc-meta-packages-and-namespace-conflicts" class="nav-link" data-scroll-target="#meta-packages-and-namespace-conflicts"><span class="header-section-number">4.2.4</span> Meta-packages and namespace conflicts</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#script-1" id="toc-script-1" class="nav-link" data-scroll-target="#script-1"><span class="header-section-number">4.3</span> Script 1</a>
+  <ul class="collapse">
+<li><a href="#creating-and-saving-your-first-r-script" id="toc-creating-and-saving-your-first-r-script" class="nav-link" data-scroll-target="#creating-and-saving-your-first-r-script"><span class="header-section-number">4.3.1</span> Creating and saving your first R script</a></li>
+  <li><a href="#sourcing-an-entire-script" id="toc-sourcing-an-entire-script" class="nav-link" data-scroll-target="#sourcing-an-entire-script"><span class="header-section-number">4.3.2</span> Sourcing an entire script</a></li>
+  <li><a href="#running-individual-lines-vs.-sourcing" id="toc-running-individual-lines-vs.-sourcing" class="nav-link" data-scroll-target="#running-individual-lines-vs.-sourcing"><span class="header-section-number">4.3.3</span> Running individual lines vs.&nbsp;sourcing</a></li>
+  <li><a href="#assignment-invisible-return-values-and-the-environment" id="toc-assignment-invisible-return-values-and-the-environment" class="nav-link" data-scroll-target="#assignment-invisible-return-values-and-the-environment"><span class="header-section-number">4.3.4</span> Assignment, invisible return values, and the environment</a></li>
+  <li><a href="#running-a-script-without-the-r-terminal" id="toc-running-a-script-without-the-r-terminal" class="nav-link" data-scroll-target="#running-a-script-without-the-r-terminal"><span class="header-section-number">4.3.5</span> Running a script without the R Terminal</a></li>
+  <li><a href="#saving-snapshots-to-github-commit-and-push" id="toc-saving-snapshots-to-github-commit-and-push" class="nav-link" data-scroll-target="#saving-snapshots-to-github-commit-and-push"><span class="header-section-number">4.3.6</span> Saving snapshots to GitHub: commit and push</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#script-2" id="toc-script-2" class="nav-link" data-scroll-target="#script-2"><span class="header-section-number">4.4</span> Script 2</a>
+  <ul class="collapse">
+<li><a href="#creating-script-2.r-and-testing-reproducibility" id="toc-creating-script-2.r-and-testing-reproducibility" class="nav-link" data-scroll-target="#creating-script-2.r-and-testing-reproducibility"><span class="header-section-number">4.4.1</span> Creating script-2.R and testing reproducibility</a></li>
+  <li><a href="#loading-packages-at-the-top-and-writing-why-comments" id="toc-loading-packages-at-the-top-and-writing-why-comments" class="nav-link" data-scroll-target="#loading-packages-at-the-top-and-writing-why-comments"><span class="header-section-number">4.4.2</span> Loading packages at the top and writing why-comments</a></li>
+  <li><a href="#building-the-diamonds-histogram-with-ai" id="toc-building-the-diamonds-histogram-with-ai" class="nav-link" data-scroll-target="#building-the-diamonds-histogram-with-ai"><span class="header-section-number">4.4.3</span> Building the diamonds histogram with AI</a></li>
+  <li><a href="#reading-help-pages-and-saving-plots-with-ggsave" id="toc-reading-help-pages-and-saving-plots-with-ggsave" class="nav-link" data-scroll-target="#reading-help-pages-and-saving-plots-with-ggsave"><span class="header-section-number">4.4.4</span> Reading help pages and saving plots with ggsave()</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.5</span> Summary</a>
+  <ul class="collapse">
+<li><a href="#committing-and-pushing-your-finished-work" id="toc-committing-and-pushing-your-finished-work" class="nav-link" data-scroll-target="#committing-and-pushing-your-finished-work"><span class="header-section-number">4.5.1</span> Committing and pushing your finished work</a></li>
+  <li><a href="#verifying-your-repository-on-github" id="toc-verifying-your-repository-on-github" class="nav-link" data-scroll-target="#verifying-your-repository-on-github"><span class="header-section-number">4.5.2</span> Verifying your repository on GitHub</a></li>
+  <li><a href="#five-ways-to-run-code" id="toc-five-ways-to-run-code" class="nav-link" data-scroll-target="#five-ways-to-run-code"><span class="header-section-number">4.5.3</span> Five ways to run code</a></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">4.5.4</span> Key takeaways</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/code.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Code</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="introduction" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">4.1</span> Introduction</h2>
+<p>In the Orientation, Workflow, and Files chapters, you learned your way around Visual Studio Code (VS Code), ran commands in both terminals, connected a repository to GitHub, asked an AI assistant for a first graphic, and organized files in directories. This chapter slows down and builds a rock-solid foundation for working with <a href="https://www.r-project.org/about.html"><strong>R</strong></a> scripts inside <a href="https://github.com/features/codespaces"><strong>GitHub Codespaces</strong></a>: how R packages and memory environments actually behave, how to write <code>.R</code> files and run them in several ways, which do not all use the same R session, how to guide AI to produce and save a specific publication-quality plot, and how to preserve every milestone on GitHub.</p>
+<section id="connecting-to-the-code-repository" class="level3" data-number="4.1.1"><h3 data-number="4.1.1" class="anchored" data-anchor-id="connecting-to-the-code-repository">
+<span class="header-section-number">4.1.1</span> Connecting to the code repository</h3>
+<p>Professional data scientists never dump unrelated projects into a single catch-all folder. Instead, every project gets its own <strong>repository</strong> (or <strong>repo</strong>) — a dedicated directory that Git tracks locally and mirrors to a matching URL on GitHub. Keeping projects in separate repositories ensures that files, datasets, and commit histories never collide.</p>
+<p>All of the work in this chapter belongs in a repository named <code>code</code> at <code>/workspaces/code</code>. Before creating any files, check where VS Code is currently pointing:</p>
+<ol type="1">
+<li>Glance at the <strong>Explorer</strong> header in the left Side Bar. If it already reads <strong>CODE</strong>, VS Code has <code>/workspaces/code</code> open. If it reads <strong>CODESPACE-STARTER</strong> (and its file list appears empty), you are still sitting in the course’s shared starter directory.</li>
+<li>Confirm from the command line by opening a new <strong>bash Terminal</strong> and running <code>pwd</code>:</li>
+</ol>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You will see one of two outputs. Either you are already inside your <code>code</code> repository:</p>
+<pre class="output"><code>code $ pwd
+/workspaces/code
+code $</code></pre>
+<p>or you are still inside the starter directory:</p>
+<pre class="output"><code>codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $</code></pre>
+<p>If <code>pwd</code> already ends in <code>/workspaces/code</code>, <strong>do not run <code>connect-repo code</code></strong> — you are already where you need to be. If <code>pwd</code> ends in <code>codespace-starter</code>, run <code>connect-repo code</code> in the bash Terminal to create (or reconnect to) your <code>code</code> repository on GitHub:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">connect-repo</span> code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If this is your first time authenticating GitHub in the current Codespace, follow the same sign-in prompts you saw in the Workflow chapter: press <code>Enter</code> at <code>Authenticate Git with your GitHub credentials?</code>, copy the one-time device code, press <code>Enter</code> again, and paste that code into the GitHub browser tab that opens. (If you already signed in during Workflow, GitHub remembers your credentials and skips this step.) When <code>connect-repo</code> finishes, it prints a confirmation line like:</p>
+<pre class="output"><code>✅  Connected: /workspaces/code  →  https://github.com/your-username/code</code></pre>
+<p>and updates the prompt to <code>code $</code>. Just above that line, as in the Workflow chapter, is a <code>→ cp ... code/AGENTS.md</code> line: because <code>connect-repo</code> created this repo, it copied in the same short <code>AGENTS.md</code> file of instructions for AI tools. (It adds the file only when it creates a repo, never when it reconnects to one that already exists.)</p>
+<p>Immediately afterward, VS Code transitions your workspace into <code>/workspaces/code</code> in one of two ways:</p>
+<ul>
+<li>
+<strong>Automatic folder switch (most common):</strong> VS Code reloads the window directly into <code>/workspaces/code</code> and displays a security dialog asking <em>“Do you trust the authors of the files in this folder?”</em> Click <strong>Trust Folder &amp; Continue</strong>. Because reloading opens a brand-new workspace window, your previous terminals vanish from the Panel (taking the <code>✅  Connected:</code> line with them) and a fresh bash Terminal appears already sitting at <code>code $</code>.</li>
+<li>
+<strong>Manual folder switch (fallback):</strong> Occasionally VS Code stays in the old window and the Explorer header still says <code>CODESPACE-STARTER</code>. Whenever that happens, open the Application Menu (<code>☰</code>), choose <code>File -&gt; Open Folder...</code>, type <code>/workspaces/code</code>, click <strong>OK</strong>, and click <strong>Trust Folder &amp; Continue</strong>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>What happens to an open tutorial when VS Code switches folders?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When you complete the companion Code tutorial alongside this chapter, switching folders in VS Code leaves the tutorial running uninterrupted in your web browser tab. If that browser tab ever stops responding after a reload, refresh the tab first. If refreshing does not reconnect it, relaunch the tutorial the same way you started it: click <strong>R Tutorials</strong> in the Activity Bar, locate <strong>Code</strong> under <strong>techne.tutorials</strong>, and click the play arrow. Because <a href="https://ppbds.github.io/learnr2/"><strong>learnr2</strong></a> saves your progress in your browser’s local storage, all of your submitted answers will still be waiting for you.</p>
+</div>
+</div>
+<p>Once the window settles, verify your location one more time in the bash Terminal with <code>pwd</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ pwd
+/workspaces/code
+code $</code></pre>
+<p>Always stop and fix the open folder if <code>pwd</code> still reports <code>codespace-starter</code> — every script and graphic you create in this chapter belongs inside <code>/workspaces/code</code>.</p>
+<p>Take a second to picture your Codespace’s filesystem layout on <code>/workspaces/</code>:</p>
+<ul>
+<li>
+<code>/workspaces/codespace-starter</code> still sits right beside your folder on the cloud Linux machine; it belongs to the course and provides the base container configuration.</li>
+<li>
+<code>/workspaces/code</code> belongs to you, and <code>connect-repo</code> linked it directly to <code>https://github.com/your-username/code</code> on <code>github.com</code>. Your repository now lives in two places: locally inside this Codespace and remotely in the cloud on GitHub.</li>
+</ul></section><section id="opening-a-dedicated-r-terminal" class="level3" data-number="4.1.2"><h3 data-number="4.1.2" class="anchored" data-anchor-id="opening-a-dedicated-r-terminal">
+<span class="header-section-number">4.1.2</span> Opening a dedicated R terminal</h3>
+<p>When you run an interactive tutorial in VS Code, the R process serving that web page occupies its own terminal session — labeled <strong>R Tutorial</strong> in the tab list on the right side of the Panel. Because that R session is busy listening for browser interactions, it cannot accept interactive R commands from your keyboard (and if <code>connect-repo</code> reloaded your VS Code window, that <strong>R Tutorial</strong> tab is no longer even visible in the Panel while its background server continues running).</p>
+<p>To experiment with R interactively and source scripts, open a fresh <strong>R Terminal</strong>: click the small down arrow (<code>⌄</code>) next to the <code>+</code> button in the upper-right corner of the Panel, and choose <strong>R Terminal</strong> from the drop-down menu:</p>
+<p><img src="code/images/new-r-terminal.png" class="img-fluid" style="width:70.0%"></p>
+<p>That new R session appears on the right side of the Panel under a tab labeled <strong>R Interactive</strong>. Whenever you have multiple sessions open — such as <strong>bash</strong>, <strong>R Tutorial</strong>, and <strong>R Interactive</strong> — simply click the corresponding tab on the right side of the Panel to switch between them.</p>
+<hr></section></section><section id="packages" class="level2" data-number="4.2"><h2 data-number="4.2" class="anchored" data-anchor-id="packages">
+<span class="header-section-number">4.2</span> Packages</h2>
+<section id="installed-vs.-loaded-packages" class="level3" data-number="4.2.1"><h3 data-number="4.2.1" class="anchored" data-anchor-id="installed-vs.-loaded-packages">
+<span class="header-section-number">4.2.1</span> Installed vs.&nbsp;loaded packages</h3>
+<p>Out of the box, R starts with a lean set of built-in functions for arithmetic, basic statistics, and file paths. Almost everything else in modern data science — reading CSVs cleanly, wrangling tables, building layered graphics, or running interactive tutorials — lives inside <strong>packages</strong>: curated bundles of R functions, datasets, and documentation shared by the R community.</p>
+<p>Beginners often trip over the distinction between an <strong>installed</strong> package and a <strong>loaded</strong> package:</p>
+<ul>
+<li>
+<strong>Installing</strong> a package downloads its files onto the computer’s hard drive (like buying a cookbook and putting it on a shelf in your kitchen). Dozens of essential packages — including <strong>learnr2</strong> and <a href="https://www.tidyverse.org/"><strong>tidyverse</strong></a> — are already pre-installed in your Codespace image, so you do not need to install them yourself.</li>
+<li>
+<strong>Loading</strong> a package brings its functions into your <em>current</em> R session’s active memory (like pulling that cookbook off the shelf and opening it on the counter).</li>
+</ul>
+<p>Why doesn’t R simply load every installed package automatically each time you open an R Terminal? Two reasons: startup would grind to a crawl if R had to load hundreds of packages at launch, and different packages frequently invent functions with the exact same name (<code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/lead-lag.html">lag()</a></code>), which would constantly overwrite one another if everything were active at once.</p>
+<p>You can see this boundary firsthand in the <strong>R Terminal</strong>. Suppose you try calling <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file()</a></code> — a function from the <strong>learnr2</strong> package — right after opening a fresh R Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">show_file</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; show_file()
+Error in show_file() : could not find function "show_file"</code></pre>
+<p>Even though <strong>learnr2</strong> is installed on disk, R reports <code>could not find function "show_file"</code> because <strong>learnr2</strong> has not been loaded into this R session yet. As you saw in the Orientation chapter, one way around this is to write the package name and double colons (<code>::</code>) directly in front of the function — <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">learnr2::show_file()</a></code> — telling R explicitly which package shelf to reach onto for a single call. When you plan to use a package repeatedly, however, typing <code>package::</code> in front of every function gets tedious. Instead, we load the package once with <code><a href="https://rdrr.io/r/base/library.html">library()</a></code>.</p>
+</section><section id="attaching-packages-and-inspecting-the-search-path" class="level3" data-number="4.2.2"><h3 data-number="4.2.2" class="anchored" data-anchor-id="attaching-packages-and-inspecting-the-search-path">
+<span class="header-section-number">4.2.2</span> Attaching packages and inspecting the search path</h3>
+<p>In the <strong>R Terminal</strong>, load <strong>learnr2</strong> using <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code>, and then call <code><a href="https://rdrr.io/r/base/search.html">search()</a></code> to inspect all of the environments currently attached to your R session:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PPBDS/learnr2">learnr2</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/search.html">search</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; library(learnr2)
+R 4.6.1&gt; search()
+ [1] ".GlobalEnv"        "package:learnr2"   "package:stats"    
+ [4] "package:graphics"  "package:grDevices" "package:utils"    
+ [7] "package:datasets"  "cold_call_env"     "package:methods"  
+[10] "Autoloads"         "package:base"     
+R 4.6.1&gt; </code></pre>
+<p><code><a href="https://rdrr.io/r/base/search.html">search()</a></code> exposes the exact lookup list — called R’s <strong>search path</strong> — that R walks down whenever you type the name of a function or object. Look closely at the order:</p>
+<ol type="1">
+<li>
+<strong><code>".GlobalEnv"</code></strong> sits at position <code>[1]</code>. This is your personal workspace, holding any objects or custom functions you create during the session.</li>
+<li>
+<strong><code>"package:learnr2"</code></strong> now sits at position <code>[2]</code>, spliced directly behind <code>.GlobalEnv</code> by <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code>.</li>
+<li>
+<strong><code>"package:stats"</code> through <code>"package:base"</code></strong> make up R’s standard startup packages, ending at <code>"package:base"</code> (which holds fundamentals like <code>+</code> and <code><a href="https://rdrr.io/r/base/MathFun.html">sqrt()</a></code>). <em>(Minor helper entries such as <code>"cold_call_env"</code> or <code>"Autoloads"</code> may vary slightly depending on your editor setup, which is completely normal.)</em>
+</li>
+</ol>
+<p>Because <code>"package:learnr2"</code> is now on the search path, calling <code><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file()</a></code> without the <code>learnr2::</code> prefix works immediately. Let’s test it by printing the first seven lines of R’s built-in license file (<code>COPYING</code>, stored inside <code><a href="https://rdrr.io/r/base/Rhome.html">R.home()</a></code>):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html">R.home</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"COPYING"</span><span class="op">)</span>, end <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.</code></pre>
+<p>Had we not run <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code> earlier in this session, that exact command would have failed with <code>could not find function "show_file"</code>.</p>
+</section><section id="restarting-r-for-a-clean-slate" class="level3" data-number="4.2.3"><h3 data-number="4.2.3" class="anchored" data-anchor-id="restarting-r-for-a-clean-slate">
+<span class="header-section-number">4.2.3</span> Restarting R for a clean slate</h3>
+<p>How long does <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code> stay in effect? Only until that specific R process ends!</p>
+<p>To see this clearly, restart your R session: hover your mouse over the <strong>R Interactive</strong> tab on the right side of the Panel and click its trash-can icon (<code>🗑</code>) to kill the running R process, then open a brand-new <strong>R Terminal</strong> from the <code>⌄</code> menu next to <code>+</code>:</p>
+<p><img src="code/images/delete-r-terminal.png" class="img-fluid" style="width:90.0%"></p>
+<p>Inside the newly opened R Terminal, press the <strong>Up Arrow</strong> (<code>↑</code>) key on your keyboard. Even across a restarted terminal, the console remembers your command history and brings back <code>show_file(file.path(R.home(), "COPYING"), end = 7)</code> so you do not have to retype it. Press <code>Enter</code> to run it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ppbds.github.io/learnr2/reference/show_file.html">show_file</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html">R.home</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"COPYING"</span><span class="op">)</span>, end <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; show_file(file.path(R.home(), "COPYING"), end = 7)
+Error in show_file(file.path(R.home(), "COPYING"), end = 7) :
+  could not find function "show_file"</code></pre>
+<p>The command that worked sixty seconds ago fails again! Closing the R Terminal and opening a new one gives you a <strong>clean slate</strong>, resetting R’s memory and search path back to factory defaults with only the base packages attached.</p>
+<p>Run <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code> once more in the R Terminal:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PPBDS/learnr2">learnr2</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; library(learnr2)
+R 4.6.1&gt;</code></pre>
+<p>Notice that <code><a href="https://github.com/PPBDS/learnr2">library(learnr2)</a></code> prints nothing at all — the <code>R 4.6.1&gt;</code> prompt simply returns. Just like <code>sleep</code> or <code>ls</code> on an empty folder in bash, most R packages load silently when everything succeeds.</p>
+</section><section id="meta-packages-and-namespace-conflicts" class="level3" data-number="4.2.4"><h3 data-number="4.2.4" class="anchored" data-anchor-id="meta-packages-and-namespace-conflicts">
+<span class="header-section-number">4.2.4</span> Meta-packages and namespace conflicts</h3>
+<p>Some packages, however, print an informative startup banner when loaded. Try loading <strong>tidyverse</strong> in the R Terminal with <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; library(tidyverse)
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors
+R 4.6.1&gt; </code></pre>
+<p>Every line of that startup message tells you something useful about how R works:</p>
+<ol type="1">
+<li>
+<strong>Core tidyverse packages:</strong> <strong>tidyverse</strong> is a <em>meta-package</em> — a single convenience wrapper that attaches nine everyday data-science packages in one step: <a href="https://dplyr.tidyverse.org/"><strong>dplyr</strong></a> (data wrangling), <a href="https://forcats.tidyverse.org/"><strong>forcats</strong></a> (categorical factors), <a href="https://ggplot2.tidyverse.org/"><strong>ggplot2</strong></a> (visualization), <a href="https://lubridate.tidyverse.org/"><strong>lubridate</strong></a> (dates and times), <a href="https://purrr.tidyverse.org/"><strong>purrr</strong></a> (functional iteration), <a href="https://readr.tidyverse.org/"><strong>readr</strong></a> (reading rectangular files), <a href="https://stringr.tidyverse.org/"><strong>stringr</strong></a> (text manipulation), <a href="https://tibble.tidyverse.org/"><strong>tibble</strong></a> (modern data frames), and <a href="https://tidyr.tidyverse.org/"><strong>tidyr</strong></a> (reshaping data).</li>
+<li>
+<strong>Conflicts (masking):</strong> Notice the two red <code>✖</code> lines under <strong>Conflicts</strong>:
+<ul>
+<li><code>dplyr::filter() masks stats::filter()</code></li>
+<li><code>dplyr::lag()    masks stats::lag()</code></li>
+</ul>
+Those <code>✖</code> symbols are <strong>not errors</strong>. They are polite warnings about R’s search path. Built-in <strong>stats</strong> already has an older time-series function named <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code>, and <strong>dplyr</strong> defines its own famous row-filtering function also named <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code>. Because <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> was run <em>after</em> R started up, <code>package:dplyr</code> sits closer to the front of <code><a href="https://rdrr.io/r/base/search.html">search()</a></code> than <code>package:stats</code>. Whenever two loaded packages share a function name, <strong>the last-loaded package wins</strong> — so typing <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code> now calls <code><a href="https://dplyr.tidyverse.org/reference/filter.html">dplyr::filter()</a></code>. (If you ever genuinely need the masked original, <code><a href="https://rdrr.io/r/stats/filter.html">stats::filter()</a></code> still reaches it cleanly, and teams who want zero ambiguity can use the <a href="https://conflicted.r-lib.org/"><strong>conflicted</strong></a> package to turn silent masking into explicit prompts.)</li>
+</ol>
+<p>In a sentence: the message lists the nine core packages that were just loaded, each with its version number, and then two function names that exist in two packages, where the last-loaded package wins.</p>
+<hr></section></section><section id="script-1" class="level2" data-number="4.3"><h2 data-number="4.3" class="anchored" data-anchor-id="script-1">
+<span class="header-section-number">4.3</span> Script 1</h2>
+<section id="creating-and-saving-your-first-r-script" class="level3" data-number="4.3.1"><h3 data-number="4.3.1" class="anchored" data-anchor-id="creating-and-saving-your-first-r-script">
+<span class="header-section-number">4.3.1</span> Creating and saving your first R script</h3>
+<p>Typing expressions directly at the <code>R 4.6.1&gt;</code> prompt works fine for one-line experiments, but interactive commands evaporate as soon as you restart R. Real projects live in <strong>R scripts</strong> — plain-text files ending in <code>.R</code> that hold a permanent, editable, step-by-step record of your analysis.</p>
+<p>Creating or opening a script does not run it. It is text sitting on disk until you tell R to do something with it.</p>
+<p>Let’s create our first script from scratch using VS Code’s menus rather than asking AI. The steps are the ones you used in the Files chapter to make <code>cities.txt</code>:</p>
+<ol type="1">
+<li>
+<p>Open the Application Menu (<code>☰</code>) in the top-left corner of VS Code and select <code>File -&gt; New File ...</code> (marked by the red arrow below):</p>
+<p><img src="code/images/create.png" class="img-fluid" style="width:90.0%"></p>
+</li>
+<li><p>Choose <strong>R Document</strong> from the file-type picker that appears at the top of the Editor.</p></li>
+<li>
+<p>Type two simple arithmetic expressions on separate lines — <code>5 + 5</code> on line 1, <code>6 * 3</code> on line 2 — and press <code>Enter</code> after <code>6 * 3</code> so the cursor rests on an empty third line:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>script-1.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-filename="script-1.R"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">5</span> <span class="op">+</span> <span class="fl">5</span></span>
+<span><span class="fl">6</span> <span class="op">*</span> <span class="fl">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li>
+<p>Save the file (<code>File -&gt; Save</code> or <code>Cmd/Ctrl + S</code>) as <code>script-1.R</code> inside <code>/workspaces/code</code>:</p>
+<p><img src="code/images/save-as.png" class="img-fluid" style="width:90.0%"></p>
+</li>
+</ol>
+<p>Watch out for three classic file-saving gotchas whenever you create a new script:</p>
+<ol type="1">
+<li><p><strong>Include the <code>.R</code> extension:</strong> Always end R script names with <code>.R</code> (or lowercase <code>.r</code>, though uppercase <code>.R</code> is the community standard). Without that extension, VS Code treats the file as plain text and hides R-specific buttons and shortcuts.</p></li>
+<li><p><strong>Verify the directory path:</strong> The folder VS Code pre-fills in the Save dialog is not always <code>/workspaces/code</code> (especially if you recently opened files elsewhere). Always check that the path box reads <code>/workspaces/code/script-1.R</code> before clicking <strong>OK</strong>.</p></li>
+<li>
+<p><strong>End every text file with a blank line:</strong> Let’s inspect <code>script-1.R</code> from the <strong>bash Terminal</strong> using <code>cat</code> (short for <em>concatenate</em>, the standard Unix command for printing a file’s contents straight to the terminal):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> script-1.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ cat script-1.R
+5 + 5
+6 * 3
+code $</code></pre>
+<p>Look at where the returning <code>code $</code> prompt landed. Because we pressed <code>Enter</code> at the end of <code>6 * 3</code>, the file ends with an invisible newline character (<code>\n</code>), moving the terminal cursor cleanly onto the next line before printing <code>code $</code>. If you forget that trailing newline, <code>cat</code> leaves your prompt glued right onto the back of your code:</p>
+<pre class="output"><code>6 * 3code $</code></pre>
+<p>By long-standing Unix convention, a “line” of text is defined as a sequence of characters <em>terminated</em> by a newline. Command-line tools, Git diffs, and compilers all behave cleaner when every text file ends with a final newline.</p>
+</li>
+</ol></section><section id="sourcing-an-entire-script" class="level3" data-number="4.3.2"><h3 data-number="4.3.2" class="anchored" data-anchor-id="sourcing-an-entire-script">
+<span class="header-section-number">4.3.2</span> Sourcing an entire script</h3>
+<p>With <code>script-1.R</code> saved and open in the Editor, look at the upper-right corner of the Editor toolbar and click the <strong>Run Source</strong> button (we will usually shorten <em>“press the Run Source button”</em> to <em>“source the script”</em>):</p>
+<p><img src="code/images/source-button.png" class="img-fluid" style="width:90.0%"></p>
+<p>Watch what happens down in your <strong>R Terminal</strong>:</p>
+<pre class="output"><code>R 4.6.1&gt; source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+
+&gt; 5 + 5
+[1] 10
+
+&gt; 6 * 3
+[1] 18
+R 4.6.1&gt;</code></pre>
+<p>Sourcing sends every line of <code>script-1.R</code> from top to bottom into your active R Terminal. Notice the two extra arguments VS Code automatically included inside <code><a href="https://rdrr.io/r/base/source.html">source()</a></code>:</p>
+<ul>
+<li>
+<code>encoding = "UTF-8"</code> ensures accented letters, symbols, and international text in your script are read identically on every operating system.</li>
+<li>
+<code>echo = TRUE</code> tells R to print both each line of code (<code>&gt; 5 + 5</code>) and its auto-printed result (<code>[1] 10</code>), just as if you had typed each line into the R Terminal by hand. Without <code>echo = TRUE</code>, <code>source("script-1.R")</code> runs completely silently — doing all the math behind the scenes without printing <code>10</code> or <code>18</code> unless you explicitly wrap expressions in <code><a href="https://rdrr.io/r/base/print.html">print()</a></code>!</li>
+</ul>
+<p>Reaching for a tiny toolbar button with your mouse gets slow once you start editing scripts constantly. Click anywhere inside <code>script-1.R</code> in the Editor and press the keyboard shortcut <code>Cmd/Ctrl + Shift + S</code>:</p>
+<pre class="output"><code>R 4.6.1&gt; source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+
+&gt; 5 + 5
+[1] 10
+
+&gt; 6 * 3
+[1] 18
+R 4.6.1&gt;</code></pre>
+<p>As the echoed command confirms, <code>Cmd/Ctrl + Shift + S</code> and the <strong>Run Source</strong> button trigger the exact same <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> call — keyboard shortcuts simply get you there faster.</p>
+</section><section id="running-individual-lines-vs.-sourcing" class="level3" data-number="4.3.3"><h3 data-number="4.3.3" class="anchored" data-anchor-id="running-individual-lines-vs.-sourcing">
+<span class="header-section-number">4.3.3</span> Running individual lines vs.&nbsp;sourcing</h3>
+<p>While building or debugging a long script, you often want to test just one step rather than re-running fifty lines above it. Instead of sourcing the whole file, you can <strong>run</strong> (execute) a specific piece of it with <code>Cmd/Ctrl + Enter</code>.</p>
+<p>Try two quick actions inside <code>script-1.R</code>:</p>
+<ol type="1">
+<li>Click anywhere on the second line (<code>6 * 3</code>) without highlighting anything, and press <code>Cmd/Ctrl + Enter</code>.</li>
+<li>Highlight <em>both</em> lines (<code>5 + 5</code> and <code>6 * 3</code>), and press <code>Cmd/Ctrl + Enter</code> again.</li>
+</ol>
+<p>Look at the resulting transcript in the <strong>R Terminal</strong>:</p>
+<pre class="output"><code>R 4.6.1&gt; 6 * 3
+[1] 18
+R 4.6.1&gt; 5 + 5
++  6 * 3
+[1] 10
+[1] 18
+R 4.6.1&gt;</code></pre>
+<p>Keep this distinction sharp in your mind — <strong>Run is not the same thing as Source</strong>:</p>
+<ul>
+<li>
+<strong>Source (<code>Cmd/Ctrl + Shift + S</code>)</strong> calls <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> on the saved file from line 1 to the final line.</li>
+<li>
+<strong>Run (<code>Cmd/Ctrl + Enter</code>)</strong> copies only part of your Editor buffer straight into the R Terminal. Moreover, <code>Cmd/Ctrl + Enter</code> is <strong>smart</strong> in two helpful ways:
+<ol type="1">
+<li>If you highlight multiple lines of code, it sends the entire highlighted region at once.</li>
+<li>Even when nothing is highlighted, if your cursor sits inside a single multi-line R expression — such as a ten-line <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot()</a></code> pipeline joined by <code>+</code> signs — VS Code’s R extension recognizes that those lines belong to one statement and executes the entire block together!</li>
+</ol>
+</li>
+</ul></section><section id="assignment-invisible-return-values-and-the-environment" class="level3" data-number="4.3.4"><h3 data-number="4.3.4" class="anchored" data-anchor-id="assignment-invisible-return-values-and-the-environment">
+<span class="header-section-number">4.3.4</span> Assignment, invisible return values, and the environment</h3>
+<p>So far <code>script-1.R</code> calculated <code>10</code> and <code>18</code>, printed them to the screen, and immediately threw both numbers away. To keep a result in memory so later code can build on it, assign it to an <strong>object</strong> with <code>&lt;-</code>.</p>
+<p>Edit line 1 of <code>script-1.R</code> so it reads <code>x &lt;- 5 + 5</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>script-1.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="script-1.R"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">5</span> <span class="op">+</span> <span class="fl">5</span></span>
+<span><span class="fl">6</span> <span class="op">*</span> <span class="fl">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Save the file (<code>Cmd/Ctrl + S</code>) and source it (<code>Cmd/Ctrl + Shift + S</code> or <strong>Run Source</strong>):</p>
+<pre class="output"><code>R 4.6.1&gt; source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+
+&gt; x &lt;- 5 + 5
+
+&gt; 6 * 3
+[1] 18
+R 4.6.1&gt; </code></pre>
+<p>Look closely at what appeared beneath <code>&gt; x &lt;- 5 + 5</code>: <strong>nothing</strong>! Why did <code>6 * 3</code> print <code>[1] 18</code> while <code>x &lt;- 5 + 5</code> stayed silent?</p>
+<p>In R, the assignment operator <code>&lt;-</code> returns its value <strong>invisibly</strong>. That design choice is a lifesaver in real data work: when you load a dataset with 50,000 rows into an object (<code>df &lt;- read_csv("data.csv")</code>), you want R to store those rows quietly in memory rather than dumping 50,000 lines across your terminal.</p>
+<p>We can verify that <code>x</code> is sitting in R’s memory using two quick checks in the <strong>R Terminal</strong>. First, call <code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code> to list the names of all objects currently stored in your global environment:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; ls()
+[1] "x"
+R 4.6.1&gt; </code></pre>
+<p>Sourcing <code>script-1.R</code> created <code>"x"</code> inside our open R session’s environment. <code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code> shows one name, because there is only one object in this session. The result of <code>6 * 3</code> is not listed, because the script never gave it a name. It was printed and forgotten.</p>
+<p>Second, type the object’s name <code>x</code> and press <code>Enter</code> to print its stored value:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; x
+[1] 10
+R 4.6.1&gt;</code></pre>
+</section><section id="running-a-script-without-the-r-terminal" class="level3" data-number="4.3.5"><h3 data-number="4.3.5" class="anchored" data-anchor-id="running-a-script-without-the-r-terminal">
+<span class="header-section-number">4.3.5</span> Running a script without the R Terminal</h3>
+<p>You can also run a script without using the R Terminal at all. In the <strong>bash Terminal</strong>, run:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> script-1.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ Rscript script-1.R
+[1] 18
+code $</code></pre>
+<p><code>Rscript</code> is a program that you start from bash. It starts a new R session, runs every line of the file, prints what the script prints, and closes that session when the script finishes. Your open R Terminal is never touched. Notice that the code itself is not shown. <code>Rscript</code> does not echo.</p>
+<p>The run created its own <code>x</code>. What became of it? It disappeared when its session closed. <strong>An object exists only in the memory of the R session that created it.</strong> This is easy to miss, because you <em>do</em> see an <code>x</code> in your R Terminal, but that one came from sourcing the script. You can prove it. Suppose you restart R, so that the R Terminal has nothing in it, and then run <code>Rscript script-1.R</code> in the bash Terminal. <code><a href="https://rdrr.io/r/base/exists.html">exists()</a></code> asks whether R knows an object with a given name:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/exists.html">exists</a></span><span class="op">(</span><span class="st">"x"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; exists("x")
+[1] FALSE
+R 4.6.1&gt;</code></pre>
+<p>The R Terminal has no idea that another R session briefly came to life, made an <code>x</code>, and ended. If you now source the script, <code>exists("x")</code> becomes <code>TRUE</code>.</p>
+<p>This separation is a feature. A script that runs under <code>Rscript</code> has proved that it works on its own, with no help from things you typed into the R Terminal an hour ago. On the other hand, sourcing leaves the objects behind for you to look at. Both are useful, at different moments. The summary at the end of this chapter has a table of all the ways to run code and which session each one uses.</p>
+<p>An AI assistant that runs a script for you nearly always uses <code>Rscript</code>. So if you ask it to “run the script” and then look for the script’s objects in your R Terminal, they will not be there.</p>
+</section><section id="saving-snapshots-to-github-commit-and-push" class="level3" data-number="4.3.6"><h3 data-number="4.3.6" class="anchored" data-anchor-id="saving-snapshots-to-github-commit-and-push">
+<span class="header-section-number">4.3.6</span> Saving snapshots to GitHub: commit and push</h3>
+<p>Right now, <code>script-1.R</code> exists in only <em>one</em> place: the virtual hard drive of this cloud Codespace. If your Codespace were accidentally deleted or expired after weeks of inactivity, any uncommitted files inside <code>/workspaces/code</code> would disappear with it. Professionals protect their work with a two-step rhythm you first practiced in the Workflow chapter:</p>
+<ol type="1">
+<li>A <strong>commit</strong> saves a permanent, timestamped snapshot of your tracked files into Git’s history inside <code>.git</code>.</li>
+<li>A <strong>push</strong> uploads that snapshot over the network to GitHub (<code>https://github.com/your-username/code</code>).</li>
+</ol>
+<p>Let’s commit and push <code>script-1.R</code> using VS Code’s Source Control sidebar:</p>
+<ol type="1">
+<li><p>Click the <strong>Source Control</strong> icon in the Activity Bar on the far left (the branching lines icon showing a numbered badge).</p></li>
+<li><p>Under <strong>Changes</strong>, verify that <code>AGENTS.md</code> and <code>script-1.R</code> are listed. <code>AGENTS.md</code> is the short file of instructions for AI tools that <code>connect-repo</code> added when it created this repo, just as it did for <code>workflow</code> in the Workflow chapter. <code>connect-repo</code> never commits it for you, so this first commit is where it goes in. Commit it along with your script.</p></li>
+<li>
+<p>Type a concise, descriptive commit message in the message box — such as <code>Add script-1</code> — and click <strong>Commit</strong>:</p>
+<p><img src="code/images/git-1.png" class="img-fluid" style="width:90.0%"></p>
+</li>
+<li><p>Immediately after committing, the blue button transforms into <strong>Publish Branch</strong>. Click <strong>Publish Branch</strong> to push your commit up to GitHub. <em>(Why does it say “Publish Branch” instead of “Push”? On a brand-new repository, GitHub does not yet have a <code>main</code> branch linked to your local <code>main</code> branch; only this very first push is labeled <strong>Publish Branch</strong> to establish that link. Every subsequent push in this repo will be labeled <strong>Sync Changes</strong> or <strong>Push</strong>.)</em></p></li>
+</ol>
+<p>Now <code>script-1.R</code> lives safely in two places: your Codespace and GitHub’s cloud servers. We can inspect the recorded commit history from the <strong>bash Terminal</strong> using <code>git log</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ git log
+commit 0f0eed547148739b625ec8e3c4db91ac076d96e5 (HEAD -&gt; main, origin/main)
+Author: Your Name &lt;your-username@users.noreply.github.com&gt;
+Date:   Thu Aug 13 14:40:51 2026 +0000
+
+    Add script-1
+code $</code></pre>
+<p>Notice the parenthetical tag <code>(HEAD -&gt; main, origin/main)</code> right after the 40-character commit ID: <code>HEAD -&gt; main</code> means your local Codespace repository is at this snapshot, and <code>origin/main</code> confirms that GitHub’s remote copy (<code>origin</code>) is pointing at the exact same snapshot.</p>
+<p>Commit whenever a piece of work reaches a state worth keeping: a script that runs, a document that renders. Small, frequent commits make your history easy to read and your work hard to lose.</p>
+<hr></section></section><section id="script-2" class="level2" data-number="4.4"><h2 data-number="4.4" class="anchored" data-anchor-id="script-2">
+<span class="header-section-number">4.4</span> Script 2</h2>
+<p>In <code>script-1.R</code>, we wrote two lines of toy arithmetic. Now let’s build a real data-science script, <code>script-2.R</code>, designed to produce and save a publication-grade histogram of diamond weights (<code>carat</code>) across more than 50,000 diamonds from <strong>ggplot2</strong>’s built-in <code>diamonds</code> dataset:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="code_files/figure-html/code-diamonds-target-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="creating-script-2.r-and-testing-reproducibility" class="level3" data-number="4.4.1"><h3 data-number="4.4.1" class="anchored" data-anchor-id="creating-script-2.r-and-testing-reproducibility">
+<span class="header-section-number">4.4.1</span> Creating script-2.R and testing reproducibility</h3>
+<p>Start by creating a new empty R script:</p>
+<ol type="1">
+<li>Click <code>File -&gt; New File ... -&gt; R Document</code>. At the top of the Editor, VS Code assigns a temporary tab name such as <em><code>Untitled-1</code></em>.</li>
+<li>Press <code>Cmd/Ctrl + S</code> right away to give the file its real name: <code>script-2.R</code> inside <code>/workspaces/code</code>. Double-check that the <code>.R</code> suffix is present — VS Code does not always append <code>.R</code> automatically!</li>
+</ol>
+<p>Before writing a single line inside <code>script-2.R</code>, adopt one of the most valuable habits in R programming: <strong>restart R frequently</strong> to verify that your current script contains everything it needs to run from scratch.</p>
+<p>Hover over the <strong>R Interactive</strong> tab on the right side of the Panel, click its trash icon (<code>🗑</code>), and open a fresh <strong>R Terminal</strong>. Now compare what bash sees on disk with what R sees in memory:</p>
+<p>First, in the <strong>bash Terminal</strong>, run <code>ls</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ ls
+AGENTS.md  script-1.R  script-2.R
+code $</code></pre>
+<p>Both scripts are untouched — saved files live on disk and survive restarting R (or even stopping and restarting your entire Codespace).</p>
+<p>Next, switch to the newly opened <strong>R Terminal</strong> and run <code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; ls()
+character(0)
+R 4.6.1&gt;</code></pre>
+<p>R prints <code>character(0)</code> — R’s way of representing a character vector of length zero (zero objects in memory). The object <code>x</code> we created earlier in <code>script-1.R</code> has vanished!</p>
+<p>Never confuse bash’s <code>ls</code> with R’s <code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code> — they share two letters, but inspect completely different worlds:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th>Command</th>
+<th>Where you run it</th>
+<th>What it inspects</th>
+<th>Survives restarting R?</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>ls</code></td>
+<td><strong>bash Terminal</strong></td>
+<td>Files saved on disk in the current directory</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code></td>
+<td><strong>R Terminal</strong></td>
+<td>Objects stored in the current R session’s memory (<code>.GlobalEnv</code>)</td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Why is wiping R’s memory on every restart a <em>good</em> thing? Because scientific and business analyses must be <strong>reproducible</strong>: anyone (including future you six months from now) should be able to clone your repository, run your script in a brand-new R process, and obtain the exact same plot or numbers using nothing except your saved code and raw data. If your script secretly relied on a variable <code>x</code> or a <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> call you typed by hand an hour ago without writing it into the file, your script would appear to work today and mysteriously crash tomorrow. You saw above how the <code>x</code> made by <code>Rscript</code> never showed up in your R Terminal. This is the same fact again: every R session has its own environment, and restarting the R Terminal simply starts a new one.</p>
+</section><section id="loading-packages-at-the-top-and-writing-why-comments" class="level3" data-number="4.4.2"><h3 data-number="4.4.2" class="anchored" data-anchor-id="loading-packages-at-the-top-and-writing-why-comments">
+<span class="header-section-number">4.4.2</span> Loading packages at the top and writing why-comments</h3>
+<p>Because every R script must stand on its own from a clean slate, <strong>always place <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> calls at the very top of the file</strong> so both R and human readers immediately see what packages the script requires.</p>
+<p>Click inside <code>script-2.R</code> and type:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>script-2.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-filename="script-2.R"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If you watch the <code>script-2.R</code> tab at the top of the Editor right as you finish typing, you will briefly spot a dark circle (<code>●</code>) next to the filename. That dot indicates unsaved edits in the buffer — and then disappears on its own a moment later because our Codespace configures VS Code to auto-save files after a short delay.</p>
+<p>Source <code>script-2.R</code> with <code>Cmd/Ctrl + Shift + S</code>. The <code>"Attaching core tidyverse packages"</code> banner and conflict summary appear in the R Terminal, and running <code><a href="https://rdrr.io/r/base/search.html">search()</a></code> in the <strong>R Terminal</strong> confirms that <code>"package:tidyverse"</code> (along with <code>"package:ggplot2"</code>, <code>"package:dplyr"</code>, and the rest of the tidyverse) is now attached on the search path:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/search.html">search</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>R 4.6.1&gt; search()
+ [1] ".GlobalEnv"        "package:lubridate" "package:forcats"  
+ [4] "package:stringr"   "package:dplyr"     "package:purrr"    
+ [7] "package:readr"     "package:tidyr"     "package:tibble"   
+[10] "package:ggplot2"   "package:tidyverse" "package:stats"    
+[13] "package:graphics"  "package:grDevices" "package:utils"    
+[16] "package:datasets"  "cold_call_env"     "package:methods"  
+[19] "Autoloads"         "package:base"     
+R 4.6.1&gt;</code></pre>
+<p>Next, skip a blank line in <code>script-2.R</code> and add a <strong>comment</strong> — any note preceded by a hash symbol (<code>#</code>, also called a pound sign), followed by a final blank line at the end of the file:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>script-2.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-filename="script-2.R"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Had an OK filet mignon at Cheesecake Factory.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Checking the file in the <strong>bash Terminal</strong> with <code>cat script-2.R</code> shows our two-part foundation (making sure <code>code $</code> lands cleanly on its own line thanks to that trailing newline!):</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> script-2.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ cat script-2.R
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+code $</code></pre>
+<p>When R executes a script, it completely ignores <code>#</code> and everything to the right of <code>#</code> on that line. How should you use comments in real code? Whenever someone reads a line of code, they want to understand three things:</p>
+<ol type="1">
+<li>
+<strong>What</strong> is the code doing?</li>
+<li>
+<strong>How</strong> is it doing it?</li>
+<li>
+<strong>Why</strong> is it being done?</li>
+</ol>
+<p>Well-written R code already communicates the <em>what</em> and the <em>how</em> directly. Comments exist to capture the <strong>why</strong> — context, domain assumptions, or edge cases that cannot be deduced from syntax alone:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># This is an example of a poor comment:</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fl">1</span>    <span class="co"># Increment x</span></span>
+<span></span>
+<span><span class="co"># This is an example of a good comment:</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fl">1</span>    <span class="co"># Account for borders</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Anyone who knows R can already see that <code>x &lt;- x + 1</code> adds <code>1</code> to <code>x</code>, so <code># Increment x</code> adds zero information. Explaining <em>why</em> <code>1</code> had to be added (<code># Account for borders</code>) saves the next reader — or yourself next month — from accidentally deleting a critical adjustment. Just remember to keep comments updated whenever you modify the code underneath them; an outdated comment that lies is worse than no comment at all!</p>
+</section><section id="building-the-diamonds-histogram-with-ai" class="level3" data-number="4.4.3"><h3 data-number="4.4.3" class="anchored" data-anchor-id="building-the-diamonds-histogram-with-ai">
+<span class="header-section-number">4.4.3</span> Building the diamonds histogram with AI</h3>
+<p>In the Workflow chapter, we let AI pick almost any reasonable chart. Real work requires more precision: you know the exact story the data tells and want AI to construct a graphic that matches your specification.</p>
+<p>In Copilot Chat, you can specify a target chart either by describing its visual structure in words or even by pasting/attaching an image of the desired plot directly into the chat box! Whichever approach you use, three timeless design rules produce clear, persuasive graphics — and make great instructions to include in your AI prompts:</p>
+<ul>
+<li>
+<strong><code>title</code></strong> should identify the key variables and subjects of the graphic (what the viewer is looking at).</li>
+<li>
+<strong><code>subtitle</code></strong> should state the <strong>key takeaway</strong> — the single most important sentence you want a busy reader to remember. Busy decision-makers rarely study axes for two minutes; the subtitle hands them the headline insight immediately.</li>
+<li>
+<strong><code>caption</code></strong> should credit the data source so readers know where the numbers came from.</li>
+</ul>
+<p>Let’s skip a line below our comment in <code>script-2.R</code> and send Copilot a detailed prompt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>In script-2.R, below my existing comment, add ggplot2 code using the diamonds dataset to create a histogram of carat with 100 bins and white borders around the bars. Format the y-axis numbers with commas using the scales package. Set the title to "Histogram of Carat (Weight) among 50,000 Diamonds", the subtitle to "Carats just at or above meaningful numbers are very common", the x-axis label to "Carat", the y-axis label to "Number", and the caption to "diamonds dataset from ggplot2 package". Do not remove my comment or library(tidyverse).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After clicking <strong>Keep</strong> on Copilot’s proposed edit, step through <code>script-2.R</code> interactively in the Editor using <code>Cmd/Ctrl + Enter</code> — first running <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code>, and then placing your cursor on <code>ggplot(...)</code> and pressing <code>Cmd/Ctrl + Enter</code> so R runs the multi-line plot expression and opens the graphic preview in VS Code. If R prints an error or the bins/labels do not look right on the first try, paste the error message (or describe what looks off) back into Copilot Chat; iterating two or three times with AI is completely normal.</p>
+<p>Here is the complete <code>script-2.R</code> along with the live plot it produces:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Had an OK filet mignon at Cheesecake Factory.</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">diamonds</span>,</span>
+<span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>                 color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/comma.html">comma_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Histogram of Carat (Weight) among 50,000 Diamonds"</span>,</span>
+<span>       subtitle <span class="op">=</span> <span class="st">"Carats just at or above meaningful numbers are very common"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Carat"</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Number"</span>,</span>
+<span>       caption <span class="op">=</span> <span class="st">"diamonds dataset from ggplot2 package"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="code_files/figure-html/code-diamonds-histogram-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Inspecting the file from the <strong>bash Terminal</strong> with <code>cat script-2.R</code> confirms that the entire script is clean plain text:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> script-2.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ cat script-2.R
+library(tidyverse)
+
+# Had an OK filet mignon at Cheesecake Factory.
+
+ggplot(data = diamonds,
+       mapping = aes(x = carat)) +
+  geom_histogram(bins = 100,
+                 color = "white") +
+  scale_y_continuous(labels = scales::comma_format()) +
+  labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
+       subtitle = "Carats just at or above meaningful numbers are very common",
+       x = "Carat",
+       y = "Number",
+       caption = "diamonds dataset from ggplot2 package")
+code $</code></pre>
+<p>Your AI’s code may differ slightly in formatting or function choices (for instance, <code><a href="https://scales.r-lib.org/reference/label_number.html">scales::label_comma()</a></code> instead of <code><a href="https://scales.r-lib.org/reference/comma.html">scales::comma_format()</a></code>, or <code>"Count"</code> instead of <code>"Number"</code> on the y-axis), and that is completely fine — what matters is understanding how the pieces fit together:</p>
+<ol type="1">
+<li>
+<strong><code>ggplot(data = diamonds, mapping = aes(x = carat))</code></strong> initializes the plot canvas with <strong>ggplot2</strong>’s built-in <code>diamonds</code> dataset (53,940 round-cut diamonds) and maps <code>carat</code> (weight, where 1 carat = 0.2 grams) onto the horizontal <code>x</code> aesthetic. Notice how <strong>ggplot2</strong> connects layers with <code>+</code> at the end of each line.</li>
+<li>
+<strong><code>geom_histogram(bins = 100, color = "white")</code></strong> slices the range of <code>carat</code> into <code>100</code> narrow intervals and counts how many diamonds fall into each bin, drawing crisp <code>"white"</code> borders between bars. Why <code>bins = 100</code> instead of the default <code>30</code>? Narrow bins reveal a striking real-world market phenomenon: towering vertical spikes right at <code>0.30</code>, <code>0.50</code>, <code>0.70</code>, <code>1.00</code>, <code>1.50</code>, and <code>2.00</code> carats, paired with almost empty valleys just to the left of each spike! Because buyers pay a huge psychological premium for a <code>"1.00-carat"</code> diamond over an indistinguishable <code>"0.99-carat"</code> stone, gem cutters carefully grind rough stones to land <em>at or just above</em> round benchmark fractions.</li>
+<li>
+<strong><code>scale_y_continuous(labels = scales::comma_format())</code></strong> calls <code>comma_format()</code> from the <a href="https://scales.r-lib.org/"><strong>scales</strong></a> package (using <code>::</code> so we don’t even need a separate <code><a href="https://scales.r-lib.org">library(scales)</a></code> line!) to print readable y-axis tick labels like <code>10,000</code> instead of <code>10000</code>.</li>
+<li>
+<strong><code>labs(...)</code></strong> supplies the <code>title</code>, takeaway <code>subtitle</code>, <code>x</code> and <code>y</code> axis labels, and source <code>caption</code>.</li>
+</ol>
+<p>What does the histogram show? It shows the weights, in carats, of more than 50,000 diamonds. Most weigh about one carat or less, and the counts jump at round numbers like 1 and 1.5. Small diamonds are far more common than large ones, and there are many more diamonds just at or above a round weight than just below it.</p>
+</section><section id="reading-help-pages-and-saving-plots-with-ggsave" class="level3" data-number="4.4.4"><h3 data-number="4.4.4" class="anchored" data-anchor-id="reading-help-pages-and-saving-plots-with-ggsave">
+<span class="header-section-number">4.4.4</span> Reading help pages and saving plots with ggsave()</h3>
+<p>Right now, your histogram exists only transiently on screen while <code>script-2.R</code> runs. To share a chart in an email, slide deck, report, or web page without forcing readers to run R themselves, we export the plot to a standalone image file (such as PNG) using <strong>ggplot2</strong>’s <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> function.</p>
+<p>Before using a new R function, get comfortable checking its official manual page by typing <code>?</code> followed by the function name (with no parentheses) in the <strong>R Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54" data-filename="R Terminal"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">?</span><span class="va">ggsave</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Running <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">?ggsave</a></code> opens the documentation page for <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> in a dedicated help tab inside VS Code. Right at the top, the <strong>Description</strong> section summarizes how it behaves:</p>
+<blockquote class="blockquote">
+<p><code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> is a convenient function for saving a plot. It defaults to saving the last plot that you displayed, using the size of the current graphics device.</p>
+</blockquote>
+<p>Reading further down <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">?ggsave</a></code> shows why professional scripts rarely rely on <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code>’s “last displayed plot” default. In a script that builds three or four plots, saving “whatever plot happened to display most recently” gets fragile fast. Instead, store the plot in a named R object (<code>hist_p &lt;- ggplot(...)</code>) and pass <code>plot = hist_p</code> explicitly alongside the output filename (<code>"diamonds.png"</code>).</p>
+<p>Let’s ask Copilot to update <code>script-2.R</code> accordingly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>Update script-2.R to assign the ggplot histogram to an object named hist_p, and then save it to "diamonds.png" using ggsave() with plot = hist_p and file = "diamonds.png".</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here is the updated <code>script-2.R</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>script-2.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56" data-filename="script-2.R"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Had an OK filet mignon at Cheesecake Factory.</span></span>
+<span></span>
+<span><span class="va">hist_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">diamonds</span>,</span>
+<span>                 mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>                 color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/comma.html">comma_format</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Histogram of Carat (Weight) among 50,000 Diamonds"</span>,</span>
+<span>       subtitle <span class="op">=</span> <span class="st">"Carats just at or above meaningful numbers are very common"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Carat"</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Number"</span>,</span>
+<span>       caption <span class="op">=</span> <span class="st">"diamonds dataset from ggplot2 package"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"diamonds.png"</span>, plot <span class="op">=</span> <span class="va">hist_p</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><em>(Small R detail worth knowing: the first formal parameter of <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> is named <code>filename</code>, so both <code>filename = "diamonds.png"</code> and <code>file = "diamonds.png"</code> work because R matches unambiguous argument prefixes automatically!)</em></p>
+<p>Source <code>script-2.R</code> (<code>Cmd/Ctrl + Shift + S</code>), and then run <code>ls</code> in the <strong>bash Terminal</strong>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ ls
+AGENTS.md  diamonds.png  script-1.R  script-2.R
+code $</code></pre>
+<p><code>diamonds.png</code> now sits right alongside your two scripts! Always <strong>inspect the saved image file yourself</strong> rather than assuming it rendered cleanly: click <code>diamonds.png</code> in the <strong>Explorer</strong> to open it inside the VS Code Editor. Because <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> picks default dimensions when <code>width</code> and <code>height</code> are omitted, long titles or subtitles occasionally look cramped or get clipped at the right edge of the PNG. Whenever that happens, simply tell Copilot <em>“The title text in diamonds.png looks cramped — adjust the ggsave() sizing arguments”</em> and let it add parameters like <code>width = 8, height = 5</code> or <code>scale = 1.2</code>, then re-source and check the PNG again.</p>
+<hr></section></section><section id="summary" class="level2" data-number="4.5"><h2 data-number="4.5" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">4.5</span> Summary</h2>
+<section id="committing-and-pushing-your-finished-work" class="level3" data-number="4.5.1"><h3 data-number="4.5.1" class="anchored" data-anchor-id="committing-and-pushing-your-finished-work">
+<span class="header-section-number">4.5.1</span> Committing and pushing your finished work</h3>
+<p>Since your last commit, your workspace has gained two files: <code>script-2.R</code> and <code>diamonds.png</code>. Let’s commit and push everything to GitHub so your cloud repository is completely up to date:</p>
+<ol type="1">
+<li>Open <strong>Source Control</strong> in the Activity Bar and confirm that both <code>script-2.R</code> and <code>diamonds.png</code>, each marked <code>U</code> for <em>untracked</em>, appear under <strong>Changes</strong>.</li>
+<li>Type the commit message <code>Finish code tutorial</code>, click <strong>Commit</strong>, and click <strong>Sync Changes</strong>.</li>
+</ol>
+<p>Verify in the <strong>bash Terminal</strong> with <code>git log -1</code> that both <code>HEAD -&gt; main</code> and <code>origin/main</code> have advanced to your final commit:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59" data-filename="bash Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="output"><code>code $ git log -1
+commit 5d6e7f8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e (HEAD -&gt; main, origin/main)
+Author: Your Name &lt;your-username@users.noreply.github.com&gt;
+Date:   Fri Aug 14 15:41:22 2026 +0000
+
+    Finish code tutorial
+code $</code></pre>
+<p>Remember what is happening behind the scenes whenever you click <strong>Commit</strong> and <strong>Sync Changes</strong>: VS Code is simply running standard Git terminal commands (<code>git add</code>, <code>git commit</code>, <code>git push</code>) on your behalf. Later on, when you ask an AI coding agent to commit and push your work directly, the agent does not click GUI buttons — it executes those exact Git commands in a bash shell.</p>
+</section><section id="verifying-your-repository-on-github" class="level3" data-number="4.5.2"><h3 data-number="4.5.2" class="anchored" data-anchor-id="verifying-your-repository-on-github">
+<span class="header-section-number">4.5.2</span> Verifying your repository on GitHub</h3>
+<p>As a final check, open <a href="https://github.com" class="uri">https://github.com</a> in your web browser, click your profile picture in the upper-right corner, select <strong>Repositories</strong>, and click <code>code</code>. You will land on your permanent repository page:</p>
+<pre class="output"><code>https://github.com/your-username/code</code></pre>
+<p>Confirm that <code>script-1.R</code>, <code>script-2.R</code>, and <code>diamonds.png</code> all appear in the file listing (you can even click <code>diamonds.png</code> right on GitHub to view your rendered chart in the browser!). Near the top right of the file table, the <strong>Commits</strong> link displays the complete history of snapshots you recorded along the way (<code>Add script-1</code> and <code>Finish code tutorial</code>). Most importantly, this GitHub URL outlives your Codespace: even if your cloud container is deleted tomorrow, every line of code, saved graphic, and commit message remains safe on GitHub.</p>
+</section><section id="five-ways-to-run-code" class="level3" data-number="4.5.3"><h3 data-number="4.5.3" class="anchored" data-anchor-id="five-ways-to-run-code">
+<span class="header-section-number">4.5.3</span> Five ways to run code</h3>
+<p>You ran R code in several ways, which do not all use the same R session:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Method</th>
+<th>What runs</th>
+<th>R session used</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Click the <strong>Run Source</strong> button</td>
+<td>The entire file</td>
+<td>Your open R Terminal</td>
+</tr>
+<tr class="even">
+<td><code>Cmd/Ctrl + Shift + S</code></td>
+<td>The entire file</td>
+<td>Your open R Terminal</td>
+</tr>
+<tr class="odd">
+<td><code>Cmd/Ctrl + Enter</code></td>
+<td>The current line or highlighted code</td>
+<td>Your open R Terminal</td>
+</tr>
+<tr class="even">
+<td>
+<code>Rscript script-1.R</code> in the bash Terminal</td>
+<td>The entire file</td>
+<td>A new session that closes afterward</td>
+</tr>
+<tr class="odd">
+<td>Ask AI to run the script</td>
+<td>The entire file</td>
+<td>Usually <code>Rscript</code>, so a new session that closes afterward</td>
+</tr>
+</tbody>
+</table>
+<p>After the first three, any objects the code made are still in your R Terminal. After the last two, they are gone.</p>
+</section><section id="key-takeaways" class="level3" data-number="4.5.4"><h3 data-number="4.5.4" class="anchored" data-anchor-id="key-takeaways">
+<span class="header-section-number">4.5.4</span> Key takeaways</h3>
+<ul>
+<li>
+<strong>Dedicated repositories and R sessions:</strong> Keep each project in its own Git-tracked folder (<code>/workspaces/code</code>), and open a separate <strong>R Terminal</strong> (<strong>R Interactive</strong> tab) whenever a background <strong>R Tutorial</strong> session is busy.</li>
+<li>
+<strong>Packages and clean slates:</strong> Installed packages live on disk, whereas <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> attaches a package onto the current R session’s <code><a href="https://rdrr.io/r/base/search.html">search()</a></code> path (where the last-loaded package wins any naming conflict, such as <code><a href="https://dplyr.tidyverse.org/reference/filter.html">dplyr::filter()</a></code> masking <code><a href="https://rdrr.io/r/stats/filter.html">stats::filter()</a></code>). Restarting R wipes both <code><a href="https://rdrr.io/r/base/search.html">search()</a></code> and <code>.GlobalEnv</code> (<code><a href="https://rdrr.io/r/base/ls.html">ls()</a></code> returns <code>character(0)</code>), while files on disk (<code>ls</code> in bash) persist — testing from a fresh R restart guarantees reproducibility.</li>
+<li>
+<strong>Running vs.&nbsp;sourcing scripts:</strong> <code>Cmd/Ctrl + Shift + S</code> (or <strong>Run Source</strong>) executes an entire <code>.R</code> file from top to bottom via <code>source(..., echo = TRUE)</code>, whereas <code>Cmd/Ctrl + Enter</code> smartly executes just the highlighted lines or multi-line code block under your cursor.</li>
+<li>
+<strong>Clear comments, expressive plots, and <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code>:</strong> Put <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> calls at the top of every script, reserve <code>#</code> comments for <em>why</em> rather than <em>what</em>, craft plot subtitles around the single key takeaway for busy readers, inspect function documentation with <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">?ggsave</a></code>, and export graphics explicitly with <code>ggsave(file = "diamonds.png", plot = hist_p)</code>.</li>
+</ul>
+<p>In the next chapter, “Quarto,” we will go one step beyond standalone <code>.R</code> scripts and <code>.png</code> files — weaving executable R code, live visualizations, and formatted prose together into a single reproducible document.</p>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./files.html" class="pagination-link" aria-label="Files">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Files</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./quarto.html" class="pagination-link" aria-label="Quarto">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Quarto</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/PPBDS/techne.book/edit/main/book/code.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>
