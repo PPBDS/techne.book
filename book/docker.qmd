@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.4.6`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
+In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.4.7`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
 
 Where does `ghcr.io/ppbds/devcontainer` actually come from? It is built from a real, production `Dockerfile` maintained by PPBDS in the [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers) repository. This chapter walks through that `Dockerfile` line by line — alongside the GitHub Actions workflow that builds and publishes it — so you can read any container recipe with confidence and understand *why* every block is engineered the way it is.
 
@@ -877,3 +877,5 @@ Reading the real `Dockerfile` and GitHub Actions workflow behind `ghcr.io/ppbds/
 - **Build-as-`root`, run-as-`rstudio` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from attempting `sudo` at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `rstudio` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
 - **Same-layer cleanup, smoke tests, and the image-size guard:** Because files deleted in a later layer remain trapped inside earlier layers, every `RUN` deletes its own caches immediately; `smoke.sh` tests the finished image as `USER rstudio`, and the image-size guard fails the build if any installer left cache debris behind.
 - **Automated candidate-and-promote publishing:** On GitHub Actions (`.github/workflows/build.yml`), `docker/build-push-action` builds with cloud layer caching (`type=gha`) and pushes a `sha-` candidate tag using short-lived `GITHUB_TOKEN` credentials, promoting the image to release tags (`1.3.9`, `1.3`, `latest`) via `docker buildx imagetools create` only after automated checks pass.
+
+In the next chapter, "Your Starter," you build the whole chain yourself: your own Dockerfile, your own workflow, and a `devcontainer.json` that uses the image they produce.
