@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In the Orientation and Workflow chapters, you learned your way around Visual Studio Code (VS Code), ran quick commands in both terminals, connected a repository to GitHub, and asked an AI assistant to generate a first graphic. This chapter slows down and builds a rock-solid foundation for working with [**R**](https://www.r-project.org/about.html) scripts inside [**GitHub Codespaces**](https://github.com/features/codespaces): how R packages and memory environments actually behave, how to write and execute clean `.R` files line by line or all at once, how to guide AI to produce and save a specific publication-quality plot, and how to preserve every milestone on GitHub. Portions of the workflow and style advice in this chapter draw on [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+In the Orientation, Workflow, and Files chapters, you learned your way around Visual Studio Code (VS Code), ran commands in both terminals, connected a repository to GitHub, asked an AI assistant for a first graphic, and organized files in directories. This chapter slows down and builds a rock-solid foundation for working with [**R**](https://www.r-project.org/about.html) scripts inside [**GitHub Codespaces**](https://github.com/features/codespaces): how R packages and memory environments actually behave, how to write `.R` files and run them in several ways, which do not all use the same R session, how to guide AI to produce and save a specific publication-quality plot, and how to preserve every milestone on GitHub.
 
 ### Connecting to the code repository
 
@@ -222,7 +222,9 @@ Every line of that startup message tells you something useful about how R works:
    - `dplyr::filter() masks stats::filter()`
    - `dplyr::lag()    masks stats::lag()`
 
-   Those `✖` symbols are **not errors**! They are polite warnings about R's search path. Built-in **stats** already has an older time-series function named `filter()`, and **dplyr** defines its own famous row-filtering function also named `filter()`. Because `library(tidyverse)` was run *after* R started up, `package:dplyr` sits closer to the front of `search()` than `package:stats`. Whenever two loaded packages share a function name, **the last-loaded package wins** — so typing `filter()` now calls `dplyr::filter()`. (If you ever genuinely need the masked original, `stats::filter()` still reaches it cleanly, and teams who want zero ambiguity can use the [**conflicted**](https://conflicted.r-lib.org/) package to turn silent masking into explicit prompts.)
+   Those `✖` symbols are **not errors**. They are polite warnings about R's search path. Built-in **stats** already has an older time-series function named `filter()`, and **dplyr** defines its own famous row-filtering function also named `filter()`. Because `library(tidyverse)` was run *after* R started up, `package:dplyr` sits closer to the front of `search()` than `package:stats`. Whenever two loaded packages share a function name, **the last-loaded package wins** — so typing `filter()` now calls `dplyr::filter()`. (If you ever genuinely need the masked original, `stats::filter()` still reaches it cleanly, and teams who want zero ambiguity can use the [**conflicted**](https://conflicted.r-lib.org/) package to turn silent masking into explicit prompts.)
+
+In a sentence: the message lists the nine core packages that were just loaded, each with its version number, and then two function names that exist in two packages, where the last-loaded package wins.
 
 ---
 
@@ -230,9 +232,11 @@ Every line of that startup message tells you something useful about how R works:
 
 ### Creating and saving your first R script
 
-Typing expressions directly at the `R 4.6.1>` prompt works fine for one-line experiments, but interactive commands evaporate as soon as you restart R. Real projects live in [R scripts](https://r4ds.hadley.nz/workflow-scripts.html#scripts) — plain-text files ending in `.R` that hold a permanent, editable, step-by-step record of your analysis.
+Typing expressions directly at the `R 4.6.1>` prompt works fine for one-line experiments, but interactive commands evaporate as soon as you restart R. Real projects live in **R scripts** — plain-text files ending in `.R` that hold a permanent, editable, step-by-step record of your analysis.
 
-Let's create our first script from scratch using VS Code's menus rather than asking AI:
+Creating or opening a script does not run it. It is text sitting on disk until you tell R to do something with it.
+
+Let's create our first script from scratch using VS Code's menus rather than asking AI. The steps are the ones you used in the Files chapter to make `cities.txt`:
 
 1. Open the Application Menu (`☰`) in the top-left corner of VS Code and select `File -> New File ...` (marked by the red arrow below):
 
@@ -381,7 +385,9 @@ R 4.6.1> ls()
 R 4.6.1> 
 ```
 
-Sourcing `script-1.R` created `"x"` inside our open R session's environment. Second, type the object's name `x` and press `Enter` to print its stored value:
+Sourcing `script-1.R` created `"x"` inside our open R session's environment. `ls()` shows one name, because there is only one object in this session. The result of `6 * 3` is not listed, because the script never gave it a name. It was printed and forgotten.
+
+Second, type the object's name `x` and press `Enter` to print its stored value:
 
 ```{.r filename="R Terminal"}
 x
@@ -392,6 +398,40 @@ R 4.6.1> x
 [1] 10
 R 4.6.1>
 ```
+
+### Running a script without the R Terminal
+
+You can also run a script without using the R Terminal at all. In the **bash Terminal**, run:
+
+```{.bash filename="bash Terminal"}
+Rscript script-1.R
+```
+
+```{.output}
+code $ Rscript script-1.R
+[1] 18
+code $
+```
+
+`Rscript` is a program that you start from bash. It starts a new R session, runs every line of the file, prints what the script prints, and closes that session when the script finishes. Your open R Terminal is never touched. Notice that the code itself is not shown. `Rscript` does not echo.
+
+The run created its own `x`. What became of it? It disappeared when its session closed. **An object exists only in the memory of the R session that created it.** This is easy to miss, because you *do* see an `x` in your R Terminal, but that one came from sourcing the script. You can prove it. Suppose you restart R, so that the R Terminal has nothing in it, and then run `Rscript script-1.R` in the bash Terminal. `exists()` asks whether R knows an object with a given name:
+
+```{.r filename="R Terminal"}
+exists("x")
+```
+
+```{.output}
+R 4.6.1> exists("x")
+[1] FALSE
+R 4.6.1>
+```
+
+The R Terminal has no idea that another R session briefly came to life, made an `x`, and ended. If you now source the script, `exists("x")` becomes `TRUE`.
+
+This separation is a feature. A script that runs under `Rscript` has proved that it works on its own, with no help from things you typed into the R Terminal an hour ago. On the other hand, sourcing leaves the objects behind for you to look at. Both are useful, at different moments. The summary at the end of this chapter has a table of all the ways to run code and which session each one uses.
+
+An AI assistant that runs a script for you nearly always uses `Rscript`. So if you ask it to "run the script" and then look for the script's objects in your R Terminal, they will not be there.
 
 ### Saving snapshots to GitHub: commit and push
 
@@ -426,7 +466,9 @@ Date:   Thu Aug 13 14:40:51 2026 +0000
 code $
 ```
 
-Notice the parenthetical tag `(HEAD -> main, origin/main)` right after the 40-character commit ID: `HEAD -> main` means your local Codespace repository is at this snapshot, and `origin/main` confirms that GitHub's remote copy (`origin`) is pointing at the exact same snapshot!
+Notice the parenthetical tag `(HEAD -> main, origin/main)` right after the 40-character commit ID: `HEAD -> main` means your local Codespace repository is at this snapshot, and `origin/main` confirms that GitHub's remote copy (`origin`) is pointing at the exact same snapshot.
+
+Commit whenever a piece of work reaches a state worth keeping: a script that runs, a document that renders. Small, frequent commits make your history easy to read and your work hard to lose.
 
 ---
 
@@ -459,18 +501,6 @@ Start by creating a new empty R script:
 
 1. Click `File -> New File ... -> R Document`. At the top of the Editor, VS Code assigns a temporary tab name such as *`Untitled-1`*.
 2. Press `Cmd/Ctrl + S` right away to give the file its real name: `script-2.R` inside `/workspaces/code`. Double-check that the `.R` suffix is present — VS Code does not always append `.R` automatically!
-
-Confirm in the **bash Terminal** with `ls` that both scripts now sit side by side in the repo folder, next to `AGENTS.md`:
-
-```{.bash filename="bash Terminal"}
-ls
-```
-
-```{.output}
-code $ ls
-AGENTS.md  script-1.R  script-2.R
-code $
-```
 
 Before writing a single line inside `script-2.R`, adopt one of the most valuable habits in R programming: **restart R frequently** to verify that your current script contains everything it needs to run from scratch.
 
@@ -511,7 +541,7 @@ Never confuse bash's `ls` with R's `ls()` — they share two letters, but inspec
 | `ls` | **bash Terminal** | Files saved on disk in the current directory | **Yes** |
 | `ls()` | **R Terminal** | Objects stored in the current R session's memory (`.GlobalEnv`) | **No** |
 
-Why is wiping R's memory on every restart a *good* thing? Because scientific and business analyses must be **reproducible**: anyone (including future you six months from now) should be able to clone your repository, run your script in a brand-new R process, and obtain the exact same plot or numbers using nothing except your saved code and raw data. If your script secretly relied on a variable `x` or a `library()` call you typed by hand an hour ago without writing it into the file, your script would appear to work today and mysteriously crash tomorrow. Recall from the Orientation chapter how `x` created inside Copilot's temporary `Rscript` process never showed up in your interactive R Terminal — every R process owns its own isolated environment, and restarting your R Terminal simply starts a fresh R process.
+Why is wiping R's memory on every restart a *good* thing? Because scientific and business analyses must be **reproducible**: anyone (including future you six months from now) should be able to clone your repository, run your script in a brand-new R process, and obtain the exact same plot or numbers using nothing except your saved code and raw data. If your script secretly relied on a variable `x` or a `library()` call you typed by hand an hour ago without writing it into the file, your script would appear to work today and mysteriously crash tomorrow. You saw above how the `x` made by `Rscript` never showed up in your R Terminal. This is the same fact again: every R session has its own environment, and restarting the R Terminal simply starts a new one.
 
 ### Loading packages at the top and writing why-comments
 
@@ -583,26 +613,6 @@ x <- x + 1    # Account for borders
 
 Anyone who knows R can already see that `x <- x + 1` adds `1` to `x`, so `# Increment x` adds zero information. Explaining *why* `1` had to be added (`# Account for borders`) saves the next reader — or yourself next month — from accidentally deleting a critical adjustment. Just remember to keep comments updated whenever you modify the code underneath them; an outdated comment that lies is worse than no comment at all!
 
-Let's save this clean starting point to GitHub before adding complex plotting code. Open **Source Control** in the Activity Bar, confirm `script-2.R` appears under **Changes**, enter `Add script-2` as the commit message, click **Commit**, and click **Sync Changes** (notice how VS Code now labels the push button **Sync Changes** rather than **Publish Branch**!).
-
-In the **bash Terminal**, pass the `-1` flag to `git log` so Git prints only the single most recent commit instead of every commit in your repository:
-
-```{.bash filename="bash Terminal"}
-git log -1
-```
-
-```{.output}
-code $ git log -1
-commit 8c41f7b2a9e05d3c6f1b8e2d4a7c9f0e1b3d5a68 (HEAD -> main, origin/main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Fri Aug 14 15:03:41 2026 +0000
-
-    Add script-2
-code $
-```
-
-Get in the habit of committing whenever a piece of work reaches a state worth keeping — a script that loads cleanly, a plot that renders, a bug you just fixed. Small, frequent commits keep your project history readable and give you safe checkpoints you can return to anytime.
-
 ### Building the diamonds histogram with AI
 
 In the Workflow chapter, we let AI pick almost any reasonable chart. Real work requires more precision: you know the exact story the data tells and want AI to construct a graphic that matches your specification.
@@ -616,7 +626,7 @@ In Copilot Chat, you can specify a target chart either by describing its visual 
 Let's skip a line below our comment in `script-2.R` and send Copilot a detailed prompt:
 
 ```default
-In script-2.R, below my existing comment, add ggplot2 code using the diamonds dataset to create a histogram of carat with 100 bins and white borders around the bars. Format the y-axis numbers with commas using the scales package. Set the title to "Histogram of Carat (Weight) among 50,000 Diamonds", the subtitle to "Carats just at or above meaningful numbers are very common", the x-axis label to "Carat", the y-axis label to "Count", and the caption to "diamonds dataset from ggplot2 package". Do not remove my comment or library(tidyverse).
+In script-2.R, below my existing comment, add ggplot2 code using the diamonds dataset to create a histogram of carat with 100 bins and white borders around the bars. Format the y-axis numbers with commas using the scales package. Set the title to "Histogram of Carat (Weight) among 50,000 Diamonds", the subtitle to "Carats just at or above meaningful numbers are very common", the x-axis label to "Carat", the y-axis label to "Number", and the caption to "diamonds dataset from ggplot2 package". Do not remove my comment or library(tidyverse).
 ```
 
 After clicking **Keep** on Copilot's proposed edit, step through `script-2.R` interactively in the Editor using `Cmd/Ctrl + Enter` — first running `library(tidyverse)`, and then placing your cursor on `ggplot(...)` and pressing `Cmd/Ctrl + Enter` so R runs the multi-line plot expression and opens the graphic preview in VS Code. If R prints an error or the bins/labels do not look right on the first try, paste the error message (or describe what looks off) back into Copilot Chat; iterating two or three times with AI is completely normal.
@@ -639,7 +649,7 @@ ggplot(data = diamonds,
   labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
        subtitle = "Carats just at or above meaningful numbers are very common",
        x = "Carat",
-       y = "Count",
+       y = "Number",
        caption = "diamonds dataset from ggplot2 package")
 ```
 
@@ -663,17 +673,19 @@ ggplot(data = diamonds,
   labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
        subtitle = "Carats just at or above meaningful numbers are very common",
        x = "Carat",
-       y = "Count",
+       y = "Number",
        caption = "diamonds dataset from ggplot2 package")
 code $
 ```
 
-Your AI's code may differ slightly in formatting or function choices (for instance, `scales::label_comma()` instead of `scales::comma_format()`, or `"Number"` vs. `"Count"` on the y-axis), and that is completely fine — what matters is understanding how the pieces fit together:
+Your AI's code may differ slightly in formatting or function choices (for instance, `scales::label_comma()` instead of `scales::comma_format()`, or `"Count"` instead of `"Number"` on the y-axis), and that is completely fine — what matters is understanding how the pieces fit together:
 
 1. **`ggplot(data = diamonds, mapping = aes(x = carat))`** initializes the plot canvas with **ggplot2**'s built-in `diamonds` dataset (53,940 round-cut diamonds) and maps `carat` (weight, where 1 carat = 0.2 grams) onto the horizontal `x` aesthetic. Notice how **ggplot2** connects layers with `+` at the end of each line.
 2. **`geom_histogram(bins = 100, color = "white")`** slices the range of `carat` into `100` narrow intervals and counts how many diamonds fall into each bin, drawing crisp `"white"` borders between bars. Why `bins = 100` instead of the default `30`? Narrow bins reveal a striking real-world market phenomenon: towering vertical spikes right at `0.30`, `0.50`, `0.70`, `1.00`, `1.50`, and `2.00` carats, paired with almost empty valleys just to the left of each spike! Because buyers pay a huge psychological premium for a `"1.00-carat"` diamond over an indistinguishable `"0.99-carat"` stone, gem cutters carefully grind rough stones to land *at or just above* round benchmark fractions.
 3. **`scale_y_continuous(labels = scales::comma_format())`** calls `comma_format()` from the [**scales**](https://scales.r-lib.org/) package (using `::` so we don't even need a separate `library(scales)` line!) to print readable y-axis tick labels like `10,000` instead of `10000`.
 4. **`labs(...)`** supplies the `title`, takeaway `subtitle`, `x` and `y` axis labels, and source `caption`.
+
+What does the histogram show? It shows the weights, in carats, of more than 50,000 diamonds. Most weigh about one carat or less, and the counts jump at round numbers like 1 and 1.5. Small diamonds are far more common than large ones, and there are many more diamonds just at or above a round weight than just below it.
 
 ### Reading help pages and saving plots with ggsave()
 
@@ -688,11 +700,6 @@ Before using a new R function, get comfortable checking its official manual page
 Running `?ggsave` opens the documentation page for `ggsave()` in a dedicated help tab inside VS Code. Right at the top, the **Description** section summarizes how it behaves:
 
 > `ggsave()` is a convenient function for saving a plot. It defaults to saving the last plot that you displayed, using the size of the current graphics device.
-
-::: {.callout-note}
-## Pasting screenshots of help pages in tutorials
-In the companion Code tutorial, one exercise asks you to open `?ggsave` and paste a screenshot of that **Description** paragraph into an image answer box. As a quick reminder of the clipboard screenshot shortcuts from Orientation: press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, drag around the **Description** section, click inside the tutorial's answer box, and press `Cmd/Ctrl + V`.
-:::
 
 Reading further down `?ggsave` shows why professional scripts rarely rely on `ggsave()`'s "last displayed plot" default. In a script that builds three or four plots, saving "whatever plot happened to display most recently" gets fragile fast. Instead, store the plot in a named R object (`hist_p <- ggplot(...)`) and pass `plot = hist_p` explicitly alongside the output filename (`"diamonds.png"`).
 
@@ -717,7 +724,7 @@ hist_p <- ggplot(data = diamonds,
   labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
        subtitle = "Carats just at or above meaningful numbers are very common",
        x = "Carat",
-       y = "Count",
+       y = "Number",
        caption = "diamonds dataset from ggplot2 package")
 
 ggsave(file = "diamonds.png", plot = hist_p)
@@ -745,9 +752,9 @@ code $
 
 ### Committing and pushing your finished work
 
-Since your `Add script-2` commit earlier, your workspace has gained both the finished plotting code inside `script-2.R` and the generated `diamonds.png` graphic. Let's commit and push everything to GitHub so your cloud repository is completely up to date:
+Since your last commit, your workspace has gained two files: `script-2.R` and `diamonds.png`. Let's commit and push everything to GitHub so your cloud repository is completely up to date:
 
-1. Open **Source Control** in the Activity Bar and confirm both `script-2.R` (marked `M` for *Modified*) and `diamonds.png` (marked `U` for *Untracked*) appear under **Changes**.
+1. Open **Source Control** in the Activity Bar and confirm that both `script-2.R` and `diamonds.png`, each marked `U` for *untracked*, appear under **Changes**.
 2. Type the commit message `Finish code tutorial`, click **Commit**, and click **Sync Changes**.
 
 Verify in the **bash Terminal** with `git log -1` that both `HEAD -> main` and `origin/main` have advanced to your final commit:
@@ -776,7 +783,21 @@ As a final check, open <https://github.com> in your web browser, click your prof
 https://github.com/your-username/code
 ```
 
-Confirm that `script-1.R`, `script-2.R`, and `diamonds.png` all appear in the file listing (you can even click `diamonds.png` right on GitHub to view your rendered chart in the browser!). Near the top right of the file table, the **Commits** link displays the complete history of snapshots you recorded along the way (`Add script-1`, `Add script-2`, and `Finish code tutorial`). Most importantly, this GitHub URL outlives your Codespace: even if your cloud container is deleted tomorrow, every line of code, saved graphic, and commit message remains safe on GitHub.
+Confirm that `script-1.R`, `script-2.R`, and `diamonds.png` all appear in the file listing (you can even click `diamonds.png` right on GitHub to view your rendered chart in the browser!). Near the top right of the file table, the **Commits** link displays the complete history of snapshots you recorded along the way (`Add script-1` and `Finish code tutorial`). Most importantly, this GitHub URL outlives your Codespace: even if your cloud container is deleted tomorrow, every line of code, saved graphic, and commit message remains safe on GitHub.
+
+### Five ways to run code
+
+You ran R code in several ways, which do not all use the same R session:
+
+| Method | What runs | R session used |
+|---|---|---|
+| Click the **Run Source** button | The entire file | Your open R Terminal |
+| `Cmd/Ctrl + Shift + S` | The entire file | Your open R Terminal |
+| `Cmd/Ctrl + Enter` | The current line or highlighted code | Your open R Terminal |
+| `Rscript script-1.R` in the bash Terminal | The entire file | A new session that closes afterward |
+| Ask AI to run the script | The entire file | Usually `Rscript`, so a new session that closes afterward |
+
+After the first three, any objects the code made are still in your R Terminal. After the last two, they are gone.
 
 ### Key takeaways
 

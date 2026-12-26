@@ -1,0 +1,582 @@
+# Publishing
+
+## Introduction
+
+In the Quarto chapter, you made documents that only you could see. In this one, you make a document with a graphic in it and publish it on the web, where anyone can see it. The steps are the same ones you will follow in every data analysis from now on, so this chapter takes them slowly.
+
+It helps to see the whole route before starting. One small file that you write, `work.qmd`, passes through four stages:
+
+1. You **write** `work.qmd`. It holds your words and your code.
+2. You **render** it. Quarto runs the code and makes a web page, `work.html`, in your Codespace.
+3. You **commit and push**. Your files are now on GitHub, safe, and readable by anyone who wants to see how you did it.
+4. You **publish**. Your page is now a real web page, readable by anyone who wants to see what you found.
+
+Each stage leaves something in a different place, and most confusion about publishing comes from mixing up the places. "I changed it but the website still shows the old one" almost always means that a stage was skipped. By the end of this chapter, you will know which.
+
+The Publishing tutorial asks for spoken descriptions of your screen in a few places, so open it in Chrome or Edge.
+
+### Connecting to the publishing repository
+
+The work belongs in a repo named `publishing`. In the bash Terminal, run `pwd`. If the result is not `/workspaces/publishing`, run:
+
+```{.bash filename="bash Terminal"}
+connect-repo publishing
+```
+
+If VS Code does not switch to the new folder by itself, use `File -> Open Folder...` to open `/workspaces/publishing`. Then, in a new bash Terminal, check:
+
+```{.output}
+publishing $ pwd
+/workspaces/publishing
+publishing $
+```
+
+Stop and fix the open folder if your result does not end in `publishing`. The name matters more than usual here, because your repo's name will be part of your web page's address.
+
+---
+
+## work.qmd
+
+From now on, the document for each analysis is always called `work.qmd`. The name never changes, so the commands never change either: `quarto render work.qmd` is right in every project. The repo's name tells you which analysis it is. A file called `work.qmd` tells you nothing by itself, but you never see it by itself. You see `publishing/work.qmd`, or `analysis-1/work.qmd`.
+
+### The YAML header
+
+Create a new Quarto document with `File -> New File... -> Quarto Document`. Edit the YAML header so that it looks like this, with your own name as the author:
+
+```yaml
+---
+title: "Fuel Economy"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+```
+
+Delete anything below the header, and save the file as `work.qmd`. Then look at it from the bash Terminal:
+
+```{.bash filename="bash Terminal"}
+cat work.qmd
+```
+
+```{.output}
+publishing $ cat work.qmd
+---
+title: "Fuel Economy"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+publishing $
+```
+
+The title is what readers see at the top of the page. The file name, `work.qmd`, is what you type in commands. Readers never need to know it. `echo: false` keeps your code off the page. It is indented two spaces, because it is a setting *inside* `execute:`. Recall from the Quarto chapter that YAML is strict about this.
+
+Why hide the code? Because of who the page is for. Someone who wants to know about fuel economy wants the graphic, not the instructions for making it. Someone who wants to check your work can go to GitHub, where the whole file is on view.
+
+### The setup chunk
+
+Add a code chunk below the YAML header with `Cmd/Ctrl + Shift + I`. Put `library(tidyverse)` in it, and give it two options:
+
+````{.markdown filename="work.qmd (first chunk)"}
+```{{r}}
+#| label: setup
+#| message: false
+library(tidyverse)
+```
+````
+
+Nearly every analysis starts with this chunk. `label: setup` names it, and `message: false` hides the message that the [**tidyverse**](https://www.tidyverse.org/) prints when it loads. As an analysis grows, any other packages it needs are loaded here too. Keeping them all in one place, at the top, means that a reader can see at a glance what the document depends on, and that every later chunk can count on them.
+
+Remember that this matters because rendering starts a brand-new R session. That you loaded the **tidyverse** in your R Terminal an hour ago makes no difference. If `work.qmd` does not load it, the render does not have it.
+
+### The graphic
+
+The **tidyverse** comes with several datasets. One is `mpg`, which records the fuel economy of 234 cars. It is part of [**ggplot2**](https://ggplot2.tidyverse.org/), so loading the **tidyverse** is enough to use it. Each row is one model of car. Three of its columns matter here:
+
+- `displ` is the engine's displacement in liters, which is a measure of its size.
+- `hwy` is highway mileage, in miles per gallon.
+- `class` is the type of car, such as `compact`, `suv`, or `2seater`.
+
+Add a second code chunk at the bottom of `work.qmd`, with the option `#| label: mpg-plot`. Then ask AI for the code:
+
+```default
+Using ggplot2 and the mpg dataset, write R code for a scatterplot of highway mileage (hwy) against engine displacement (displ), with the points colored by class. Include a title and axis labels.
+```
+
+It is a good prompt because it names the package, the dataset, and the columns. An AI cannot see what is in your head. "Make a plot about cars" would get you *a* plot.
+
+Here is the code we got, and the plot it makes:
+
+```{r}
+#| label: publishing-mpg-plot
+#| message: false
+library(tidyverse)
+
+ggplot(data = mpg,
+       mapping = aes(x = displ, y = hwy, color = class)) +
+  geom_point() +
+  labs(title = "Cars with Bigger Engines Get Fewer Miles per Gallon",
+       x = "Engine Displacement (liters)",
+       y = "Highway Miles per Gallon",
+       color = "Class")
+```
+
+Read it from the top:
+
+- `ggplot(data = mpg, ...)` says which data to use. The `mapping` says which column controls what you see: engine size goes across, mileage goes up, and the class of car sets the color.
+- `geom_point()` draws one point for each row.
+- `labs()` supplies the words. The title says what the plot shows, not just what is in it. The last line, `color = "Class"`, sets the heading of the legend.
+
+If your AI added its own `library()` line, delete it. The `setup` chunk has already loaded the **tidyverse**. A second `library()` call does no harm to the result, but it hides from the reader where the packages come from. (In this book, the code above includes `library(tidyverse)` so that the example runs on its own.) If your AI added `install.packages()`, delete that too, for the reasons given in the Quarto chapter.
+
+### Looking at the whole file
+
+To see the whole document, use `show_file()` from [**learnr2**](https://ppbds.github.io/learnr2/) in the R Terminal:
+
+```{.r filename="R Terminal"}
+library(learnr2)
+show_file("work.qmd")
+```
+
+It prints your whole file, much as `cat` does from the bash Terminal:
+
+````{.markdown filename="work.qmd"}
+---
+title: "Fuel Economy"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| label: setup
+#| message: false
+library(tidyverse)
+```
+
+```{{r}}
+#| label: mpg-plot
+ggplot(data = mpg,
+       mapping = aes(x = displ, y = hwy, color = class)) +
+  geom_point() +
+  labs(title = "Cars with Bigger Engines Get Fewer Miles per Gallon",
+       x = "Engine Displacement (liters)",
+       y = "Highway Miles per Gallon",
+       color = "Class")
+```
+````
+
+A YAML header, a `setup` chunk that loads libraries, and a chunk that makes a graphic: that is the skeleton of every analysis document you will make from now on.
+
+---
+
+## Render
+
+So far you have rendered with `Cmd/Ctrl + Shift + K`. From now on, you will render from the bash Terminal and look at the result in your browser.
+
+### Rendering from the bash Terminal
+
+```{.bash filename="bash Terminal"}
+quarto render work.qmd
+```
+
+```{.output}
+publishing $ quarto render work.qmd
+
+processing file: work.qmd
+1/5
+2/5 [setup]
+3/5
+4/5 [mpg-plot]
+5/5
+output file: work.knit.md
+
+pandoc
+  to: html
+  output-file: work.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Fuel Economy
+  author: Your Name
+
+Output created: work.html
+
+publishing $
+```
+
+This looks like a lot, but it is only two steps, one after the other:
+
+1. **Run the code.** Everything down to `output file: work.knit.md` is this step. A package called [**knitr**](https://yihui.org/knitr/) goes through your file from top to bottom, in five pieces: the two chunks, plus the text before, between, and after them. It names each chunk as it runs it: `setup`, then `mpg-plot`. This is why labels are worth the trouble. If a chunk fails, the last name printed is the one to look at. A chunk with no label shows up as `unnamed-chunk-1`, which is much less help.
+2. **Make the page.** A program called pandoc takes the result, which is now plain text and pictures, and turns it into HTML. The `pandoc` and `metadata` sections list the settings it used. You can see your own title and name there, on their way from the YAML header to the page.
+
+`Output created` tells you that it worked. If something goes wrong, you see an error message instead, and no such line. Read the error from the top. The first complaint is usually the real one.
+
+How does this differ from the shortcut? `Cmd/Ctrl + Shift + K` runs `quarto preview`, which renders once and then keeps watching your file. `quarto render` renders once and stops, so you get your prompt back. That makes it easy to know when it has finished, and whether it worked. It is also a command that you, an AI agent, and a script can all run in the same way.
+
+### What the render made
+
+```{.bash filename="bash Terminal"}
+ls
+```
+
+```{.output}
+publishing $ ls
+AGENTS.md  work_files  work.html  work.qmd
+publishing $
+```
+
+You wrote `work.qmd`. The render made the other two:
+
+- `work.html` is the page itself.
+- `work_files` is a directory of support files: the style sheets and scripts that make the page look right, and the image of your plot. `work.html` refers to them by name, so the page needs them.
+
+Keep the distinction between what you wrote and what was made *from* what you wrote. If `work.html` and `work_files` vanished, one command would bring them back. If `work.qmd` vanished, your work would be gone. So never edit `work.html` by hand. The next render replaces it, along with anything you changed.
+
+### Viewing the page with Live Server
+
+How do you look at `work.html`? On your own computer, you would double-click it, and it would open in your browser. Here that is not possible. Your files live on a remote computer, and your browser cannot reach into that computer's disk. Something has to send the page to the browser, and that is what a web server is: a program that waits for a browser to ask for a page, and sends it.
+
+The **Live Server** extension is a small web server that runs in your Codespace. It opens an HTML file in its own browser tab and refreshes that tab whenever the file changes. In the Explorer, right-click `work.html` and select **Open with Live Server**:
+
+![](publishing/images/live-server.png){width=60%}
+
+**Port : 5500** appears in the Status Bar at the bottom of the window:
+
+![](publishing/images/live-server-started.png){width=90%}
+
+A **port** is a numbered door on a computer. One computer can run many servers at once, and the number says which one you want. Live Server uses 5500. Clicking **Port : 5500** in the Status Bar shuts the server down. If you do that by mistake, right-click `work.html` and open it again.
+
+A new browser tab opens with your page, at an address like this one:
+
+```{.output}
+https://congenial-chainsaw-wv757pv4pp67cpw-5500.app.github.dev/work.html
+```
+
+You can read it. `congenial-chainsaw-...` is the name of your Codespace, `5500` is the port, and `work.html` is the file. This address is private. It works for you, while your Codespace is running, and for nobody else. Anyone else who tries it is turned away, and when your Codespace stops, so does the page. Do not send it to a friend. You will have a real address soon.
+
+Keep this tab open while you work.
+
+### Reading the plot
+
+Look at the graphic in your Live Server tab. It shows the engine size and highway mileage of 234 cars, with one color for each class of car. The points slope downward: most cars with small engines get at least 25 miles per gallon, while most cars with engines above 5 liters get 20 or fewer. Cars with bigger engines generally use more fuel, although a few two-seaters on the right do better than other cars with engines that large.
+
+That is a good pattern for describing any graphic. Say what it shows, say what the pattern is and put a number or two on it, and then mention what does not fit. Two-seaters are sports cars. They have big engines in light bodies, which is why they stand apart.
+
+### Changing something
+
+Now change the document. Edit your plotting code, by hand or with AI, so that the plot has this caption:
+
+```default
+Source: EPA data for model years 1999 and 2008
+```
+
+It takes one more line inside `labs()`, with a comma after the line before it:
+
+```r
+caption = "Source: EPA data for model years 1999 and 2008"
+```
+
+Forgetting that comma is the most common error at this point. R reports an `unexpected symbol`, which is its way of saying that two things sit side by side with nothing between them.
+
+Save the file, and run `quarto render work.qmd` again. In the bash Terminal, the up arrow brings back your last command, so you never need to retype it. Then look at your Live Server tab. It refreshes by itself, and the caption is at the bottom right of the plot. If the tab still shows the old plot, reload it.
+
+This is the loop: edit, render, glance at the tab. **From now on, tutorials just say "Render."** That always means: save `work.qmd`, run `quarto render work.qmd` in the bash Terminal, and look at the refreshed Live Server tab.
+
+---
+
+## Git
+
+Your page looks right, so it is time to send your work to GitHub. First, decide which files should go.
+
+### Leaving out what can be rebuilt
+
+Look at the badge on the Source Control icon. You wrote one file, but the number is much larger, because `work_files` holds many small support files. Every render makes them again, so they do not belong on GitHub. Committing them would do no direct harm, but each commit would list dozens of files that you never touched, and your own changes would be lost among them.
+
+Git has a way to leave things out. Create a new file named `.gitignore`, with the leading dot, containing this line followed by a blank line:
+
+```{.default filename=".gitignore"}
+work_files
+```
+
+Save it, and watch the badge drop. Then check the file from the R Terminal:
+
+```{.r filename="R Terminal"}
+show_file(".gitignore")
+```
+
+```{.output}
+work_files
+```
+
+(If R says it could not find the function `show_file`, run `library(learnr2)` in the R Terminal and try again. Each new R Terminal needs its own `library(learnr2)`.)
+
+`.gitignore` tells Git which files to leave alone, with one name on each line. The files stay in your Codespace. Git just stops listing them. The name of the file must be exact, dot included, because Git looks for a file with that name and no other. A file called `gitignore` or `.gitignore.txt` has no effect, and Git does not warn you.
+
+One limit is worth knowing. `.gitignore` applies to files that Git is not yet tracking. If you commit `work_files` first and add it to `.gitignore` later, Git keeps on tracking it. So make this file *before* your first commit, as you are doing here.
+
+What about `work.html`? It can be rebuilt too, so you could leave it out by the same reasoning. We keep it. It is one file, not dozens, and it is the finished product.
+
+### Caching slow chunks
+
+Some chunks are slow, perhaps because they read a big file or fit a complicated model. Every render runs every chunk from scratch, so a chunk that takes five minutes makes *every* render take five minutes, even if you only fixed a typo in a sentence.
+
+Quarto can save a chunk's results and use them again in the next render. This is called **caching**. Add `#| cache: true` as a new line below the label in your plotting chunk:
+
+````{.markdown filename="work.qmd (plotting chunk)"}
+```{{r}}
+#| label: mpg-plot
+#| cache: true
+ggplot(data = mpg,
+       mapping = aes(x = displ, y = hwy, color = class)) +
+  geom_point() +
+  labs(title = "Cars with Bigger Engines Get Fewer Miles per Gallon",
+       x = "Engine Displacement (liters)",
+       y = "Highway Miles per Gallon",
+       color = "Class",
+       caption = "Source: EPA data for model years 1999 and 2008")
+```
+````
+
+Render, and then list the directory:
+
+```{.output}
+publishing $ ls
+AGENTS.md  work_cache  work_files  work.html  work.qmd
+publishing $
+```
+
+The new directory, `work_cache`, holds the saved results. The page looks exactly the same as before.
+
+When you change the code in a cached chunk, Quarto notices and runs it again. So for ordinary editing, you can forget that the cache is there. What it does *not* notice is a change somewhere else, such as a data file that the chunk reads. The code is the same, so Quarto uses the old result. If a cached document shows you something stale, delete the `work_cache` directory (`rm -r work_cache`) and render again. Nothing is lost except time.
+
+Our plot takes less than a second to draw, so caching saves nothing here. It matters when a chunk takes minutes. Later chapters use it for chunks that read data.
+
+### Checking what Git sees
+
+The badge has gone up again, because Git now sees `work_cache`. The next render can always rebuild it, so it does not belong on GitHub either. Add `work_cache` to `.gitignore` on its own line:
+
+```{.default filename=".gitignore"}
+work_files
+work_cache
+```
+
+Save the file, and ask Git for a report:
+
+```{.bash filename="bash Terminal"}
+git status
+```
+
+```{.output}
+publishing $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	AGENTS.md
+	work.html
+	work.qmd
+
+nothing added to commit but untracked files present (use "git add" to track)
+publishing $
+```
+
+The output shows a repo on the `main` branch with no commits yet and four untracked files. The two directories that rendering made, `work_files` and `work_cache`, are not in the list. That means `.gitignore` is working, and these four files are the ones that will go into the first commit. `.gitignore` is one of them. It is part of your project, because anyone who works on the project will need it.
+
+If `work_files/` or `work_cache/` is in your list, check the spelling in `.gitignore`, and check that each name is on its own line.
+
+### Committing and pushing
+
+In the Source Control view, type `Add work.qmd` as the message, press **Commit**, and then press **Publish Branch**. Check the result with a shorter form of `git log`:
+
+```{.bash filename="bash Terminal"}
+git log --oneline -3
+```
+
+```{.output}
+publishing $ git log --oneline -3
+1a241df (HEAD -> main, origin/main) Add work.qmd
+publishing $
+```
+
+`--oneline` puts each commit on one line, and `-3` shows at most the last three. You have only one so far. The first seven characters are the commit's ID, so yours will differ. (The full ID has 40 characters. Seven are nearly always enough to tell commits apart.)
+
+`main` is the branch in your Codespace, and `origin/main` is the copy on GitHub. Both names on the same line mean that the two agree: your push worked. If `origin/main` is missing or on an older line, you have committed but not pushed.
+
+**Publish Branch** appears only the first time you push from a new repo. After that, the button is **Sync Changes**. Later tutorials just say "Commit and push."
+
+---
+
+## The web
+
+The button's name is misleading. **Publish Branch** sent your files to GitHub, but it did not make a web page. An HTML file in a repo is still just a file. If you click `work.html` on GitHub, you see its raw code, as you saw with `quarto-2.html` in the last chapter.
+
+[GitHub Pages](https://pages.github.com/) solves this. It serves files from your repo as a public website, with a real URL you can share. It does the same job as Live Server, but on GitHub's computers, which are always on, and for everyone.
+
+### Publishing
+
+Always commit and push before you publish. You just did. The reason is that the published page is made from the files in your Codespace, and if those differ from what is on GitHub, your page and your repo tell different stories. In the bash Terminal, run:
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+When it asks whether to publish, press `Enter` to accept "Yes." This might take a minute or two. The output is long. Here is ours, with some lines replaced by `...`:
+
+```{.output}
+publishing $ quarto publish gh-pages work.qmd
+? Publish site to https://your-username.github.io/publishing/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+[gh-pages (root-commit) bc7b56d] Initializing gh-pages branch
+...
+To https://github.com/your-username/publishing.git
+ * [new branch]      HEAD -> gh-pages
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+...
+Rendering for publish:
+
+processing file: work.qmd
+1/5
+2/5 [setup]
+3/5
+4/5 [mpg-plot]
+5/5
+output file: work.knit.md
+...
+HEAD is now at bc7b56d Initializing gh-pages branch
+fatal: pathspec '.' did not match any files
+[gh-pages fe24b21] Built site for gh-pages
+ 16 files changed, 4313 insertions(+)
+ create mode 100644 .nojekyll
+ create mode 100644 index.html
+ create mode 100644 work.html
+ create mode 100644 work_files/figure-html/mpg-plot-1.png
+...
+To https://github.com/your-username/publishing.git
+   bc7b56d..fe24b21  HEAD -> gh-pages
+
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/publishing/
+
+publishing $
+```
+
+The line to look for is `[✓] Published to`. Everything above it is Quarto at work, and it follows a simple plan:
+
+1. **Make a separate branch.** A **branch** is a separate line of commits within one repo. Your own files are on `main`. Quarto creates a second branch called `gh-pages` and then switches back to `main`, so your files are not disturbed.
+2. **Render again.** Quarto does not trust the `work.html` that is lying around. It makes a new one, so the published page always matches `work.qmd` as it is now.
+3. **Put the page on `gh-pages`.** The new branch gets `work.html`, and also `index.html`, a second way in to the same page. A web server sends `index.html` when an address names a folder and no file, which is why your address will not need a file name. It also gets `work_files`, plot and all. A reader's browser needs those files. They are left out of `main` because there they are clutter. Here they are the product.
+4. **Push `gh-pages` to GitHub.** GitHub Pages notices the branch and serves it as a website.
+
+One line looks alarming: `fatal: pathspec '.' did not match any files`. It is harmless. Before adding the new page, Quarto clears out whatever is on the branch from last time. The brand-new `gh-pages` branch simply had nothing in it yet, so there was nothing to clear.
+
+You do not need to work with the `gh-pages` branch yourself. Later, "GitHub 2" looks inside it.
+
+### Your page's address
+
+The last lines of the output include the address of your page, and the page may have opened in your browser. It can take a minute or two to appear. If you see a "404" page, which is how a web server says "not found," wait a little and reload. The address looks like this:
+
+```{.output}
+https://your-username.github.io/publishing/
+```
+
+The pattern is always the same: your GitHub username, then `.github.io/`, then the name of the repo. So you can work out the address of any page you publish without looking it up. The address with `work.html` on the end shows the same page.
+
+Anyone you send this URL to can read the page, even when your Codespace is stopped, and even if you delete the Codespace. If your URL contains `app.github.dev`, you copied the Live Server address, which works only for you.
+
+Open the page and look at it as a stranger would. It shows the title, "Fuel Economy," with your name below it, and then a scatterplot of highway mileage against engine size for 234 cars. No code appears anywhere. A reader sees only the finished result: bigger engines generally mean fewer miles per gallon.
+
+### Around the loop again
+
+Projects are never finished in one pass, so go around the whole loop a second time. Edit your plotting code to give the plot a subtitle that states something you notice in it. Ours is:
+
+```default
+Two-seaters are the exception
+```
+
+In the code, that is one new line inside `labs()`:
+
+```r
+subtitle = "Two-seaters are the exception"
+```
+
+Render, and check the Live Server tab. Commit with the message `Add subtitle`, and push. This time the button is **Sync Changes**. Then look at the log:
+
+```{.output}
+publishing $ git log --oneline -3
+e6b2850 (HEAD -> main, origin/main) Add subtitle
+1a241df Add work.qmd
+publishing $
+```
+
+The newest commit is at the top, and `origin/main` has moved up to it. Your change is on GitHub.
+
+Now reload your *published* page. The subtitle is not there. **Pushing updates your repo, but only publishing updates your web page.** The two are separate, because the page comes from `gh-pages` and you pushed to `main`.
+
+So there are now three versions of your document, and the subtitle is in two of them:
+
+| Where | Address | Updated by | Who can see it |
+|---|---|---|---|
+| Live Server | `...-5500.app.github.dev/work.html` | `quarto render work.qmd` | You |
+| Your repo | `github.com/your-username/publishing` | Commit and push | Anyone |
+| Your web page | `your-username.github.io/publishing` | `quarto publish gh-pages work.qmd` | Anyone |
+
+When something looks out of date, find the row, and run the command in it.
+
+### Publishing again
+
+```{.bash filename="bash Terminal"}
+quarto publish gh-pages work.qmd
+```
+
+Press `Enter` to accept "Yes." The question is a little different this time:
+
+```{.output}
+? Update site at https://your-username.github.io/publishing/? (Y/n) › Yes
+```
+
+Quarto found the site you had already published and replaced it. The address stays the same however many times you publish, so a link you sent someone last week shows them the latest version. Wait a minute or two after the command finishes, and then reload the page until the subtitle appears. Browsers keep copies of pages to save time, so a second reload is sometimes needed.
+
+### The page and the code behind it
+
+Your web page shows the result. Your repo shows how you made it. Open your repo on GitHub, at `https://github.com/your-username/publishing`, and click `work.qmd`. The address of that page is:
+
+```{.output}
+https://github.com/your-username/publishing/blob/main/work.qmd
+```
+
+In this URL, `main` is the branch and `work.qmd` is the file. (`blob` is Git's word for the contents of a file.) Later tutorials ask for both addresses: `github.io` for the page and `github.com` for the code behind it. They look alike, so check which one you are copying.
+
+Being able to hand someone both is worth a good deal. The page makes a claim. The repo lets them check it. Someone who doubts your plot, or admires it, can see exactly what you did.
+
+---
+
+## Summary
+
+You made a document, put it on GitHub, and published it to the web. Then you changed it and published it again. The routine is always the same:
+
+1. Create `work.qmd`, with a YAML header and a `setup` chunk.
+2. Render with `quarto render work.qmd` in the bash Terminal, and keep `work.html` open with Live Server.
+3. List `work_files` in `.gitignore`, and `work_cache` too if any chunk uses `#| cache: true`.
+4. Edit, render, and look, as many times as you need.
+5. Commit and push, and check with `git log --oneline -3`.
+6. Publish with `quarto publish gh-pages work.qmd`.
+
+Later tutorials assume that you know these steps. Come back to this list whenever you need it.
+
+The next chapter, "Antigravity," introduces an AI agent that works in your terminal.
