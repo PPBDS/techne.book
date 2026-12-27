@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.4.7`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
+In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.4.8`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
 
 Where does `ghcr.io/ppbds/devcontainer` actually come from? It is built from a real, production `Dockerfile` maintained by PPBDS in the [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers) repository. This chapter walks through that `Dockerfile` line by line — alongside the GitHub Actions workflow that builds and publishes it — so you can read any container recipe with confidence and understand *why* every block is engineered the way it is.
 
@@ -279,14 +279,7 @@ RUN npm install -g @observablehq/framework@1.13.4 && observable --version \
 # Codespace starts. Updating one means bumping its ARG here; vscode-R must
 # also match the launcher's pin. See image/bake-extensions.sh.
 ARG RT_EXT_VERSION=1.3.0
-ARG VSCODE_R_VERSION=3.6.0
-# vscode-R is not the 3.6.0 release but its project's own build of a later
-# commit, which focuses a terminal opened from the "R Terminal" profile
-# (REditorSupport/vscode-R#1839). The build still calls itself 3.6.0 and
-# needs jdv >= 0.1.2. When a release contains that fix, set
-# VSCODE_R_VERSION to it and empty these two.
-ARG VSCODE_R_VSIX_URL=https://github.com/PPBDS/devcontainers/releases/download/mirror-vscode-r-44998f7/r-3.6.0-44998f7.vsix
-ARG VSCODE_R_VSIX_SHA256=4fd1485bbec8c49c18845594faa931729375fcc01a748a2fa21826d42eaa847e
+ARG VSCODE_R_VERSION=3.8.0
 ARG R_SYNTAX_EXT_VERSION=0.1.5
 ARG QUARTO_EXT_VERSION=1.141.0
 ARG LIVESERVER_EXT_VERSION=5.7.10
@@ -310,13 +303,14 @@ LABEL devcontainer.metadata="[{\"id\":\"ghcr.io/devcontainers/features/common-ut
 
 # Course packages, from GitHub, with the packages they suggest
 # (dependencies = TRUE): a tutorial package's Suggests are what its tutorials
-# load. learnr2 comes from the snapshot as an ordinary dependency. Docker
+# load. learnr2 is its development version, at one pinned commit. Docker
 # reuses this layer until its text changes, so change COURSE_PKG_REFRESH to
-# pick up new commits. Then pre-render every tutorial, so a student's first
-# launch of one is instant.
-ARG COURSE_PKG_REFRESH=2026-12-21
+# pick up new commits of the course packages. Then pre-render every tutorial,
+# so a student's first launch of one is instant.
+ARG LEARNR2_COMMIT=aa1691bb8541faae636c0a541498895d16cafa66
+ARG COURSE_PKG_REFRESH=2026-12-27
 RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
- && R -q -e 'pak::pkg_install(c("PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
+ && R -q -e 'pak::pkg_install(c(paste0("PPBDS/learnr2@", Sys.getenv("LEARNR2_COMMIT")), "PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
  && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
  && rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache
 USER root
@@ -537,7 +531,7 @@ Crucially, **the workflow does not hand out those public names right away!** Tra
 2. **Inspect the candidate:** Two check steps (summarized by the comment in `build.yml`) inspect the pushed candidate on GHCR, verifying that its `devcontainer.metadata` label matches expectations and that its total size stays under a strict gigabyte budget.
 3. **Promote on success:** Only if every check passes does `Promote the candidate to the release tags` run `docker buildx imagetools create -t "$t" "$CANDIDATE"` for each target tag. `imagetools create` is the **registry-side** version of `docker tag`: it tells GHCR *"point `:1.3.9`, `:1.3`, and `:latest` at this exact candidate digest"* with zero rebuilding and zero re-uploading. If any check fails, the workflow stops before promotion — a broken or bloated build **never** becomes `:latest` or `:1.3.9`.
 
-This also explains why `codespace-starter`'s `devcontainer.json` always pins `ghcr.io/ppbds/devcontainer` to an exact `X.Y.Z` tag (like `1.4.6`) and **never** `:latest`: `:latest` moves every single time `build.yml` runs on `main`. Pointing students at `:latest` would silently alter every student's Codespace mid-week without anyone choosing to upgrade.
+This also explains why `codespace-starter`'s `devcontainer.json` always pins `ghcr.io/ppbds/devcontainer` to an exact `X.Y.Z` tag (like `1.4.8`) and **never** `:latest`: `:latest` moves every single time `build.yml` runs on `main`. Pointing students at `:latest` would silently alter every student's Codespace mid-week without anyone choosing to upgrade.
 
 Finally, look at how `Login to GHCR` authenticates: `permissions: packages: write` paired with `${{ secrets.GITHUB_TOKEN }}` hands the workflow runner a temporary, single-run token that expires the moment the job finishes. No human password and no long-lived Personal Access Token (`PAT`) ever exist to leak or expire — one more reason publishing images is a job for a workflow rather than a person.
 
@@ -707,20 +701,22 @@ Unlike `ARG` (which exists only during `docker build`), `ENV` sets environment v
 
 #### 3. Course packages from GitHub, cache-busting, and pre-rendering
 
-Near the bottom of the `Dockerfile` sits the last software-installation step in the entire build — the block that installs the PPBDS course tutorial packages straight from GitHub:
+Near the bottom of the `Dockerfile` sits the last software-installation step in the entire build — the block that installs **learnr2** and the PPBDS course tutorial packages straight from GitHub:
 
 ```dockerfile
 RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
- && R -q -e 'pak::pkg_install(c("PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
+ && R -q -e 'pak::pkg_install(c(paste0("PPBDS/learnr2@", Sys.getenv("LEARNR2_COMMIT")), "PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
  && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
  && rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache
 ```
 
-Notice first what is *not* listed inside `c(...)`: [**learnr2**](https://ppbds.github.io/learnr2/), the R package that actually serves and runs interactive tutorials! Why doesn't **learnr2** need to be named explicitly? Because both `PPBDS/techne.tutorials` and `learnr2-tutorials/openintro.modern` list **learnr2** in their `DESCRIPTION` imports, so **pak** pulls **learnr2** automatically as an ordinary binary dependency from the dated snapshot. Meanwhile, the two tutorial packages themselves are installed straight from their GitHub default branches (`owner/repo`) rather than CRAN because course tutorials evolve continuously throughout the semester, and the PPBDS ecosystem expects the development version. Their dependencies are another matter: they come from the dated snapshot, so a rebuild gets exactly the same versions.
+Look first at the package that heads the list inside `c(...)`: [**learnr2**](https://ppbds.github.io/learnr2/), the R package that actually serves and runs interactive tutorials. The image installs its development version from GitHub, pinned to one exact commit. That commit is stored in `ARG LEARNR2_COMMIT=aa1691bb8541faae636c0a541498895d16cafa66`, two lines above the block. How does the commit get from that `ARG` into the R code? During a build, a `RUN` sees each `ARG` declared above it as an ordinary environment variable. The R code sits inside single quotes, so the shell never expands a `${LEARNR2_COMMIT}` written there; R reads the value itself with `Sys.getenv("LEARNR2_COMMIT")`, and `paste0()` glues it onto `"PPBDS/learnr2@"` to build a reference like `PPBDS/learnr2@aa1691b...`, which **pak** reads as "this repository, at exactly this commit." Every build therefore installs the same **learnr2**, no matter how many new commits land in its repository, until a maintainer changes that one `ARG` line on purpose.
+
+The two tutorial packages, `PPBDS/techne.tutorials` and `learnr2-tutorials/openintro.modern`, are instead installed straight from their GitHub default branches (`owner/repo`, with no `@` commit) rather than from CRAN, because course tutorials evolve continuously throughout the semester and the PPBDS ecosystem expects the development version. Their dependencies are another matter: they come from the dated snapshot, so a rebuild gets exactly the same versions.
 
 Every single line of that four-line `RUN` solves a real problem:
 
-1. **Cache-busting GitHub commits (`echo "course-package refresh: ${COURSE_PKG_REFRESH}"`):** Remember that Docker decides whether to reuse a cached layer strictly by checking whether the instruction *text* changed — Docker does not query GitHub to ask whether `PPBDS/techne.tutorials` has new commits! If the `RUN` block contained no variable, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. Changing `ARG COURSE_PKG_REFRESH=2026-12-21` on the line right above alters the string echoed on line 1, forcing Docker to rebuild *only* this final layer and the quick checks below it.
+1. **Cache-busting GitHub commits (`echo "course-package refresh: ${COURSE_PKG_REFRESH}"`):** Remember that Docker decides whether to reuse a cached layer strictly by checking whether the instruction *text* changed — Docker does not query GitHub to ask whether `PPBDS/techne.tutorials` has new commits! If the `RUN` block contained no variable, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. Changing `ARG COURSE_PKG_REFRESH=2026-12-27` on the line right above alters the string echoed on line 1, forcing Docker to rebuild *only* this final layer and the quick checks below it, and so picking up new commits of the course packages. **learnr2** does not move when this date changes: its reference names one exact commit, so only a new `LEARNR2_COMMIT` brings in a different version.
 2. **`dependencies = TRUE` inside `pak::pkg_install()`:** Beyond the vector of package names, `pak::pkg_install()` receives exactly one other argument, and it does critical work. **`dependencies = TRUE`** tells **pak** to install not only `Depends` and `Imports`, but also every package listed under **`Suggests`** in each tutorial package's `DESCRIPTION`. In PPBDS tutorial packages, `Suggests` is an explicit contract: it lists every package that tutorials load with `library()` or name as [**tidymodels**](https://www.tidymodels.org/) engine strings when students run exercises. At the end of the build, `image/smoke.R` reads those installed `Suggests` lists back out and loads every single package to verify that nothing was missed.
 3. **Pre-rendering tutorials (`learnr2::prerender_tutorials()`):** Compiling interactive Quarto tutorials to HTML the first time a student clicks one would leave them staring at a spinner. Calling `learnr2::prerender_tutorials()` during the image build renders every tutorial ahead of time so opening a tutorial in a Codespace feels instant.
 4. **Cleaning up (`rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache`):** Deletes R's temporary directories and **pak**'s download cache inside the same `RUN` (which ran as `USER rstudio`) before sealing the layer.
@@ -796,7 +792,7 @@ When would you actually run the `observable` command-line tool versus just writi
 
 *(Right below Observable Framework, `image/bake-extensions.sh` pre-installs seven pinned VS Code extensions as `USER rstudio` — including `PPBDS/vscode-r-tutorials`, `REditorSupport/r`, `quarto/quarto`, and `ritwickdey/LiveServer` — so zero extensions have to download while you wait for a Codespace to start, and `LABEL devcontainer.metadata=...` overrides Rocker's inherited image label so Codespaces does not overwrite `vscode-R` with an unpinned version at attach time.)*
 
-*(One of those seven pins needs extra care. `ARG VSCODE_R_VERSION=3.6.0` is followed by two more `ARG`s, `VSCODE_R_VSIX_URL` and `VSCODE_R_VSIX_SHA256`. As the comment between them explains, the `vscode-R` extension baked into the image is not the `3.6.0` release but the project's own build of a later commit, which focuses a terminal opened from the "R Terminal" profile (REditorSupport/vscode-R#1839). That build still calls itself `3.6.0` and needs `jdv >= 0.1.2`. The URL names that build's `.vsix` file, mirrored in a release of `PPBDS/devcontainers`, and `VSCODE_R_VSIX_SHA256` is its SHA-256 checksum: the same version-plus-checksum idea you saw with `agy`. When a `vscode-R` release contains the fix, a maintainer sets `VSCODE_R_VERSION` to it and empties the two extra `ARG`s.)*
+*(One of those seven pins needs extra care. As the comment above the `ARG`s says, `ARG VSCODE_R_VERSION=3.8.0` must also match the `reditorsupport.r@3.8.0` pin in `codespace-starter`'s `devcontainer.json`. If the two disagreed, VS Code would install the launcher's version over the baked one when a Codespace starts. `image/bake-extensions.sh` downloads every other extension from Open VSX, but fetches `vscode-R`'s `.vsix` from the project's own GitHub release, and it installs the `sess` R package that `vscode-R` uses to talk to R from the copy bundled inside that `.vsix`, so the extension and `sess` always match.)*
 
 ---
 

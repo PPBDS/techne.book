@@ -97,7 +97,7 @@ cat .devcontainer/devcontainer.json
 {
   "name": "Preceptor's Primer",
   ...
-  "image": "ghcr.io/ppbds/devcontainer:1.4.7",
+  "image": "ghcr.io/ppbds/devcontainer:1.4.8",
   "portsAttributes": {
     "7446": {
       "label": "R tutorials",
@@ -112,7 +112,7 @@ cat .devcontainer/devcontainer.json
   "customizations": {
     "vscode": {
       "extensions": [
-        "reditorsupport.r@3.6.0",
+        "reditorsupport.r@3.8.0",
         "quarto.quarto",
         "ritwickdey.LiveServer",
         "tomoki1207.pdf",
