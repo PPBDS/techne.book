@@ -8,7 +8,7 @@ We do all of our data science in the cloud, using GitHub Codespaces with Visual 
 
 In this chapter you will sign up for GitHub, create a Codespace, look around it, and start your first tutorial. Tutorials are the standard format we use for homework assignments. They allow you to work at your own pace.
 
-This chapter works like a tutorial: as you read, you answer questions and paste in screenshots. Your answers save automatically in your browser, so you can close the page and come back later, in the same browser, without losing anything. If you ever want to wipe them all and begin again, click the **Start Over** button in the right-hand sidebar.
+This chapter works like a tutorial: as you read, you answer questions, paste in screenshots, and record one short spoken answer. Your answers save automatically in your browser, so you can close the page and come back later, in the same browser, without losing anything. If you ever want to wipe them all and begin again, click the **Start Over** button in the right-hand sidebar.
 
 Start by telling us who you are. Fill in the fields below and click **Submit**. You can edit these answers later.
 
@@ -499,7 +499,24 @@ learnr2::question(
 )
 ```
 
-You do not need to finish the "Orientation" tutorial now. If you want to take a break, stop the Codespace. When you come back, restart it and start the tutorial again in the same way. After you finish the tutorial and download your answers, delete the Codespace.
+You do not need to finish the "Orientation" tutorial now. If you want to take a break, stop the Codespace. Stopping turns the computer off but keeps your files. When you come back, restart it and start the tutorial again in the same way. After you finish the tutorial and download your answers, delete the Codespace. Deleting removes the Codespace and every file in it for good.
+
+Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**. Listen to it, and click **Record again** if you want another try. Then submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
+
+In your own words, briefly explain the difference between stopping a Codespace and deleting it.
+
+```{r}
+#| label: start-a-tutorial-2
+#| echo: false
+learnr2::question(
+  "In your own words, briefly explain the difference between stopping a Codespace and deleting it.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
 
 ## Your answers {.unnumbered}
 
