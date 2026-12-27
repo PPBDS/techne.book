@@ -1,18 +1,16 @@
 # Getting Started {.unnumbered}
 
-<!-- DK: Explain Cmd/Ctrl. -->
-
 *You can never look at the data too much.* -- Mark Engerman
 
 The world confronts us. Make decisions we must.
 
-We do all of our data science in the cloud, using GitHub Codespaces with Visual Studio Code (VS Code).
+We do all of our data science in the cloud, using GitHub Codespaces with Visual Studio Code (VS Code). Everything runs in your browser. You don't install anything else on your own machine.
 
-In this chapter you will sign up for GitHub, create a Codespace, and learn about tutorials. Everything runs in your browser. You don't install anything on your own machine. Tutorials are the standard format we use for homework assignments. They allow you to work at your own pace.
+In this chapter you will sign up for GitHub, create a Codespace, look around it, and start your first tutorial. Tutorials are the standard format we use for homework assignments. They allow you to work at your own pace.
 
-Your answers to the questions on this page save automatically in your browser, so you can close the page and come back later without losing anything. If you ever want to wipe them all and begin again, click the **Start Over** button in the right-hand sidebar. 
+This chapter works like a tutorial: as you read, you answer questions and paste in screenshots. Your answers save automatically in your browser, so you can close the page and come back later, in the same browser, without losing anything. If you ever want to wipe them all and begin again, click the **Start Over** button in the right-hand sidebar.
 
-Start by telling us who you are. Your instructor might also ask you to fill in the "ID" field so that your work can be matched to a grading database. If not, leave the "ID" field blank. Fill in the fields below and click **Submit**. You can edit your answers. 
+Start by telling us who you are. Fill in the fields below and click **Submit**. You can edit these answers later.
 
 ```{r}
 #| label: student-information-1
@@ -40,39 +38,42 @@ section.level3.d-none {
 </style>
 ```
 
+## Use either Chrome or Edge {.unnumbered}
+
+In theory, these instructions work in any browser. In practice, the best experience is with either Chrome or Edge. If you do not have one of them, install one now: [Chrome](https://www.google.com/chrome/) or [Edge](https://www.microsoft.com/edge/download). We recommend Chrome.
+
+If you are reading this page in another browser, open it again in Chrome or Edge before you go on. Your answers are saved in the browser in which you typed them, and they do not follow you to a different one.
+
 ## How to take a screenshot {.unnumbered}
 
-Many questions in this chapter ask you to paste a screenshot as proof that you did something. Take the screenshot first, then click into the question's answer box and paste it with `Ctrl + V` (Windows, Chromebook) or `Cmd + V` (Mac). There is no upload button. A preview of your screenshot appears in the box when it has worked. Then click **Submit Answer**.
+Many questions in this chapter ask you to paste a screenshot as proof that you did something. The easiest way is to copy the screenshot to your clipboard, so that you can paste it right away:
 
-The easiest way to accomplish this is to copy the screenshot to your clipboard, so that you can paste it right away:
-
-* **Windows:** press `Windows + Shift + S`, then drag a box around what you want to capture. The screenshot is copied to your clipboard.
+* **Windows:** press `Windows + Shift + S`, then drag a box around what you want to capture.
 
 * **Mac:** press `Cmd + Control + Shift + 4`, then drag a box around what you want to capture. Adding `Control` is what copies the screenshot to your clipboard. Without it, `Cmd + Shift + 4` saves a file to your Desktop instead, which you cannot paste.
 
-* **Chromebook:** press `Ctrl + Shift + Show windows` (the key with a rectangle and two lines on it), drag a box around what you want to capture, and click **Copy to clipboard** in the notification that appears.
+* **Chromebook:** press `Ctrl + Shift + Show windows` (the key with a rectangle and two lines on it), then drag a box around what you want to capture.
 
-The screenshot should capture enough of the screen that we can confirm that you followed our instructions.
+Next, click into the question's answer box and paste with `Ctrl + V` (Windows, Chromebook) or `Cmd + V` (Mac). There is no upload button. A preview of your screenshot appears in the box when it has worked. Then click **Submit Answer**.
 
-## Use either Chrome or Edge {.unnumbered}
+Capture enough of the screen that we can confirm that you followed our instructions.
 
-In theory, the below instructions work in any browser. In practice, we have found that the best experience is with either Chrome or Edge. If you are not using either Chrome or Edge, then install one of them now: [Chrome](https://www.google.com/chrome/) or [Edge](https://explore.microsoft.com/en-us/edge/download). We recommend Chrome.
-
-Once you have Chrome (or Edge) installed, start it. Paste a screenshot of it below. Make sure that the screenshot includes the name of the browser, probably best captured from the menu.
-
-Your screenshot should look similar to this.
+Try it now. Take a screenshot of your browser which includes the browser's name. On a Mac, the name is in the menu bar at the top of the screen, as here:
 
 ```{r}
 #| echo: false
-#| fig-alt: "A screenshot of an entire Windows screen showing a new Google Chrome tab, with the Windows taskbar along the bottom."
+#| out-width: "60%"
+#| fig-alt: "The top left corner of a Mac screen. The menu bar begins with the word Chrome, and below it is a Chrome window with a web page open."
 knitr::include_graphics("getting-started/images/chrome-new-tab-example.png")
 ```
+
+On Windows or a Chromebook, there is no such menu bar. Instead, capture your entire screen, including the row of icons along the bottom, so that we can see the browser's icon.
 
 ```{r}
 #| label: use-either-chrome-or-edge-1
 #| echo: false
 learnr2::question(
-  "Paste a screenshot of your entire screen, including the taskbar (or the Dock, on a Mac).",
+  "Paste a screenshot that shows you are using Chrome or Edge.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE
@@ -81,36 +82,53 @@ learnr2::question(
 
 ## GitHub {.unnumbered}
 
-Click [here](https://github.com/) and sign up for a GitHub by using the green button. Use your school email address for this account, if you are a student. 
+GitHub is a website where people store, share, and work together on code. On GitHub, each project lives in its own "repository," usually called a "repo."
 
-Useful [advice](https://happygitwithr.com/github-acct.html#username-advice) for choosing a username includes using your real name, so people know who they are dealing with and can guess or remember it easily; making sure it is something you would be comfortable showing a future boss; keeping it short, and making it as unique as possible in as few characters as you can. Finally, make it timeless by avoiding references to your current university, employer, or home town. 
+### Your account {.unnumbered}
 
-Once you have signed up for GitHub and are signed in to GitHub, go to `github.com/` followed by your username, and click the **Overview** tab. Your screenshot should look similar to this.
+If you already have a GitHub account, sign in to it. If not, go to [github.com](https://github.com/), click **Sign up**, and create one. If you are a student, use your school email address.
+
+Choose your username with care, because you may keep it for years. This [advice](https://happygitwithr.com/github-acct#username-advice) is useful:
+
+* Use your real name, or something close to it, so that people know who they are dealing with.
+* Pick something you would be comfortable showing a future boss.
+* Keep it short.
+* Make it timeless. Don't mention your current university, employer, or home town.
+
+Once you are signed in, go to `github.com/` followed by your username. This is your profile page, and it opens on the **Overview** tab. Mine starts like this:
 
 ```{r}
 #| echo: false
-#| fig-alt: "A screenshot of a GitHub profile page in a browser, on the Overview tab, with the address bar showing github.com followed by the username."
+#| out-width: "35%"
+#| fig-alt: "The top left of a GitHub profile page, with the Overview tab selected and the username davidkane9 at the top and below the profile picture."
 knitr::include_graphics("getting-started/images/github-profile-example.png")
 ```
+
+A new account looks emptier, which is fine.
 
 ```{r}
 #| label: github-1
 #| echo: false
 learnr2::question(
-  "Paste a screenshot of the Overview tab of your GitHub profile, at github.com/[your username]. Make sure the address bar is visible.",
+  "Paste a screenshot of the Overview tab of your GitHub profile, at github.com/[your username]. Include the browser's address bar.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE
 )
 ```
 
-The [GitHub Student Developer Pack](https://education.github.com/pack) provides all sorts of perks, but you must visit that page to turn on the benefits. It confirms your student status on the basis of you having an email account at your school. 
+### Student benefits {.unnumbered}
 
-If you are a student, go to that page now, sign in, and apply for the benefits. When you finish, GitHub tells you that your application has been submitted. Your screenshot should look similar to this. (If you are not a student, skip this question.)
+If you are not a student, skip this section and its question.
+
+The [GitHub Student Developer Pack](https://education.github.com/pack) gives students all sorts of perks, including extra free hours of Codespaces, which we use below. You must apply for it. GitHub uses your school email address, among other things, to check that you are a student.
+
+Go to that page now, sign in, and apply. When you finish, GitHub tells you that your application has been submitted:
 
 ```{r}
 #| echo: false
-#| fig-alt: "A screenshot of GitHub's Education Benefits Application dialog with a green message reading: Your application has been submitted."
+#| out-width: "60%"
+#| fig-alt: "GitHub's Education Benefits Application dialog with a green message reading: Your application has been submitted."
 knitr::include_graphics("getting-started/images/student-pack-submitted-example.png")
 ```
 
@@ -125,55 +143,64 @@ learnr2::question(
 )
 ```
 
-On GitHub, your projects are organized into "repositories," usually called "repos."
+You don't need to wait for GitHub's decision. Keep going.
 
-## A throwaway Codespace {.unnumbered}
+## Your first Codespace {.unnumbered}
 
-You create a new Codespace using the `https://github.com/PPBDS/codespace-starter` repository. We refer to this repo as `codespace-starter`.
+A "Codespace" is a computer in the cloud which you use through your browser. GitHub creates it for you, with all the tools for doing data science already installed.
 
-Go to [`https://github.com/PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter).
+Every Codespace starts from a repo. We start from [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter), which we refer to as `codespace-starter`.
+
+This first Codespace is a sandbox. You will use it to learn your way around, and then you will delete it.
+
+### Launch the Codespace {.unnumbered}
+
+Go to [`https://github.com/PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter). Make sure that you are signed in to GitHub.
 
 ```{r}
 #| echo: false
+#| out-width: "80%"
+#| fig-alt: "The codespace-starter repository page on GitHub, with a green Code button above the list of files."
 knitr::include_graphics("getting-started/images/cs-1.png")
 ```
 
-This Codespace is for learning the platform, not for your permanent work.
-
-GitHub gives every account 60 free Codespaces hours per month. Free hours are not infinite, however, so it is your responsibility to stop (and delete) Codespaces you are no longer using.
-
-### Launching the Codespace {.unnumbered}
-
-Click the green **Code** button at the top right of the repository page, switch to the **Codespaces** tab, and click **"Create codespace on main."**
+Click the green **Code** button above the list of files. In the box that opens, select the **Codespaces** tab and click **Create codespace on main**. (For some accounts, the tab is named **Cloud**. The button is the same.)
 
 ```{r}
 #| echo: false
+#| out-width: "80%"
+#| fig-alt: "The box that opens from the green Code button. Red arrows point to the Code button, to the Codespaces tab, and to the green button labeled Create codespace on main."
 knitr::include_graphics("getting-started/images/new-1.png")
 ```
 
-This will take a minute or so. Behind the scenes, GitHub is creating a virtual machine in the cloud with all the necessary tools for doing data science. That machine is called a "Codespace."
+A new browser tab opens. This takes a minute or so, while GitHub sets up your computer in the cloud.
 
-You may be asked: "Do you trust the authors of the files in this folder?"
+You may be asked, "Do you trust the authors of the files in this folder?" You do. Click **Trust Folder & Continue**.
 
 ```{r}
 #| echo: false
+#| out-width: "60%"
+#| fig-alt: "A dialog asking whether you trust the authors of the files in this folder, with a blue button labeled Trust Folder and Continue."
 knitr::include_graphics("getting-started/images/trust.png")
 ```
 
-Click to agree.
-
-Once the process is done, a banner message appears announcing "✅  YOUR CODESPACE IS READY."
+When everything is ready, a message appears near the bottom of the window: "✅ YOUR CODESPACE IS READY."
 
 ```{r}
 #| echo: false
+#| out-width: "90%"
+#| fig-alt: "The Terminal at the bottom of VS Code, showing a banner which reads: Your Codespace is ready."
 knitr::include_graphics("getting-started/images/ready-message.png")
 ```
 
-GitHub gives your Codespace a randomly generated name. Mine is "cuddly space giggle", but yours will be different. The name appears in four spots: the address bar of your browser, the box at the top center of VS Code, the top of the Explorer panel on the left, and the blue button at the bottom left.
+The message suggests a `connect-repo` command. Ignore it for now. You will use it in a later tutorial.
+
+GitHub gives each Codespace a random name. Mine is "bookish zebra." Yours will be different. You can see the name in the box at the top center of the window and in the blue button at the bottom left. The web address in your browser starts with it, too.
 
 ```{r}
 #| echo: false
-#| fig-alt: "A screenshot of a new Codespace in the browser, with the name 'cuddly space giggle' appearing in the address bar, in the box at the top center of VS Code, at the top of the Explorer panel, and in the blue button at the bottom left."
+#| out-width: "90%"
+#| fig-alt: "A new Codespace in VS Code. Red boxes mark the name bookish zebra in the box at the top center and in the blue button at the bottom left."
 knitr::include_graphics("getting-started/images/codespace-name-example.png")
 ```
 
@@ -188,73 +215,128 @@ learnr2::question(
 )
 ```
 
-### Touring the workspace {.unnumbered}
+There is no need to remember the name or the web address. GitHub keeps track of all your Codespaces at [`https://github.com/codespaces`](https://github.com/codespaces).
 
-VS Code is an integrated development environment (IDE) for coding and data science. Highlights:
+### Tour the window {.unnumbered}
 
-* This Codespace is in the cloud. The URL will be a combination of the GitHub-determined human-readable but somewhat nonsensical name — `cuddly space giggle` in my case — and a bunch of letters and numbers. There is no need to remember this URL. GitHub keeps track of things. You can see all your current Codespaces at [`https://github.com/codespaces`](https://github.com/codespaces).
+The program which fills your browser tab is VS Code, an integrated development environment (IDE). An IDE brings together, in one window, everything we need for our work: files, plots, and places to type commands. Look at the picture above, or at your own Codespace, and find these parts:
 
-* In the upper right-hand corner are the "Customize Layout ..." buttons. These are part of the VS Code "Title Bar." Since we aren't using the AI tools right now, it often makes sense to close the "Chat" window, which appears on the right side of the screen. You can close this in two ways: Click the "X" mark or click the "Toggle Secondary Side Bar" button, the furthest right-hand button. You can then bring the Chat window back by clicking the "Toggle Secondary Side Bar" button again. Try it now.
+* The **Activity Bar** is the narrow vertical strip of icons on the far left: Explorer, Search, Source Control, Extensions, and so on. Clicking an icon changes what the side bar next to it shows. The picture shows the Explorer, which lists your files.
 
-<!-- DK: They won't try it without a demand for a screenshot! -->
+* The **Editor** is the large area in the center where you edit files. It is empty now because no files are open.
+
+* The **Panel** is the area below the Editor. It has several views, including Problems, Output, Debug Console, Terminal, and Ports. If there is not enough room for all of them, the rest are behind the `...` button. We mostly use the Terminal view.
+
+* The **Chat** window, for working with AI, usually opens on the right side. We don't need it yet, so close it now to make more room. Either click the `X` at its top right, or click the **Toggle Secondary Side Bar** button, the last of the four layout buttons in the top right corner of the window. Both are marked below. Click the toggle button again whenever you want Chat back.
 
 ```{r}
 #| echo: false
+#| out-width: "40%"
+#| fig-alt: "The top right corner of VS Code. Red boxes mark the rightmost of the four layout buttons and the X that closes the Chat window."
 knitr::include_graphics("getting-started/images/chat-buttons-cs.png")
 ```
 
-* The "Activity Bar" is the narrow vertical strip on the far left with icons for Explorer, Search, Source Control, Extensions, etc. 
-
-* The "Editor" is the large central area where you edit files.
-
-* The "Panel" is the horizontal area below the Editor, containing the Problems, Output, Debug Console, Terminal, and Ports views. Our main focus is the Terminal view. This is where we "talk" to both the (cloud) computer itself and to the R program that it provides.
-
 ```{r}
+#| label: touring-the-workspace-2
 #| echo: false
-knitr::include_graphics("getting-started/images/ready-message.png")
+learnr2::question(
+  "Paste a screenshot of your whole Codespace window with the Chat window closed.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE
+)
 ```
 
-You can start new bash Terminals by clicking on the `+` sign above the list of terminals. Do so now. As you can see below, you now have two bash Terminals. You switch by selecting the one you want to work with from the list. You can type commands at the "prompt," which is where the red arrow is pointing below. 
+### Use the bash Terminal {.unnumbered}
+
+A terminal is a place to type commands to a program. The terminal which is already open runs a program called the bash shell, which lets you "talk" to the computer itself. We call it a bash Terminal.
+
+You can have several terminals open at once. Start a second bash Terminal by clicking the `+` at the top right of the Panel, marked with a red box below. Do so now.
 
 ```{r}
 #| echo: false
-knitr::include_graphics("getting-started/images/t2.png")
+#| out-width: "90%"
+#| fig-alt: "The Panel with two bash Terminals listed on its right side. A red box marks the plus button, and a red arrow points to the prompt."
+knitr::include_graphics("getting-started/images/new-bash-terminal.png")
 ```
 
-If you hover your cursor over the terminal list, a split-screen and a trash can appear. Clicking on the trash can will close the terminal.
+The list on the right side of the Panel now shows two terminals, both named "bash." Click on a name to switch to that terminal. The red arrow points to the "prompt," which ends with a `$`. That is where you type commands.
+
+If you hover your cursor over a name in the list, two icons appear. The trash can closes that terminal.
 
 ```{r}
 #| echo: false
+#| out-width: "35%"
+#| fig-alt: "The list of terminals, with a split-screen icon and a trash can icon next to the second bash Terminal."
 knitr::include_graphics("getting-started/images/can.png")
 ```
 
+Now run your first command. "Run" and "execute" mean the same thing: type the command at the prompt and press `Enter`. (That key is labeled `return` on a Mac. We always call it `Enter`.)
 
-The language can be a little confusing. There is a capital T "Terminal" view, which is one of the tabs across the top of the Panel. In that Terminal view, we can work with many individual small T "terminals" of various sorts. So far, you have only seen bash Terminals, which get a capital T because they are a type of named terminal. The bash shell is a program that lets you "talk" to the computer itself.
-
-In addition to bash Terminals, we can also start an R session under the Terminal. Instead of clicking the `+` sign, click the small downward-pointing arrow next to it. This will show a variety of options.
+Click into the bash Terminal and run `pwd`.
 
 ```{r}
 #| echo: false
+#| out-width: "90%"
+#| fig-alt: "The bash Terminal after running pwd. The response is /workspaces/codespace-starter."
+knitr::include_graphics("getting-started/images/pwd.png")
+```
+
+`pwd` stands for **p**rint **w**orking **d**irectory: it shows the directory, or folder, in which the terminal is working.
+
+**C**opy and **P**aste both the **C**ommand *and* the **R**esponse from the bash Terminal into the box below. We abbreviate this instruction as **CP/CR**.
+
+```{r}
+#| label: the-getting-started-exercises-1
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run pwd. CP/CR.",
+  type = "reflection"
+)
+```
+
+We typically show our own answer after each question, like this:
+
+```{.output}
+codespace-starter $ pwd
+/workspaces/codespace-starter
+codespace-starter $
+```
+
+Do not be concerned if your answer is formatted differently from ours. What matters is that you show that you ran the command. In most cases, you cannot edit an answer after you submit it. If you make a mistake, don't worry! Tutorials are graded Pass/Fail.
+
+This is the usual process: run something in a terminal, copy the command and the response, and paste them into the answer box. Many exercises in later tutorials work this way.
+
+### Use the R Terminal {.unnumbered}
+
+Next, start a terminal which runs R, the programming language we use for data science. Click the small downward-pointing arrow next to the `+`, and then select **R Terminal**.
+
+```{r}
+#| echo: false
+#| out-width: "50%"
+#| fig-alt: "The menu that opens from the small arrow next to the plus button. A red box marks the arrow, and a red arrow points to R Terminal in the menu."
 knitr::include_graphics("getting-started/images/cs-6.png")
 ```
 
-Select "R Terminal." This will start an R session that lets you "talk" to R in the same way that a bash shell allows you to talk to the computer.
+A new terminal named "R Interactive" appears in the list on the right side of the Panel. Click on it if it is not already selected. We call this the R Terminal. Its prompt ends with a `>` instead of a `$`, which is how you can tell the two kinds of terminal apart. R commands go in the R Terminal. Commands like `pwd` go in the bash Terminal.
 
-Click on the "R Interactive" tab which should appear beneath the other terminals on the right side of the Panel.
-
-Type in `2 + 2` at the R prompt and hit `enter` (Windows) or `return` (Mac). (Going forward we will just use `Enter` to refer to this action. Mac users should hit `return`.)
+At the R prompt, run `2 + 2`.
 
 ```{r}
 #| echo: false
-knitr::include_graphics("getting-started/images/t3.png")
+#| out-width: "90%"
+#| fig-alt: "The R Terminal after running 2 + 2. The response is 4. A red box marks R Interactive in the list of terminals."
+knitr::include_graphics("getting-started/images/r-terminal.png")
 ```
 
-An IDE like VS Code is designed to help us organize our work. We need to talk to the computer via the bash Terminal (a terminal running the bash shell), talk to R, view plots, and so on.
+R responds with `4`. (The `[1]` just means that this is the first, and here the only, value in the answer.)
 
-At the R Terminal, run `plot(1:10)`. We use the terms "run" and "execute" interchangeably. They both indicate that you should type the command at the appropriate terminal and hit `Enter`.
+R can do much more than arithmetic. In the R Terminal, run `plot(1:10)`. The plot opens in the Editor, above the Panel.
 
 ```{r}
 #| echo: false
+#| out-width: "80%"
+#| fig-alt: "A scatter plot of the numbers from 1 to 10 in the Editor, above the R Terminal in which plot(1:10) was run."
 knitr::include_graphics("getting-started/images/t4.png")
 ```
 
@@ -264,50 +346,164 @@ Data scientists make lots of plots.
 #| label: touring-the-workspace-1
 #| echo: false
 learnr2::question(
-  "Paste a screenshot of the plot you created with `plot(1:10)`.",
+  "Paste a screenshot of the plot you created with plot(1:10).",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE
 )
 ```
 
+## Stop, restart, and delete a Codespace {.unnumbered}
 
+A Codespace is your responsibility, in the same way that your laptop is your responsibility. GitHub gives every account 60 free hours per month on the standard kind of Codespace which we use, and more if you have student benefits. A Codespace uses up those hours whenever it is running, so stop it when you finish working.
 
-Click into the bash Terminal, type `pwd`, and then press `Enter`. 
+### Stop {.unnumbered}
+
+Closing the browser tab *does not* stop your Codespace. There are three ways to stop one.
+
+First, you can do nothing. GitHub stops a Codespace on its own after 30 minutes of inactivity. We recommend changing that to 15 minutes, under "Default idle timeout" in your [Codespaces settings](https://github.com/settings/codespaces). The change applies to Codespaces which you create afterwards. Still, it is better to stop a Codespace yourself.
+
+Second, you can use the Command Palette, which provides access to all VS Code commands. Open it with `Ctrl + Shift + P` (Windows, Chromebook) or `Cmd + Shift + P` (Mac). From now on, we write shortcuts like this as `Cmd/Ctrl + Shift + P`: use `Cmd` on a Mac and `Ctrl` on anything else. If the shortcut does not work in your browser, click the box at the top center of the window and type `>`.
+
+Type `stop current` and select **Codespaces: Stop Current Codespace**.
 
 ```{r}
 #| echo: false
-knitr::include_graphics("getting-started/images/pwd.png")
+#| out-width: "80%"
+#| fig-alt: "The Command Palette with stop current typed into it. The first result is Codespaces: Stop Current Codespace."
+knitr::include_graphics("getting-started/images/command-palette.png")
 ```
 
-**C**opy and **P**aste both the **C**ommand *and* the **R**esponse from the bash Terminal into the box below. We abbreviate this instruction as **CP**/**CR**.
+Third, you can use your Codespaces page at [`https://github.com/codespaces`](https://github.com/codespaces). To get there from any page on GitHub, click the menu button in the upper left:
 
 ```{r}
-#| label: the-getting-started-exercises-1
+#| echo: false
+#| out-width: "60%"
+#| fig-alt: "The top of a GitHub page. A red arrow points to the menu button, with three horizontal lines, in the upper left corner."
+knitr::include_graphics("getting-started/images/t7.png")
+```
+
+Then select **Codespaces**:
+
+```{r}
+#| echo: false
+#| out-width: "30%"
+#| fig-alt: "The GitHub menu. A red arrow points to Codespaces."
+knitr::include_graphics("getting-started/images/t8.png")
+```
+
+The page lists all your Codespaces, whether or not they are running. A running one is marked "Active."
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+#| fig-alt: "The Your codespaces page on GitHub. The Codespace named bookish zebra is listed at the bottom, marked Active."
+knitr::include_graphics("getting-started/images/codespaces-1.png")
+```
+
+Click the `...` button next to a Codespace and select **Stop codespace**.
+
+```{r}
+#| echo: false
+#| out-width: "70%"
+#| fig-alt: "The menu for the Codespace named bookish zebra. A red box marks Stop codespace."
+knitr::include_graphics("getting-started/images/codespaces-2.png")
+```
+
+Stop your Codespace now, using either the second or the third way.
+
+### Restart {.unnumbered}
+
+A stopped Codespace keeps your files. To restart it, go to your [Codespaces page](https://github.com/codespaces), click the `...` button next to it, and select **Open in Browser**.
+
+```{r}
+#| echo: false
+#| out-width: "70%"
+#| fig-alt: "The menu for the same Codespace after it was stopped. Stop codespace is gone, and a red box marks Open in Browser."
+knitr::include_graphics("getting-started/images/codespaces-3.png")
+```
+
+You don't need to restart this one.
+
+### Delete {.unnumbered}
+
+When you are done with a Codespace for good, delete it. (If you forget, GitHub deletes it for you after 30 days without use.)
+
+You don't own `codespace-starter`, so you can't save work from this Codespace to it. That is fine, because there is nothing here to keep. Your answers to the questions in this chapter are stored in your browser, not in the Codespace. In a later tutorial, you will create your own repo and save your work there.
+
+Delete your Codespace now. On your [Codespaces page](https://github.com/codespaces), click the `...` button next to it, select **Delete**, and confirm. A message at the top of the page tells you that it worked:
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+#| fig-alt: "The top of the GitHub Codespaces page, with a light blue banner reading: Codespace bookish zebra deleted."
+knitr::include_graphics("getting-started/images/codespace-deleted-example.png")
+```
+
+```{r}
+#| label: stopping-and-deleting-1
 #| echo: false
 learnr2::question(
-  "Paste, into the box below, both the command you ran and the response the bash Terminal printed.",
-  type = "reflection"
+  "Paste a screenshot of the message from GitHub saying that your Codespace was deleted.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE
 )
 ```
 
-We typically provide example answers, like the one below, after you submit your own response. Do not be concerned if your answer differs from the example we show.
+## Start a tutorial {.unnumbered}
 
-````{.output}
-codespace-starter $ pwd
-/workspaces/codespace-starter
-codespace-starter $
-````
+Create another Codespace, exactly as you did in the "Launch the Codespace" section above. It gets a new name.
 
-Also, we generally do not allow you to edit answers once you have submitted them. If you make a mistake, don't worry! Tutorials are graded Pass/Fail. 
+Once your Codespace is ready, look at the Activity Bar, on the far left. Hover over the icons until you find the one labeled **R Tutorials**, near the bottom, and click it. (If your window is small, it may be hidden behind the `...` at the end of the icons.)
 
-`pwd` stands for **p**rint **w**orking **d**irectory: it shows the directory in which the terminal is working. The response confirms that you are inside your Codespace, a complete computer running in the cloud. It is OK if your formatting differs from ours. What matters is that you show that you ran the command as instructed.
+The side bar now lists the R packages that have tutorials. Click **[techne.tutorials](https://github.com/PPBDS/techne.tutorials)** to see its tutorials. Hover over the first one, **Orientation**, and click the triangle that appears to its right.
 
-That is the usual process: run something in a terminal, copy the command and the response, paste them into the answer box. Almost every exercise in every later tutorial works this way.
+```{r}
+#| echo: false
+#| out-width: "45%"
+#| fig-alt: "The R Tutorials side bar, listing tutorial packages. The techne.tutorials package is expanded. Red boxes mark the R Tutorials icon in the Activity Bar and the triangle next to Orientation."
+knitr::include_graphics("getting-started/images/r-tutorials-orientation.png")
+```
 
-#### Your answers {.unnumbered}
+A new terminal named "R Tutorial" appears in the Panel. It may take a minute to prepare the tutorial.
 
-At the end of every tutorial, you download a copy of your answers, and you do the same here. First, answer the question below about how many minutes you spent on this chapter. Then click the button below that to gather every answer on this page into a single file and download it.
+```{r}
+#| echo: false
+#| out-width: "90%"
+#| fig-alt: "The R Tutorial terminal, showing the messages printed while the Orientation tutorial starts, including its web address."
+knitr::include_graphics("getting-started/images/tutorial-terminal.png")
+```
+
+The tutorial then opens by itself in a new browser tab:
+
+```{r}
+#| echo: false
+#| out-width: "80%"
+#| fig-alt: "The first page of the Orientation tutorial in a browser, with fields for name, email, and ID."
+knitr::include_graphics("getting-started/images/tutorial-in-browser.png")
+```
+
+Tutorials begin by asking who you are, as this chapter did. If you see an "ID" field, leave it blank unless your instructor gave you an ID to use.
+
+If the tutorial does not open, go back to the "R Tutorial" terminal, hover over the web address after the word "Opening," and `Cmd/Ctrl + Click` on it. The address starts with the name of your Codespace, because the tutorial is running there. So leave the "R Tutorial" terminal alone, and don't stop the Codespace, while you are working on the tutorial.
+
+```{r}
+#| label: start-a-tutorial-1
+#| echo: false
+learnr2::question(
+  "Paste a screenshot of the first page of the Orientation tutorial in your browser.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE
+)
+```
+
+You do not need to finish the "Orientation" tutorial now. If you want to take a break, stop the Codespace. When you come back, restart it and start the tutorial again in the same way. After you finish the tutorial and download your answers, delete the Codespace.
+
+## Your answers {.unnumbered}
+
+At the end of every tutorial, you download a copy of your answers. You do the same here. First, tell us how long this chapter took you.
 
 ```{r}
 #| label: the-getting-started-exercises-2
@@ -320,152 +516,50 @@ learnr2::question(
 )
 ```
 
+Then click this button to gather every answer on this page into a single file.
+
 ```{r}
 #| label: the-getting-started-exercises-3
 #| echo: false
 learnr2::download_answers_button(filename_prefix = "getting-started")
 ```
 
-After clicking the "Download My Answers" button, this file will be saved in the `Downloads` folder on your computer. This action only downloads the file. It does not send the file to anyone. Unless your instructor tells you otherwise, send them this file as-is (for example, attached to an email or uploaded to your course's learning management system).
+After you click the button, the file is saved on your own computer, usually in the `Downloads` folder. It is not sent to anyone. Unless your instructor tells you otherwise, send them the file as it is, attached to an email or uploaded to your course's website.
 
-### Stopping, restarting and deleting the Codespace {.unnumbered}
+## Using your own machine {.unnumbered}
 
-A Codespace is your responsibility in the same way that your laptop is your responsibility. While a Codespace is running it counts against your free hours. An unused Codespace will be deleted by GitHub after 30 days.
+This section is optional. If you are happy with Codespaces, skip it.
 
-There are three common ways to close a Codespace.
+You can do all of this work on your own computer, if you prefer. But, in that case, you are responsible for setting everything up. That means installing VS Code, Git, Quarto, and R. Ask your favorite AI to look at the `.devcontainer/devcontainer.json` file in [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter) and to tell you which steps to take. You may also want to use the VS Code settings defined there.
 
-First, just leave it alone. GitHub will close it on its own after 30 minutes of inactivity, though we recommend changing that default to 15 minutes in your [Codespaces settings](https://github.com/settings/codespaces).
-
-Second, type `Cmd/Ctrl + Shift + P`. The Command Palette provides access to all VS Code commands. Type `stop` into the search bar.
-
-On some browsers, the keyboard shortcut does not work. You can always access the Command Palette by clicking the search bar at the top of the window and typing `>` followed by key words from the command you would like to use.
-
-<!-- DK: Update the image. -->
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/command-palette.png")
-```
-
-Select "Codespaces: Stop Current Codespace."
-
-Third, you can go to your personal Codespaces control panel at [`https://github.com/codespaces`](https://github.com/codespaces). You can also reach this page from any page on GitHub by clicking the menu icon in the upper left and selecting "Codespaces":
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/t7.png")
-```
-
-Which brings up this list of options. Select "Codespaces."
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/t8.png")
-```
-
-Your main Codespaces page should look something like this:
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/codespaces-1.png")
-```
-
-This shows all your Codespaces, both active and inactive. The `...` menu on each row provides several commands, including "Stop Codespace."
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/codespaces-2.png")
-```
-
-Simply closing the browser window *does not* stop your Codespace from running. Always stop a Codespace explicitly to preserve your free hours.
-
-Now stop this Codespace using whichever method you prefer.
-
-Once it is stopped, you can restart it from your [Codespaces page](https://github.com/codespaces) by clicking the `...` menu next to this Codespace and then selecting **Open in Browser**.
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/codespaces-3.png")
-```
-
-Once you are done with a Codespace, you should **delete it.** To do so, go to your [Codespaces page](https://github.com/codespaces), click the `...` menu next to this Codespace and select **Delete**.
-
-This Codespace was a sandbox. You do not own [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter), so there is nowhere for your work to go once you stop using the Codespace. That is fine — you have already downloaded your answers, which is the only thing here worth keeping.
-
-Delete your Codespace now. When you do, GitHub shows a message at the top of your Codespaces page confirming that it was deleted. Your screenshot should look similar to this.
-
-```{r}
-#| echo: false
-#| fig-alt: "A screenshot of the top of the GitHub Codespaces page with a light blue banner reading: Codespace cuddly space giggle deleted."
-knitr::include_graphics("getting-started/images/codespace-deleted-example.png")
-```
-
-## Using your own machine
-
-You can do all of this work on your own laptop, if you prefer. But, in that case, you are responsible for setting everything up. That means installing VS Code, Git and R. Ask your favorite AI to take a look at the `.devcontainer/devcontainer.json` file from [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter). The AI will then give you good advice as to the steps to take. You may also find it useful to use the same VS Code settings which are defined there.
-
-You will also need to install, by hand, various R packages. From the R Terminal, you would run commands like:
+You will also need to install various R packages. In the R Terminal, run:
 
 ```r
 install.packages("pak")
 ```
 
-You may be asked to select a CRAN mirror. It does not matter which you choose.
+You may be asked to select a CRAN mirror. It does not matter which one you choose. Then run:
 
 ```r
 pak::pak("tidyverse")
 pak::pak("PPBDS/techne.tutorials")
 ```
 
-These steps are not enough to perfectly replicate what we show in the Codespace. See `PPBDS/devcontainers` for more details. But this should be enough to get you started, should you decide to go this route. 
-
-## Start a tutorial {.unnumbered}
-
-This section shows you how to start a tutorial. 
-
-Create another Codespace, exactly as you did in the "Launching the Codespace" section above.
-
-Once your Codespace is ready, look at the Activity Bar, the narrow vertical strip of icons on the far left. Hover over the icons until you find the one labeled **R Tutorials**, near the bottom, and click it. This lists the R packages that have tutorials. Click the package named **[techne.tutorials](https://github.com/PPBDS/techne.tutorials)** to see its tutorials.
-
-Find the tutorial named **Orientation**. Hover over its name and click the sideways triangle button that appears. Doing so starts the tutorial.
-
-```{r}
-#| echo: false
-#| fig-alt: "The R Tutorials panel in VS Code, listing tutorial packages. The vscode.tutorials package is expanded, with Orientation at the top of its tutorials and a play button next to it."
-knitr::include_graphics("getting-started/images/r-tutorials-orientation.png")
-```
-
-A new terminal named "R Tutorial" appears in the Panel.
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/t2.png")
-```
-
-The tutorial should automatically open in your browser. 
-
-```{r}
-#| echo: false
-knitr::include_graphics("getting-started/images/t3.png")
-```
-
-Note how the web address includes `cuddly-space-giggle`, the GitHub name for my Codespace. The tutorial is running in the Codespace, viewable via my browser.
-
-If the tutorial does not open automatically, hover over the web address in the "R Tutorial" terminal and press `Ctrl + Click` (Windows, Chromebook) or `Cmd + Click` (Mac).
-
-You do not need to finish the Orientation tutorial now. After you finish, and download your answer, you should stop that Codespace and delete it.
+This is enough to get you started, but it does not perfectly replicate our Codespaces. See [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers) for the details.
 
 ## Summary {.unnumbered}
 
 You should have done the following:
 
 - Signed up for a GitHub account.
-- Downloaded your answers from these exercises. 
-- Started the **Orientation** tutorial from **[techne.tutorials](https://github.com/PPBDS/techne.tutorials)** in a Codespace.
+- Created, explored, stopped, and deleted a Codespace.
+- Started the "Orientation" tutorial from **techne.tutorials** in a new Codespace.
+- Downloaded your answers from this chapter.
 
 Let's get started!
 
 ```{r}
 #| echo: false
+#| fig-alt: "A short animated clip to end the chapter."
 knitr::include_graphics("getting-started/images/ending.gif")
 ```
