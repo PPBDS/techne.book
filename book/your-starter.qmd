@@ -6,6 +6,8 @@ Over the last three chapters — "Devcontainers," "Our Codespace Starter," and "
 
 Reading someone else's infrastructure demystifies how your workspace runs, right up until the day a course ends and you want to start an independent data science project of your own. In this chapter — the graduation exercise for the devcontainer arc — you build the entire chain yourself, in miniature: a repository named `your-starter` from which you can launch a working [GitHub Codespace](https://github.com/features/codespaces) anytime you want. Think of `your-starter` as your personal `codespace-starter`, stripped of the course tutorial machinery you no longer need once you strike out on your own.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### What "in miniature" means
 
 "Miniature" does not mean fake or simplified into a toy. Every piece you create in this chapter is 100% real and follows the exact same three-part architecture as the PPBDS course environment:
@@ -235,6 +237,9 @@ Recognize that structure? It is a streamlined twin of the workflow you read in "
 - **Two triggers (`on: push:`):**
   - Pushing commits to `branches: [main]` runs a build where `{{is_default_branch}}` evaluates to `true`, publishing `ghcr.io/<your-username>/your-starter:latest`.
   - Pushing a Git tag matching `tags: ['v*']` (for example, `v1.0.0` when you create a GitHub release) runs a build where `type=semver,pattern={{version}}` strips the leading `v` and publishes `ghcr.io/<your-username>/your-starter:1.0.0` — the exact immutable version tag your `devcontainer.json` will pin.
+
+  A workflow can run on a timer, too. With a `schedule` entry under `on:`, GitHub would rebuild the image every week, even if you pushed nothing.
+
 - **Zero human passwords (`permissions:` + `secrets.GITHUB_TOKEN`):** For every workflow run, GitHub mints a short-lived token (`secrets.GITHUB_TOKEN`) scoped strictly to that run and destroys it as soon as the job finishes. Declaring `packages: write` authorizes `docker/login-action@v4` to sign in to `ghcr.io` as `${{ github.actor }}` using that temporary token, so you never create or paste a personal access token into repository secrets.
 - **Metadata wired straight into build-and-push:** Step `meta` (`docker/metadata-action@v6`) computes the target image tags according to what triggered the workflow and exposes them as `${{ steps.meta.outputs.tags }}`. The final step (`docker/build-push-action@v7`) runs `docker build` in the repository root (`context: .`, where `Dockerfile` sits) and `docker push` (`push: true`) under those computed tags.
 
@@ -395,7 +400,7 @@ Every field in those nineteen lines has a clear job you can read at a glance:
 - **`"reditorsupport.r@2.8.8"`:** Installs the VS Code R extension pinned at exact version `2.8.8` for the same reproducibility reason. Version `2.8.8` pairs cleanly with R 4.5 without needing extra session helper packages.
 - **`"r.plot.useHttpgd": true`:** Routes R plots inside `reditorsupport.r@2.8.8` through **httpgd** so charts stream into a VS Code tab inside your browser rather than trying to open an invisible desktop window. It works out of the box because Rocker's `tidyverse:4.5` base image already includes **httpgd**.
 - **`"files.autoSave": "afterDelay"` and `"editor.wordWrap": "on"`:** Two essential quality-of-life settings carried over from "Our Codespace Starter" — saving your edits automatically so you never run stale code, and wrapping long lines visually instead of scrolling off the right edge.
-- **`"postAttachCommand": "echo 'your-starter is ready'"`:** The simplest possible ready signal: a one-line `echo` that runs in a visible terminal when VS Code attaches, standing in for `codespace-starter`'s multi-script welcome banner.
+- **`"postAttachCommand": "echo 'your-starter is ready'"`:** The simplest possible ready signal: a one-line `echo` that runs in a visible terminal when VS Code attaches, standing in for `codespace-starter`'s multi-script welcome banner. It runs every time the editor connects, not just the first time. Close the Codespace and open it again, and the line prints again.
 
 Stage, commit, and push `.devcontainer/devcontainer.json` in the **bash Terminal**, then inspect your commit history with `git log --oneline -n 3`:
 
@@ -497,7 +502,7 @@ Refresh your `your-starter` home page on `github.com` and you will spot a brand-
 
 Why is a **template repository** better than cloning or forking `your-starter` for new projects?
 
-- **Independent history and unlimited projects:** GitHub allows only one fork of a repository per account and ties forks to upstream pull requests. **Use this template -> Create a new repository** creates as many independent repositories as you want (`election-forecast`, `thesis-analysis`, `housing-dashboard`), each starting with a clean initial commit owned by you that inherits `.devcontainer/devcontainer.json`.
+- **Independent history and unlimited projects:** GitHub allows only one fork of a repository per account and ties forks to upstream pull requests. **Use this template -> Create a new repository** creates as many independent repositories as you want (`election-forecast`, `thesis-analysis`, `housing-dashboard`), each starting with a clean initial commit owned by you that inherits `.devcontainer/devcontainer.json`. GitHub copies the files of a template, not its history. A repo made from a template [starts with a single commit](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
 - **This permanently retires `connect-repo`:** Pause and appreciate why `connect-repo` existed in the earlier chapters of this book. In a course, every student launches a Codespace from `PPBDS/codespace-starter` — a shared repository owned by the instructors that students cannot push their own work back to. `connect-repo` bridged that gap by creating a second, student-owned repository alongside `/workspaces/codespace-starter`. Once you start a project from **your own** `your-starter` template and launch a Codespace directly on that new repository, **you already own the repository you launched from!** `git commit`, `git push`, and your personal `dotfiles` all work immediately with zero helper scripts.
 
 ### Inspecting your release history and evolving your starter

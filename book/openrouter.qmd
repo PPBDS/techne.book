@@ -6,6 +6,8 @@ Every AI coding tool you have used so far in this course — [GitHub Copilot](ht
 
 [OpenRouter](https://openrouter.ai/) eliminates that lock-in. It is a **model router** (also called an **AI API gateway**): you create **one** account and generate **one** API key, and behind that single web address sit hundreds of large language models from dozens of competing labs and cloud hosts. Switching from an OpenAI model to a Google or Nvidia model takes no new login, no new software, and no new key — you simply pass a different model name.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Why a model router matters: money and habit
 
 Learning to work through a router like OpenRouter pays off for two reasons that go well beyond convenience:
@@ -297,7 +299,7 @@ OpenRouter exposes a single **OpenAI-compatible REST endpoint** (`https://openro
 }
 ```
 
-OpenRouter inspects the `"model"` field, translates the request if the upstream provider uses a different native dialect, streams the model's reply back to `aider`, and `aider` writes any resulting file edits to disk. Because OpenRouter uses that standard schema, configuring *any* provider-agnostic CLI agent or library is straightforward: tools with native OpenRouter support (like `aider` and [**ellmer**](https://ellmer.tidyverse.org/)) look up `OPENROUTER_API_KEY` automatically, while any OpenAI-compatible tool can point its base URL at `https://openrouter.ai/api/v1` using your exact same key. (In the next chapter, "Models And Money," you will send that raw HTTP `POST` request yourself — both from bash with `curl` and from R using **ellmer** and [**httr2**](https://httr2.r-lib.org/)!)
+OpenRouter inspects the `"model"` field, translates the request if the upstream provider uses a different native dialect, streams the model's reply back to `aider`, and `aider` writes any resulting file edits to disk. Because OpenRouter uses that standard schema, configuring *any* provider-agnostic CLI agent or library is straightforward: tools with native OpenRouter support (like `aider` and [**ellmer**](https://ellmer.tidyverse.org/)) look up `OPENROUTER_API_KEY` automatically, while any OpenAI-compatible tool can point its base URL at `https://openrouter.ai/api/v1` using your exact same key. (In the next chapter, "Models And Money," you will send that raw HTTP `POST` request yourself — both from bash with `curl` and from R using **ellmer** and [**httr2**](https://httr2.r-lib.org/)!) The name matters as much as the value: these tools look for exactly `OPENROUTER_API_KEY`.
 
 ### Why static model lists lie (`aider --list-models`)
 
@@ -322,6 +324,8 @@ The two `--no-` options turn off two questions that `aider` asks when it starts:
 Why? Because `aider --list-models` **never contacted OpenRouter over the network.** Instead, it searched a static lookup file that was bundled inside `aider` `0.86.2` on the day that version was packaged. Those four endpoints really were free once, months ago, before their hosts retired them; if you try starting `aider` with any of those four names today, OpenRouter immediately rejects the request with an error (`404 No endpoints found`).
 
 Pause on that lesson — you will encounter it constantly in fast-moving AI tooling. A command-line program answered instantly, formatted its output cleanly, expressed zero doubt, and was 100% out of date because its internal catalog was frozen at release time. (This describes the version of `aider` in the course image. A newer version may carry a newer list, which will go stale in its turn.)
+
+The same problem affects what a model tells you. Its training ended on some past date, so it can recommend packages or quote prices that have changed since then.
 
 ### Querying OpenRouter's live model catalog
 
@@ -462,7 +466,7 @@ $ 0.0000      495 tokens total
 That small table reveals three fundamental mechanics of how large language models work:
 
 1. **Tokens, not words, are the unit of AI computing.** Before a model reads your text, a tokenizer chops characters into common word pieces called **tokens** — roughly **three-quarters of an English word** (or ~4 characters) per token on average. Models measure input size, generation speed, and billing exclusively in tokens.
-2. **The context window is the model's working memory.** Here `1,000,000 tokens max context window size` is the maximum combined length of prompt + files + conversation history + reply that this model can hold in mind on a single turn.
+2. **The context window is the model's working memory.** Here `1,000,000 tokens max context window size` is the maximum combined length of prompt + files + conversation history + reply that this model can hold in mind on a single turn. The 495 tokens in this conversation fill about 0.05% of it. At three-quarters of a word per token, the whole window could hold around 750,000 words.
 3. **Every message re-sends the entire table from scratch.** Cloud LLM APIs are completely **stateless** — OpenRouter does not "remember" your chat session between turns! Every single time you press `Enter` at `>`, `aider` transmits all `471` tokens of hidden `system messages` (the behind-the-scenes rulebook `aider` wrote telling the LLM how to format file edits), plus every file currently attached to the chat (`hello.R`, `24` tokens), plus your cumulative chat transcript. Notice that before you typed a single character, `aider`'s system prompt (`471` tokens) was nearly twenty times larger than `hello.R` (`24` tokens)! That stateless re-transmission explains why marathon chat sessions grow noticeably slower and (on paid models) steadily more expensive with each turn — and why `aider` gives you `/clear` (to wipe old chat history while keeping your files) and `/drop` (to remove files you no longer need in context).
 
 Right now the left-hand cost column reads `$ 0.0000` on every row because `:free` endpoints cost zero dollars. When you switch to paid models in the next chapter, `aider` populates that column with live dollar-and-cent figures after every prompt.

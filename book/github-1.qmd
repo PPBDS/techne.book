@@ -186,7 +186,9 @@ Why the dance with a code? The program in the terminal must prove to GitHub that
 
 The long tail of options answers, in advance, questions that `gh` would otherwise ask: which site, `https` or `ssh`, and whether to sign in with the browser. The last one, `--no-expiring`, asks for a token that stays valid, because a later step saves that token in a file, and a saved copy is no use once it has expired.
 
-"Saved in plain text" is a fair warning. The token is not encrypted. Anyone who can read the files on this machine can read the token.
+"Saved in plain text" is a fair warning. The token is not encrypted. Anyone who can read the files on this machine can read the token. The permissions on the file keep other users out, but any program you run in this Codespace runs as you, so it can read the token too.
+
+A token is still safer than a password. If a token leaks, you cancel that one token on github.com, and your password and your other sign-ins keep working.
 
 ### Checking
 
@@ -365,7 +367,7 @@ scratch-repo $ ls -a
 scratch-repo $
 ```
 
-`.` is this directory, and `..` is its parent. `.git` is the hidden directory where Git keeps every version of every file. A repo made by `gh repo create` holds nothing else. Never edit anything inside `.git`. If you delete it, the folder turns back into an ordinary folder, and its history is gone from this machine.
+`.` is this directory, and `..` is its parent. `.git` is the hidden directory where Git keeps every version of every file. A repo made by `gh repo create` holds nothing else. Never edit anything inside `.git`. If you delete it, the folder turns back into an ordinary folder, and its history is gone from this machine. The files beside it would still be there, but the connection to GitHub would be gone too.
 
 You may look, though. `git remote -v` got its answer from a file in there:
 

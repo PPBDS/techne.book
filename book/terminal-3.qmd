@@ -11,6 +11,8 @@ This chapter completes the command-line trilogy begun in "Terminal 1" and "Termi
 Why do these three topics matter so much when AI coding assistants can write shell commands for you? Because wildcards, `grep`, and pipes are the **grammar of compound shell commands**. Whenever an AI agent explores an unfamiliar codebase, filters model lists, inspects help pages, or reorganizes files, it expresses its plan using wildcard patterns, `grep -rn`, `&&`, and `|`. Before you click "Approve" on a command an agent proposes to run on your behalf, you need to be able to read that grammar fluently — spotting immediately whether a command is harmlessly counting lines or dangerously wiping files.
 
 ::: {.callout-note}
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the `terminal-3` repository
 Throughout this chapter (and its companion tutorial), all work takes place inside a dedicated GitHub repository named `terminal-3` located at `/workspaces/terminal-3`. If you have not created and connected to it yet, run `connect-repo terminal-3` in your bash Terminal before following along.
 :::
@@ -157,6 +159,8 @@ Read `*t.*` character by character from left to right:
 - `*` — any zero or more characters for the file extension (`txt`).
 
 Why was `ate.txt` left out? Because in `ate.txt`, the letter `e` sits between `t` and `.`, so `t` is not followed directly by a period!
+
+There is also a stricter wildcard, `?`, which matches exactly one character. `?at.txt` matches `cat.txt` and `hat.txt`, but not `ate.txt`.
 
 ### Command history and redirecting wildcard output
 
@@ -516,6 +520,8 @@ grepping $
 
 Now `aRe` drops out because its `R` is the second character rather than the first.
 
+To match a whole line, use both anchors. `grep '^R$' grepping.txt` finds only the line that is exactly `R`, and skips `Robert`.
+
 Characters like `^` and `$` that carry special pattern-matching meaning instead of matching themselves literally are called **metacharacters**.
 
 ::: {.callout-tip}
@@ -589,6 +595,8 @@ To understand how a pipe works, picture every command-line program as having an 
 - **Standard output (`stdout`):** By default, whatever text a program prints goes to your terminal screen. Earlier, we used `>` and `>>` to redirect `stdout` into a **file on disk**.
 - **Standard input (`stdin`):** When you do not hand a program like `wc` or `grep` a filename argument, it waits to read text lines arriving through its input stream (`stdin`).
 - **The pipe (`|`):** Placing `|` between `program_A | program_B` plugs `program_A`'s `stdout` straight into `program_B`'s `stdin` in memory — **no temporary files needed!**
+
+The programs in a pipeline run at the same time, and each handles the text as it arrives. That is how `grep` can search a file too large to fit in the computer's memory.
 
 ### Counting lines through a pipe (`cat` into `wc -l`)
 

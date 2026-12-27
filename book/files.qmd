@@ -93,6 +93,8 @@ There are four items in the listing: dot, dot-dot, `.git`, and `AGENTS.md`. Thre
 - `..` is the directory one level up, which here is `/workspaces`. You will use it in a moment.
 - `.git` is where Git keeps the history of the repo. Leave it alone.
 
+The leading dot is only a naming convention. It keeps clutter out of sight, but it does not protect anything, because anyone can run `ls -a`.
+
 ---
 
 ## Directories

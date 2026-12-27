@@ -4,6 +4,8 @@
 
 In the Orientation, Workflow, and Files chapters, you learned your way around Visual Studio Code (VS Code), ran commands in both terminals, connected a repository to GitHub, asked an AI assistant for a first graphic, and organized files in directories. This chapter slows down and builds a rock-solid foundation for working with [**R**](https://www.r-project.org/about.html) scripts inside [**GitHub Codespaces**](https://github.com/features/codespaces): how R packages and memory environments actually behave, how to write `.R` files and run them in several ways, which do not all use the same R session, how to guide AI to produce and save a specific publication-quality plot, and how to preserve every milestone on GitHub.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Connecting to the code repository
 
 Professional data scientists never dump unrelated projects into a single catch-all folder. Instead, every project gets its own **repository** (or **repo**) — a dedicated directory that Git tracks locally and mirrors to a matching URL on GitHub. Keeping projects in separate repositories ensures that files, datasets, and commit histories never collide.
@@ -387,6 +389,8 @@ R 4.6.1>
 
 Sourcing `script-1.R` created `"x"` inside our open R session's environment. `ls()` shows one name, because there is only one object in this session. The result of `6 * 3` is not listed, because the script never gave it a name. It was printed and forgotten.
 
+When something seems wrong, look in the environment, not only at the script. An object keeps its old value until you run the line that changes it.
+
 Second, type the object's name `x` and press `Enter` to print its stored value:
 
 ```{.r filename="R Terminal"}
@@ -432,6 +436,8 @@ The R Terminal has no idea that another R session briefly came to life, made an 
 This separation is a feature. A script that runs under `Rscript` has proved that it works on its own, with no help from things you typed into the R Terminal an hour ago. On the other hand, sourcing leaves the objects behind for you to look at. Both are useful, at different moments. The summary at the end of this chapter has a table of all the ways to run code and which session each one uses.
 
 An AI assistant that runs a script for you nearly always uses `Rscript`. So if you ask it to "run the script" and then look for the script's objects in your R Terminal, they will not be there.
+
+Anything you want to keep from an `Rscript` run must be written to a file. A plot saved as an image, for example, is still there after the session closes. You will save one later in this chapter.
 
 ### Saving snapshots to GitHub: commit and push
 
@@ -686,6 +692,8 @@ Your AI's code may differ slightly in formatting or function choices (for instan
 4. **`labs(...)`** supplies the `title`, takeaway `subtitle`, `x` and `y` axis labels, and source `caption`.
 
 What does the histogram show? It shows the weights, in carats, of more than 50,000 diamonds. Most weigh about one carat or less, and the counts jump at round numbers like 1 and 1.5. Small diamonds are far more common than large ones, and there are many more diamonds just at or above a round weight than just below it.
+
+The jump at 1 carat is striking when you count. Only 23 of these diamonds weigh 0.99 carats, while 1,558 weigh exactly 1 carat. The most common weight of all is 0.3 carats.
 
 ### Reading help pages and saving plots with ggsave()
 

@@ -12,6 +12,8 @@ This chapter builds directly on "Terminal 1," where you practiced the core comma
 Why invest time in these mechanics during the age of AI? Because in modern workflows, **you will *read* far more shell commands than you type by hand.** AI coding agents like GitHub Copilot and Antigravity do nearly all of their behind-the-scenes detective work by running bash commands — checking environment variables, peeking at headers with `head`, locating files with `find`, testing snippets with `Rscript -e` or `python -c`, and comparing edits with `diff`. Whenever an agent pauses to ask your permission before running a command (or whenever you audit its transcript afterward), your job is to understand exactly what that command inspects, modifies, or executes.
 
 ::: {.callout-note}
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the `terminal-2` repository
 Throughout this chapter (and its companion tutorial), all work takes place inside a dedicated GitHub repository named `terminal-2` located at `/workspaces/terminal-2`. If you have not created and connected to it yet, run `connect-repo terminal-2` in your bash Terminal before following along.
 :::
@@ -401,6 +403,8 @@ Pause and appreciate that four-line sequence — `mkdir data`, `curl -o data/...
 - Raw datasets stay neatly organized inside `data/` rather than cluttering the top level of your repository.
 - Running `head -n 3` immediately confirms that you received a genuine **CSV** (*comma-separated values*) table: line 1 lists the eight column names (`species` through `year`) separated by commas, and every subsequent line records one penguin observation.
 
+The two penguins you can see are both Adelie penguins from Torgersen island, measured in 2007, one male and one female. The whole file describes 344 penguins of three species. Adelie is the most common, with 152, followed by Gentoo, with 124, and Chinstrap, with 68.
+
 ### Locating files across subdirectories with `find`
 
 Your `terminal-2` repository now has files tucked inside multiple subdirectories (`options/` and `data/`). Real-world repositories often have dozens of nested folders. When you know a file's name (or part of its name) but cannot remember which subfolder holds it, `ls` is awkward because `ls` inspects only one folder at a time. Instead, use `find` to search an entire directory tree at once.
@@ -570,6 +574,8 @@ terminal-2 $
 
 - **In R**, the central package repository (CRAN) tests thousands of packages *together* so their current versions work harmoniously side by side in one shared library.
 - **In Python**, packages on PyPI are published independently, and Project A might strictly require version 1.x of a library while Project B requires an incompatible version 2.x. Installing everything globally into the operating system's Python quickly causes version clashes (nicknamed *"dependency hell"*). Python's solution is **many isolated virtual environments** — one self-contained `venv` per workspace or project — so packages can never collide.
+
+R projects can do something similar when they need it. The [**renv**](https://rstudio.github.io/renv/) package gives a project its own library of R packages.
 
 When our Codespace image was built, `uv` created `/opt/venv` (`uv venv /opt/venv`) and installed a curated list of data science libraries into it (`uv pip install ...`). Whenever you see an AI agent run `uv pip install <package>` or `uv run <script.py>`, it is working inside this exact ecosystem.
 

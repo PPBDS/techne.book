@@ -12,6 +12,8 @@ This is the first of three chapters on the bash Terminal:
 - **Terminal 2** covers inspecting and editing files, environment variables, and running programs.
 - **Terminal 3** covers wildcards, searching text with `grep`, and chaining programs together with pipes (`|`).
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Connecting to the `terminal-1` repository
 
 In the companion tutorial, all of your hands-on practice takes place inside a dedicated GitHub repository named `terminal-1`. Recall our naming convention from "Workflow": each project repository is named after its title in all lowercase letters with spaces replaced by hyphens — so **Terminal 1** becomes `terminal-1`.
@@ -221,7 +223,7 @@ AGENTS.md
 terminal-1 $
 ```
 
-Options starting with a hyphen (`-`) modify how a command behaves. In `rm -r`, the `r` stands for **r**ecursive: to delete a directory, the operating system must first step inside it and recursively delete every file and subdirectory it contains (`my_2.txt`), and then remove the `example` directory itself. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`.
+Options starting with a hyphen (`-`) modify how a command behaves. In `rm -r`, the `r` stands for **r**ecursive: to delete a directory, the operating system must first step inside it and recursively delete every file and subdirectory it contains (`my_2.txt`), and then remove the `example` directory itself. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`. When `rmdir` refuses, it says so: `rmdir: failed to remove 'example': Directory not empty`.
 
 With `example` gone, `ls` now shows only `AGENTS.md`, and our repository is back to the way `connect-repo` left it.
 
@@ -356,7 +358,7 @@ pineapple.txt
 fruits $
 ```
 
-Keep this mental model sharp: **even a bare filename like `pineapple.txt` is a relative path.** Because `pineapple.txt` lives zero folders away — right inside your current working directory — no slashes are needed.
+Keep this mental model sharp: **even a bare filename like `pineapple.txt` is a relative path.** Because `pineapple.txt` lives zero folders away — right inside your current working directory — no slashes are needed. An absolute path does not depend on where you are: `/workspaces/terminal-1/paths/lessons/fruits/pineapple.txt` names the same file from any directory in this Codespace.
 
 What would happen if, while standing inside `fruits`, you mistakenly typed `echo "" > lessons/fruits/pineapple.txt`? That path *would* have been right back when your working directory was `paths`, but from `fruits` it fails with an error (`No such file or directory`)! Why? Because bash always resolves a relative path starting from your *current* working directory (`fruits`), so `lessons/fruits/pineapple.txt` tells bash to look for `/workspaces/terminal-1/paths/lessons/fruits/lessons/fruits/pineapple.txt` — directories that do not exist inside `fruits`. Whenever a relative path gives a `No such file or directory` error, check your prompt (or run `pwd`) first!
 
@@ -628,6 +630,8 @@ That is the superpower of an **absolute path**: because it begins with `/` at th
 | `.` ("dot") | Relative shorthand | Your current working directory |
 | `..` ("dot dot") | Relative shorthand | The parent directory one level up (`../..` for two levels up) |
 | `~` ("tilde") | Home shorthand | Your user home directory (`/home/rstudio` in Codespaces) |
+
+All three shorthands can begin a longer path. `~/.bashrc` is a file in your home directory, and from `/workspaces/terminal-1`, `../codespace-starter` is the folder next door.
 
 ### Removing directories with `rm -rf` and trailing slashes
 

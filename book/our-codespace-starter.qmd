@@ -6,6 +6,8 @@ In the "Devcontainers" chapter, you explored a stock Python and Jupyter devconta
 
 Unlike a minimal five-line configuration, `codespace-starter` is a production classroom environment designed so that hundreds of students on Macs, Windows laptops, Chromebooks, and iPads all land in the exact same ready-to-work studio within seconds. Instead of assembling tools piece by piece each time a student clicks "Create codespace," `codespace-starter` pairs a **pinned custom container image** (`ghcr.io/ppbds/devcontainer:1.4.7`) with a carefully tuned `.devcontainer/devcontainer.json` and lightweight startup scripts (`setup.sh`, `welcome.sh`, and `connect-repo.sh`). Every field in that file — and even several settings and extensions that are *deliberately left out* — solves a specific real-world rough edge in browser-based cloud computing.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Why launch from `codespace-starter` instead of your project repo?
 
 Before inspecting a single configuration line, pause to notice an architectural puzzle: throughout this course, you launch your Codespace from `PPBDS/codespace-starter` and then create or clone your own work repository (such as `our-codespace-starter`) inside `/workspaces/`. Why not put `.devcontainer/devcontainer.json` inside every student work repository, or ask students to fork `codespace-starter`?
@@ -221,6 +223,8 @@ Why does `codespace-starter` pin `:1.4.7` instead of writing `:latest`? In Docke
 
 A `:latest` tag would hand each new Codespace whatever image was built most recently, so two students could get different setups. By pinning `"ghcr.io/ppbds/devcontainer:1.4.7"`, every student receives a byte-for-byte identical filesystem pre-loaded with Quarto, R, Python, the four course tutorial packages (among them `PPBDS/techne.tutorials`, which runs on [**learnr2**](https://ppbds.github.io/learnr2/)), and five terminal-based AI coding tools (`claude`, `codex`, `agy`, `grok`, and `aider`). When instructors want to roll out an update, they build and test a new numbered release first and then deliberately bump this version pin in a single commit. (If you inspect a live `codespace-starter` checkout later in the term, you may see a newer version number than `1.4.6` for that exact reason.)
 
+Pinning has a cost. A pinned tool gets no fixes until someone changes the number, so somebody has to keep checking for new versions.
+
 The comment's last sentence points out that other code depends on this line too. The banner reads the tag from here to print the image this Codespace runs, on the line just above the "✅ YOUR CODESPACE IS READY" box in your first terminal. Scroll back to that first terminal and you will find `ghcr.io/ppbds/devcontainer:1.4.7` printed there. "The tests" are the automated checks that guard this setup; they read the tag from the same line.
 
 #### 3. Silent port forwarding (`"portsAttributes"`)
@@ -393,6 +397,8 @@ Finally, three everyday editor settings eliminate the three most common UI frust
 
 - **`"workbench.editor.enablePreview": false`** (note there is no trailing comma on the final key in `"settings"`) turns off VS Code's single-click "preview tab" behavior. Out of the box, single-clicking a file in the Explorer opens it in a temporary *italicized* preview tab, and single-clicking a second file **replaces** that first tab — regularly convincing beginners that VS Code deleted or lost their file! Setting `"workbench.editor.enablePreview": false` opens every clicked file in its own permanent tab immediately.
 
+The names of settings follow a pattern. The part before the first dot says what the setting belongs to, such as `files`, `editor`, or `git`.
+
 | Setting in `devcontainer.json` | Value | Problem it solves for students |
 |---|---|---|
 | `"r.consolePath"` | `"/usr/local/bin/arf"` | Faster R startup and reliable multi-line code pasting via a stable symlink |
@@ -434,7 +440,7 @@ The value is the command itself: `bash` running `setup.sh`. Just above it sits a
 This single line is the machinery behind both your short `<folder> $` prompt and the `✅ YOUR CODESPACE IS READY` banner that greeted you the very first time you opened your Codespace! Let's trace exactly how it works:
 
 - **`${containerWorkspaceFolder}`** is a built-in devcontainer variable that expands to the absolute path of the starter checkout (`/workspaces/codespace-starter`), ensuring the path resolves cleanly regardless of what folder a student opens later.
-- **When `onCreateCommand` runs:** An `onCreateCommand` executes once when the container is first created. Because `PPBDS/codespace-starter` uses **Codespaces prebuilds**, `setup.sh` actually runs during the automated prebuild — long before you ever click "Create codespace"!
+- **When `onCreateCommand` runs:** An `onCreateCommand` executes once when the container is first created. Because `PPBDS/codespace-starter` uses **Codespaces prebuilds**, `setup.sh` actually runs during the automated prebuild — long before you ever click "Create codespace"! A **prebuild** is a Codespace setup that GitHub prepares ahead of time. When you create a Codespace from it, the slow steps are already done.
 - **Why `setup.sh` cannot print the banner directly:** Anything `onCreateCommand` prints goes into a background build log, never into a student's interactive terminal. Instead, `setup.sh` configures three pieces inside `~/.local/bin/` and `~/.config/codespace-starter/`:
   1. **Installs `~/.local/bin/connect-repo`:** Writes a tiny executable wrapper script that invokes `/workspaces/codespace-starter/.devcontainer/connect-repo.sh`, putting `connect-repo` on your `PATH` from any folder.
   2. **Configures the short prompt (`~/.config/codespace-starter/bashrc.d/10-prompt.sh`):** Clears GitHub's verbose `PROMPT_COMMAND` and sets `PS1='\W \$ '` so your prompt simply shows `<current-folder> $ `.

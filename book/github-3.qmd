@@ -241,6 +241,8 @@ Every commit needs a message. Without `--no-edit`, Git opens an editor and waits
 
 The mistake is still in the history, and so is its correction. That can feel untidy. Would it not be nicer to make the mistake vanish? Not once it has been pushed. Someone else, or another of your machines, may already have that commit. Because nothing was erased, they can pull your fix like any other commit.
 
+A revert is a commit like any other, so you can revert that, too. The line about Cairo would then come back.
+
 ::: {.callout-warning}
 ## Two commands to be wary of
 `git reset --hard` and `git push --force` rewrite history instead of adding to it, and they can destroy work. You do not need them here. If an AI wants to run one, stop and ask it why.

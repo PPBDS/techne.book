@@ -8,6 +8,8 @@ In "Code," you wrote R scripts (`.R` files) that perform calculations and build 
 
 **Quarto** solves that problem through *literate programming*: weaving plain-English prose and live, executable code together inside a single plain-text file. Whenever you render a Quarto document, the computer runs every block of code from scratch, inserts the freshly generated tables and figures right beside your prose, and produces a finished web page, PDF, or Word document that is guaranteed to match your code.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Connecting to the quarto repository
 
 Every project in this book lives inside its own dedicated repository. Recall from "Workflow" that a repository (or *repo*) is simply a folder watched by Git locally, paired with a remote copy hosted on GitHub. All work for this chapter belongs in a repository named `quarto`.
@@ -291,7 +293,7 @@ My First Quarto Document
 [1] 9
 ```
 
-The code comes first and the result sits directly beneath it, so a reader can see exactly how the number was produced.
+The code comes first and the result sits directly beneath it, so a reader can see exactly how the number was produced. Nobody typed the 9. Quarto ran the code and put the result on the page, so if you change the code and render again, the result changes with it.
 
 *(Strictly speaking, your Codespace auto-saves edited files after a brief pause — which is why the black dot beside a filename vanishes on its own — and `quarto preview` also saves before rendering. Even so, deliberately pressing `Cmd/Ctrl + S` before running or rendering is an essential habit: plenty of environments outside Codespaces do not auto-save, and forgetting to save means running yesterday's code while wondering why your fix had no effect!)*
 
@@ -450,7 +452,7 @@ My Second Quarto Document
 [1] 4
 ```
 
-The code `2 * 2` vanished from the page, while its result `[1] 4` remained. A reader sees the answer without the code that produced it. Let's contrast what those two options did:
+The code `2 * 2` vanished from the page, while its result `[1] 4` remained. A reader sees the answer without the code that produced it. The code is hidden, not deleted. It is still in `quarto-2.qmd`, and it still runs every time you render. Let's contrast what those two options did:
 
 - **`#| echo: false`** tells Quarto: *"still execute this R code and print its output, but do not echo the source code itself into the finished document."*
 - **`#| label: calculation`** has **zero visible effect** on the rendered HTML. Labels are bookmarks for *you* and for Quarto's build log: they help you navigate long documents, appear in terminal progress messages while rendering (so you know immediately which chunk failed if an error occurs), and name any plot image files that chunk saves. Keep chunk labels short, descriptive, and written in lowercase words separated by hyphens (`-`) rather than spaces or underscores — and remember that **every chunk label in a single Quarto document must be unique** (two chunks sharing the same label will cause rendering to fail immediately).
@@ -664,6 +666,8 @@ ggplot(data = iris,
 ````
 
 When you press `Cmd/Ctrl + Shift + K` to preview `quarto-2.qmd`, notice what appears in `quarto-2.html`: you see the title `"My Second Quarto Document"`, your author name, and the finished scatterplot — **with zero lines of R code visible above the chart**, because `execute: echo: false` in the YAML header automatically applies to every chunk in the document, including the brand-new plot chunk!
+
+The data cover 150 flowers, 50 of each of three species. Edgar Anderson measured them, and Ronald Fisher made them famous in a 1936 paper, which is why the caption names him.
 
 Whenever you paste AI-generated R code into a Quarto document, check for two common AI habits before saving:
 

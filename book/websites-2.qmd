@@ -451,6 +451,8 @@ If the site does not appear, the usual reason is indentation. In a YAML file, `m
 
 The bar runs across the top of the page and shows the site title, "Websites 2," followed by Home, Sources, and About. Sources has a small arrow beside it. The bar is the same on every page, so a reader can get from any page to any other.
 
+To change the bar, you edit `_quarto.yml` once and render. It then changes on every page.
+
 ### Publishing again
 
 Click through every page of the site to check the links. Then stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Add source pages`, push, and run `quarto publish`, pressing `Enter` to confirm the address. Here is ours, with some lines replaced by `...`:

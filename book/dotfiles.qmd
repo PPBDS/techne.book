@@ -6,6 +6,8 @@ Every GitHub Codespace you have opened so far has started out identical to every
 
 This chapter retires those once-per-machine setup rituals permanently. When you finish, every brand-new Codespace you launch for the rest of this course — and in your future work on GitHub — will boot up already signed in to GitHub as you, configured with your Git identity and command shortcuts, equipped with your personal API keys, and carrying your VS Code settings before you type a single character.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### What is a dotfile, and why the strange names?
 
 As you first saw with `ls -a` in "Orientation," a **dotfile** is simply a plain-text configuration file whose name begins with a period (`.`), hiding it from an ordinary `ls` command so everyday project listings stay clean:
@@ -345,6 +347,8 @@ printf '\n%s\n' "$(cat gitconfig)" >> ~/.gitconfig
 - **`>>` vs. `>` (append, never overwrite!):** A single `>` overwrites the target file from scratch; a double **`>>`** appends new lines safely at the very end. Most dotfiles repositories you find on blogs ship a complete replacement `.bashrc` — which in our Codespace would wipe out the `~/.config/codespace-starter/bashrc.d/*.sh` loop inside `~/.bashrc`, destroying your clean `dotfiles $` prompt (`10-prompt.sh`) and PATH setup! Remember the golden rule of shared containers: **when you do not own a system file, add to it rather than replace it.**
 - **`printf '\n%s\n' "$(cat bashrc)"` (defensive newline padding):** Why not simply write `cat bashrc >> ~/.bashrc`? Suppose the existing `~/.bashrc` (or a file previously edited by an AI tool — AI editors frequently omit the final newline character at the end of a file!) ends right after the word `fi` with no newline. Raw `cat bashrc >> ~/.bashrc` would glue your first line directly onto `fi`, producing `fiexport COOLEST_TEACHER=Preceptor` — a broken command! Reading the fragment via `$(cat bashrc)` and printing it through `printf '\n%s\n'` guarantees a blank newline *before* your fragment and a clean trailing newline *after* it, every single time.
 
+Whatever was already in the two files stays, and your lines go at the end. If you ran the script twice on one machine, your lines would appear twice. GitHub runs it once, when it creates the Codespace.
+
 ### Making `install.sh` executable (`chmod +x`)
 
 Check the Unix permissions on `install.sh` right now in the **bash Terminal**:
@@ -513,7 +517,7 @@ The list now has two rows:
 
 ![Both secrets, stored](dotfiles/images/secrets-two.png){width=90%}
 
-`CENSUS_API_KEY` and `GH_TOKEN` are each available to one repository, `PPBDS/codespace-starter`. GitHub **never** displays the values, not even to you. It encrypts them, and decrypts them only inside the Codespaces you authorized. If you lose track of a value, you do not look it up. You make a new one and use the pencil to replace it.
+`CENSUS_API_KEY` and `GH_TOKEN` are each available to one repository, `PPBDS/codespace-starter`. GitHub **never** displays the values, not even to you. It encrypts them, and decrypts them only inside the Codespaces you authorized. If you lose track of a value, you do not look it up. You make a new one and use the pencil to replace it. Each Codespace gets the new value the next time it starts.
 
 Why that exact spelling `CENSUS_API_KEY`? Because **tidycensus** functions such as `get_acs()` and `get_decennial()` call `Sys.getenv("CENSUS_API_KEY")` automatically whenever you omit the `key =` argument. Because Codespaces injects every authorized secret as a standard Linux environment variable, every program on the machine — bash, R, Python, and Quarto renders alike — can read `CENSUS_API_KEY` immediately!
 
@@ -587,6 +591,8 @@ Why? Because **GitHub installs dotfiles at the moment a Codespace is created**. 
 > **Settings that apply at creation do not reach a machine that already exists.**
 
 Secrets are a little more forgiving. GitHub hands them over each time a Codespace *starts*, not only when it is created. So stopping this Codespace and starting it again would bring in `GH_TOKEN` and `CENSUS_API_KEY`, although it would still not bring in your dotfiles.
+
+The same goes for later changes. If you push a new alias to your `dotfiles` repo next month, only the Codespaces you create after that will have it.
 
 To see both in action, we need a brand-new Codespace.
 

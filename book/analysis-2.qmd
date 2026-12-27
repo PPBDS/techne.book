@@ -25,6 +25,8 @@ The tools are the same as before: a Quarto document, the Terminal, Git, and an A
 
 Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output. This chapter will show you why the last two steps cannot be handed over. An AI will happily draw a map from this file. The map will be wrong, the code will be right, and nothing will warn you.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the project
 
 The setup is the one from "Analysis 1," so it goes faster here. Create and connect to a repo named `analysis-2`, all lowercase:
@@ -306,7 +308,7 @@ music |>
   )
 ```
 
-The data leans heavily toward recent music: over half the songs with a year are from the 2000s, with a long tail of older recordings going back to the 1920s.
+The data leans heavily toward recent music: over half the songs with a year are from the 2000s, with a long tail of older recordings going back to the 1920s. Only 46 of these songs were released before 1960, and the oldest is from 1926. The most common year is 2006, with 320 songs.
 
 The most important thing on the plot is the number in the subtitle. The n = 4,680 is much smaller than the 10,000 rows in the file, because 53% of the songs carry a placeholder year of 0. Leaving them out was right. Leaving them out *silently* would not have been. A reader who knows that the file has 10,000 songs would assume that all of them are in the picture.
 
@@ -404,6 +406,8 @@ music |>
 
 6,258 of the 10,000 rows, or 63%, sit at (0, 0). So that one small dot held most of the data, and the rest of the map was drawn from the other 3,742.
 
+The most common *real* location in the file is New York City, with 202 songs. Los Angeles is next, with 173. Neither comes close to 6,258.
+
 Storing "unknown" as 0 rather than as `NA` is a classic data-quality trap. R knows what `NA` means. It will not plot it without a warning, and it will not average it without being told to. It has no way of knowing that this 0 is not a real one. 0 is a perfectly valid coordinate, and nothing in the file marks those rows as missing.
 
 ### An honest map
@@ -445,6 +449,10 @@ Only one line of the plotting code changed, the `filter()`. The false island is 
 The subtitle does two jobs. It gives the takeaway, and it admits the weakness. Compare it with the first version, "One point per song," which was true and told the reader nothing. If someone copies your map into their own report, the 37% goes with it.
 
 The map reveals a strong geographic bias: most artists with usable coordinates are from the United States and Western Europe. Be careful about what that means. It does *not* show that most of the world's music comes from there. It shows where the artists in this collection are from, among those whose location was recorded. A database built in the United States, from sources mostly in English, will have more American artists and will know more about them. Maps built on incomplete location data are still useful. They show where the data is and is not, which is itself a finding.
+
+The bias is just as clear from north to south. Only 139 of the 3,742 mapped songs, fewer than 4%, have an artist south of the equator.
+
+The map has one point for each song, not one for each artist. An artist with several songs therefore makes a darker spot than an artist with one.
 
 ### Committing the work
 

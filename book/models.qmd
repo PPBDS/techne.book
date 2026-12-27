@@ -11,6 +11,8 @@ Peeling away the coding assistant changes how you think about AI in two lasting 
 
 By the end of this chapter, you will know exactly what an AI model call costs down to thousandths of a cent, why some capable models cost forty times less than famous frontier models, and how much of that price gap reflects genuine quality rather than corporate ownership.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Why this chapter uses a real credit card
 
 In the OpenRouter chapter, we promised you would not need a credit card, and that promise held: everything ran on a free [OpenRouter](https://openrouter.ai/) account using `:free` community endpoints. **This chapter is the single exception in the entire course.** Partway through, you will use a real payment card to purchase **$10 of credits** on OpenRouter.
@@ -232,6 +234,8 @@ Two lessons jump straight out of those three lines:
 - **Prices are machine-readable data, not marketing text buried on a pricing webpage.** Because prices arrive inside the exact same JSON catalogue your code already queries, a script can filter, sort, or reject models automatically whenever prices shift.
 - **Look at the magnitude of the spread.** Generating a million output tokens on `qwen/qwen3-coder-30b-a3b-instruct` costs **`$0.60`**. Generating a million output tokens on `anthropic/claude-opus-4.8` costs **`$25.00`**. That is not forty-two *percent* more expensive. It is **forty-two *times*** more expensive!
 
+Neither of the two cheap models is cheaper at everything. Qwen charges less for input, $0.15 against $0.26, and DeepSeek charges less for output, $0.38 against $0.60.
+
 ---
 
 ## Open weights
@@ -242,7 +246,7 @@ Why on earth do two software systems that both read English and write R code dif
 
 Modern language models fall into two economic categories:
 
-- **Open-weights models** (`gpt-oss`, DeepSeek, Qwen, Meta's Llama, Google's Gemma, Mistral, NVIDIA's Nemotron): After training the neural network, the creator publishes the trained numerical parameters — the **weights** — as downloadable files on the internet (typically on Hugging Face). Because anyone with server-grade GPUs can download and host those exact weights, a dozen rival cloud providers compete side by side on OpenRouter to serve every request. Basic microeconomics takes over: fierce competition between identical commodity sellers drives the price per token down toward the bare cost of datacenter electricity and GPU hardware depreciation.
+- **Open-weights models** (`gpt-oss`, DeepSeek, Qwen, Meta's Llama, Google's Gemma, Mistral, NVIDIA's Nemotron): After training the neural network, the creator publishes the trained numerical parameters — the **weights** — as downloadable files on the internet (typically on Hugging Face). Because anyone with server-grade GPUs can download and host those exact weights, a dozen rival cloud providers compete side by side on OpenRouter to serve every request. Basic microeconomics takes over: fierce competition between identical commodity sellers drives the price per token down toward the bare cost of datacenter electricity and GPU hardware depreciation. The smaller ones run on an ordinary laptop, with no key and no bill.
 - **Closed (proprietary) frontier models** (Anthropic's Claude Opus and Sonnet, OpenAI's flagship GPT models, Google's Gemini Pro): The weights never leave the creator's own servers (or tightly controlled cloud partnerships that enforce identical list prices). Because only Anthropic is allowed to sell Claude Opus tokens, there is zero provider competition on that model. The price is whatever Anthropic decides the market will bear to recoup billion-dollar research runs and earn a hefty margin.
 
 That distinction — competitive commodity hosting versus single-seller exclusivity — explains why paying forty-two times more rarely buys something forty-two times better. What *does* it buy? Instead of guessing, let's test a free open-weights model and a closed frontier model on the exact same R data science question.
@@ -580,7 +584,7 @@ library(dplyr)
 diamonds |> count(cut)
 ```
 
-There are the true counts across all `53,940` diamonds (`Fair 1610`, `Good 4906`, `Very Good 12082`, `Premium 13791`, `Ideal 21551`), computed deterministically by R in a tiny fraction of a second.
+There are the true counts across all `53,940` diamonds (`Fair 1610`, `Good 4906`, `Very Good 12082`, `Premium 13791`, `Ideal 21551`), computed deterministically by R in a tiny fraction of a second. The better the cut, the more diamonds there are. Ideal diamonds make up about 40% of the total, and Fair diamonds about 3%.
 
 Notice the epistemic loop you just closed. Both Opus and Qwen3 Coder declined to guess those numbers, whereas the `:free` model invented five plausible-looking lies — and **the only reason we know which was which is that we ran the code in R**. Keep that division of labor crystal clear throughout your career: *a model writes code; you run it.* No price tag removes that verification step, and no frontier model will ever be expensive enough to trust with arithmetic it did not execute.
 

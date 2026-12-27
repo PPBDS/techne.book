@@ -261,6 +261,8 @@ github-2 $
 
 There are two modified files on the `main` branch, in two separate groups. `work.qmd` is under "Changes to be committed," and `work.html` is under "Changes not staged for commit." A commit made now would include the new version of `work.qmd` but not the new version of `work.html`. The Source Control view shows the same split, with `work.qmd` under **Staged Changes** and `work.html` under **Changes**.
 
+If you edited `work.qmd` again now, it would appear in both lists. Git staged the version you had when you clicked `+`, and the newer edit would not be part of it.
+
 ### What the button does
 
 Now make two commits with the button. Type `Add sentence` as the message, and press **Commit**. Only `work.qmd` leaves the list. Then type `Update rendered page` as the message, and press **Commit** again. Now `work.html` leaves the list too, even though you never staged it. (Do not press **Publish Branch** yet.)
@@ -276,6 +278,8 @@ github-2 $
 `--oneline` squeezes each commit into one line, with the newest on top.
 
 Why did the second commit work? When something is staged, the **Commit** button commits only that. When nothing is staged, the button stages everything and then commits it. That is why you have never needed to stage anything by hand. Staging matters when you have changed several files and want only some of them in a commit: the finished fix, say, but not the half-written draft beside it. Most of the time you want all of them, and the button is right.
+
+The command is stricter than the button. With nothing staged, `git commit` makes no commit, and tells you that no changes were added. That is why `git add` comes first on the command line.
 
 ---
 
@@ -714,6 +718,8 @@ abeb5cf Update rendered page
 3948a46 Initial version
 github-2 $
 ```
+
+The messages are the only part of this list that you wrote. "Add graphic" will still make sense a year from now, and "stuff" would not.
 
 The log shows five commits, one per line, with the newest at the top and the first version at the bottom. The messages tell the story in order: an initial version, a sentence, an updated page, a graphic, and a line from the second machine. `main` and `origin/main` are both on the newest commit, so this Codespace and GitHub have the same history.
 
