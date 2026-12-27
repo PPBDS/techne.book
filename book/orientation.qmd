@@ -335,6 +335,7 @@ Depending on VS Code's current version and approval settings, Copilot presents i
    Notice the badges that can appear beside `presidents.txt` in the Explorer:
    - **`U` (Untracked):** Git — the version control system watching this folder — sees that `presidents.txt` is a brand-new file it has never been told to track yet.
    - **Dark circle vs. boxed dark circle:** In VS Code, an ordinary dark dot next to a filename means *you* have unsaved edits in that file; a dark dot enclosed inside a small square box indicates a pending creation or edit made *by AI*.
+   - **`M` (Modified):** You will see this one later. It marks a file that Git already tracks and that has changed since your last commit.
 
 2. **Reviewing and clicking Keep:** Often, Copilot opens the newly drafted file in the Editor (or shows a compact change-summary card right above the chat input box) with **Keep** and **Undo** buttons so you can inspect its work before accepting it. Clicking **Keep** finalizes and saves the file to disk:
 
@@ -423,6 +424,8 @@ Run script.R
 If Copilot asks for permission to run a command, provide it. The end of the conversation then shows your message, "Run script.R," followed by a reply that reports the result, `4`.
 
 Copilot does not work out `2 + 2` in its head. It usually chooses a bash command such as `Rscript script.R`, which starts R, has it execute the file, and prints what comes back. Copilot reads that output and tells you about it in a sentence. Asking an AI delegates the work, but the work is still done by commands on the computer, the same ones you could type. That is why the answer matches the one in the R Terminal: the same script ran both times.
+
+Still, what an AI tells you is a report, not proof. When a result matters, run the code yourself, or open the file and look.
 
 You have now run one script in two ways. There are several others, including keyboard shortcuts and running `Rscript` yourself. They do not all use the same R session, which matters once scripts start to store things in R's memory. "Code," three chapters from now, goes through all of them.
 

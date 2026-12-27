@@ -27,6 +27,8 @@ You will work with tabular data from an Excel file, using [**readxl**](https://r
 
 Use AI however you like. None of this code needs to come from your own fingers. You do need to know what to ask for, and to recognize when the answer is not good enough.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the project
 
 Create and connect to a repo named `analysis-3`:
@@ -255,7 +257,7 @@ births_tibble |>
 
 `geom_tile()` draws a small rectangle at each position. `scale_y_reverse()` puts January at the top, where a reader expects it, since a `y` axis normally counts upward. `month.abb` is a list of the twelve abbreviations that comes with R. `scale_fill_gradient()` sets the two ends of the color range.
 
-A calendar heatmap lays the year out as a grid, day across and month down, and uses color as a third dimension. September is the darkest band. Count back nine months, and you arrive at the winter holidays. The holidays are the palest tiles: December 25 and 24, January 1, and July 4.
+A calendar heatmap lays the year out as a grid, day across and month down, and uses color as a third dimension. September is the darkest band. Count back nine months, and you arrive at the winter holidays. The holidays are the palest tiles: December 25 and 24, January 1, and July 4. The busiest date is September 9, with an average of 12,344 births. The quietest is December 25, with 6,601, barely more than half as many.
 
 Look also at the last weeks of November. There is a pale smudge rather than a sharp mark. That is Thanksgiving, which falls on a different date each year. Averaging by *date* smears it over a week. A summary can only show clearly what it was organized to show.
 
@@ -295,7 +297,7 @@ Square brackets pick out some of a column's values. `births[date_of_month == 25]
 
 December 26 is left out of the baseline, because it is half a holiday itself. (December 24 is too, and you might decide to leave it out as well. Choices like these are yours, not the AI's, and a careful reader will want to know what you chose.)
 
-`pct_of_baseline` runs from 48.1% to 70.8%, with a median of 60.7%. So the first answer is that a typical Christmas has about 60% as many births as the days around it. But the range is wide, 23 percentage points from lowest to highest, and that is too much to be noise alone. Why would one Christmas be so different from another?
+`pct_of_baseline` runs from 48.1% to 70.8%, with a median of 60.7%. So the first answer is that a typical Christmas has about 60% as many births as the days around it. But the range is wide, 23 percentage points from lowest to highest, and that is too much to be noise alone. Why would one Christmas be so different from another? In no year did December 25 reach 7,200 births, and in no year did the average for the surrounding days fall below 10,000.
 
 The `weekday` column holds a clue. Christmas fell on a Sunday in 1994, a Monday in 1995, and, because 1996 was a leap year, a Wednesday in 1996. But a table like this cannot tell you how much of the swing comes from the weekday, how much from year-to-year changes in the number of births, and how much from chance.
 
@@ -452,6 +454,8 @@ Put it next to the original:
 ![The FiveThirtyEight original, for comparison](analysis-3/images/us-births-heatmap.png){width=90%}
 
 The pattern matches: deep dips at Christmas, New Year's Day, and July 4, with the rest of the year near zero. The September peak, the most striking thing in the heatmap, has disappeared. It was entirely seasonal, and the model removed it.
+
+The highest point on the line comes just three days after the lowest. December 28 is almost 10% above the baseline.
 
 Now compare the details. In the original, Christmas goes below −50, and New Year's Day to about −40. Ours stop at −39 and −24. Is one of them wrong? Not necessarily. Their subtitle says 2000 to 2014, and ours covers 1994 to 2014. They also used a different and more elaborate model. "Adjusted" is not one single operation, and two careful analyses can agree on the pattern without agreeing on every number.
 

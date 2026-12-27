@@ -28,6 +28,8 @@ You will use the [**DBI**](https://dbi.r-dbi.org/), [**duckdb**](https://duckdb.
 
 Use AI however you like.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the project
 
 Create and connect to a repo named `analysis-5`:
@@ -223,6 +225,8 @@ dbplyr_dist |>
 
 From 2012 through 2018, scores sit slightly above zero, with a peak of 0.064 in 2014. (Remember what we just learned about 2014.) They turn negative in 2019, *before* the pandemic. The four years after it are far worse, and they get worse every year: −0.069 in 2022, −0.099 in 2023, −0.122 in 2024, and −0.124 in 2025. There has been no recovery.
 
+How large is that? On this scale, 1 is about three grade levels. The fall from 0.064 in 2014 to −0.124 in 2025 is therefore a little more than half a grade level.
+
 One caution. This is an average of *districts*, not of students. A one-room district in Montana counts exactly as much as Los Angeles Unified, with its hundreds of thousands of children. The average for students could be different. The file has no column with the number of students, so it cannot tell us.
 
 ### What the database is really told
@@ -254,6 +258,8 @@ dbplyr_dist |>
 | `arrange(year)` | `ORDER BY "year"` |
 
 SQL has its own word for a missing value, `NULL`. You never wrote any SQL, but SQL is what ran. This is also a good way to learn some: write what you know in R, and look at the translation.
+
+Letting the database do the filtering and the averaging, and bringing only the small result into R, is called **pushing the work to the database**. It is how analysts work with tables too big for their computer's memory. The [**arrow**](https://arrow.apache.org/docs/r/) package brings the same approach to large files that are not in a database.
 
 ### Change from 2015 to 2023
 
@@ -445,7 +451,7 @@ state_change |>
 
 `geom_segment()` draws a line from one point to another, and `arrow()` puts a head on it. `fct_inorder()` does something you have met before. Without it, the states would be in alphabetical order. It makes `state_name` a factor whose levels are in the order of the rows, which `arrange()` has just sorted. `fig-height: 10` makes the picture tall enough for 51 names.
 
-There are 51 rows, because SEDA reports the District of Columbia along with the 50 states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones. Everyone else lost ground. Massachusetts is still at the top in 2023, and it reads less well than it did. Vermont fell furthest of all, from third place to the middle.
+There are 51 rows, because SEDA reports the District of Columbia along with the 50 states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones. Everyone else lost ground. Massachusetts is still at the top in 2023, and it reads less well than it did. Vermont fell furthest of all, from third place to the middle. Its arrow is the longest, a drop of 0.37, or about one grade level. Mississippi moved from 49th of 51 in 2015 to 26th in 2023, because it gained while so many others fell.
 
 In the newspaper's version, which ends in 2025, Louisiana and the District of Columbia also point right. In ours, both have very short arrows to the left. With two more years, they crossed over.
 

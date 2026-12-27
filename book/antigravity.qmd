@@ -4,6 +4,8 @@
 
 In earlier chapters, you worked with [GitHub Copilot](https://github.com/copilot) inside VS Code's sidebar to generate text, write R scripts, and build Quarto documents. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is a second AI coding assistant, built by Google and powered by Google's Gemini models, that lives directly inside your **bash Terminal**. Like Copilot in Agent mode, Antigravity can inspect your project directory, read and write files, and execute shell commands on your behalf — asking your permission before taking sensitive actions. This chapter walks through signing in to Antigravity for the first time, configuring it to use the course Google Cloud project, and putting it to work on four small, practical jobs: exploring a repository, creating a file, running a Unix command, and committing and pushing changes to GitHub. Then you direct it through a first analysis: a Quarto document with a plot, which you publish to the web.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Chatbots, sidebar assistants, and terminal agents
 
 Why learn a terminal-based AI agent when you already have GitHub Copilot docked on the right side of VS Code?
@@ -314,6 +316,8 @@ Look at the anatomy of that response:
 - **`○ Thought for 5.4s` and `▸ Thought for 5s, 173 tokens`:** Show how long the model spent planning, and how many reasoning tokens it used.
 - **`● Ran (ls -a) (ctrl+o to expand)`:** Marks the exact shell command Antigravity ran. By default, Antigravity collapses raw command output to keep your screen tidy, but pressing `Ctrl + O` expands it so you can see exactly what bash returned.
 - **Grounded summary:** Instead of guessing what might be in a brand-new repository, Antigravity reported the two real items on disk: the hidden `.git` directory, which Git created when `connect-repo` cloned your new repository, and `AGENTS.md`, which `connect-repo` copied in when it created the repository. That is all a freshly connected repo contains. Because `.git` starts with a dot, a plain `ls` would show only `AGENTS.md` — which is why the prompt asked for `ls -a`, the flag that shows hidden entries. The repository is nearly empty, because we have not made anything in it yet.
+
+The names in the summary should match what `ls -a` printed, because that is where they came from. If a summary and the output of a command ever disagree, believe the output.
 
 `AGENTS.md` deserves a closer look, because it shapes everything Antigravity does from here on. Antigravity, Copilot, and the other AI tools look for a file named `AGENTS.md` in the folder they are working in and read it before they do anything, then follow its instructions. This one is plain text, and it is short:
 
@@ -659,6 +663,8 @@ Could you have asked for everything in a single prompt? Yes, and with experience
 
 What does the chart show? It shows the number of diamonds of each cut, from Fair, the worst, to Ideal, the best. The bars get taller as the cut gets better, from fewer than 2,000 Fair diamonds to more than 20,000 Ideal ones. Most of the diamonds in this dataset are well cut.
 
+The bars run from worst to best because the data store the cuts in that order. Otherwise the bars would be in alphabetical order, with Ideal in the middle.
+
 ### Keeping support files out of Git
 
 Rendering created `work_files`, which does not belong on GitHub. Ask:
@@ -716,6 +722,8 @@ https://your-username.github.io/antigravity/
 Antigravity could have run this command too. But publishing puts your work in front of other people, so it is a good step to take yourself, after you have looked at the page. A bad commit can be fixed quietly. A bad page may already have been read.
 
 Open the page. It shows the title "Diamonds," your name, and one bar chart of the number of diamonds of each cut. The bars rise from Fair to Ideal, and none of the code appears. A reader sees only the finished result: most of these diamonds are well cut. How much of it was typed by a person is nobody's concern but yours. Your name is on it, so the checking was your job.
+
+GitHub Pages gives each repo its own address. Publishing this page did not touch the one you published in "Publishing."
 
 ---
 

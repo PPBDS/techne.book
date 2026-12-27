@@ -29,6 +29,8 @@ The most useful lesson is about something else, though. Halfway through, you wil
 
 Use AI however you like.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the project
 
 By now the setup should take you a couple of minutes. Create and connect to a repo named `analysis-4`:
@@ -324,6 +326,8 @@ basketball_tibble |>
 
 Now the four bars can be compared. Each is a complete group, with the players who made it and those who did not. "Never played" is highest in the "#51–100" group, where it is more than 80%, and it falls steadily to about 16% in the "#1–10" group. The experts can tell who will reach the NBA.
 
+Stardom is rare even at the top. Of the 158 recruits ranked #1 to #10, 12 became superstars, about 8%. Of the 763 ranked #51 to #100, 4 did.
+
 ### The ten best
 
 Can they also tell who will be great when they get there?
@@ -342,6 +346,8 @@ basketball_tibble |>
 ```
 
 Chris Paul, ranked #6, is at the top, ahead of LeBron James, #1, and Kevin Durant, #2. So far, so good for the experts. But three of the ten have no rank at all: Stephen Curry (5th), Hassan Whiteside (7th), and Jimmy Butler (10th). None of the services thought that they were among the 100 best players of their year. Curry, who went on to change how basketball is played, was passed over as too small.
+
+The list has another lesson. Dwight Powell is ninth on the strength of 4 seasons, while LeBron James is second after 15. An average does not show how much playing time is behind it.
 
 Is it fair to use the unranked players here, after what we just said about them? It is, because the question is different. We are not asking what *share* of unranked players became great, which this file cannot answer. We are asking whether the rankings missed some great players, and one clear example is enough to show that they did.
 
@@ -396,6 +402,8 @@ basketball_tibble |>
 `geom_smooth(method = "lm")` adds the straight line that fits the points best. Each `geom_text()` writes names next to points. The odd-looking `\(d) d |> filter(...)` is a small function: "take the data for this plot, and keep only these players." There are two `geom_text()` layers because the names near the right edge must run to the left of their points, or they would be cut off. That is what `hjust` controls. Details like this are where an AI saves you real time.
 
 Rank 1 is at the *left*, so if the rankings predicted greatness, the points would slope down from left to right. The line is nearly flat. A number called the **correlation** says how closely two columns move together, from −1 through 0 (not at all) to 1. For the 267 players who have both values, it is about −0.09, which is close to nothing. The very best points, LeBron James and Kevin Durant, are on the left. But Klay Thompson (#58), Draymond Green (#95), and Gilbert Arenas (#99) are up there too, on the right. Career WS48 tells the same story: only 369 of the 1,873 players have it at all, and across the recruit groups the values overlap almost completely.
+
+The four highest peaks belong to LeBron James, Chris Paul, Kevin Durant, and Dwight Howard, all top-10 recruits. The fifth belongs to Draymond Green.
 
 Notice who is not on this plot. Stephen Curry and Damian Lillard have no rank, so there is nowhere to put them.
 

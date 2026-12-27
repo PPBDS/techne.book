@@ -33,6 +33,8 @@ Use AI however you like: Copilot, Antigravity, or anything else. The rhythm is a
 
 This chapter shows a prompt you might write at each step, the code that comes back, what the code does, and what the result says. Your AI's code will differ from ours. There are many ways to write the same analysis. What should *not* differ is the numbers. If your count of songs is not the same as the one here, one of us has made a mistake, and finding out which is a useful exercise.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Setting up the project
 
 The repo for this chapter is named `analysis-1`, all lowercase. Every path and address below assumes it, and Linux treats `Analysis-1` as a different name. If you are not in it already, create it and connect to it:
@@ -303,7 +305,7 @@ ggplot(billboard, aes(x = wk1)) +
 
 A **histogram** cuts the range of a variable into equal pieces and counts how many values fall in each. `binwidth = 5` makes each piece five ranks wide, and `boundary = 0` lines the edges up with 0, 5, 10, and so on.
 
-Most songs start near the bottom. A few arrive much higher. That makes sense, since a song usually needs time to be heard.
+Most songs start near the bottom. A few arrive much higher. That makes sense, since a song usually needs time to be heard. Nearly every song entered in the bottom half of the chart, and most entered between 70 and 100. The best debut belongs to "Maria, Maria" by Santana, which entered at #15. Not one of the 317 songs started in the top 10.
 
 Rankings run backward from most numeric measures. Rank 1 is more popular than rank 100, so smaller is better. That is easy to forget when reading a plot, which is why the subtitle says it. The subtitle also gives the number of songs, so that a reader knows how much data is behind the picture. If you ever see a histogram with no count, ask for it.
 
@@ -433,6 +435,8 @@ billboard |>
 `group_by()` says "treat each song separately," and `slice_max(week, n = 1)` keeps the row with the largest week in each group, which is the song's last week on the chart. `filter(week == 20)` keeps the songs for which that was week 20. `n()` counts them, and `sum(rank > 50)` counts those whose rank number was above 50. "Below 50" on the chart is *more* than 50 in the data. Watch for that in code an AI writes: `rank < 50` would look right and be wrong.
 
 The two numbers are nearly the same, and that is the answer. Billboard has a *recurrent* rule: a song that has been on the Hot 100 for 20 weeks and has fallen below #50 is removed from the chart, however steadily it is still selling. The purpose is to make room for new music. That rule, not a sudden loss of popularity, is why the lines stop in a cliff at week 20 rather than tapering off.
+
+The rule shapes the later weeks, too. After week 20, 97% of the rankings in this file are #50 or better. A song that has been around that long is either still popular or gone.
 
 Think about what would have happened if you had not noticed. You might have reported that "songs typically last about 20 weeks," as if it were a fact about how people listen to music. It is a fact about how Billboard makes its chart. Data always records two things at once, the world and the process that measured the world, and much of the skill in this work is telling them apart.
 
@@ -582,6 +586,8 @@ You would not want to type that, and you do not have to. You do want to be able 
 The second half stacks four layers, from back to front: gray lines for every top-10 song, colored lines for three of them, a dot where each one first reached its best rank, and a label on each dot. **ggplot2** draws layers in the order you write them. If the colored lines came first, the gray ones would be painted over them. Each layer can have its own `data`, which is what makes this possible.
 
 Drawing the whole population in gray and a few named songs in color is a standard layering move. The gray lines give context, and the colored lines carry the story. Without the gray, a reader could not tell whether Lonestar's 40 weeks was unusual. Without the color, there is no story, only a tangle.
+
+The gray lines are a select group. Of the 317 songs, 53 reached the top 10, and 17 reached #1. The median top-10 song spent 27 weeks on the chart, against 18 weeks for all the songs together.
 
 Look closely at the green and red lines. Each has a long, perfectly straight stretch after week 20. No song moves that smoothly. The two songs left the chart at week 20, by the rule you just met, and came back about ten weeks later. **ggplot2** joined the last point before the gap to the first point after it. This is why `weeks_on_chart` is 57 for "Higher" even though its line runs all the way to week 65: `n()` counted only the weeks when the song was really there. A straight line in a plot of real data is often a sign that nothing was measured in between.
 

@@ -272,7 +272,7 @@ Keep this tab open while you work.
 
 Look at the graphic in your Live Server tab. It shows the engine size and highway mileage of 234 cars, with one color for each class of car. The points slope downward: most cars with small engines get at least 25 miles per gallon, while most cars with engines above 5 liters get 20 or fewer. Cars with bigger engines generally use more fuel, although a few two-seaters on the right do better than other cars with engines that large.
 
-That is a good pattern for describing any graphic. Say what it shows, say what the pattern is and put a number or two on it, and then mention what does not fit. Two-seaters are sports cars. They have big engines in light bodies, which is why they stand apart.
+That is a good pattern for describing any graphic. Say what it shows, say what the pattern is and put a number or two on it, and then mention what does not fit. Two-seaters are sports cars. They have big engines in light bodies, which is why they stand apart. The five two-seaters all have engines of 5.7 liters or more, and yet they average about 25 miles per gallon on the highway. The 33 pickups average about 17.
 
 ### Changing something
 
@@ -395,7 +395,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 publishing $
 ```
 
-The output shows a repo on the `main` branch with no commits yet and four untracked files. The two directories that rendering made, `work_files` and `work_cache`, are not in the list. That means `.gitignore` is working, and these four files are the ones that will go into the first commit. `.gitignore` is one of them. It is part of your project, because anyone who works on the project will need it.
+The output shows a repo on the `main` branch with no commits yet and four untracked files. The two directories that rendering made, `work_files` and `work_cache`, are not in the list. That means `.gitignore` is working, and these four files are the ones that will go into the first commit. `.gitignore` is one of them. It is part of your project, because anyone who works on the project will need it. Anyone who clones the repo then ignores the same directories that you do.
 
 If `work_files/` or `work_cache/` is in your list, check the spelling in `.gitignore`, and check that each name is on its own line.
 
@@ -498,6 +498,8 @@ https://your-username.github.io/publishing/
 The pattern is always the same: your GitHub username, then `.github.io/`, then the name of the repo. So you can work out the address of any page you publish without looking it up. The address with `work.html` on the end shows the same page.
 
 Anyone you send this URL to can read the page, even when your Codespace is stopped, and even if you delete the Codespace. If your URL contains `app.github.dev`, you copied the Live Server address, which works only for you.
+
+The page does not need R, either. R ran in your Codespace when you rendered, and its results are already in the file. A reader's browser only has to display them.
 
 Open the page and look at it as a stranger would. It shows the title, "Fuel Economy," with your name below it, and then a scatterplot of highway mileage against engine size for 234 cars. No code appears anywhere. A reader sees only the finished result: bigger engines generally mean fewer miles per gallon.
 

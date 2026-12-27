@@ -6,6 +6,8 @@ In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devc
 
 Where does `ghcr.io/ppbds/devcontainer` actually come from? It is built from a real, production `Dockerfile` maintained by PPBDS in the [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers) repository. This chapter walks through that `Dockerfile` line by line — alongside the GitHub Actions workflow that builds and publishes it — so you can read any container recipe with confidence and understand *why* every block is engineered the way it is.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### A reading tour, not a building exercise
 
 Unlike chapters where you spend your time running data analyses, **this chapter is primarily a reading tour, not a building exercise**. You will write one tiny two-line `Dockerfile` of your own to see the basic shape of a container recipe, and you will trace how an automated workflow turns recipes like it into published images, **but you will not run `docker build` on the PPBDS devcontainer image inside your Codespace**.

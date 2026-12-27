@@ -6,6 +6,8 @@ Every time you have opened a GitHub Codespace in this course, a complete data sc
 
 This chapter opens the hood on **devcontainers** — portable configuration files that define how a cloud Codespace (or a local container on your own laptop) is built and customized. First, we will trace where the configuration of your current Codespace actually lives on disk. Next, we will spin up a second Codespace from GitHub's official **Jupyter Notebook** template to dissect a Python data science `devcontainer.json` side by side with our R setup — inspecting its starting container image, VS Code extensions, package installation hooks, Git settings, and repository publishing workflow. Finally, we will open a completely **Blank** Codespace with zero configuration, build a minimal R `devcontainer.json` from scratch (comparing an AI-generated draft against a clean 12-line version), rebuild the container live, and watch a bare Linux machine transform into a ready-to-use R environment.
 
+If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
+
 ### Why "it works on my machine" breaks — and how containers fix it
 
 Anyone who has ever collaborated on a data science project eventually hits the classic failure mode known across software engineering as *"it works on my machine."* Your script runs cleanly on your laptop, yet when a classmate or colleague clones your GitHub repository, it crashes immediately: they have R 4.2 instead of R 4.6, macOS instead of Linux, a missing C++ system library needed by an R package, or a different version of Quarto. Even when a `README.md` lists twenty manual installation steps, operating systems drift over time and human instructions go stale.
@@ -15,7 +17,7 @@ Modern cloud computing solves this problem by capturing **infrastructure as code
 1. **Virtual machines (VMs):** When you launch a GitHub Codespace, GitHub provisions a dedicated Linux virtual machine in the cloud — a slice of server hardware with its own CPU cores, memory (RAM), and persistent solid-state storage.
 2. **Linux containers and images:** Rather than installing R or Python onto that virtual machine by hand, Docker starts a **container** inside the VM from a pre-built **container image**. Think of an *image* as a frozen, read-only snapshot of an entire filesystem (operating system files, programming languages, system libraries, and command-line utilities stacked in reusable layers), and a *container* as a live, running instance booted from that snapshot.
 
-How does GitHub know *which* container image to pull, *which* VS Code extensions to install inside it, and *which* startup commands to run? It reads `.devcontainer/devcontainer.json` — an open industry standard called the [Development Containers specification](https://containers.dev/). Because `devcontainer.json` is an ordinary JSON text file tracked by Git, your computing environment travels inside the repository right alongside your analysis scripts. Anyone who opens a Codespace from that repository tomorrow — or two years from now — gets an identical workstation.
+How does GitHub know *which* container image to pull, *which* VS Code extensions to install inside it, and *which* startup commands to run? It reads `.devcontainer/devcontainer.json` — an open industry standard called the [Development Containers specification](https://containers.dev/). Because `devcontainer.json` is an ordinary JSON text file tracked by Git, your computing environment travels inside the repository right alongside your analysis scripts. Anyone who opens a Codespace from that repository tomorrow — or two years from now — gets an identical workstation. VS Code on your own computer can use the same file, if you have Docker.
 
 ### Setting up your `devcontainers` repository and inspecting its URLs
 
@@ -387,7 +389,7 @@ year,population
 2003,13600
 ```
 
-**CSV** (*comma-separated values*) is the universal plain-text lingua franca for rectangular data across R, Python, SQL, and spreadsheets: line 1 names the columns (`year,population`), and each subsequent line records one annual observation separated by a comma — here, simulated year-by-year population counts for the fictional city of Atlantis.
+**CSV** (*comma-separated values*) is the universal plain-text lingua franca for rectangular data across R, Python, SQL, and spreadsheets: line 1 names the columns (`year,population`), and each subsequent line records one annual observation separated by a comma — here, simulated year-by-year population counts for the fictional city of Atlantis. The population grows from 12,400 in 2000 to 13,800 in 2002, and then slips to 13,600. In R, `read_csv("data/atlantis.csv")` would give you a tibble with these same two columns.
 
 Now expand the `notebooks` directory in the **Explorer** and click `population.ipynb`. Like a Quarto `.qmd` document, a `.ipynb` **Jupyter notebook** interleaves formatted Markdown prose, runnable code cells, and rendered plots in a single interactive document (`population.ipynb` reads `data/atlantis.csv` with `pandas` and plots population growth with **matplotlib**). If you double-click the top heading of `population.ipynb` in the Editor, the rendered header switches into raw Markdown editing mode, revealing the source text underneath:
 
@@ -679,6 +681,8 @@ https://github.com/your-username/r-devcontainer
 This Codespace was created directly from a template, so there was no GitHub repo until you pressed **Publish to GitHub**. The folder in the Codespace is still called `codespaces-blank`. A local folder and its GitHub repo do not need the same name. Now anyone — including future you — can click the green **`<> Code`** button on `r-devcontainer`, open a Codespace, and land straight inside a ready-to-run R + **tidyverse** workstation.
 
 Finally, stop this Codespace so it does not consume compute hours: press `Cmd/Ctrl + Shift + P` to open the **Command Palette**, type `>stop`, and select **"Codespaces: Stop Current Codespace"**. Refreshing <https://github.com/codespaces> shows that the machine is no longer **Active**. It uses zero compute hours while keeping its storage intact until you either restart or delete it.
+
+GitHub does both for you if you forget. By default, it stops a Codespace after 30 minutes without activity, and [deletes one that has been inactive for 30 days](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle). Push anything you want to keep.
 
 ---
 
