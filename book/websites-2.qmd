@@ -138,7 +138,7 @@ There is a trap in those last 76 columns. `wk1` is not the first week of January
 
 In the bash Terminal, run `quarto preview`, and leave it running. To open the site in your browser, accept the pop-up notification if VS Code shows one, or `Cmd/Ctrl + Click` the "Browse at" link in the bash Terminal.
 
-Then work with an AI to make the graphic. There are two ways to do it. You can copy and paste code from an AI in a chat window, such as Grok, ChatGPT, or Claude, into a second code chunk in `index.qmd`. Or you can let Antigravity edit `index.qmd` for you. Open a second bash Terminal, and run `agyd`, the short command you made in "Dotfiles." Either way, a prompt along these lines works:
+Then work with an AI to make the graphic. There are two ways to do it. You can copy and paste code from an AI in a chat window, such as Grok, ChatGPT, or Claude, into a second code chunk in `index.qmd`. Or you can let Antigravity edit `index.qmd` for you. Open a second bash Terminal, and run `agy`. It edits files without asking your permission for each step, as you saw in "Antigravity." Either way, a prompt along these lines works:
 
 ```default
 In index.qmd, add a second code chunk which plots data from tidyr's billboard tibble with ggplot2. Find the five highest-ranked songs around July 1, 2000. The columns wk1 to wk76 count weeks from each song's own date.entered, so convert them to weeks of the calendar year. Show each song's chart position from January to December 2000 as a line with points. Put position 1 at the top, label the x-axis with months, and put the legend, "Song (Artist)", at the bottom.

@@ -7,9 +7,10 @@ This chapter builds directly on "Terminal 1," where you practiced the core comma
 - **Command options and environment variables** — modifying how commands behave with flags like `-l` and `-a`, reading shell variables like `$HOME` and `$PATH`, creating your own variables with `export`, and understanding why a variable set in one terminal disappears in the next.
 - **Looking inside files** — downloading files from the web with `curl` and inspecting them safely from the command line with `head`, `tail`, `cat`, the `less` pager, and `diff` without ever opening an editor tab.
 - **Getting and finding files** — fetching a file from the web straight into the folder where it belongs with `curl -o`, and finding files again with `find`.
+- **The Terminal window** — what the Terminal view itself can do: open a path or web address you click, search its own output, accept a path dragged from the Explorer, start a new terminal in a chosen directory, and grow to fill the window.
 - **Running programs** — executing R scripts (`Rscript` and `Rscript -e`), Python scripts (`python` and `python -c`), Quarto diagnostics (`quarto check`), and your own shell scripts (`chmod +x`), while peeking under the hood at how our Codespaces configure R alongside a `uv`-managed Python virtual environment.
 
-Why invest time in these mechanics during the age of AI? Because in modern workflows, **you will *read* far more shell commands than you type by hand.** AI coding agents like GitHub Copilot and Antigravity do nearly all of their behind-the-scenes detective work by running bash commands — checking environment variables, peeking at headers with `head`, locating files with `find`, testing snippets with `Rscript -e` or `python -c`, and comparing edits with `diff`. Whenever an agent pauses to ask your permission before running a command (or whenever you audit its transcript afterward), your job is to understand exactly what that command inspects, modifies, or executes.
+Why invest time in these mechanics during the age of AI? Because in modern workflows, **you will *read* far more shell commands than you type by hand.** AI coding agents like GitHub Copilot and Antigravity do nearly all of their behind-the-scenes detective work by running bash commands — checking environment variables, peeking at headers with `head`, locating files with `find`, testing snippets with `Rscript -e` or `python -c`, and comparing edits with `diff`. Whether an agent pauses to ask your permission before running a command, or (like Antigravity in our Codespace) runs it straight away and leaves a transcript for you to audit afterward, your job is to understand exactly what that command inspects, modifies, or executes.
 
 ::: {.callout-note}
 If you do the matching tutorial, open it in Chrome or Edge, because some exercises ask for a spoken answer.
@@ -432,6 +433,89 @@ Read `find . -name AUTHORS` piece by piece:
 
 Watch an AI agent's terminal transcript the next time you hand it an unfamiliar project: `find` is almost always one of the very first commands the agent executes, because `find` maps out *"what files exist here and where do they live?"* in a single sweep.
 
+## The Terminal window
+
+So far you have typed into the Terminal and read what came back. But the Terminal view itself can do more than show text. It knows a path when it prints one, it can search its own output, and it works together with the Explorer. None of these tricks are bash commands. They belong to VS Code, the program that draws the Terminal on your screen, which is why they work the same way whichever shell is running inside it.
+
+### Clicking a path to open the file
+
+Run `find . -name penguins.csv` again in the bash Terminal, from `/workspaces/terminal-2`:
+
+```{.bash filename="bash Terminal"}
+find . -name penguins.csv
+```
+
+```{.output}
+terminal-2 $ find . -name penguins.csv
+./data/penguins.csv
+terminal-2 $
+```
+
+Now point at the path in the answer, `./data/penguins.csv`, hold down `Cmd` on a Mac or `Ctrl` on Windows or a Chromebook, and click. The file opens in the Editor: a `penguins.csv` tab appears above the Terminal in which you ran `find`, with the column names on line 1.
+
+Nothing on the screen tells you that this text can be clicked. VS Code watches everything the Terminal prints, and when a piece of it looks like a path to a file that exists, VS Code quietly turns it into a link. The underline appears only while you hold the key down, which is why most people never discover it on their own.
+
+The same click works on a web address. When `quarto publish` prints the address of your site, or `gh repo create` prints the address of a new repo, you do not need to select it and copy it: hold the key and click. It works on error messages too. Many programs report an error as a file name, a colon, and a line number (something like `analysis.R:12`), and clicking that opens the file at that line. When a render fails with a message pointing at line 12, one click takes you straight there.
+
+### Searching the Terminal's output
+
+A long answer scrolls past faster than you can read it. In the bash Terminal, run:
+
+```{.bash filename="bash Terminal"}
+cat data/penguins.csv
+```
+
+`cat` prints all 345 lines of the file (one line of column names and 344 penguins), and most of them fly off the top of the Panel. To find the lines you care about, click anywhere in the Terminal, then press `Cmd + F` on a Mac or `Ctrl + F` on Windows or a Chromebook. A small search box appears at the top right of the Terminal. Type `Chinstrap` in it. The same word is highlighted on every line of the Terminal that holds it.
+
+Click in the Terminal first, because `Cmd/Ctrl + F` searches whichever part of VS Code has the focus. If the Editor has the focus, the same keys search the open file instead.
+
+The arrows in the search box step from one match to the next, and the box tells you how many matches there are. Press `Esc` to close it. Search is the quick way to find the one line that says `Error` in several screens of output from a render or an install.
+
+There is a limit. The Terminal keeps only its most recent lines, 1,000 unless someone changes the setting. Older output is gone, and search cannot find it. When you need to keep a long answer, redirect it to a file with `>`, as you did in "Terminal 1." A file keeps every line, and you can open it in the Editor and search it there.
+
+### Dragging a path from the Explorer
+
+The Explorer can type a path for you. Open the `data` directory in the Explorer so that you can see `penguins.csv`. In the bash Terminal, type `wc -l` and a space, but do not press `Enter`. Now drag `penguins.csv` from the Explorer and drop it on the Terminal. The file's path appears after your command. Press `Enter`:
+
+```{.output}
+terminal-2 $ wc -l '/workspaces/terminal-2/data/penguins.csv'
+345 /workspaces/terminal-2/data/penguins.csv
+terminal-2 $
+```
+
+`wc -l` counts the lines in a file: 344 penguins and one line of column names, the same 345 that `cat` printed. Look at what VS Code typed for you. It dropped in the **absolute** path, `/workspaces/terminal-2/data/penguins.csv`, which is correct whatever your working directory is, so the command works even if you had `cd`'d somewhere else. And it put quotation marks around the path, so that the command would still work if the path held a space. (Recall from earlier in this chapter that a space in a file name splits it into two arguments unless the name is quoted.)
+
+Dragging is handy for long, deeply nested paths that are tedious to type and easy to misspell. Tab completion, which you met in "Files," is the keyboard's version of the same help.
+
+### Opening a terminal in a chosen directory
+
+You can also start a terminal in the directory you want, with no `cd`. In the Explorer, right-click the `data` directory and choose **Open in Integrated Terminal** from the menu. ("Integrated Terminal" is VS Code's name for the Terminal built into its window, as opposed to a separate terminal program.) A new bash Terminal opens, with a new tab on the right side of the Panel. Run `pwd` in it:
+
+```{.bash filename="bash Terminal"}
+pwd
+```
+
+```{.output}
+data $ pwd
+/workspaces/terminal-2/data
+data $
+```
+
+The prompt says `data`, not `terminal-2`, because this terminal began its life in that directory. Your first terminal has not moved: each terminal keeps its own working directory, as each keeps its own `export`ed variables. You saw why earlier in this chapter: every terminal is a separate bash process, and a process's working directory and environment belong to that process alone.
+
+You now have one more terminal than you need. Close the new one with its trash can icon (point at its tab on the right side of the Panel to see it), and check that the prompt of the terminal that remains says `terminal-2 $`.
+
+### Making the Panel bigger
+
+The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them is an arrowhead that points up. Click it, and the Panel grows to fill the space the Editor had: the Terminal now fills the window from just below the top bar to the Status Bar, with no Editor above it. The arrowhead now points down. Click it again to bring the Editor back.
+
+A full-size Panel is worth the click whenever you need to read a long answer, or follow an AI agent that is printing a lot of output.
+
+Two keys are worth knowing as well:
+
+- `` Ctrl + ` `` (the backtick, at the top left of most keyboards) hides the Panel and shows it again.
+- `Cmd + Up` on a Mac, or `Ctrl + Up` elsewhere, jumps back to the previous command in the Terminal, which is a fast way to find where a long answer began.
+
 ---
 
 ## Running programs
@@ -660,13 +744,14 @@ Keep `data`, which holds a real data file.
 
 ## Summary
 
-This chapter expanded your bash Terminal fluency across four everyday areas of data science work:
+This chapter expanded your bash Terminal fluency across five everyday areas of data science work:
 
 | Topic | Commands & UI tools | What they do |
 |---|---|---|
 | **Options & variables** | `ls -a`, `ls -l`, `ls -la`, `echo $HOME`, `export VAR=val` | Modify command behavior with flags; read and set environment variables inside the current shell process |
 | **Looking inside files** | `curl -O`, `head`, `tail -n`, `cat -n`, `less` (`q` to quit), `diff` | Download text files, inspect tops/bottoms/line numbers, page through long output safely, and pinpoint line-by-line edits |
 | **Getting and finding files** | `curl -o`, `find . -name` | Pull datasets from the web directly into `data/`, and locate files across subdirectories |
+| **The Terminal window** | `Cmd/Ctrl` + click, `Cmd/Ctrl + F`, drag from the Explorer, **Open in Integrated Terminal**, the Panel's arrowhead, `` Ctrl + ` ``, `Cmd/Ctrl + Up` | Open a path, web address, or error location you click; search the Terminal's output (only its last 1,000 lines); drop a quoted absolute path into a command; start a terminal in a chosen directory; grow the Panel to fill the window |
 | **Running programs** | `Rscript`, `Rscript -e`, `python`, `python -c`, `which`, `echo $PATH`, `uv --version`, `quarto check`, `chmod +x`, `./script.sh` | Run R, Python, Quarto, and shell scripts; trace how `$PATH` selects `/opt/venv/bin/python` ahead of system Python; mark scripts executable |
 
 You will type many of these commands yourself — especially `head`, `ls -la`, `curl -o`, and `quarto check` — and you will *read* all of them every single day in the transcripts of AI coding agents working on your behalf. In the next chapter, "Terminal 3," we complete our command-line trilogy with **wildcards** (`*`), searching inside files with **`grep`**, and chaining programs together with **pipes** (`|`).

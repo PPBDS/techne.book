@@ -207,19 +207,9 @@ Yours may list more. If you did the Workflow tutorial in this same Codespace, `w
 
 Here is a picture of the filesystem in your Codespace, with only the parts that matter to you:
 
-```{.output}
-/
-├── home
-│   └── rstudio            your home directory (~)
-└── workspaces
-    ├── codespace-starter  the folder every Codespace starts with
-    ├── workflow           the repo from the last tutorial
-    └── files              the repo for this tutorial
-        ├── AGENTS.md
-        └── data
-```
+![](files/images/filesystem.png){width=90%}
 
-Everything hangs from the single slash at the top, which is called the **root** directory. (If you have used Windows, there is no `C:` here. Linux has just one tree.) An absolute path, such as `/workspaces/files/data`, is the route from that slash down to the thing you want. Read it against the picture: start at `/`, go to `workspaces`, then `files`, then `data`. The first slash is the root itself, and the other slashes only separate the names.
+Everything hangs from the single slash on the left, which is called the **root** directory. (If you have used Windows, there is no `C:` here. Linux has just one tree.) The colors tell you what each box is: the blue boxes are directories, the gold one is the directory you are working in, and the white one is a file. An absolute path, such as `/workspaces/files/data`, is the route from that slash down to the thing you want. Read it against the picture: start at `/`, go to `workspaces`, then `files`, then `data`. The first slash is the root itself, and the other slashes only separate the names.
 
 The picture also explains `..`. From `data`, one level up is `files`. From `files`, one level up is `workspaces`. You can string them together, so from `data`, the path `../..` is `/workspaces`.
 
