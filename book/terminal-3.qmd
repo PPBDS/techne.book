@@ -207,11 +207,11 @@ ls -l
 ```{.output}
 wildcards $ ls -l
 total 20
--rw-rw-rw-  1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
--rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 ate.txt
--rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 cat.txt
--rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 hat.txt
-drwxrwxrwx+ 2 rstudio rstudio 4096 Oct 12 12:00 seuss
+-rw-rw-rw-  1 codespace codespace   24 Oct 12 12:00 afiles.txt
+-rw-rw-rw-  1 codespace codespace    1 Oct 12 12:00 ate.txt
+-rw-rw-rw-  1 codespace codespace    1 Oct 12 12:00 cat.txt
+-rw-rw-rw-  1 codespace codespace    1 Oct 12 12:00 hat.txt
+drwxrwxrwx+ 2 codespace codespace 4096 Oct 12 12:00 seuss
 wildcards $
 ```
 

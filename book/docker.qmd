@@ -37,7 +37,7 @@ Before reading a 280-line `Dockerfile`, it helps to hold one clear mental model 
 |---|---|---|
 | **`Dockerfile`** | A plain-text recipe listing sequential setup commands (`FROM`, `ARG`, `ENV`, `RUN`, `COPY`, `USER`, `LABEL`, `CMD`). | The printed recipe card |
 | **Container image** | A frozen, read-only snapshot of a complete Linux filesystem produced by running `docker build` on a `Dockerfile` and stored on a registry like `ghcr.io`. | A vacuum-sealed meal kit |
-| **Container** | A live, isolated set of processes booted from an image, with a thin, temporary writable space placed on top for your current work (`/workspaces` and `/home/rstudio`). | The meal plated and served |
+| **Container** | A live, isolated set of processes booted from an image, with a thin, temporary writable space placed on top for your current work (`/workspaces` and `/home/codespace`). | The meal plated and served |
 
 Under the hood, a container image is **not** one giant monolithic file. Instead, it is a **stack of immutable, read-only layers** glued together by a Linux *union filesystem* (such as `OverlayFS`):
 
@@ -76,6 +76,14 @@ Skim the full file once from top to bottom to see its rhythm before we dissect e
 # Rocker's R-only devcontainer base, pinned by digest because the :4.6 tag
 # floats. To bump, copy the new index digest of :4.6 from GHCR.
 FROM ghcr.io/rocker-org/devcontainer/r-ver:4.6@sha256:e9ebf6110b9c1cf3c1002a21a2ef554fee21a7b3c2cd8cb49fd5352623acfa2f
+
+# The base image's user is `rstudio`. Renamed here, before anything is
+# installed in its home, to the name GitHub's own Codespaces image uses.
+RUN usermod -l codespace -d /home/codespace -m rstudio \
+    && groupmod -n codespace rstudio \
+    && mv /etc/sudoers.d/rstudio /etc/sudoers.d/codespace \
+    && sed -i 's/rstudio/codespace/' /etc/sudoers.d/codespace \
+    && ! grep -rl rstudio /etc/passwd /etc/group /etc/sudoers.d
 
 # OTEL: stop R printing an OpenTelemetry error on every render.
 # PKG_SYSREQS: pak must not try to apt-get system libraries; students cannot
@@ -181,9 +189,9 @@ RUN npm install -g \
     && rm -rf /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok
 
 # codex: no update check at startup; students cannot update a baked tool.
-RUN install -d -o rstudio -g rstudio /home/rstudio/.codex \
-    && printf '%s\n' 'check_for_update_on_startup = false' > /home/rstudio/.codex/config.toml \
-    && chown rstudio:rstudio /home/rstudio/.codex/config.toml
+RUN install -d -o codespace -g codespace /home/codespace/.codex \
+    && printf '%s\n' 'check_for_update_on_startup = false' > /home/codespace/.codex/config.toml \
+    && chown codespace:codespace /home/codespace/.codex/config.toml
 
 ARG QUARTO_VERSION=1.11.10
 RUN set -eu; \
@@ -194,7 +202,7 @@ RUN set -eu; \
     quarto --version
 
 # arf (the R console) and agy (Google's Antigravity CLI) install into the
-# rstudio user's home; the symlinks give them a path that names no user.
+# codespace user's home; the symlinks give them a path that names no user.
 # agy has no package registry and its installer always fetches the newest
 # build, so the file is pinned by version, build id and checksum. All three
 # values come from the installer's manifest; scripts/check-pins.sh reads it.
@@ -207,7 +215,7 @@ ENV AGY_CLI_DISABLE_AUTO_UPDATE=true
 ARG AGY_VERSION=1.6.7
 ARG AGY_BUILD=6098544143237120
 ARG AGY_SHA512=2de21550d8eebf98b21e7c5bbb430dadece3dc66a1ae021cab3feeab2fe42b76fc5729f446f4d7158f645225034b78465dcbdbcda4b7cab20500744de58fba6b
-USER rstudio
+USER codespace
 RUN set -eu; \
     curl --proto '=https' --tlsv1.2 -fsSL --retry 5 --retry-all-errors --retry-delay 10 \
         "https://github.com/eitsupi/arf/releases/download/v${ARF_VERSION}/arf-console-installer.sh" | sh; \
@@ -220,8 +228,8 @@ RUN set -eu; \
     rm -f /tmp/agy.tar.gz /tmp/antigravity; \
     "$HOME/.gemini/bin/agy" install || true
 USER root
-RUN ln -sf /home/rstudio/.cargo/bin/arf /usr/local/bin/arf \
-    && ln -s /home/rstudio/.gemini/bin/agy /usr/local/bin/agy
+RUN ln -sf /home/codespace/.cargo/bin/arf /usr/local/bin/arf \
+    && ln -s /home/codespace/.gemini/bin/agy /usr/local/bin/agy
 
 # An SSH server, so `gh codespace ssh` works: the launcher's Codespace check
 # runs its commands that way. Nothing starts it until gh asks.
@@ -243,7 +251,7 @@ RUN sed -i "s#https://p3m.dev/cran/__linux__/resolute/latest#https://packagemana
  && R -q -e 'r <- getOption("repos"); print(r); stopifnot(identical(names(r), "CRAN"), grepl("/resolute/[0-9]{4}-[0-9]{2}-[0-9]{2}$", r[["CRAN"]]))'
 
 # R packages: everything in image/r-packages.txt, in one step. The chmod
-# lets the rstudio user (in group staff) install and update packages later;
+# lets the codespace user (in group staff) install and update packages later;
 # _cache holds lock files that root would leave unreadable to that user.
 COPY image/r-packages.txt /tmp/r-packages.txt
 RUN R -q -e 'p <- trimws(readLines("/tmp/r-packages.txt")); pak::pkg_install(p[nzchar(p) & !startsWith(p, "#")], upgrade = TRUE)' \
@@ -288,7 +296,7 @@ ARG QUARTO_EXT_VERSION=1.141.0
 ARG LIVESERVER_EXT_VERSION=5.7.10
 ARG PDF_EXT_VERSION=1.2.2
 COPY image/bake-extensions.sh /tmp/bake-extensions.sh
-USER rstudio
+USER codespace
 RUN bash /tmp/bake-extensions.sh \
         "PPBDS/vscode-r-tutorials/${RT_EXT_VERSION}" \
         "REditorSupport/r/${VSCODE_R_VERSION}" \
@@ -298,9 +306,9 @@ RUN bash /tmp/bake-extensions.sh \
         "tomoki1207/pdf/${PDF_EXT_VERSION}"
 
 # The base image's label asks Codespaces to install an unpinned vscode-R at
-# attach. This replaces it: no extensions, and the user stays rstudio.
+# attach. This replaces it: no extensions, and the user stays codespace.
 # build.yml checks the label on the pushed image.
-LABEL devcontainer.metadata="[{\"id\":\"ghcr.io/devcontainers/features/common-utils:2\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/pandoc:1\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/r-rig:2\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/r-packages:2\"},{\"remoteUser\":\"rstudio\"}]"
+LABEL devcontainer.metadata="[{\"id\":\"ghcr.io/devcontainers/features/common-utils:2\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/pandoc:1\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/r-rig:2\"},{\"id\":\"ghcr.io/rocker-org/devcontainer-features/r-packages:2\"},{\"remoteUser\":\"codespace\"}]"
 
 # Course packages, from GitHub, with the packages they suggest
 # (dependencies = TRUE): a tutorial package's Suggests are what its tutorials
@@ -313,8 +321,8 @@ ARG LEARNR2_COMMIT=aa1691bb8541faae636c0a541498895d16cafa66
 ARG COURSE_PKG_REFRESH=local
 RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
  && R -q -e 'pak::pkg_install(c(paste0("PPBDS/learnr2@", Sys.getenv("LEARNR2_COMMIT")), "PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
- && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
- && rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache
+ && HOME=/home/codespace R -q -e 'learnr2::prerender_tutorials()' \
+ && rm -rf /tmp/Rtmp* /home/codespace/.cache/R/pkgcache
 USER root
 
 # Students install from "latest", not the build's snapshot.
@@ -322,14 +330,14 @@ RUN sed -i "s#https://packagemanager.posit.co/cran/__linux__/resolute/${P3M_SNAP
 
 # Tests of the finished image, run as the user a student is.
 COPY image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/
-USER rstudio
+USER codespace
 RUN bash /tmp/smoke/smoke.sh
 USER root
 
 # Image-size guard: fail the build if a step left its caches behind.
 RUN set -eu; \
     rm -rf /tmp/smoke /tmp/bake-extensions.sh; \
-    for d in /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do \
+    for d in /root/.cache/R/pkgcache /home/codespace/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do \
         [ -e "$d" ] || continue; \
         mb="$(du -sm "$d" | cut -f1)"; limit=10; [ "$d" = /tmp ] && limit=50; \
         echo "image-size guard: $d is ${mb} MB (limit ${limit})"; \
@@ -352,7 +360,7 @@ FROM ghcr.io/rocker-org/devcontainer/r-ver:4.6@sha256:e9ebf6110b9c1cf3c1002a21a2
 Let's break down every part of that address:
 
 - **`ghcr.io`** — GitHub Container Registry (GHCR), where container images hosted on GitHub live alongside repositories.
-- **`rocker-org/devcontainer/r-ver`** — An R-only devcontainer base image maintained by the [Rocker Project](https://rocker-project.org/), the standard community supplier of Docker images for R on Ubuntu Linux. `r-ver` contains R itself, a C/C++/Fortran compiler toolchain, the `rstudio` Linux user account, and basic devcontainer metadata — and very little else.
+- **`rocker-org/devcontainer/r-ver`** — An R-only devcontainer base image maintained by the [Rocker Project](https://rocker-project.org/), the standard community supplier of Docker images for R on Ubuntu Linux. `r-ver` contains R itself, a C/C++/Fortran compiler toolchain, the `rstudio` Linux user account, and basic devcontainer metadata — and very little else. (Our `Dockerfile` renames that account to `codespace` in its first step.)
 - **`:4.6`** — A human-readable **tag** naming the R `4.6` series.
 - **`@sha256:e9ebf611...`** — A 64-character hexadecimal **digest** (a SHA-256 cryptographic hash of the image manifest).
 
@@ -599,7 +607,7 @@ ARG GROK_VERSION=1.0.116
 ARG AIDER_VERSION=0.86.2
 ```
 
-Because those exact version numbers are passed to `npm install -g` (`@anthropic-ai/claude-code@2.1.354`, `@openai/codex@0.179.0`, `@xai-official/grok@1.0.116`) and `uv tool install` (`aider-chat==0.86.2`), every build installs the *exact same* releases until a maintainer deliberately edits a number. None of these tools ships with API keys or credentials baked into the image — each student signs in on first use — and a tiny follow-up `RUN` writes `check_for_update_on_startup = false` into `/home/rstudio/.codex/config.toml` so Codex does not nag students to update a root-owned binary they cannot overwrite anyway.
+Because those exact version numbers are passed to `npm install -g` (`@anthropic-ai/claude-code@2.1.354`, `@openai/codex@0.179.0`, `@xai-official/grok@1.0.116`) and `uv tool install` (`aider-chat==0.86.2`), every build installs the *exact same* releases until a maintainer deliberately edits a number. None of these tools ships with API keys or credentials baked into the image — each student signs in on first use — and a tiny follow-up `RUN` writes `check_for_update_on_startup = false` into `/home/codespace/.codex/config.toml` so Codex does not nag students to update a root-owned binary they cannot overwrite anyway.
 
 Notice *where* `ARG` instructions live throughout the `Dockerfile`: `ARG GH_VERSION=2.108.0` sits immediately above the GitHub CLI install, `ARG NODE_MAJOR=26` sits right above Node.js, `ARG PYTHON_VERSION=3.12` sits right above `uv python install`, `ARG QUARTO_VERSION=1.11.10` sits right above Quarto, and the AI `ARG`s sit right above `npm install -g`. Beginners often tidy up a `Dockerfile` by moving all `ARG` lines to the very top of the file like constants in a script. **In Docker, grouping `ARG`s at the top is a performance trap!** Remember Rule 1 from the header comment: changing an `ARG`'s value invalidates the build cache for every `RUN` instruction below it that has that `ARG` in scope. Keeping each `ARG` tucked right above the single step that uses it ensures bumping `QUARTO_VERSION` never forces `apt-get`, `gh`, `nodejs`, or `uv` to rebuild.
 
@@ -633,7 +641,7 @@ ENV AGY_CLI_DISABLE_AUTO_UPDATE=true
 
 `AGY_CLI_DISABLE_AUTO_UPDATE` is the documented switch that turns the self-updater off. Because `ENV` (unlike `ARG`) stays set inside every container started from the image, every `agy` a student runs sees it. In our Codespace, `agy --version` and the start banner therefore report exactly the version this `Dockerfile` pins, and students get a newer `agy` only when a maintainer bumps the three `ARG`s and releases a new image. (On your own computer, where nothing sets this variable, Antigravity keeps updating itself as usual.) The image's smoke test checks that the variable is set.
 
-Notice also the `USER rstudio` / `USER root` pair around `arf` and `agy`: both tools expect to install into a normal user's home directory (`/home/rstudio/.cargo/bin/arf` and `/home/rstudio/.gemini/bin/agy`), so Docker switches temporarily to `USER rstudio` to install them cleanly, then switches back to `USER root` to create system-wide symbolic links in `/usr/local/bin/` (`ln -sf` for `arf`, `ln -s` for `agy`) so any process can run `arf` or `agy` without hardcoding `/home/rstudio` in its `PATH`.
+Notice also the `USER codespace` / `USER root` pair around `arf` and `agy`: both tools expect to install into a normal user's home directory (`/home/codespace/.cargo/bin/arf` and `/home/codespace/.gemini/bin/agy`), so Docker switches temporarily to `USER codespace` to install them cleanly, then switches back to `USER root` to create system-wide symbolic links in `/usr/local/bin/` (`ln -sf` for `arf`, `ln -s` for `agy`) so any process can run `arf` or `agy` without hardcoding `/home/codespace` in its `PATH`.
 
 Why `~/.gemini/bin` for `agy`, rather than the more conventional `~/.local/bin`? The comment just above the `agy` `ARG`s explains: `agy` goes where the Antigravity VS Code extension looks for it, so a student who installs that extension does not download a second copy. Putting the baked-in binary at the extension's expected path means the extension finds it already present.
 
@@ -690,9 +698,9 @@ That inline check asks `dpkg-query` what `libnode-dev-virtual` provides and imme
 
 ### Permissions, environment variables, and R package installation
 
-A subtle tension runs through every container image built for students: **`docker build` runs as `root` (the all-powerful Linux superuser), whereas inside a running Codespace you are the ordinary, unprivileged user `rstudio`**, who cannot run `sudo`. Four blocks of the `Dockerfile` work together so `root` can bake everything in cleanly at build time while `rstudio` can still install R packages smoothly at runtime.
+A subtle tension runs through every container image built for students: **`docker build` runs as `root` (the all-powerful Linux superuser), whereas inside a running Codespace you are the ordinary, unprivileged user `codespace`**, who cannot run `sudo`. Four blocks of the `Dockerfile` work together so `root` can bake everything in cleanly at build time while `codespace` can still install R packages smoothly at runtime.
 
-#### 1. Making the R site-library writable by `rstudio`
+#### 1. Making the R site-library writable by `codespace`
 
 Look at the `RUN` instruction that reads `image/r-packages.txt` and installs hundreds of CRAN packages in one call with `pak::pkg_install()`. Right after `pak::pkg_install()` finishes, it runs `rm -rf /usr/local/lib/R/site-library/_cache` followed by this `chmod` command:
 
@@ -700,9 +708,9 @@ Look at the `RUN` instruction that reads `image/r-packages.txt` and installs hun
  && chmod -R g+rwX /usr/local/lib/R/site-library \
 ```
 
-Why is that `chmod` line essential? Because `RUN` executes as `root`, every package folder **pak** unpacks inside `/usr/local/lib/R/site-library` belongs to `root`. Without changing permissions, the first time a student ran `install.packages()` or `pak::pkg_install()` inside their Codespace, R would fail to write into `/usr/local/lib/R/site-library` because `rstudio` is not `root`!
+Why is that `chmod` line essential? Because `RUN` executes as `root`, every package folder **pak** unpacks inside `/usr/local/lib/R/site-library` belongs to `root`. Without changing permissions, the first time a student ran `install.packages()` or `pak::pkg_install()` inside their Codespace, R would fail to write into `/usr/local/lib/R/site-library` because `codespace` is not `root`!
 
-On Rocker images, `/usr/local/lib/R/site-library` belongs to the `staff` group, and `rstudio` is a member of `staff`. Running `chmod -R g+rwX` recursively (`-R`) grants the **group** (`g`) permission to **r**ead (`r`), **w**rite (`w`), and traverse directories (`X`), allowing `rstudio` to install and update packages directly in the shared library later. And deleting `_cache` on the line right above removes lock files created by `root` that `rstudio` would otherwise be unable to overwrite.
+On Rocker images, `/usr/local/lib/R/site-library` belongs to the `staff` group, and `codespace` (the renamed `rstudio` account) is a member of `staff`. Running `chmod -R g+rwX` recursively (`-R`) grants the **group** (`g`) permission to **r**ead (`r`), **w**rite (`w`), and traverse directories (`X`), allowing `codespace` to install and update packages directly in the shared library later. And deleting `_cache` on the line right above removes lock files created by `root` that `codespace` would otherwise be unable to overwrite.
 
 #### 2. Stopping **pak** from attempting `sudo` with `ENV`
 
@@ -716,7 +724,7 @@ ENV OTEL_R_TRACES_EXPORTER=none \
 
 Unlike `ARG` (which exists only during `docker build`), `ENV` sets environment variables both for every remaining step of the build **and permanently inside every container started from the image**. Each of those three settings prevents an annoying failure in a headless student container:
 
-- **`PKG_SYSREQS=false`** — By default, whenever **pak** thinks an Ubuntu system library is missing during a package install, it tries to run `sudo apt-get install` automatically. Because `rstudio` cannot `sudo` (and because, just as with **V8**/`libnode-dev`, **pak** occasionally mis-detects an already-satisfied library as missing), leaving automatic system-requirement installs turned on would cause student package installs to error out! With `PKG_SYSREQS=false`, **pak** still prints any system notes it detects, but never tries to touch `apt-get` at the operating-system level.
+- **`PKG_SYSREQS=false`** — By default, whenever **pak** thinks an Ubuntu system library is missing during a package install, it tries to run `sudo apt-get install` automatically. Because `codespace` cannot `sudo` (and because, just as with **V8**/`libnode-dev`, **pak** occasionally mis-detects an already-satisfied library as missing), leaving automatic system-requirement installs turned on would cause student package installs to error out! With `PKG_SYSREQS=false`, **pak** still prints any system notes it detects, but never tries to touch `apt-get` at the operating-system level.
 - **`OTEL_R_TRACES_EXPORTER=none`** — Silences harmless OpenTelemetry exporter errors that R packages would otherwise print during Quarto renders when no telemetry server exists.
 - **`BROWSER=/usr/bin/true`** — Tells Linux programs inside a container with no desktop screen not to crash hunting for Firefox or Chrome (`/usr/bin/true` simply exits with success; inside interactive VS Code terminals, VS Code dynamically overrides `BROWSER` with its own port-forwarding helper).
 
@@ -727,8 +735,8 @@ Near the bottom of the `Dockerfile` sits the last software-installation step in 
 ```dockerfile
 RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
  && R -q -e 'pak::pkg_install(c(paste0("PPBDS/learnr2@", Sys.getenv("LEARNR2_COMMIT")), "PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
- && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
- && rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache
+ && HOME=/home/codespace R -q -e 'learnr2::prerender_tutorials()' \
+ && rm -rf /tmp/Rtmp* /home/codespace/.cache/R/pkgcache
 ```
 
 Look first at the package that heads the list inside `c(...)`: [**learnr2**](https://ppbds.github.io/learnr2/), the R package that actually serves and runs interactive tutorials. The image installs its development version from GitHub, pinned to one exact commit. That commit is stored in `ARG LEARNR2_COMMIT=aa1691bb8541faae636c0a541498895d16cafa66`, two lines above the block. How does the commit get from that `ARG` into the R code? During a build, a `RUN` sees each `ARG` declared above it as an ordinary environment variable. The R code sits inside single quotes, so the shell never expands a `${LEARNR2_COMMIT}` written there; R reads the value itself with `Sys.getenv("LEARNR2_COMMIT")`, and `paste0()` glues it onto `"PPBDS/learnr2@"` to build a reference like `PPBDS/learnr2@aa1691b...`, which **pak** reads as "this repository, at exactly this commit." Every build therefore installs the same **learnr2**, no matter how many new commits land in its repository, until a maintainer changes that one `ARG` line on purpose.
@@ -740,7 +748,7 @@ Every single line of that four-line `RUN` solves a real problem:
 1. **Cache-busting GitHub commits (`echo "course-package refresh: ${COURSE_PKG_REFRESH}"`):** Remember that Docker decides whether to reuse a cached layer by checking whether the instruction, and the `ARG` values it uses, changed — Docker does not query GitHub to ask whether `PPBDS/techne.tutorials` has new commits! If the `RUN` block depended on no changing value, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. So the `RUN` echoes `COURSE_PKG_REFRESH`, the `ARG` on the line right above, and nobody edits that `ARG` by hand. The `Dockerfile` says only `ARG COURSE_PKG_REFRESH=local`, a placeholder for a build that does not set it, and on GitHub the build workflow's `build-args:` line replaces it with the newest commits of **techne.tutorials** and **openintro.modern**. As long as neither package has moved, the value is the same as last time, and Docker reuses the cached layer. The moment either one gets a new commit, the value changes, forcing Docker to rebuild *only* this final layer and the quick checks below it. Every build of the image therefore has the newest tutorials. **learnr2** does not move this way: its reference names one exact commit, so only a new `LEARNR2_COMMIT` brings in a different version.
 2. **`dependencies = TRUE` inside `pak::pkg_install()`:** Beyond the vector of package names, `pak::pkg_install()` receives exactly one other argument, and it does critical work. **`dependencies = TRUE`** tells **pak** to install not only `Depends` and `Imports`, but also every package listed under **`Suggests`** in each tutorial package's `DESCRIPTION`. In PPBDS tutorial packages, `Suggests` is an explicit contract: it lists every package that tutorials load with `library()` or name as [**tidymodels**](https://www.tidymodels.org/) engine strings when students run exercises. At the end of the build, `image/smoke.R` reads those installed `Suggests` lists back out and loads every single package to verify that nothing was missed.
 3. **Pre-rendering tutorials (`learnr2::prerender_tutorials()`):** Compiling interactive Quarto tutorials to HTML the first time a student clicks one would leave them staring at a spinner. Calling `learnr2::prerender_tutorials()` during the image build renders every tutorial ahead of time so opening a tutorial in a Codespace feels instant.
-4. **Cleaning up (`rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache`):** Deletes R's temporary directories and **pak**'s download cache inside the same `RUN` (which ran as `USER rstudio`) before sealing the layer.
+4. **Cleaning up (`rm -rf /tmp/Rtmp* /home/codespace/.cache/R/pkgcache`):** Deletes R's temporary directories and **pak**'s download cache inside the same `RUN` (which ran as `USER codespace`) before sealing the layer.
 
 #### 4. The Posit Package Manager snapshot (`P3M_SNAPSHOT`) — and why its name must stay `CRAN`
 
@@ -811,7 +819,7 @@ When would you actually run the `observable` command-line tool versus just writi
 - **Inside an existing Quarto document or website:** You need **nothing extra at all** — Quarto already bundles native support for interactive Observable JavaScript (`{ojs}`) code cells right out of the box!
 - **Standalone data apps and dashboards:** You only need the `observable` CLI (`observable create`, `observable preview`, `observable build`) when creating a standalone **Observable Framework** project, which is its own dedicated project format separate from a Quarto site.
 
-*(Right below Observable Framework, `image/bake-extensions.sh` pre-installs seven pinned VS Code extensions as `USER rstudio` — including `PPBDS/vscode-r-tutorials`, `REditorSupport/r`, `quarto/quarto`, and `ritwickdey/LiveServer` — so zero extensions have to download while you wait for a Codespace to start, and `LABEL devcontainer.metadata=...` overrides Rocker's inherited image label so Codespaces does not overwrite `vscode-R` with an unpinned version at attach time.)*
+*(Right below Observable Framework, `image/bake-extensions.sh` pre-installs seven pinned VS Code extensions as `USER codespace` — including `PPBDS/vscode-r-tutorials`, `REditorSupport/r`, `quarto/quarto`, and `ritwickdey/LiveServer` — so zero extensions have to download while you wait for a Codespace to start, and `LABEL devcontainer.metadata=...` overrides Rocker's inherited image label so Codespaces does not overwrite `vscode-R` with an unpinned version at attach time.)*
 
 *(One of those seven pins needs extra care. As the comment above the `ARG`s says, `ARG VSCODE_R_VERSION=3.8.0` must also match the `reditorsupport.r@3.8.0` pin in `codespace-starter`'s `devcontainer.json`. If the two disagreed, VS Code would install the launcher's version over the baked one when a Codespace starts. `image/bake-extensions.sh` downloads every other extension from Open VSX, but fetches `vscode-R`'s `.vsix` from the project's own GitHub release, and it installs the `sess` R package that `vscode-R` uses to talk to R from the copy bundled inside that `.vsix`, so the extension and `sess` always match.)*
 
@@ -821,17 +829,17 @@ When would you actually run the `observable` command-line tool versus just writi
 
 Before an image built from this `Dockerfile` is allowed to finish, two final `RUN` instructions put the finished filesystem on trial.
 
-First, `COPY image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/` copies in the test suite, switches to **`USER rstudio`**, and runs `bash /tmp/smoke/smoke.sh`. Running the tests as `rstudio` rather than `root` is crucial: a file accidentally left readable only by `root` would pass every test run by `root` and then fail the moment a real student opened a Codespace! As `rstudio`, the smoke tests check the R minor version, verify repository settings, load R packages (including every tutorial package's `Suggests`), import Python libraries, test CLI tools, and verify compiled library sizes.
+First, `COPY image/smoke.sh image/smoke.R image/smoke.py image/r-packages.txt /tmp/smoke/` copies in the test suite, switches to **`USER codespace`**, and runs `bash /tmp/smoke/smoke.sh`. Running the tests as `codespace` rather than `root` is crucial: a file accidentally left readable only by `root` would pass every test run by `root` and then fail the moment a real student opened a Codespace! As `codespace`, the smoke tests check the R minor version, verify repository settings, load R packages (including every tutorial package's `Suggests`), import Python libraries, test CLI tools, and verify compiled library sizes.
 
 Second, switching back to `USER root`, the very last `RUN` instruction in the `Dockerfile` acts as an **image-size guard**. Look at the `for d in` loop that inspects seven directories where package managers like to leave hidden baggage behind:
 
 ```dockerfile
-    for d in /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do \
+    for d in /root/.cache/R/pkgcache /home/codespace/.cache/R/pkgcache /root/.npm /root/.cache/pip /root/.cache/uv /root/.grok /tmp; do \
 ```
 
 Walk through what those seven paths represent:
 
-- `/root/.cache/R/pkgcache` and `/home/rstudio/.cache/R/pkgcache` — download caches created by **pak** when run as `root` or `rstudio`.
+- `/root/.cache/R/pkgcache` and `/home/codespace/.cache/R/pkgcache` — download caches created by **pak** when run as `root` or `codespace`.
 - `/root/.npm` — npm's global package cache.
 - `/root/.cache/pip` and `/root/.cache/uv` — Python wheel and package caches.
 - `/root/.grok` — a duplicate copy of the `grok` binary left behind by its installer.
@@ -891,8 +899,8 @@ Reading the real `Dockerfile` and GitHub Actions workflow behind `ghcr.io/ppbds/
 - **Layer ordering and `ARG` placement:** Because Docker caches each instruction as a layer and rebuilds everything below the first line that changes, stable Ubuntu libraries and CLI tools sit near the top, each version `ARG` sits immediately above the step that uses it, and frequently updated PPBDS course packages (`COURSE_PKG_REFRESH`) sit at the very end.
 - **Reproducible pins and checksums:** CLI tools, AI coding agents, and VS Code extensions are pinned to exact versions via `ARG`s; tools without a package registry like `agy` go one step further with a SHA-512 checksum (`sha512sum -c`) that proves the exact bytes downloaded, and `ENV AGY_CLI_DISABLE_AUTO_UPDATE=true` keeps `agy` from replacing itself with a newer version.
 - **Dated binary snapshots (`P3M_SNAPSHOT`):** Pointing R's `"CRAN"` repository option at a single Posit Package Manager snapshot date installs pre-compiled Linux binaries in minutes without compiling C/C++ code from source — and keeping the entry named `"CRAN"` prevents **pak** from injecting a live mirror behind the scenes.
-- **Build-as-`root`, run-as-`rstudio` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from attempting `sudo` at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `rstudio` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
-- **Same-layer cleanup, smoke tests, and the image-size guard:** Because files deleted in a later layer remain trapped inside earlier layers, every `RUN` deletes its own caches immediately; `smoke.sh` tests the finished image as `USER rstudio`, and the image-size guard fails the build if any installer left cache debris behind.
+- **Build-as-`root`, run-as-`codespace` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from attempting `sudo` at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `codespace` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
+- **Same-layer cleanup, smoke tests, and the image-size guard:** Because files deleted in a later layer remain trapped inside earlier layers, every `RUN` deletes its own caches immediately; `smoke.sh` tests the finished image as `USER codespace`, and the image-size guard fails the build if any installer left cache debris behind.
 - **Automated candidate-and-promote publishing:** On GitHub Actions (`.github/workflows/build.yml`), `docker/build-push-action` builds with cloud layer caching (`type=gha`) and pushes a `sha-` candidate tag using short-lived `GITHUB_TOKEN` credentials, promoting the image to release tags (`1.3.9`, `1.3`, `latest`) via `docker buildx imagetools create` only after automated checks pass.
 
 In the next chapter, "Your Starter," you build the whole chain yourself: your own Dockerfile, your own workflow, and a `devcontainer.json` that uses the image they produce.

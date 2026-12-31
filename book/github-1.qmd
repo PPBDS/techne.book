@@ -103,7 +103,7 @@ Compare your `github-1` Codespace:
 ```{.output}
 github-1 $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
@@ -195,7 +195,7 @@ A token is still safer than a password. If a token leaks, you cancel that one to
 ```{.output}
 codespace-starter $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
@@ -220,7 +220,7 @@ ls -l ~/.git-credentials
 
 ```{.output}
 codespace-starter $ ls -l ~/.git-credentials
-ls: cannot access '/home/rstudio/.git-credentials': No such file or directory
+ls: cannot access '/home/codespace/.git-credentials': No such file or directory
 ```
 
 When `git push` needs a password, it looks in its own places, and this file is the one that matters. Without it, a push from this Codespace either goes out as the built-in token, and GitHub refuses it, or stops at `Username for 'https://github.com':` and waits. (If you ever see that question, do not type your password. GitHub has not accepted passwords there for years. Press `Ctrl + C`, and fix the setup.)
@@ -229,10 +229,10 @@ In your `github-1` Codespace, the file exists:
 
 ```{.output}
 github-1 $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 09:12 /home/rstudio/.git-credentials
+-rw------- 1 codespace codespace 75 Oct 23 09:12 /home/codespace/.git-credentials
 ```
 
-`connect-repo` wrote your token into this file. The listing shows the long format you know from "Terminal 2": the permissions, the owner, `rstudio`, the size, 75 bytes, and the date the file was last changed. The permissions, `-rw-------`, have letters only in the first group. The owner may read and write the file, and nobody else may do either.
+`connect-repo` wrote your token into this file. The listing shows the long format you know from "Terminal 2": the permissions, the owner, `codespace`, the size, 75 bytes, and the date the file was last changed. The permissions, `-rw-------`, have letters only in the first group. The owner may read and write the file, and nobody else may do either.
 
 Every push from this Codespace, whether from the bash Terminal or from the Source Control view, reads this file and goes out as you.
 
@@ -272,7 +272,7 @@ ls -l ~/.git-credentials
 ```{.output}
 codespace-starter $ printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
 codespace-starter $ ls -l ~/.git-credentials
--rw-r--r-- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+-rw-r--r-- 1 codespace codespace 75 Oct 23 14:29 /home/codespace/.git-credentials
 ```
 
 The first command looks forbidding. Read it from the inside out:
@@ -296,7 +296,7 @@ ls -l ~/.git-credentials
 ```{.output}
 codespace-starter $ chmod 600 ~/.git-credentials
 codespace-starter $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+-rw------- 1 codespace codespace 75 Oct 23 14:29 /home/codespace/.git-credentials
 ```
 
 You used `chmod +x` in "Terminal 2" to make a script executable. Here the permissions are given as three digits: one for you, one for your group, and one for everyone else. Each digit is a sum: 4 for reading, 2 for writing, and 1 for executing. So `6` means read and write, and `0` means nothing.

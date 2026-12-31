@@ -98,13 +98,13 @@ echo $HOME
 
 ```{.output}
 options $ echo $HOME
-/home/rstudio
+/home/codespace
 options $
 ```
 
-Here the `$` prefix means *"the value of."* Under the hood, **bash expands `$HOME` before `echo` ever runs**: bash spots `$HOME` on your command line, looks up `HOME` in its environment table, substitutes `/home/rstudio` in its place, and only then runs `echo /home/rstudio`.
+Here the `$` prefix means *"the value of."* Under the hood, **bash expands `$HOME` before `echo` ever runs**: bash spots `$HOME` on your command line, looks up `HOME` in its environment table, substitutes `/home/codespace` in its place, and only then runs `echo /home/codespace`.
 
-Why use `$HOME` instead of just typing `/home/rstudio`? Because environment variables make commands and scripts **portable across different computers**. Inside our Codespaces, `$HOME` evaluates to `/home/rstudio`; on a Mac laptop, `$HOME` might evaluate to `/Users/alex`; on another Linux server, `/home/alex`. A script or AI agent that refers to `$HOME` (or `$PATH`, which we will examine shortly) works reliably on every one of those machines without needing to know your username in advance.
+Why use `$HOME` instead of just typing `/home/codespace`? Because environment variables make commands and scripts **portable across different computers**. Inside our Codespaces, `$HOME` evaluates to `/home/codespace`; on a Mac laptop, `$HOME` might evaluate to `/Users/alex`; on another Linux server, `/home/alex`. A script or AI agent that refers to `$HOME` (or `$PATH`, which we will examine shortly) works reliably on every one of those machines without needing to know your username in advance.
 
 ### Decoding long directory listings (`ls -l`)
 
@@ -119,14 +119,14 @@ ls -l /workspaces
 ```{.output}
 options $ ls -l /workspaces
 total 8
-drwxr-xr-x 7 rstudio rstudio 4096 Oct 12 16:10 codespace-starter
-drwxr-xr-x 4 rstudio rstudio 4096 Oct 12 16:20 terminal-2
+drwxr-xr-x 7 codespace codespace 4096 Oct 12 16:10 codespace-starter
+drwxr-xr-x 4 codespace codespace 4096 Oct 12 16:20 terminal-2
 options $
 ```
 
 Your timestamps (and any extra repositories you connected earlier in the same Codespace) will naturally differ, and notice that passing `/workspaces` as an argument let us inspect `/workspaces` *without* leaving `options $`!
 
-At first glance, a line like `drwxr-xr-x 4 rstudio rstudio 4096 Oct 12 16:20 terminal-2` looks cryptic, so let's break it into its seven columns from left to right:
+At first glance, a line like `drwxr-xr-x 4 codespace codespace 4096 Oct 12 16:20 terminal-2` looks cryptic, so let's break it into its seven columns from left to right:
 
 1. **File type (very first character):**
    - `d` means **d**irectory (folder).
@@ -135,12 +135,12 @@ At first glance, a line like `drwxr-xr-x 4 rstudio rstudio 4096 Oct 12 16:20 ter
    Both `codespace-starter` (where every Codespace begins) and `terminal-2` (the repository `connect-repo` set up for you, sitting right beside `codespace-starter` inside `/workspaces`) begin with `d` because both are directories.
 2. **Permissions (next nine characters, `rwxr-xr-x`):** Grouped into three triplets of three letters — permissions for the file's *owner* (`rwx`), the owner's *group* (`r-x`), and *everyone else* (`r-x`). Inside each triplet, `r` allows **r**eading, `w` allows **w**riting/modifying, `x` allows e**x**ecuting (running a file as a program or entering a directory), and `-` means that permission is turned off. Keep that `x` in mind — we will flip it on ourselves at the end of this chapter!
 3. **Link count (`7`, `4`):** A filesystem bookkeeping count of hard links (for directories, related to how many subdirectories sit inside).
-4. **Owner and group (`rstudio rstudio`):** Both directories belong to the Linux user `rstudio` — the account you work under in every Codespace.
+4. **Owner and group (`codespace codespace`):** Both directories belong to the Linux user `codespace` — the account you work under in every Codespace.
 5. **Size in bytes (`4096`):** For regular files, this is the exact byte size of the file's contents; for directories, `4096` bytes (4 kilobytes) is the standard space Linux reserves to store the directory's list of filenames. (The `total 8` at the top reports total disk blocks allocated across the listed items.)
 6. **Last-modified date and time (`Oct 12 16:20`):** When the file or folder was last changed.
 7. **Name (`codespace-starter`, `terminal-2`):** Always appears in the final column on the right.
 
-You can combine options with environment variables freely. For example, if you run `ls -l $HOME`, bash expands `$HOME` to `/home/rstudio` and prints a lone `total 0` — because your home directory contains nothing except hidden dot-files and dot-folders! Combining `-l` and `-a` into `ls -la $HOME` asks for a long listing of *all* entries, revealing every hidden configuration file in `/home/rstudio` along with its size and permissions.
+You can combine options with environment variables freely. For example, if you run `ls -l $HOME`, bash expands `$HOME` to `/home/codespace` and prints a lone `total 0` — because your home directory contains nothing except hidden dot-files and dot-folders! Combining `-l` and `-a` into `ls -la $HOME` asks for a long listing of *all* entries, revealing every hidden configuration file in `/home/codespace` along with its size and permissions.
 
 ### Setting your own environment variables with `export`
 
@@ -625,16 +625,16 @@ echo $PATH
 
 ```{.output}
 terminal-2 $ echo $PATH
-/home/rstudio/.local/bin:/opt/quarto/bin:/vscode/bin/linux-x64/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/bin/remote-cli:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.cargo/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/rstudio/.local/bin
+/home/codespace/.local/bin:/opt/quarto/bin:/vscode/bin/linux-x64/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/bin/remote-cli:/home/codespace/.local/bin:/home/codespace/.local/bin:/home/codespace/.cargo/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/codespace/.local/bin
 terminal-2 $
 ```
 
-`$PATH` is one long string of directory paths separated by **colons (`:`)**. (Do not worry if `/home/rstudio/.local/bin` repeats several times on your screen — several startup scripts prepend it without checking whether it is already listed, and duplicates are completely harmless. VS Code also adds a few long entries of its own, such as the one starting with `/vscode`, which change from version to version.) What matters is the **left-to-right order**:
+`$PATH` is one long string of directory paths separated by **colons (`:`)**. (Do not worry if `/home/codespace/.local/bin` repeats several times on your screen — several startup scripts prepend it without checking whether it is already listed, and duplicates are completely harmless. VS Code also adds a few long entries of its own, such as the one starting with `/vscode`, which change from version to version.) What matters is the **left-to-right order**:
 
 Whenever you type a command name like `ls`, `connect-repo`, `Rscript`, or `python`, bash splits `$PATH` at each colon and walks the directories strictly **from left to right**, running the **first matching executable file** it encounters:
 
-1. **`/home/rstudio/.local/bin`** comes first — that is where custom helper scripts like `connect-repo` live, and it contains no `python`.
-2. **`/opt/quarto/bin`** holds Quarto, and **`/home/rstudio/.cargo/bin`** is another small tool directory. Neither has a `python`.
+1. **`/home/codespace/.local/bin`** comes first — that is where custom helper scripts like `connect-repo` live, and it contains no `python`.
+2. **`/opt/quarto/bin`** holds Quarto, and **`/home/codespace/.cargo/bin`** is another small tool directory. Neither has a `python`.
 3. **`/opt/venv/bin`** comes next, and **it contains `python`!** Bash stops searching right there and runs `/opt/venv/bin/python`.
 4. **`/usr/local/bin`** (where `Rscript` sits) and **`/usr/bin`** (where Ubuntu Linux's bare-bones system Python sits) come *later* in the list, so `/opt/venv/bin/python` cleanly shadows the system Python.
 

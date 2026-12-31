@@ -16,7 +16,7 @@ As you first saw with `ls -a` in "Orientation," a **dotfile** is simply a plain-
 - `~/.gitconfig` configures **Git** across all repositories on the machine.
 - `~/.Rprofile` and `~/.Renviron` configure **R** startup options and environment variables.
 
-Why do classic Unix configuration files end in letters like `rc` (`.bashrc`, `.vimrc`, `.zshrc`)? In 1965, an early time-sharing operating system at MIT called CTSS introduced a facility named `runcom` — short for **"run commands"** — that executed a short script of setup instructions automatically whenever a user logged in. Unix inherited that two-letter abbreviation (`rc`), combined it with the leading dot that hides housekeeping files from `ls`, and established a convention that has lasted more than half a century: programs look in your home directory (`~`, which expands to `/home/rstudio` inside our Codespace) for a dotted text file describing how *you* like your tools configured.
+Why do classic Unix configuration files end in letters like `rc` (`.bashrc`, `.vimrc`, `.zshrc`)? In 1965, an early time-sharing operating system at MIT called CTSS introduced a facility named `runcom` — short for **"run commands"** — that executed a short script of setup instructions automatically whenever a user logged in. Unix inherited that two-letter abbreviation (`rc`), combined it with the leading dot that hides housekeeping files from `ls`, and established a convention that has lasted more than half a century: programs look in your home directory (`~`, which expands to `/home/codespace` inside our Codespace) for a dotted text file describing how *you* like your tools configured.
 
 Because dotfiles are just small plain-text files, developers realized decades ago that they belong in a Git repository on GitHub. Better still, **GitHub Codespaces has built-in support for dotfiles**: once you point GitHub at your personal `dotfiles` repository, GitHub automatically clones that repository into every new Codespace it builds for you and applies your customizations before handing you the prompt.
 
@@ -72,14 +72,14 @@ gh auth status
 ```{.output}
 dotfiles $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 ```
 
-Look at the path in parentheses on the second line: `(/home/rstudio/.config/gh/hosts.yml)`. That file was written by `gh auth login`, which `connect-repo` ran for you when you entered your eight-character device code in the browser. Before `gh auth login` ran, those parentheses said `(GITHUB_TOKEN)` — the restricted, built-in container token (`ghu_...`) that every Codespace starts with, which acts *as the Codespace* rather than *as you* and cannot create repositories or push to anything outside `codespace-starter`. Crucially, `/home/rstudio/.config/gh/hosts.yml` sits on **this machine's disk only**; spin up a new Codespace tomorrow and `hosts.yml` is gone.
+Look at the path in parentheses on the second line: `(/home/codespace/.config/gh/hosts.yml)`. That file was written by `gh auth login`, which `connect-repo` ran for you when you entered your eight-character device code in the browser. Before `gh auth login` ran, those parentheses said `(GITHUB_TOKEN)` — the restricted, built-in container token (`ghu_...`) that every Codespace starts with, which acts *as the Codespace* rather than *as you* and cannot create repositories or push to anything outside `codespace-starter`. Crucially, `/home/codespace/.config/gh/hosts.yml` sits on **this machine's disk only**; spin up a new Codespace tomorrow and `hosts.yml` is gone.
 
 #### 2. The shell snippet that drops `GITHUB_TOKEN`
 
@@ -117,10 +117,10 @@ ls -l ~/.git-credentials
 
 ```{.output}
 dotfiles $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 14:30 /home/rstudio/.git-credentials
+-rw------- 1 codespace codespace 75 Oct 23 14:30 /home/codespace/.git-credentials
 ```
 
-Because `git push` (as well as the **Sync Changes** button in VS Code's Source Control view) needed a password, `connect-repo` configured Git's `store` helper and wrote your OAuth token into `/home/rstudio/.git-credentials` with strict `-rw-------` permissions (readable and writable by `rstudio` alone).
+Because `git push` (as well as the **Sync Changes** button in VS Code's Source Control view) needed a password, `connect-repo` configured Git's `store` helper and wrote your OAuth token into `/home/codespace/.git-credentials` with strict `-rw-------` permissions (readable and writable by `codespace` alone).
 
 Step back and tally all three pieces sitting on this single Codespace:
 
@@ -179,7 +179,7 @@ When GitHub Codespaces builds a new container for you and sees that automatic do
 | Mode | Trigger condition in your `dotfiles` repo | Exact action GitHub takes | Risk in a configured starter container |
 |---|---|---|---|
 | **1. Install script mode** | An executable install script (such as `install.sh`) exists in the repo root | GitHub executes `./install.sh` once **and stops** (it does *not* symlink any files) | Safe and surgical — your script can **append** lines to existing files without wiping out starter defaults |
-| **2. Symlink fallback mode** | No recognized executable install script is found in the repo root | GitHub creates a symbolic link in `~` (`/home/rstudio/`) for every dotted file in the repo root (e.g., `.bashrc` $\rightarrow$ `~/.bashrc`) | **Destructive** — symlinking `.bashrc` *replaces* the container's existing `~/.bashrc`, wiping out `codespace-starter`'s prompt and `bashrc.d` hooks! |
+| **2. Symlink fallback mode** | No recognized executable install script is found in the repo root | GitHub creates a symbolic link in `~` (`/home/codespace/`) for every dotted file in the repo root (e.g., `.bashrc` $\rightarrow$ `~/.bashrc`) | **Destructive** — symlinking `.bashrc` *replaces* the container's existing `~/.bashrc`, wiping out `codespace-starter`'s prompt and `bashrc.d` hooks! |
 
 That table explains our entire design strategy in one glance:
 
@@ -341,7 +341,7 @@ ls -l install.sh
 
 ```{.output}
 dotfiles $ ls -l install.sh
--rw-rw-rw- 1 rstudio rstudio 137 Oct 23 14:22 install.sh
+-rw-rw-rw- 1 codespace codespace 137 Oct 23 14:22 install.sh
 ```
 
 *(Note: if you asked an AI agent to create `install.sh` for you, its permissions may already begin with `-rwxrwxrwx` — if so, the AI thoughtfully ran `chmod +x` on your behalf, though running `chmod +x` again below is completely harmless.)*
@@ -349,8 +349,8 @@ dotfiles $ ls -l install.sh
 Let's read the ten-character permission string `-rw-rw-rw-` at the far left of `ls -l`:
 
 1. **Character 1 (`-`):** File type (`-` means an ordinary file; `d` means a directory; `l` means a symbolic link).
-2. **Characters 2–4 (`rw-`):** Permissions for the file's **owner** (`rstudio`).
-3. **Characters 5–7 (`rw-`):** Permissions for the owner's **group** (`rstudio`).
+2. **Characters 2–4 (`rw-`):** Permissions for the file's **owner** (`codespace`).
+3. **Characters 5–7 (`rw-`):** Permissions for the owner's **group** (`codespace`).
 4. **Characters 8–10 (`rw-`):** Permissions for **everyone else** on the system.
 
 Within each three-character slot, `r` grants **read** permission, `w` grants **write** permission, and `x` grants **execute** (run-as-a-program) permission; a hyphen `-` means that permission is turned off. Right now `-rw-rw-rw-` says anyone may read or edit `install.sh`, **and nobody may execute it as a program**.
@@ -370,7 +370,7 @@ ls -l install.sh
 ```{.output}
 dotfiles $ chmod +x install.sh
 dotfiles $ ls -l install.sh
--rwxrwxrwx 1 rstudio rstudio 137 Oct 23 14:22 install.sh
+-rwxrwxrwx 1 codespace codespace 137 Oct 23 14:22 install.sh
 ```
 
 All three `x` slots are now active (`-rwxrwxrwx`). Better yet, **Git records the executable bit inside every commit** (`mode 100755` instead of `100644`), so once you commit and push `install.sh`, that `+x` permission travels automatically to GitHub and onto every Codespace GitHub ever builds for you.
