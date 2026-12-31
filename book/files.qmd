@@ -163,12 +163,12 @@ cd /workspaces/files
 ```{.output}
 files $ cd
 ~ $ pwd
-/home/rstudio
+/home/codespace
 ~ $ cd /workspaces/files
 files $
 ```
 
-`cd` by itself takes you to your **home directory**, which the prompt writes as `~`. The symbol is called a tilde. Every user on a Linux computer has a home directory. Yours is `/home/rstudio`, because `rstudio` is the account you use in a Codespace. Programs keep your personal settings there; the sign-in you made in the Workflow chapter, for instance, is saved in a file under `/home/rstudio`.
+`cd` by itself takes you to your **home directory**, which the prompt writes as `~`. The symbol is called a tilde. Every user on a Linux computer has a home directory. Yours is `/home/codespace`, because `codespace` is the account you use in a Codespace. Programs keep your personal settings there; the sign-in you made in the Workflow chapter, for instance, is saved in a file under `/home/codespace`.
 
 Your work is *not* kept there, so you rarely go on purpose. Many people go by accident, by pressing `Enter` too soon after typing `cd`. The way back is the last command: `cd /workspaces/files`.
 

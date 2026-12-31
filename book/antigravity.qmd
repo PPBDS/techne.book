@@ -192,7 +192,7 @@ Keyboard: ↑/↓ Navigate  ←/→ Switch View  esc Close
 
 Your help screen may look slightly different from the transcript above — CLI tools evolve rapidly, and minor layout or version changes are completely normal. Notice two helpful details reported on the `general` tab:
 
-- **`Project Config` and `Log File` under `~/.gemini/`:** Antigravity stores all of its saved credentials, project settings, and session logs inside a hidden `.gemini` folder in your Linux home directory (`/home/rstudio/.gemini/`).
+- **`Project Config` and `Log File` under `~/.gemini/`:** Antigravity stores all of its saved credentials, project settings, and session logs inside a hidden `.gemini` folder in your Linux home directory (`/home/codespace/.gemini/`).
 - **Navigation hints at the bottom:** You can cycle across the `general`, `commands`, and `shortcuts` tabs with the left/right arrow keys (`←`/`→`) or `Tab` (and typing `/` at an empty `>` prompt anytime pops up an autocomplete list of every available slash command).
 
 Press `esc` (`Escape`) to close the help overlay and return to the `>` prompt.

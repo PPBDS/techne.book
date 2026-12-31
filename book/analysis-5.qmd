@@ -115,7 +115,7 @@ ls -lh data
 
 ```{.output}
 total 27M
--rw-r--r-- 1 rstudio rstudio 27M Nov  1 14:02 seda_2025.duckdb
+-rw-r--r-- 1 codespace codespace 27M Nov  1 14:02 seda_2025.duckdb
 ```
 
 The `-l` asks for a long listing, with details, and the `-h` asks for sizes that humans can read (`27M` rather than a long number of bytes). Check that size. If it is much smaller, the upload was not finished or went wrong.

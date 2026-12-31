@@ -54,11 +54,11 @@ whoami
 
 ```{.output}
 codespace-starter $ whoami
-rstudio
+codespace
 codespace-starter $
 ```
 
-Your Codespace is a complete Linux computer running in the cloud, and inside that container you work under the pre-created account named `rstudio` (a historical nod to the Rocker Project base images on which our R environment is built). Once `whoami` finishes printing `rstudio`, a fresh `codespace-starter $` prompt appears immediately below, waiting for your next command. Slight differences in spacing or formatting between your screen and the transcript above are completely normal.
+Your Codespace is a complete Linux computer running in the cloud, and inside that container you work under the pre-created account named `codespace`. Once `whoami` finishes printing `codespace`, a fresh `codespace-starter $` prompt appears immediately below, waiting for your next command. Slight differences in spacing or formatting between your screen and the transcript above are completely normal.
 
 What program actually read the letters `whoami` and ran it? A **terminal** is just the visual window that displays characters and forwards your keystrokes; the program running *inside* that window that interprets your commands is called a **shell**. You can inspect which shell program is running by printing the special variable `$0` with `echo`:
 

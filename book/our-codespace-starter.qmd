@@ -343,7 +343,7 @@ Three `"r.*"` settings customize how VS Code runs R code and displays graphics:
 "r.consolePath": "/usr/local/bin/arf",
 ```
 
-- **`"r.consolePath": "/usr/local/bin/arf"`** replaces the bare default R prompt with [`arf`](https://github.com/eitsupi/arf), a fast Rust-based interactive R console. `arf` starts quickly, highlights R syntax as you type, displays your R version in the prompt (`R 4.6.1>`), and — paired with `"r.bracketedPaste": true` right below it — handles pasted multi-line code blocks cleanly without scrambling lines. Notice *which* path it names: `arf` actually installs inside `/home/rstudio/.cargo/bin/arf`, but the Dockerfile creates a stable symlink at `/usr/local/bin/arf`. Pointing `devcontainer.json` at `/usr/local/bin/arf` decouples this configuration file from the container's internal username (`rstudio`), so internal image changes never break `r.consolePath`.
+- **`"r.consolePath": "/usr/local/bin/arf"`** replaces the bare default R prompt with [`arf`](https://github.com/eitsupi/arf), a fast Rust-based interactive R console. `arf` starts quickly, highlights R syntax as you type, displays your R version in the prompt (`R 4.6.1>`), and — paired with `"r.bracketedPaste": true` right below it — handles pasted multi-line code blocks cleanly without scrambling lines. Notice *which* path it names: `arf` actually installs inside `/home/codespace/.cargo/bin/arf`, but the Dockerfile creates a stable symlink at `/usr/local/bin/arf`. Pointing `devcontainer.json` at `/usr/local/bin/arf` decouples this configuration file from the container's internal username (`codespace`), so internal image changes never break `r.consolePath`.
 
 ```{.output}
 "r.plot.backend": "httpgd",

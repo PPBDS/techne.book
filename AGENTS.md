@@ -94,7 +94,7 @@ To keep both repos seamless for students switching between a chapter and its tut
    - **terminal** (lowercase) — a single interactive session, selected by its **tab** on the right side of the Panel.
    - **bash Terminal** / **R Terminal** — always name *which* terminal a command runs in ("In the bash Terminal, run `ls`"), never bare "In the Terminal, run…".
 2. **Short bash prompt in transcripts:**
-   - Example transcripts in `codespace-starter` and student work repos always use `<dir> $ ` (for example, `codespace-starter $ pwd`, `workflow $ ls`, `~ $ ` in `/home/rstudio`), never GitHub's stock `@user ➜ /workspaces/... $` prompt (except in the Devcontainers chapter when touring stock Jupyter/Blank templates).
+   - Example transcripts in `codespace-starter` and student work repos always use `<dir> $ ` (for example, `codespace-starter $ pwd`, `workflow $ ls`, `~ $ ` in `/home/codespace`), never GitHub's stock `@user ➜ /workspaces/... $` prompt (except in the Devcontainers chapter when touring stock Jupyter/Blank templates).
 3. **Repo names match tutorial titles:**
    - Starting with "Workflow," each tutorial uses a dedicated repo named after the tutorial title in lowercase kebab-case (`workflow`, `terminal-1`, `our-codespace-starter`, etc.), created via `connect-repo <name>` (or `gh repo create` in "GitHub 2" and after "Dotfiles"). Chapters must use the exact same repo names, paths (`/workspaces/<name>`), and prompts (`<name> $`) as their matching tutorials.
 4. **Every code fence names its language:**

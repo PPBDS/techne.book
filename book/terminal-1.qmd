@@ -585,20 +585,20 @@ pwd
 ```{.output}
 symbols $ cd
 ~ $ pwd
-/home/rstudio
+/home/codespace
 ~ $
 ```
 
 Running `cd` with no argument always jumps straight to your **home directory** — that is `cd`'s built-in default behavior.
 
-On Linux, every user account owns a personal home directory under `/home/<username>` where user-wide settings and startup files live. Inside our Codespace, our username is `rstudio`, so our home directory is `/home/rstudio`. Look at the prompt after running `cd`: instead of printing `rstudio $`, it displays **`~ $`**. The tilde (`~`) is bash's universal shorthand for the current user's home directory (`/home/rstudio`).
+On Linux, every user account owns a personal home directory under `/home/<username>` where user-wide settings and startup files live. Inside our Codespace, our username is `codespace`, so our home directory is `/home/codespace`. Look at the prompt after running `cd`: instead of printing `codespace $`, it displays **`~ $`**. The tilde (`~`) is bash's universal shorthand for the current user's home directory (`/home/codespace`).
 
-Crucially, `.`, `..`, and `~` are **not** tied exclusively to `cd`. They stand for paths, so they work anywhere a path works (`ls ~`, `ls -a ~`, `cp ~/notes.txt .`). Notice too how `/home/rstudio` and `/workspaces/terminal-1/symbols` sit on two completely separate branches beneath the root directory `/`:
+Crucially, `.`, `..`, and `~` are **not** tied exclusively to `cd`. They stand for paths, so they work anywhere a path works (`ls ~`, `ls -a ~`, `cp ~/notes.txt .`). Notice too how `/home/codespace` and `/workspaces/terminal-1/symbols` sit on two completely separate branches beneath the root directory `/`:
 
 ```default
 /                           <-- root of the filesystem
 ├── home/
-│   └── rstudio/            <-- home directory (~)
+│   └── codespace/          <-- home directory (~)
 └── workspaces/
     ├── codespace-starter/
     └── terminal-1/
@@ -607,7 +607,7 @@ Crucially, `.`, `..`, and `~` are **not** tied exclusively to `cd`. They stand f
 
 ### Jumping anywhere with an absolute path
 
-Right now your shell is standing at `/home/rstudio` (`~ $`). How do you jump straight back to `/workspaces/terminal-1/symbols` in a single step? By passing its **absolute path** to `cd`, then confirming with `pwd`:
+Right now your shell is standing at `/home/codespace` (`~ $`). How do you jump straight back to `/workspaces/terminal-1/symbols` in a single step? By passing its **absolute path** to `cd`, then confirming with `pwd`:
 
 ```{.bash filename="bash Terminal"}
 cd /workspaces/terminal-1/symbols
@@ -621,7 +621,7 @@ symbols $ pwd
 symbols $
 ```
 
-That is the superpower of an **absolute path**: because it begins with `/` at the root of the filesystem rather than starting from your current working directory, `cd /workspaces/terminal-1/symbols` takes you to the exact same place whether you run it from `/home/rstudio`, from `/workspaces`, or from anywhere else on the machine.
+That is the superpower of an **absolute path**: because it begins with `/` at the root of the filesystem rather than starting from your current working directory, `cd /workspaces/terminal-1/symbols` takes you to the exact same place whether you run it from `/home/codespace`, from `/workspaces`, or from anywhere else on the machine.
 
 | Path or symbol | Type | Meaning |
 |---|---|---|
@@ -629,7 +629,7 @@ That is the superpower of an **absolute path**: because it begins with `/` at th
 | `lessons/fruits` | Relative path | Starts from your current working directory (no leading `/`) |
 | `.` ("dot") | Relative shorthand | Your current working directory |
 | `..` ("dot dot") | Relative shorthand | The parent directory one level up (`../..` for two levels up) |
-| `~` ("tilde") | Home shorthand | Your user home directory (`/home/rstudio` in Codespaces) |
+| `~` ("tilde") | Home shorthand | Your user home directory (`/home/codespace` in Codespaces) |
 
 All three shorthands can begin a longer path. `~/.bashrc` is a file in your home directory, and from `/workspaces/terminal-1`, `../codespace-starter` is the folder next door.
 
@@ -737,7 +737,7 @@ This chapter gave you more practice with the commands from "Files" and then went
 
 - **Terminal vs. shell:** Inside VS Code's bottom **Panel**, **the Terminal** view can host multiple interactive **terminal** sessions (each with its own **tab**), connecting a text window to the **bash** shell (`terminal-1 $`) or to R (**R Terminal**).
 - **Core file and directory commands:** You can check your location (`pwd`), list visible and hidden entries (`ls`, `ls -a`), create directories (`mkdir`), move between directories (`cd`), copy (`cp`), move or rename (`mv`), read file text (`cat`), delete files (`rm`) and directories (`rm -r`, `rm -rf`), chain commands safely (`&&`), and avoid typos with **Tab completion**.
-- **Paths and symbols:** **Relative paths** start from your current working directory, **absolute paths** start from the filesystem root (`/`), and the three universal path shorthands — `.` ("dot," current directory), `..` ("dot dot," parent directory), and `~` ("tilde," your `/home/rstudio` home directory) — work anywhere a path is expected.
+- **Paths and symbols:** **Relative paths** start from your current working directory, **absolute paths** start from the filesystem root (`/`), and the three universal path shorthands — `.` ("dot," current directory), `..` ("dot dot," parent directory), and `~` ("tilde," your `/home/codespace` home directory) — work anywhere a path is expected.
 - **Redirection:** `>` redirects standard output to create or **overwrite** a file, while `>>` **appends** to the end of a file without erasing existing lines.
 
 To explore the Unix command line even further, see [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross. In the next chapter, "Terminal 2," we will look at command options and environment variables, look inside files, fetch files from the web, and run programs directly from the command line.
