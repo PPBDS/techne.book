@@ -802,6 +802,7 @@ git log --oneline
 ```{.output}
 models-and-money $ git log --oneline
 7d21ab8 (HEAD -> main, origin/main) Add model comparison work
+0f1e2d3 Initial commit
 ```
 
 Nothing you committed should contain your key. **Check that rather than assume it.** In the **bash Terminal**, search every file that Git tracks in this repo for the start of an OpenRouter key:

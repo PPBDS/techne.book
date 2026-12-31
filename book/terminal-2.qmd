@@ -507,7 +507,7 @@ You now have one more terminal than you need. Close the new one with its trash c
 
 ### Making the Panel bigger
 
-The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them is an arrowhead that points up. Click it, and the Panel grows to fill the space the Editor had: the Terminal now fills the window from just below the top bar to the Status Bar, with no Editor above it. The arrowhead now points down. Click it again to bring the Editor back.
+The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them, just left of the `X`, is a small square drawn as four corners. Point at it and VS Code names it **Maximize Panel**. Click it, and the Panel grows to fill the space the Editor had: the Terminal now fills the window from just below the top bar to the Status Bar, with no Editor above it. The icon you clicked is now highlighted, and its name has changed to **Restore Panel**. Click it again to bring the Editor back.
 
 A full-size Panel is worth the click whenever you need to read a long answer, or follow an AI agent that is printing a lot of output.
 
@@ -751,7 +751,7 @@ This chapter expanded your bash Terminal fluency across five everyday areas of d
 | **Options & variables** | `ls -a`, `ls -l`, `ls -la`, `echo $HOME`, `export VAR=val` | Modify command behavior with flags; read and set environment variables inside the current shell process |
 | **Looking inside files** | `curl -O`, `head`, `tail -n`, `cat -n`, `less` (`q` to quit), `diff` | Download text files, inspect tops/bottoms/line numbers, page through long output safely, and pinpoint line-by-line edits |
 | **Getting and finding files** | `curl -o`, `find . -name` | Pull datasets from the web directly into `data/`, and locate files across subdirectories |
-| **The Terminal window** | `Cmd/Ctrl` + click, `Cmd/Ctrl + F`, drag from the Explorer, **Open in Integrated Terminal**, the Panel's arrowhead, `` Ctrl + ` ``, `Cmd/Ctrl + Up` | Open a path, web address, or error location you click; search the Terminal's output (only its last 1,000 lines); drop a quoted absolute path into a command; start a terminal in a chosen directory; grow the Panel to fill the window |
+| **The Terminal window** | `Cmd/Ctrl` + click, `Cmd/Ctrl + F`, drag from the Explorer, **Open in Integrated Terminal**, the Panel's **Maximize Panel** icon, `` Ctrl + ` ``, `Cmd/Ctrl + Up` | Open a path, web address, or error location you click; search the Terminal's output (only its last 1,000 lines); drop a quoted absolute path into a command; start a terminal in a chosen directory; grow the Panel to fill the window |
 | **Running programs** | `Rscript`, `Rscript -e`, `python`, `python -c`, `which`, `echo $PATH`, `uv --version`, `quarto check`, `chmod +x`, `./script.sh` | Run R, Python, Quarto, and shell scripts; trace how `$PATH` selects `/opt/venv/bin/python` ahead of system Python; mark scripts executable |
 
 You will type many of these commands yourself — especially `head`, `ls -la`, `curl -o`, and `quarto check` — and you will *read* all of them every single day in the transcripts of AI coding agents working on your behalf. In the next chapter, "Terminal 3," we complete our command-line trilogy with **wildcards** (`*`), searching inside files with **`grep`**, and chaining programs together with **pipes** (`|`).
