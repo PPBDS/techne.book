@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.4.8`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
+In "Our Codespace Starter," you opened `codespace-starter`'s `.devcontainer/devcontainer.json` and saw a single `"image"` line doing almost all the heavy lifting: `ghcr.io/ppbds/devcontainer`, pinned to an exact semantic version such as `1.4.9`. Whenever you launch a Codespace, GitHub pulls that pre-built container image onto a cloud virtual machine and drops you into a ready-to-run workstation containing R, Python, Quarto, Git, VS Code extensions, AI coding assistants, and hundreds of pre-compiled packages.
 
 Where does `ghcr.io/ppbds/devcontainer` actually come from? It is built from a real, production `Dockerfile` maintained by PPBDS in the [`PPBDS/devcontainers`](https://github.com/PPBDS/devcontainers) repository. This chapter walks through that `Dockerfile` line by line — alongside the GitHub Actions workflow that builds and publishes it — so you can read any container recipe with confidence and understand *why* every block is engineered the way it is.
 
@@ -199,11 +199,14 @@ RUN set -eu; \
 # build, so the file is pinned by version, build id and checksum. All three
 # values come from the installer's manifest; scripts/check-pins.sh reads it.
 # agy goes where the Antigravity VS Code extension looks for it, so a student
-# who installs that extension does not download a second copy.
+# who installs that extension does not download a second copy. agy replaces
+# itself with the newest version in the background unless told not to; the
+# variable keeps students on the pinned one.
 ARG ARF_VERSION=0.7.4
-ARG AGY_VERSION=1.6.1
-ARG AGY_BUILD=5833254750781440
-ARG AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0
+ENV AGY_CLI_DISABLE_AUTO_UPDATE=true
+ARG AGY_VERSION=1.6.7
+ARG AGY_BUILD=6098544143237120
+ARG AGY_SHA512=2de21550d8eebf98b21e7c5bbb430dadece3dc66a1ae021cab3feeab2fe42b76fc5729f446f4d7158f645225034b78465dcbdbcda4b7cab20500744de58fba6b
 USER rstudio
 RUN set -eu; \
     curl --proto '=https' --tlsv1.2 -fsSL --retry 5 --retry-all-errors --retry-delay 10 \
@@ -304,11 +307,12 @@ LABEL devcontainer.metadata="[{\"id\":\"ghcr.io/devcontainers/features/common-ut
 # Course packages, from GitHub, with the packages they suggest
 # (dependencies = TRUE): a tutorial package's Suggests are what its tutorials
 # load. learnr2 is its development version, at one pinned commit. Docker
-# reuses this layer until its text changes, so change COURSE_PKG_REFRESH to
-# pick up new commits of the course packages. Then pre-render every tutorial,
-# so a student's first launch of one is instant.
+# reuses this layer until its text changes, so build.yml sets
+# COURSE_PKG_REFRESH to the tutorial packages' newest commits: every build
+# has their latest. Then pre-render every tutorial, so a student's first
+# launch of one is instant.
 ARG LEARNR2_COMMIT=aa1691bb8541faae636c0a541498895d16cafa66
-ARG COURSE_PKG_REFRESH=2026-12-27
+ARG COURSE_PKG_REFRESH=local
 RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
  && R -q -e 'pak::pkg_install(c(paste0("PPBDS/learnr2@", Sys.getenv("LEARNR2_COMMIT")), "PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
  && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
@@ -448,11 +452,19 @@ jobs:
         id: candidate
         run: echo "tag=${REGISTRY}/${IMAGE}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
+      - name: Newest commits of the course packages
+        id: course
+        run: |
+          set -euo pipefail
+          sha() { git ls-remote "https://github.com/$1" HEAD | cut -c1-12 | grep .; }
+          echo "refresh=$(sha PPBDS/techne.tutorials)-$(sha learnr2-tutorials/openintro.modern)" | tee -a "$GITHUB_OUTPUT"
+
       - name: Build and push the candidate
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
+          build-args: COURSE_PKG_REFRESH=${{ steps.course.outputs.refresh }}
           tags: ${{ steps.candidate.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -485,6 +497,7 @@ Look closely at the `with:` configuration inside the step named `Build and push 
 with:
   context: .
   push: true
+  build-args: COURSE_PKG_REFRESH=${{ steps.course.outputs.refresh }}
   tags: ${{ steps.candidate.outputs.tag }}
   labels: ${{ steps.meta.outputs.labels }}
   cache-from: type=gha
@@ -497,6 +510,8 @@ Behind the scenes, that single workflow step runs the two core `docker` commands
 - **`docker push`** uploads those layers to a container registry (`push: true`) — here pushing *only* to a temporary **candidate** tag derived from the first seven characters of the commit hash (`${GITHUB_SHA::7}`), such as `ghcr.io/ppbds/devcontainer:sha-1a2b3c4`.
 - **`docker images`** lists all images stored on the current machine.
 - **`docker tag`** attaches a new name to an existing local image instantaneously without rebuilding anything.
+
+One line in that `with:` block is not about building or pushing at all: `build-args:` hands the `Dockerfile` a value for one of its `ARG`s. Here it sets `COURSE_PKG_REFRESH` to whatever the step just before, `Newest commits of the course packages`, found. That step uses `git ls-remote` to ask GitHub for the newest commit of `PPBDS/techne.tutorials` and of `learnr2-tutorials/openintro.modern`, without downloading either repository, and joins the first 12 characters of the two commit hashes with a hyphen. You will see below why the `Dockerfile` wants that value.
 
 Pay special attention to the last two lines of that `with:` block:
 
@@ -531,7 +546,7 @@ Crucially, **the workflow does not hand out those public names right away!** Tra
 2. **Inspect the candidate:** Two check steps (summarized by the comment in `build.yml`) inspect the pushed candidate on GHCR, verifying that its `devcontainer.metadata` label matches expectations and that its total size stays under a strict gigabyte budget.
 3. **Promote on success:** Only if every check passes does `Promote the candidate to the release tags` run `docker buildx imagetools create -t "$t" "$CANDIDATE"` for each target tag. `imagetools create` is the **registry-side** version of `docker tag`: it tells GHCR *"point `:1.3.9`, `:1.3`, and `:latest` at this exact candidate digest"* with zero rebuilding and zero re-uploading. If any check fails, the workflow stops before promotion — a broken or bloated build **never** becomes `:latest` or `:1.3.9`.
 
-This also explains why `codespace-starter`'s `devcontainer.json` always pins `ghcr.io/ppbds/devcontainer` to an exact `X.Y.Z` tag (like `1.4.8`) and **never** `:latest`: `:latest` moves every single time `build.yml` runs on `main`. Pointing students at `:latest` would silently alter every student's Codespace mid-week without anyone choosing to upgrade.
+This also explains why `codespace-starter`'s `devcontainer.json` always pins `ghcr.io/ppbds/devcontainer` to an exact `X.Y.Z` tag (like `1.4.9`) and **never** `:latest`: `:latest` moves every single time `build.yml` runs on `main`. Pointing students at `:latest` would silently alter every student's Codespace mid-week without anyone choosing to upgrade.
 
 Finally, look at how `Login to GHCR` authenticates: `permissions: packages: write` paired with `${{ secrets.GITHUB_TOKEN }}` hands the workflow runner a temporary, single-run token that expires the moment the job finishes. No human password and no long-lived Personal Access Token (`PAT`) ever exist to leak or expire — one more reason publishing images is a job for a workflow rather than a person.
 
@@ -597,9 +612,9 @@ Notice *where* `ARG` instructions live throughout the `Dockerfile`: `ARG GH_VERS
 A little further down, right next to `ARG ARF_VERSION=0.7.4` (which pins `arf`, the Rust-powered interactive R console used in your **R Terminal**), sits a fifth AI tool — Google's Antigravity CLI (`agy`), which you used in "Antigravity." Unlike Claude Code or Codex, `agy` is pinned with **three** `ARG` lines instead of one:
 
 ```dockerfile
-ARG AGY_VERSION=1.6.1
-ARG AGY_BUILD=5833254750781440
-ARG AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0
+ARG AGY_VERSION=1.6.7
+ARG AGY_BUILD=6098544143237120
+ARG AGY_SHA512=2de21550d8eebf98b21e7c5bbb430dadece3dc66a1ae021cab3feeab2fe42b76fc5729f446f4d7158f645225034b78465dcbdbcda4b7cab20500744de58fba6b
 ```
 
 Why does `agy` need a version, a build ID, *and* a 128-character `AGY_SHA512` string?
@@ -611,6 +626,14 @@ echo "${AGY_SHA512}  /tmp/agy.tar.gz" | sha512sum -c -
 ```
 
 `sha512sum -c -` hashes every byte of the downloaded `/tmp/agy.tar.gz` file and compares the result against `AGY_SHA512`. If even a single bit differs — because of a truncated download, an upstream file replacement, or tampering in transit — `sha512sum` fails and `set -eu` aborts the entire image build immediately. **A version number says which file you asked for; a checksum proves which file you actually got.**
+
+A pinned download is only half the story, though, because `agy` also **updates itself**. Left alone, it checks Google's servers in the background and quietly replaces its own binary with the newest release, so a Codespace built with 1.6.7 could be running some later version a few days later. That is why the line just above the three `ARG`s is an `ENV`, not an `ARG`:
+
+```dockerfile
+ENV AGY_CLI_DISABLE_AUTO_UPDATE=true
+```
+
+`AGY_CLI_DISABLE_AUTO_UPDATE` is the documented switch that turns the self-updater off. Because `ENV` (unlike `ARG`) stays set inside every container started from the image, every `agy` a student runs sees it. In our Codespace, `agy --version` and the start banner therefore report exactly the version this `Dockerfile` pins, and students get a newer `agy` only when a maintainer bumps the three `ARG`s and releases a new image. (On your own computer, where nothing sets this variable, Antigravity keeps updating itself as usual.) The image's smoke test checks that the variable is set.
 
 Notice also the `USER rstudio` / `USER root` pair around `arf` and `agy`: both tools expect to install into a normal user's home directory (`/home/rstudio/.cargo/bin/arf` and `/home/rstudio/.gemini/bin/agy`), so Docker switches temporarily to `USER rstudio` to install them cleanly, then switches back to `USER root` to create system-wide symbolic links in `/usr/local/bin/` (`ln -sf` for `arf`, `ln -s` for `agy`) so any process can run `arf` or `agy` without hardcoding `/home/rstudio` in its `PATH`.
 
@@ -716,7 +739,7 @@ The two tutorial packages, `PPBDS/techne.tutorials` and `learnr2-tutorials/openi
 
 Every single line of that four-line `RUN` solves a real problem:
 
-1. **Cache-busting GitHub commits (`echo "course-package refresh: ${COURSE_PKG_REFRESH}"`):** Remember that Docker decides whether to reuse a cached layer strictly by checking whether the instruction *text* changed — Docker does not query GitHub to ask whether `PPBDS/techne.tutorials` has new commits! If the `RUN` block contained no variable, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. Changing `ARG COURSE_PKG_REFRESH=2026-12-27` on the line right above alters the string echoed on line 1, forcing Docker to rebuild *only* this final layer and the quick checks below it, and so picking up new commits of the course packages. **learnr2** does not move when this date changes: its reference names one exact commit, so only a new `LEARNR2_COMMIT` brings in a different version.
+1. **Cache-busting GitHub commits (`echo "course-package refresh: ${COURSE_PKG_REFRESH}"`):** Remember that Docker decides whether to reuse a cached layer by checking whether the instruction, and the `ARG` values it uses, changed — Docker does not query GitHub to ask whether `PPBDS/techne.tutorials` has new commits! If the `RUN` block depended on no changing value, rebuilding the image after pushing new tutorials would silently reuse the old cached layer and ship stale tutorials. So the `RUN` echoes `COURSE_PKG_REFRESH`, the `ARG` on the line right above, and nobody edits that `ARG` by hand. The `Dockerfile` says only `ARG COURSE_PKG_REFRESH=local`, a placeholder for a build that does not set it, and on GitHub the build workflow's `build-args:` line replaces it with the newest commits of **techne.tutorials** and **openintro.modern**. As long as neither package has moved, the value is the same as last time, and Docker reuses the cached layer. The moment either one gets a new commit, the value changes, forcing Docker to rebuild *only* this final layer and the quick checks below it. Every build of the image therefore has the newest tutorials. **learnr2** does not move this way: its reference names one exact commit, so only a new `LEARNR2_COMMIT` brings in a different version.
 2. **`dependencies = TRUE` inside `pak::pkg_install()`:** Beyond the vector of package names, `pak::pkg_install()` receives exactly one other argument, and it does critical work. **`dependencies = TRUE`** tells **pak** to install not only `Depends` and `Imports`, but also every package listed under **`Suggests`** in each tutorial package's `DESCRIPTION`. In PPBDS tutorial packages, `Suggests` is an explicit contract: it lists every package that tutorials load with `library()` or name as [**tidymodels**](https://www.tidymodels.org/) engine strings when students run exercises. At the end of the build, `image/smoke.R` reads those installed `Suggests` lists back out and loads every single package to verify that nothing was missed.
 3. **Pre-rendering tutorials (`learnr2::prerender_tutorials()`):** Compiling interactive Quarto tutorials to HTML the first time a student clicks one would leave them staring at a spinner. Calling `learnr2::prerender_tutorials()` during the image build renders every tutorial ahead of time so opening a tutorial in a Codespace feels instant.
 4. **Cleaning up (`rm -rf /tmp/Rtmp* /home/rstudio/.cache/R/pkgcache`):** Deletes R's temporary directories and **pak**'s download cache inside the same `RUN` (which ran as `USER rstudio`) before sealing the layer.
@@ -868,7 +891,7 @@ Reading the real `Dockerfile` and GitHub Actions workflow behind `ghcr.io/ppbds/
 
 - **Digest pinning vs. floating tags:** The `FROM` line locks Rocker's `r-ver` base image to an immutable `@sha256:...` digest rather than relying on the floating `:4.6` tag alone, ensuring base-image updates only happen through deliberate commits.
 - **Layer ordering and `ARG` placement:** Because Docker caches each instruction as a layer and rebuilds everything below the first line that changes, stable Ubuntu libraries and CLI tools sit near the top, each version `ARG` sits immediately above the step that uses it, and frequently updated PPBDS course packages (`COURSE_PKG_REFRESH`) sit at the very end.
-- **Reproducible pins and checksums:** CLI tools, AI coding agents, and VS Code extensions are pinned to exact versions via `ARG`s; tools without a package registry like `agy` go one step further with a SHA-512 checksum (`sha512sum -c`) that proves the exact bytes downloaded.
+- **Reproducible pins and checksums:** CLI tools, AI coding agents, and VS Code extensions are pinned to exact versions via `ARG`s; tools without a package registry like `agy` go one step further with a SHA-512 checksum (`sha512sum -c`) that proves the exact bytes downloaded, and `ENV AGY_CLI_DISABLE_AUTO_UPDATE=true` keeps `agy` from replacing itself with a newer version.
 - **Dated binary snapshots (`P3M_SNAPSHOT`):** Pointing R's `"CRAN"` repository option at a single Posit Package Manager snapshot date installs pre-compiled Linux binaries in minutes without compiling C/C++ code from source — and keeping the entry named `"CRAN"` prevents **pak** from injecting a live mirror behind the scenes.
 - **Build-as-`root`, run-as-`rstudio` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from attempting `sudo` at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `rstudio` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
 - **Same-layer cleanup, smoke tests, and the image-size guard:** Because files deleted in a later layer remain trapped inside earlier layers, every `RUN` deletes its own caches immediately; `smoke.sh` tests the finished image as `USER rstudio`, and the image-size guard fails the build if any installer left cache debris behind.

@@ -97,7 +97,7 @@ cat .devcontainer/devcontainer.json
 {
   "name": "Preceptor's Primer",
   ...
-  "image": "ghcr.io/ppbds/devcontainer:1.4.8",
+  "image": "ghcr.io/ppbds/devcontainer:1.4.9",
   "portsAttributes": {
     "7446": {
       "label": "R tutorials",

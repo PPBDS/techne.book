@@ -502,7 +502,7 @@ https://zany-computing-machine-vpvrv9p59jxpc66v6.github.dev/
 
 The boot takes a minute or so. When it finishes, the Panel holds one bash terminal showing the READY banner, which tells you to run `connect-repo`. Ignore that today.
 
-While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json`, inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.4.8`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup. The image is downloaded and switched on. That is why every Codespace boots quickly, and arrives identical to every other. It is also why this one knows nothing about you.
+While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json`, inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.4.9`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup. The image is downloaded and switched on. That is why every Codespace boots quickly, and arrives identical to every other. It is also why this one knows nothing about you.
 
 ### Signing in
 

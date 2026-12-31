@@ -137,7 +137,7 @@ Antigravity clears the setup wizard and lands at its main interactive interface:
 antigravity $ agy
 
 
-      ▄▀▀▄        Antigravity CLI 1.6.1
+      ▄▀▀▄        Antigravity CLI 1.6.7
      ▀▀▀▀▀▀       your-name@ncf.edu
     ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
    ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
@@ -151,7 +151,7 @@ antigravity $ agy
 
 Every line of that startup banner tells you something useful at a glance:
 
-- **Version (`Antigravity CLI 1.6.1`):** The installed CLI version (yours may be newer as Google ships updates).
+- **Version (`Antigravity CLI 1.6.7`):** The installed CLI version, the one our Codespace image pins. Google ships new versions often, but in our Codespace `agy` does not update itself, so this number changes only when PPBDS releases a new image.
 - **Account (`your-name@ncf.edu`):** Confirms you are authenticated under your `@ncf.edu` identity.
 - **Billing project (`GCP Project: techne-fall-2026`):** Confirms API calls are routed through the course Google Cloud project.
 - **Model & working directory (`Gemini Carbon (Medium)` and `/workspaces/antigravity`):** Shows which model and reasoning tier will answer your prompts, and which folder's files Antigravity can see.
@@ -178,7 +178,7 @@ Antigravity CLI   general    commands    shortcuts   (←/→ or tab to cycle)
 Antigravity CLI understands your codebase, makes edits with your permission,
 and executes commands — right from your terminal.
 
-Version 1.6.1
+Version 1.6.7
 your-name@ncf.edu
 Workspace:      /workspaces/antigravity
 Project Config: ~/.gemini/config/projects/default-cli-project.json
@@ -470,10 +470,10 @@ agy --version
 
 ```{.output}
 antigravity $ agy --version
-1.6.4
+1.6.7
 ```
 
-This is higher than the `1.6.1` in our opening banner, because Antigravity updates itself. Your number may be newer still. Notice the difference between running bare `agy` (which launches the full interactive agent interface) and `agy --version` (which prints the version string and exits immediately back to `antigravity $`, a standard convention across almost all Linux command-line programs).
+This is the same `1.6.7` as in our opening banner: the version our image pins. Elsewhere, Antigravity quietly updates itself to Google's newest release in the background, so on your own computer this number creeps upward over time. Our image turns that self-updater off (you will see the line that does it in "The Devcontainer Dockerfile"), so in our Codespace the number stays put until PPBDS bumps the pin and releases a new image. Notice the difference between running bare `agy` (which launches the full interactive agent interface) and `agy --version` (which prints the version string and exits immediately back to `antigravity $`, a standard convention across almost all Linux command-line programs).
 
 What happens the *next* time you run `agy`?
 
