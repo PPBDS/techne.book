@@ -145,8 +145,7 @@ Here is the core structure of `codespace-starter/.devcontainer/devcontainer.json
         "reditorsupport.r@3.8.0",
         "quarto.quarto",
         "ritwickdey.LiveServer",
-        "tomoki1207.pdf",
-        "mechatroner.rainbow-csv"
+        "tomoki1207.pdf"
       ],
       "settings": {
         "r.consolePath": "/usr/local/bin/arf",
@@ -312,9 +311,9 @@ Scan the array once more and you will notice that the Python editor extensions (
 - **Python and Jupyter are still completely installed in your Codespace!** The container image includes Python 3.12, `pip`, `ipykernel`, `numpy`, `pandas`, `matplotlib`, and more inside `/opt/venv`. When you run `quarto render` on a `.qmd` document containing `{python}` code chunks, Quarto runs them through the image's Jupyter engine directly from the command line — no VS Code extension is involved at all.
 - **What is missing is only the in-editor layer:** without `ms-python.python` and `ms-toolsai.jupyter`, you do not get Jupyter notebook tabs, interactive run buttons, or code completion for Python inside the editor, and the Activity Bar stays down to the few icons the course uses. Python execution itself is untouched.
 
-#### 5. `"ritwickdey.LiveServer"`, `"tomoki1207.pdf"`, and `"mechatroner.rainbow-csv"`
+#### 5. `"ritwickdey.LiveServer"` and `"tomoki1207.pdf"`
 
-Rounding out the `"extensions"` array are three lightweight utility extensions:
+Rounding out the `"extensions"` array are two lightweight utility extensions:
 
 ```{.output}
 "ritwickdey.LiveServer",
@@ -323,16 +322,10 @@ Rounding out the `"extensions"` array are three lightweight utility extensions:
 `ritwickdey.LiveServer` adds the **Go Live** button in the bottom status bar, serving your workspace over a local HTTP web server so rendered `.html` files open as live web pages in your browser instead of displaying raw HTML markup in a text tab.
 
 ```{.output}
-"tomoki1207.pdf",
+"tomoki1207.pdf"
 ```
 
 `tomoki1207.pdf` lets VS Code render `.pdf` files directly inside an editor tab, so whenever you render a Quarto report or résumé to PDF, you can inspect the formatted pages immediately without downloading the file to your laptop first.
-
-```{.output}
-"mechatroner.rainbow-csv"
-```
-
-`mechatroner.rainbow-csv` assigns each column of a `.csv` or `.tsv` file its own color (`Column 1` in red, `Column 2` in green, `Column 3` in blue, and so on). Raw comma-separated files rarely have aligned columns because text values vary in length; color-coding columns lets your eye scan straight down one variable without drifting into an adjacent column.
 
 Notice one last omission from `"extensions"`: **no AI-assistant sidebar extensions** (such as `anthropic.claude-code` or `openai.chatgpt`) appear in the list, aside from GitHub's built-in Copilot Chat. Third-party AI extension panels rely on complex embedded webviews that frequently render with garbled or overlapping layouts inside browser-based Codespaces, and VS Code Desktop does not exist on Chromebooks or iPads. Shipping AI coding agents (`claude`, `codex`, `agy`, `grok`, `aider`) as command-line tools inside **the Terminal** guarantees they work reliably on every screen and operating system.
 
@@ -594,7 +587,7 @@ This chapter toured the real `.devcontainer/devcontainer.json` behind `PPBDS/cod
 
 - **The launcher model:** Launching from `PPBDS/codespace-starter` gives every student fast Codespaces prebuilds while keeping personal repositories like `our-codespace-starter` clean and independent side by side under `/workspaces/`.
 - **Pinned custom image & silent ports:** `"image": "ghcr.io/ppbds/devcontainer:1.4.9"` guarantees an identical, reproducible environment across the entire class (never floating `:latest`), while `"portsAttributes"` silently forwards ports `7446` (R tutorials) and `5500–5510` (Live Server) without duplicate browser pop-ups.
-- **Curated extensions (and notable omissions):** every extension in the array (`reditorsupport.r`, `quarto.quarto`, `ritwickdey.LiveServer`, `tomoki1207.pdf`, and `mechatroner.rainbow-csv`) is already baked into the image, so nothing installs when the editor opens. JSONC `//` comments explain why `reditorsupport.r` is version-pinned (it must match the version the image bakes alongside its **sess** companion package) and why `PPBDS.vscode-r-tutorials` is missing (published on Open VSX and baked into the image only). The Python/Jupyter editor extensions and AI-assistant extensions are absent too, while Python itself and the terminal-based AI tools still work.
+- **Curated extensions (and notable omissions):** every extension in the array (`reditorsupport.r`, `quarto.quarto`, `ritwickdey.LiveServer`, and `tomoki1207.pdf`) is already baked into the image, so nothing installs when the editor opens. JSONC `//` comments explain why `reditorsupport.r` is version-pinned (it must match the version the image bakes alongside its **sess** companion package) and why `PPBDS.vscode-r-tutorials` is missing (published on Open VSX and baked into the image only). The Python/Jupyter editor extensions and AI-assistant extensions are absent too, while Python itself and the terminal-based AI tools still work.
 - **Beginner-proof VS Code settings:** `"settings"` points the R Terminal to `/usr/local/bin/arf`, streams graphics through `httpgd`, echoes sourced scripts (`"r.source.echo": true`), streamlines Git commits (`"git.enableSmartCommit": true`), and enables auto-save, word wrap, and permanent tabs (`"workbench.editor.enablePreview": false`).
 - **Lifecycle hooks and ad-hoc packages:** `"onCreateCommand"` runs `setup.sh` during the prebuild to install `connect-repo`, set the `<folder> $` prompt, and hook `welcome.sh` into `~/.bashrc` via `~/.config/codespace-starter/bashrc.d/`, whereas `"postCreateCommand"` was retired so course packages ship baked into the image and extra R (`install.packages()`) or Python (`/opt/venv/bin/pip install`) packages are added on demand.
 
