@@ -86,8 +86,9 @@ RUN usermod -l codespace -d /home/codespace -m rstudio \
     && ! grep -rl rstudio /etc/passwd /etc/group /etc/sudoers.d
 
 # OTEL: stop R printing an OpenTelemetry error on every render.
-# PKG_SYSREQS: pak must not try to apt-get system libraries; students cannot
-#   sudo. New system libraries go in the apt list below.
+# PKG_SYSREQS: pak must not apt-get system libraries on its own; it can take
+#   a library that is already here for a missing one. New system libraries
+#   go in the apt list below.
 # BROWSER: there is no desktop. VS Code replaces this inside its terminals.
 ENV OTEL_R_TRACES_EXPORTER=none \
     PKG_SYSREQS=false \
@@ -698,7 +699,7 @@ That inline check asks `dpkg-query` what `libnode-dev-virtual` provides and imme
 
 ### Permissions, environment variables, and R package installation
 
-A subtle tension runs through every container image built for students: **`docker build` runs as `root` (the all-powerful Linux superuser), whereas inside a running Codespace you are the ordinary, unprivileged user `codespace`**, who cannot run `sudo`. Four blocks of the `Dockerfile` work together so `root` can bake everything in cleanly at build time while `codespace` can still install R packages smoothly at runtime.
+A subtle tension runs through every container image built for students: **`docker build` runs as `root` (the all-powerful Linux superuser), whereas inside a running Codespace you are the ordinary user `codespace`**. (`codespace` can run `sudo`, but nothing in this course asks you to.) Four blocks of the `Dockerfile` work together so `root` can bake everything in cleanly at build time while `codespace` can still install R packages smoothly at runtime.
 
 #### 1. Making the R site-library writable by `codespace`
 
@@ -712,7 +713,7 @@ Why is that `chmod` line essential? Because `RUN` executes as `root`, every pack
 
 On Rocker images, `/usr/local/lib/R/site-library` belongs to the `staff` group, and `codespace` (the renamed `rstudio` account) is a member of `staff`. Running `chmod -R g+rwX` recursively (`-R`) grants the **group** (`g`) permission to **r**ead (`r`), **w**rite (`w`), and traverse directories (`X`), allowing `codespace` to install and update packages directly in the shared library later. And deleting `_cache` on the line right above removes lock files created by `root` that `codespace` would otherwise be unable to overwrite.
 
-#### 2. Stopping **pak** from attempting `sudo` with `ENV`
+#### 2. Stopping **pak** from installing system libraries with `ENV`
 
 Now look back near the very top of the `Dockerfile`, right beneath `FROM`, at the first `ENV` instruction:
 
@@ -724,7 +725,7 @@ ENV OTEL_R_TRACES_EXPORTER=none \
 
 Unlike `ARG` (which exists only during `docker build`), `ENV` sets environment variables both for every remaining step of the build **and permanently inside every container started from the image**. Each of those three settings prevents an annoying failure in a headless student container:
 
-- **`PKG_SYSREQS=false`** — By default, whenever **pak** thinks an Ubuntu system library is missing during a package install, it tries to run `sudo apt-get install` automatically. Because `codespace` cannot `sudo` (and because, just as with **V8**/`libnode-dev`, **pak** occasionally mis-detects an already-satisfied library as missing), leaving automatic system-requirement installs turned on would cause student package installs to error out! With `PKG_SYSREQS=false`, **pak** still prints any system notes it detects, but never tries to touch `apt-get` at the operating-system level.
+- **`PKG_SYSREQS=false`** — By default, whenever **pak** thinks an Ubuntu system library is missing during a package install, it runs `sudo apt-get install` automatically. `codespace` can `sudo`, so that would work, but it changes the operating system without being asked, and, just as with **V8**/`libnode-dev`, **pak** occasionally mis-detects an already-satisfied library as missing. With `PKG_SYSREQS=false`, **pak** still prints any system notes it detects, but never tries to touch `apt-get` at the operating-system level.
 - **`OTEL_R_TRACES_EXPORTER=none`** — Silences harmless OpenTelemetry exporter errors that R packages would otherwise print during Quarto renders when no telemetry server exists.
 - **`BROWSER=/usr/bin/true`** — Tells Linux programs inside a container with no desktop screen not to crash hunting for Firefox or Chrome (`/usr/bin/true` simply exits with success; inside interactive VS Code terminals, VS Code dynamically overrides `BROWSER` with its own port-forwarding helper).
 
@@ -899,7 +900,7 @@ Reading the real `Dockerfile` and GitHub Actions workflow behind `ghcr.io/ppbds/
 - **Layer ordering and `ARG` placement:** Because Docker caches each instruction as a layer and rebuilds everything below the first line that changes, stable Ubuntu libraries and CLI tools sit near the top, each version `ARG` sits immediately above the step that uses it, and frequently updated PPBDS course packages (`COURSE_PKG_REFRESH`) sit at the very end.
 - **Reproducible pins and checksums:** CLI tools, AI coding agents, and VS Code extensions are pinned to exact versions via `ARG`s; tools without a package registry like `agy` go one step further with a SHA-512 checksum (`sha512sum -c`) that proves the exact bytes downloaded, and `ENV AGY_CLI_DISABLE_AUTO_UPDATE=true` keeps `agy` from replacing itself with a newer version.
 - **Dated binary snapshots (`P3M_SNAPSHOT`):** Pointing R's `"CRAN"` repository option at a single Posit Package Manager snapshot date installs pre-compiled Linux binaries in minutes without compiling C/C++ code from source — and keeping the entry named `"CRAN"` prevents **pak** from injecting a live mirror behind the scenes.
-- **Build-as-`root`, run-as-`codespace` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from attempting `sudo` at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `codespace` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
+- **Build-as-`root`, run-as-`codespace` permissions:** System libraries (`apt-get`) and virtual dependency shims (`libnode-dev-virtual`) are baked in as `root`, `PKG_SYSREQS=false` stops **pak** from installing system libraries at runtime, `chmod -R g+rwX` on `/usr/local/lib/R/site-library` (and `chmod -R g+w` on `/opt/venv`) lets `codespace` install R and Python packages freely, and `learnr2::prerender_tutorials()` renders tutorials ahead of time.
 - **Same-layer cleanup, smoke tests, and the image-size guard:** Because files deleted in a later layer remain trapped inside earlier layers, every `RUN` deletes its own caches immediately; `smoke.sh` tests the finished image as `USER codespace`, and the image-size guard fails the build if any installer left cache debris behind.
 - **Automated candidate-and-promote publishing:** On GitHub Actions (`.github/workflows/build.yml`), `docker/build-push-action` builds with cloud layer caching (`type=gha`) and pushes a `sha-` candidate tag using short-lived `GITHUB_TOKEN` credentials, promoting the image to release tags (`1.3.9`, `1.3`, `latest`) via `docker buildx imagetools create` only after automated checks pass.
 
