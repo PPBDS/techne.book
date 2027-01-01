@@ -475,7 +475,7 @@ A new terminal named "R Tutorial" appears in the Panel. It may take a minute to 
 knitr::include_graphics("getting-started/images/tutorial-terminal.png")
 ```
 
-The tutorial then opens by itself in a new browser tab:
+The tutorial then usually opens by itself in a new browser tab:
 
 ```{r}
 #| echo: false
@@ -484,9 +484,26 @@ The tutorial then opens by itself in a new browser tab:
 knitr::include_graphics("getting-started/images/tutorial-in-browser.png")
 ```
 
+Sometimes no new tab appears, even though the "R Tutorial" terminal says "Opening." The tutorial is running, but your browser has blocked the new tab as a pop-up. This is most likely when the tutorial is slow to start. If it happens, open the tutorial by hand:
+
+1. In the "R Tutorial" terminal, find the line which begins with "View at:".
+2. Hover over the web address on that line, `http://127.0.0.1:7446`. The address is underlined, and a small box appears with the words "Follow link."
+3. Hold down `Cmd` (Mac) or `Ctrl` (Windows, Chromebook) and click the address. Or just click **Follow link** in the box.
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+#| fig-alt: "The R Tutorial terminal. The mouse is over the address http://127.0.0.1:7446, on the line which begins View at. The address is underlined, and a box above it reads: Follow link (cmd + click)."
+knitr::include_graphics("getting-started/images/tutorial-follow-link.png")
+```
+
+The picture shows a different tutorial, "Analysis 1," but these steps work for every tutorial.
+
+To stop this from happening again in this Codespace, look at the right end of your browser's address bar for an icon of a window with a line through it. Click it, choose to always allow pop-ups from this site, and click **Done**. Each Codespace has its own address, so a new Codespace may block the tab again.
+
 Tutorials begin by asking who you are, as this chapter did. If you see an "ID" field, leave it blank unless your instructor gave you an ID to use.
 
-If the tutorial does not open, go back to the "R Tutorial" terminal, hover over the web address after the word "Opening," and `Cmd/Ctrl + Click` on it. The address starts with the name of your Codespace, because the tutorial is running there. So leave the "R Tutorial" terminal alone, and don't stop the Codespace, while you are working on the tutorial.
+The address of the tutorial's page starts with the name of your Codespace, because the tutorial is running there. So leave the "R Tutorial" terminal alone, and don't stop the Codespace, while you are working on the tutorial.
 
 ```{r}
 #| label: start-a-tutorial-1
