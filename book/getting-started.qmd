@@ -499,7 +499,7 @@ knitr::include_graphics("getting-started/images/tutorial-follow-link.png")
 
 The picture shows a different tutorial, "Analysis 1," but these steps work for every tutorial.
 
-To stop this from happening again in this Codespace, look at the right end of your browser's address bar for an icon of a window with a line through it. Click it, choose to always allow pop-ups from this site, and click **Done**. Each Codespace has its own address, so a new Codespace may block the tab again.
+To stop this from happening again in this Codespace, go back to the browser tab with your Codespace. Look at the right end of the address bar for an icon of a window with a line through it. Click it, choose to always allow pop-ups from this site, and click **Done**. Each Codespace has its own address, so a new Codespace may block the tab again.
 
 Tutorials begin by asking who you are, as this chapter did. If you see an "ID" field, leave it blank unless your instructor gave you an ID to use.
 
